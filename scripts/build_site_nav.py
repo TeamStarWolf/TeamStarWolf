@@ -702,8 +702,11 @@ def platform_band_problems(pnav: dict) -> list[str]:
         check_node(it, "item[" + str(idx) + "]", 0, is_tree,
                    isinstance(it, dict) and it.get("id") == "bookmarks")
 
-    # the Library menu both covers every library navbar category and points only at the
-    # library's own navigation (its labels differ from the navbar's by design, so match routes)
+    # Every Library-menu entry must point at a route the library's navigation has: a stale menu
+    # entry is an error. The coverage is one-way: from menu version 9 the front site generates the
+    # bar's Library menu from a pinned snapshot of _navbar.md, so a newly added navbar category
+    # reaches the menu one snapshot later. A navbar category the menu file does not list yet is a
+    # note, not a failure. (Labels differ from the navbar's by design, so match on routes.)
     lib = next((it for it in items if isinstance(it, dict) and it.get("id") == "library"), None)
     if lib is not None:
         top, every = [], set()
@@ -722,7 +725,8 @@ def platform_band_problems(pnav: dict) -> list[str]:
                       if isinstance(e, dict) and isinstance(e.get("href"), str) and "#/" in e["href"]}
         for label, route in top:
             if route and route not in lib_routes:
-                out.append(PLATFORM_NAV + ": Library menu does not cover the navbar category " + repr(label))
+                print(PLATFORM_NAV + ": NOTE the Library menu does not list the navbar category "
+                      + repr(label) + " yet; it reaches the shared bar at the next snapshot of _navbar.md")
         for e in lib.get("menu", []):
             if isinstance(e, dict) and isinstance(e.get("href"), str) and "#/" in e["href"]:
                 route = _band_route(e["href"].split("#/", 1)[1])
@@ -956,6 +960,16 @@ def band_self_test() -> int:
     libtest = {**base, "items": [{"id": "library", "label": "Library", "href": "https://library.teamstarwolf.com/",
                "menu": [{"label": "Bogus", "href": "https://library.teamstarwolf.com/#/NOT_A_REAL_ROUTE_XYZ"}]}]}
     assert any("is not in the library navbar" in p for p in platform_band_problems(libtest)), "reverse Library check"
+    # Forward check (one-way): a navbar category the menu file does not list yet is a note, not a
+    # failure. The menu here lists one real navbar route (so the reverse check passes), covering
+    # none of the other navbar categories; those must not produce a failure.
+    libfwd = {**base, "items": [{"id": "library", "label": "Library", "href": "https://library.teamstarwolf.com/",
+              "menu": [{"label": "Guides", "href": "https://library.teamstarwolf.com/#/guides/README"}]}]}
+    fwd_probs = platform_band_problems(libfwd)
+    assert not any("navbar category" in p for p in fwd_probs), \
+        ("an uncovered navbar category must be a note, not a failure", fwd_probs)
+    assert not any("is not in the library navbar" in p for p in fwd_probs), \
+        ("a real navbar route wrongly flagged as stale", fwd_probs)
 
     # ---- external-leaf address rule (band_external_href_bad) ----
     for ok in ("https://nvd.nist.gov/", "https://attack.mitre.org/", "https://owasp.org/www-project-top-ten/"):

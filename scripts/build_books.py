@@ -14,8 +14,10 @@ Two layers keep the facts single-sourced:
     the cells (splitting on unescaped pipes only, so a title like "POC || GTFO" survives),
     and keeps the guide's section order. A book listed under several topics is shown once,
     under the first.
-  * data/books.yaml is the resolution layer: for each book, the Open Library work it
-    resolved to, with that record's own title and authors recorded for audit.
+  * data/books.json is the resolution layer: for each book, the Open Library work it
+    resolved to, with that record's own title and authors recorded for audit. It is JSON,
+    read with the standard library, so the build and its checks need no third-party module
+    (the rest of the data pipeline avoids a PyYAML dependency the same way).
 
 How a book is classified (the rule the reviewer set, enforced here and stated on the page):
 
@@ -32,13 +34,13 @@ How a book is classified (the rule the reviewer set, enforced here and stated on
                does not undo its corrections.
 
 Only --refresh reaches the network (the Open Library search API); it rewrites
-data/books.yaml. A row the guide flags, or one with no single author, is classified
+data/books.json. A row the guide flags, or one with no single author, is classified
 without a request. The default build, --check and --self-test are offline and
 deterministic, so CI never depends on a live service.
 
     python scripts/build_books.py            # write the books:start..books:end block in BOOKS.md
-    python scripts/build_books.py --refresh  # re-resolve against Open Library, rewrite data/books.yaml
-    python scripts/build_books.py --check     # fail on drift or a book missing from data/books.yaml
+    python scripts/build_books.py --refresh  # re-resolve against Open Library, rewrite data/books.json
+    python scripts/build_books.py --check     # fail on drift or a book missing from data/books.json
     python scripts/build_books.py --self-test # planted parse and classification cases
 """
 from __future__ import annotations
@@ -54,17 +56,17 @@ import time
 import urllib.parse
 import urllib.request
 
-import yaml
-
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from repo_files import ROOT, read_text  # noqa: E402
 
 SOURCE = "CYBERSECURITY_BOOK_LIST.md"
-SNAPSHOT = "data/books.yaml"
+SNAPSHOT = "data/books.json"
 PAGE = "BOOKS.md"
-START = "<!-- books:start (written by scripts/build_books.py from data/books.yaml; do not edit) -->"
+START = "<!-- books:start (written by scripts/build_books.py from data/books.json; do not edit) -->"
 END = "<!-- books:end -->"
-BLOCK_RE = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
+# Match the block by its markers, not the exact "from ..." text, so the start line can be
+# rewritten in place.
+BLOCK_RE = re.compile(r"<!-- books:start\b.*?<!-- books:end -->", re.S)
 CATALOG = "https://openlibrary.org"
 API = "https://openlibrary.org/search.json"
 UA = "teamstarwolf-library-build (+https://github.com/TeamStarWolf/TeamStarWolf)"
@@ -304,7 +306,7 @@ def refresh() -> None:
         },
         "books": records,
     }
-    text = yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=100)
+    text = json.dumps(doc, indent=2, ensure_ascii=False) + "\n"
     with open(os.path.join(ROOT, SNAPSHOT), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
     print("[build_books] wrote " + SNAPSHOT + " (record " + str(counts["record"])
@@ -318,7 +320,7 @@ def load_snapshot() -> dict:
     text = read_text(SNAPSHOT)
     if text is None:
         sys.exit("[build_books] " + SNAPSHOT + " is missing; run: python scripts/build_books.py --refresh")
-    return yaml.safe_load(text)
+    return json.loads(text)
 
 
 def sort_key(title: str) -> str:
@@ -368,8 +370,13 @@ def render_block(books: list[dict], order: list[str], snap: dict) -> str:
                 year = (" (" + str(r["ol_year"]) + ")") if r.get("ol_year") else ""
                 line = "- [**" + b["title"] + "**](" + url + ") - " + author + year
             elif status == "unverified":
-                note = r.get("note") or b.get("note")
-                tag = "*unverified: " + note + "*" if note else "*unverified*"
+                note = r.get("note") or b.get("note") or ""
+                if not note:
+                    tag = "*unverified*"
+                elif "unverified" in note.lower():
+                    tag = "*" + note + "*"                  # the guide's note already says it
+                else:
+                    tag = "*unverified: " + note + "*"
                 line = "- **" + b["title"] + "** - " + author + " - " + tag
             else:
                 search = CATALOG + "/search?" + urllib.parse.urlencode({"q": b["title"] + " " + author})
@@ -480,7 +487,7 @@ def main() -> int:
         if new != read_text(PAGE):
             print("FAIL: BOOKS.md is out of date; run: python scripts/build_books.py")
             return 1
-        print("OK: BOOKS.md matches data/books.yaml and " + SOURCE)
+        print("OK: BOOKS.md matches " + SNAPSHOT + " and " + SOURCE)
         return 0
     build(write=True)
     return 0

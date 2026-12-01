@@ -51,7 +51,7 @@ No review recorded yet
 
 <!-- meta:end -->
 
-<!-- books:start (written by scripts/build_books.py from data/books.yaml; do not edit) -->
+<!-- books:start (written by scripts/build_books.py from data/books.json; do not edit) -->
 
 The books the [reading guide](CYBERSECURITY_BOOK_LIST.md) names, one entry each, grouped by its topics. A title in bold with a link goes to its catalogue record on [Open Library](https://openlibrary.org), a neutral library source; there are no store or affiliate links. A record is linked only when its title and at least one author agree with the guide's row. A title matched by name alone keeps a plain Open Library search-by-title link instead, tagged *catalogue search*, and shows no year. An entry the guide itself marks as a course, an online resource or otherwise not a single catalogued book keeps that mark, tagged *unverified*, and is left unlinked.
 
@@ -100,7 +100,7 @@ Distinct books: **120** (64 linked to a catalogue record, 48 to a catalogue sear
 - [**The Art of Software Security Assessment**](https://openlibrary.org/search?q=The+Art+of+Software+Security+Assessment+Dowd%2C+McDonald+%26+Schuh) - Dowd, McDonald & Schuh - *catalogue search*  
   Also listed under: Research / Exploit Culture / Fuzzing
 - [**Building Secure Software**](https://openlibrary.org/search?q=Building+Secure+Software+Viega+%26+McGraw) - Viega & McGraw - *catalogue search*
-- **The DevSecOps Handbook** - Kim et al. - *unverified: no catalogue record found; unverified, checked 2026-11-20*
+- **The DevSecOps Handbook** - Kim et al. - *no catalogue record found; unverified, checked 2026-11-20*
 - [**Iron-Clad Java**](https://openlibrary.org/works/OL37476134W) - Manico & Detlefsen (2014)
 - [**Threat Modeling: Designing for Security**](https://openlibrary.org/works/OL19978521W) - Adam Shostack (2014)
 - [**Writing Secure Code (2nd ed.)**](https://openlibrary.org/search?q=Writing+Secure+Code+%282nd+ed.%29+Howard+%26+LeBlanc) - Howard & LeBlanc - *catalogue search*
@@ -162,7 +162,7 @@ Distinct books: **120** (64 linked to a catalogue record, 48 to a catalogue sear
 
 ## Cloud Security
 
-- **AWS Security Handbook** - Marzia Kjell - *unverified: unverified, checked 2026-11-20*
+- **AWS Security Handbook** - Marzia Kjell - *unverified, checked 2026-11-20*
 - [**CCSP Official Study Guide**](https://openlibrary.org/search?q=CCSP+Official+Study+Guide+Chapple+%26+Seidl) - Chapple & Seidl - *catalogue search*
 - [**Cloud Security and Privacy**](https://openlibrary.org/works/OL15884298W) - Tim Mather (2009)
 - [**Hacking Kubernetes**](https://openlibrary.org/search?q=Hacking+Kubernetes+Rice+%26+Hausenblas) - Rice & Hausenblas - *catalogue search*
@@ -179,7 +179,7 @@ Distinct books: **120** (64 linked to a catalogue record, 48 to a catalogue sear
 ## Hardware / IoT / ICS Security
 
 - [**The Car Hacker's Handbook**](https://openlibrary.org/works/OL20022418W) - Craig Smith (2016)
-- **Hacking Embedded Linux** - Craig Smith - *unverified: unverified, checked 2026-11-20*
+- **Hacking Embedded Linux** - Craig Smith - *unverified, checked 2026-11-20*
 - [**Hacking the Xbox**](https://openlibrary.org/works/OL8838876W) - Andrew "bunnie" Huang (2003)
 - [**The Hardware Hacker**](https://openlibrary.org/works/OL17631024W) - Andrew "bunnie" Huang (2017)
 - [**Industrial Network Security**](https://openlibrary.org/search?q=Industrial+Network+Security+Knapp+%26+Langill) - Knapp & Langill - *catalogue search*
@@ -228,9 +228,9 @@ Distinct books: **120** (64 linked to a catalogue record, 48 to a catalogue sear
 
 ## AI / ML Security
 
-- **Adversarial Machine Learning** - Biggio & Roli - *unverified: their work is the 2018 survey paper "Wild Patterns", not a book; unverified, checked 2026-11-20*
-- **AI and the Future of Cybersecurity** - Various - *unverified: unverified, checked 2026-11-20*
-- **Hacking AI** - Various - *unverified: unverified, checked 2026-11-20*
+- **Adversarial Machine Learning** - Biggio & Roli - *their work is the 2018 survey paper "Wild Patterns", not a book; unverified, checked 2026-11-20*
+- **AI and the Future of Cybersecurity** - Various - *unverified, checked 2026-11-20*
+- **Hacking AI** - Various - *unverified, checked 2026-11-20*
 
 ## Certifications & Foundations
 

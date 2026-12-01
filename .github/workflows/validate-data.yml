@@ -264,14 +264,14 @@ jobs:
       - name: Site navigation + platform band match their sources (docs/site_nav.json, docs/platform-nav.json)
         run: python scripts/build_site_nav.py --check
 
-      # BOOKS.md is the linked book index, written by build_books.py from data/books.yaml
-      # (the Open Library resolution) and CYBERSECURITY_BOOK_LIST.md (the book set). The
-      # self-test covers the parse and the record/search/unverified rule; --check fails when
-      # the page is stale or a book is missing from data/books.yaml.
+      # BOOKS.md is the linked book index, written by build_books.py from
+      # data/generated/books.json (the Open Library resolution) and CYBERSECURITY_BOOK_LIST.md
+      # (the book set). The self-test covers the parse and the record/search/unverified rule;
+      # --check fails when the page is stale or a book is missing from data/generated/books.json.
       - name: Book-index parse and classification rule (planted cases)
         run: python scripts/build_books.py --self-test
 
-      - name: BOOKS.md matches data/books.yaml and the reading guide
+      - name: BOOKS.md matches data/generated/books.json and the reading guide
         run: python scripts/build_books.py --check
 
       - name: Platform-band behaviour (DOM stand-in; hover, 220ms close, flip, single-open, keyboard)

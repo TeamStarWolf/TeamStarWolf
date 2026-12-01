@@ -80,6 +80,7 @@ FLAG_WORDS = ("unverified", "not a book", "no catalogue", "no catalog", "course"
 DESC_FLAG_WORDS = ("not a book", "no catalogue record", "no catalog record", "unverified")
 YEAR_RE = re.compile(r"\b(19|20)\d{2}\b")
 YEAR_TOLERANCE = 1    # a one-year gap is edition/printing slop, not a different work
+MIN_PLAUSIBLE_YEAR = 1970    # a catalogue year before this (Open Library sometimes stores 1900) is bad data
 # "Various" and the like are not a single author to agree with, so they never make a record.
 NO_SINGLE_AUTHOR = ("various", "")
 # Filler words ignored when comparing titles, so a subtitle or a volume tag may differ but
@@ -247,6 +248,16 @@ def year_ok(row_year, doc_year) -> bool:
     return abs(int(row_year) - int(doc_year)) <= YEAR_TOLERANCE
 
 
+def display_year(guide_yr, ol_yr, resolution_yr):
+    """The year to print beside a record: the guide's own year when it gives one, else the
+    catalogue's first-publication year, and only when plausible for this set (Open Library
+    sometimes stores 1900; a year after the resolution year is also bad). None means omit."""
+    for y in (guide_yr, ol_yr):
+        if y and MIN_PLAUSIBLE_YEAR <= int(y) <= resolution_yr:
+            return int(y)
+    return None
+
+
 def classify(title: str, author: str, flagged: bool, docs: list, row_year=None) -> dict:
     """Decide record / search / unverified for one book given Open Library candidates.
     Pure: --self-test drives it with planted docs, so the rule is tested without a network."""
@@ -394,6 +405,7 @@ def render_block(books: list[dict], order: list[str], snap: dict) -> str:
     if missing:
         sys.exit("[build_books] not in " + SNAPSHOT + " (run --refresh): " + ", ".join(missing))
     eff = {norm(b["title"]): effective(b, by_key[norm(b["title"])]) for b in books}
+    resolution_yr = int(str(snap["meta"].get("resolved", ""))[:4] or datetime.date.today().year)
     groups: dict[str, list[dict]] = {}
     for b in books:
         groups.setdefault(b["sections"][0], []).append(b)
@@ -411,7 +423,10 @@ def render_block(books: list[dict], order: list[str], snap: dict) -> str:
         "agree with the guide's row. A title matched by name alone keeps a plain Open Library "
         "search-by-title link instead, tagged *catalogue search*, and shows no year. An entry "
         "the guide itself marks as a course, an online resource or otherwise not a single "
-        "catalogued book keeps that mark, tagged *unverified*, and is left unlinked.")
+        "catalogued book keeps that mark, tagged *unverified*, and is left unlinked. A year "
+        "shown is the book's year from the guide where it gives one, otherwise the "
+        "catalogue's first-publication year for the work, which can predate the edition the "
+        "guide names.")
     lines.append("")
     lines.append("Distinct books: **" + str(c["distinct"]) + "** (" + str(c["record"])
                  + " linked to a catalogue record, " + str(c["search"]) + " to a catalogue "
@@ -432,7 +447,8 @@ def render_block(books: list[dict], order: list[str], snap: dict) -> str:
             status = e["status"]
             if status == "record" and e.get("ol_key"):
                 url = CATALOG + e["ol_key"]
-                year = (" (" + str(e["ol_year"]) + ")") if e.get("ol_year") else ""
+                dy = display_year(b.get("guide_year"), e.get("ol_year"), resolution_yr)
+                year = (" (" + str(dy) + ")") if dy else ""
                 line = "- [**" + b["title"] + "**](" + url + ") - " + author + year
             elif status == "unverified":
                 note = b.get("note") or ""
@@ -570,6 +586,13 @@ def self_test() -> int:
     check("revalidate flag-added -> unverified", effective(row, stored)["status"] == "unverified")
     row_ok = {**row, "flagged": False, "note": ""}
     check("revalidate unchanged -> record", effective(row_ok, stored)["status"] == "record")
+
+    # an implausible catalogue year (Open Library's 1900 for Computer Networking) is omitted;
+    # the guide's year wins when given; a plausible catalogue year is kept
+    check("year 1900 omitted", display_year(None, 1900, 2026) is None)
+    check("year in the future omitted", display_year(None, 2030, 2026) is None)
+    check("guide year preferred", display_year(2013, 2008, 2026) == 2013)
+    check("plausible catalogue year kept", display_year(None, 2012, 2026) == 2012)
 
     if fails:
         print("FAIL self-test: " + "; ".join(fails))

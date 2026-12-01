@@ -53,7 +53,7 @@ No review recorded yet
 
 <!-- books:start (written by scripts/build_books.py from data/generated/books.json; do not edit) -->
 
-The books the [reading guide](CYBERSECURITY_BOOK_LIST.md) names, one entry each, grouped by its topics. A title in bold with a link goes to its catalogue record on [Open Library](https://openlibrary.org), a neutral library source; there are no store or affiliate links. A record is linked only when its title and at least one author agree with the guide's row. A title matched by name alone keeps a plain Open Library search-by-title link instead, tagged *catalogue search*, and shows no year. An entry the guide itself marks as a course, an online resource or otherwise not a single catalogued book keeps that mark, tagged *unverified*, and is left unlinked.
+The books the [reading guide](CYBERSECURITY_BOOK_LIST.md) names, one entry each, grouped by its topics. A title in bold with a link goes to its catalogue record on [Open Library](https://openlibrary.org), a neutral library source; there are no store or affiliate links. A record is linked only when its title and at least one author agree with the guide's row. A title matched by name alone keeps a plain Open Library search-by-title link instead, tagged *catalogue search*, and shows no year. An entry the guide itself marks as a course, an online resource or otherwise not a single catalogued book keeps that mark, tagged *unverified*, and is left unlinked. A year shown is the book's year from the guide where it gives one, otherwise the catalogue's first-publication year for the work, which can predate the edition the guide names.
 
 Distinct books: **120** (61 linked to a catalogue record, 50 to a catalogue search, 9 unverified). Resolved against Open Library on 2026-11-30.
 
@@ -201,7 +201,7 @@ Distinct books: **120** (61 linked to a catalogue record, 50 to a catalogue sear
 
 ## Networking (Critical Foundation)
 
-- [**Computer Networking: A Top-Down Approach**](https://openlibrary.org/works/OL56272W) - Kurose & Ross (1900)
+- [**Computer Networking: A Top-Down Approach**](https://openlibrary.org/works/OL56272W) - Kurose & Ross
 - [**Network+ Certification All-in-One**](https://openlibrary.org/search?q=Network%2B+Certification+All-in-One+Mike+Meyers) - Mike Meyers - *catalogue search*
 - [**TCP/IP Illustrated (Vol 1)**](https://openlibrary.org/search?q=TCP%2FIP+Illustrated+%28Vol+1%29+W.+Richard+Stevens) - W. Richard Stevens - *catalogue search*
 

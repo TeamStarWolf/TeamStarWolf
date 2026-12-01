@@ -276,8 +276,11 @@ def classify(title: str, author: str, flagged: bool, docs: list, row_year=None) 
         if not title_ok(title, dt) or is_summary_record(title, dt) or not year_ok(row_year, dy):
             continue
         if atoks & author_toks(" ".join(da)):
+            # keep the catalogue year only when plausible, so bad data (Open Library stores
+            # 1900 for some works) never reaches the snapshot or the page.
+            stored_year = dy if (dy and MIN_PLAUSIBLE_YEAR <= int(dy) <= datetime.date.today().year) else None
             rec.update(status="record", ol_key=d.get("key"),
-                       ol_year=dy, ol_title=dt, ol_authors=list(da))
+                       ol_year=stored_year, ol_title=dt, ol_authors=list(da))
             return rec
     return rec                                        # title-only, wrong year or no match -> search
 
@@ -399,21 +402,44 @@ def effective(b: dict, r: dict) -> dict:
     return classify(b["title"], b["author"], b["flagged"], cand, b.get("guide_year"))
 
 
+def merge_aliases(books: list[dict], eff: dict) -> list[dict]:
+    """One entry per book. When two rows resolve to the same Open Library work (the guide
+    names a book with and without its subtitle, both -> OL19547722W), keep the first and
+    fold the other's topics into its section list, so the index is not inflated."""
+    merged: list[dict] = []
+    pos: dict[str, int] = {}
+    for b in books:
+        e = eff[norm(b["title"])]
+        key = e.get("ol_key") if e.get("status") == "record" else None
+        if key and key in pos:
+            tgt = merged[pos[key]]
+            for s in b["sections"]:
+                if s not in tgt["sections"]:
+                    tgt["sections"].append(s)
+            continue
+        entry = {"book": b, "eff": e, "sections": list(b["sections"])}
+        if key:
+            pos[key] = len(merged)
+        merged.append(entry)
+    return merged
+
+
 def render_block(books: list[dict], order: list[str], snap: dict) -> str:
     by_key = {norm(r["title"]): r for r in snap["books"]}
     missing = [b["title"] for b in books if norm(b["title"]) not in by_key]
     if missing:
         sys.exit("[build_books] not in " + SNAPSHOT + " (run --refresh): " + ", ".join(missing))
     eff = {norm(b["title"]): effective(b, by_key[norm(b["title"])]) for b in books}
+    entries = merge_aliases(books, eff)
     resolution_yr = int(str(snap["meta"].get("resolved", ""))[:4] or datetime.date.today().year)
     groups: dict[str, list[dict]] = {}
-    for b in books:
-        groups.setdefault(b["sections"][0], []).append(b)
+    for en in entries:
+        groups.setdefault(en["sections"][0], []).append(en)
     meta = snap["meta"]
-    c = {"distinct": len(books),
-         "record": sum(1 for e in eff.values() if e["status"] == "record"),
-         "search": sum(1 for e in eff.values() if e["status"] == "search"),
-         "unverified": sum(1 for e in eff.values() if e["status"] == "unverified")}
+    c = {"distinct": len(entries),
+         "record": sum(1 for en in entries if en["eff"]["status"] == "record"),
+         "search": sum(1 for en in entries if en["eff"]["status"] == "search"),
+         "unverified": sum(1 for en in entries if en["eff"]["status"] == "unverified")}
     lines = [START, ""]
     lines.append(
         "The books the [reading guide](CYBERSECURITY_BOOK_LIST.md) names, one entry each, "
@@ -436,13 +462,13 @@ def render_block(books: list[dict], order: list[str], snap: dict) -> str:
     for sec in order:
         if sec not in groups:
             continue
-        items = sorted(groups[sec], key=lambda b: sort_key(b["title"]))
+        items = sorted(groups[sec], key=lambda en: sort_key(en["book"]["title"]))
         lines.append("## " + sec)
         lines.append("")
-        for b in items:
-            e = eff[norm(b["title"])]
+        for en in items:
+            b, e = en["book"], en["eff"]
             author = b["author"]
-            also = [s for s in b["sections"] if s != sec]
+            also = [s for s in en["sections"] if s != sec]
             suffix = "  \n  Also listed under: " + ", ".join(also) if also else ""
             status = e["status"]
             if status == "record" and e.get("ol_key"):
@@ -593,6 +619,24 @@ def self_test() -> int:
     check("year in the future omitted", display_year(None, 2030, 2026) is None)
     check("guide year preferred", display_year(2013, 2008, 2026) == 2013)
     check("plausible catalogue year kept", display_year(None, 2012, 2026) == 2012)
+
+    # an implausible catalogue year is not stored on the record in the first place
+    r = classify("A Networking Book", "A Author", False,
+                 [{"title": "A Networking Book", "author_name": ["A Author"],
+                   "key": "/works/OLz", "first_publish_year": 1900}])
+    check("classify drops implausible year", r["status"] == "record" and r["ol_year"] is None)
+
+    # two rows that resolve to the same work merge into one entry, topics folded in
+    b1 = {"title": "Penetration Testing", "author": "Georgia Weidman", "flagged": False,
+          "note": "", "guide_year": None, "sections": ["Core"]}
+    b2 = {"title": "Penetration Testing: A Hands-On Introduction", "author": "Georgia Weidman",
+          "flagged": False, "note": "", "guide_year": None, "sections": ["Offensive"]}
+    rec = {"status": "record", "ol_key": "/works/OL19547722W", "ol_year": 2014,
+           "ol_title": "Penetration Testing", "ol_authors": ["Georgia Weidman"]}
+    em = {norm(b1["title"]): rec, norm(b2["title"]): rec}
+    m = merge_aliases([b1, b2], em)
+    check("alias merge -> one entry", len(m) == 1)
+    check("alias merge folds topics", "Offensive" in m[0]["sections"])
 
     if fails:
         print("FAIL self-test: " + "; ".join(fails))

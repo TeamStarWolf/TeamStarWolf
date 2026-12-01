@@ -55,13 +55,14 @@ No review recorded yet
 
 The books the [reading guide](CYBERSECURITY_BOOK_LIST.md) names, one entry each, grouped by its topics. A title in bold with a link goes to its catalogue record on [Open Library](https://openlibrary.org), a neutral library source; there are no store or affiliate links. A record is linked only when its title and at least one author agree with the guide's row. A title matched by name alone keeps a plain Open Library search-by-title link instead, tagged *catalogue search*, and shows no year. An entry the guide itself marks as a course, an online resource or otherwise not a single catalogued book keeps that mark, tagged *unverified*, and is left unlinked. A year shown is the book's year from the guide where it gives one, otherwise the catalogue's first-publication year for the work, which can predate the edition the guide names.
 
-Distinct books: **120** (61 linked to a catalogue record, 50 to a catalogue search, 9 unverified). Resolved against Open Library on 2026-11-30.
+Distinct books: **119** (60 linked to a catalogue record, 50 to a catalogue search, 9 unverified). Resolved against Open Library on 2026-11-30.
 
 ## Core / Must-Read (High Signal)
 
 - [**The Hacker Playbook 3**](https://openlibrary.org/works/OL19542870W) - Peter Kim (2018)  
   Also listed under: Active Directory & Windows Security
-- [**Penetration Testing**](https://openlibrary.org/works/OL19547722W) - Georgia Weidman (2014)
+- [**Penetration Testing**](https://openlibrary.org/works/OL19547722W) - Georgia Weidman (2014)  
+  Also listed under: Offensive Security & Pentesting
 - [**Practical Malware Analysis**](https://openlibrary.org/search?q=Practical+Malware+Analysis+Sikorski+%26+Honig) - Sikorski & Honig - *catalogue search*  
   Also listed under: Reverse Engineering & Malware Analysis
 - [**Security Engineering**](https://openlibrary.org/works/OL8229364W) - Ross Anderson (2001)
@@ -82,7 +83,6 @@ Distinct books: **120** (61 linked to a catalogue record, 50 to a catalogue sear
 - [**Hacking: The Art of Exploitation**](https://openlibrary.org/works/OL5603179W) - Jon Erickson (2003)  
   Also listed under: Systems / Low-Level / Exploit Dev
 - [**Metasploit: The Penetration Tester's Guide**](https://openlibrary.org/search?q=Metasploit%3A+The+Penetration+Tester%27s+Guide+Kennedy+et+al.) - Kennedy et al. - *catalogue search*
-- [**Penetration Testing: A Hands-On Introduction**](https://openlibrary.org/works/OL19547722W) - Georgia Weidman (2014)
 - [**Real-World Bug Hunting**](https://openlibrary.org/search?q=Real-World+Bug+Hunting+Peter+Yaworski) - Peter Yaworski - *catalogue search*
 - [**Red Team Field Manual (RTFM)**](https://openlibrary.org/works/OL24343734W) - Ben Clark (2014)
 - [**Web Hacking 101**](https://openlibrary.org/search?q=Web+Hacking+101+Peter+Yaworski) - Peter Yaworski - *catalogue search*  

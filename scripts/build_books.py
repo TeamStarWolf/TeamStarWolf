@@ -354,8 +354,11 @@ def refresh() -> None:
         "_about": "Open Library resolution for BOOKS.md, written by scripts/build_books.py "
                   "--refresh. The book set, titles, authors and topics come from " + SOURCE
                   + "; this file records the catalogue match and the matched record's own "
-                  "title and authors for audit. Rebuild the page with: "
-                  "python scripts/build_books.py",
+                  "title and authors for audit. One row per guide title: a book the guide "
+                  "names under two titles (with and without a subtitle) is resolved "
+                  "separately here, and BOOKS.md merges rows that resolved to the same work "
+                  "into one entry, so the page's distinct-book count can be below the row "
+                  "count. Rebuild the page with: python scripts/build_books.py",
         "meta": {
             "generated_from": SOURCE,
             "source_sha256": sha,

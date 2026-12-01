@@ -965,13 +965,17 @@
       .app-nav.tsw-cat-open > ul > li { display: block; margin: 0; }
       .app-nav.tsw-cat-open > ul > li > a { display: block; padding: 7px 12px; border-radius: 6px; font-size: .9rem; }
       .app-nav.tsw-cat-open > ul > li > a:hover { background: var(--tsw-surface-2, rgba(127,127,127,.08)); }
-      /* sub-menus become inline accordions: open on a pointer tap (tsw-open) or keyboard focus */
+      /* sub-menus become inline accordions: open on a pointer tap (tsw-open) or keyboard focus.
+         An explicit close (tsw-shut) must win over :focus-within, or a second tap could not
+         collapse the menu while the link still holds focus, and aria-expanded would disagree
+         with what is shown. Tab-to-reveal is unaffected: arriving focus on a fresh category
+         carries no tsw-shut (the focusin handler clears it from items focus has left). */
       .app-nav.tsw-cat-open > ul li ul {
         position: static; display: none; box-shadow: none; border: 0; background: none;
         max-height: none; min-width: 0; width: auto; max-width: none; margin: 0; padding: 0 0 4px 12px;
       }
       .app-nav.tsw-cat-open > ul li.tsw-open > ul,
-      .app-nav.tsw-cat-open > ul li:focus-within > ul { display: block; }
+      .app-nav.tsw-cat-open > ul li:focus-within:not(.tsw-shut) > ul { display: block; }
     }
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; animation: none !important; }

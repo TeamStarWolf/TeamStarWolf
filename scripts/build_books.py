@@ -74,9 +74,18 @@ UA = "teamstarwolf-library-build (+https://github.com/TeamStarWolf/TeamStarWolf)
 # matched to a catalogue record. A benign note like "(ed.)" is not one of these.
 FLAG_WORDS = ("unverified", "not a book", "no catalogue", "no catalog", "course",
               "survey paper", "online)", "(online")
+# The description column sometimes carries the flag instead (the DFIR Report row says
+# "Not a book" there). Only these unambiguous phrases are read from the description, so a
+# passing mention of a "course" or being "online" in prose does not flag a real book.
+DESC_FLAG_WORDS = ("not a book", "no catalogue record", "no catalog record", "unverified")
+YEAR_RE = re.compile(r"\b(19|20)\d{2}\b")
+YEAR_TOLERANCE = 1    # a one-year gap is edition/printing slop, not a different work
 # "Various" and the like are not a single author to agree with, so they never make a record.
 NO_SINGLE_AUTHOR = ("various", "")
-TITLE_JACCARD = 0.6
+# Filler words ignored when comparing titles, so a subtitle or a volume tag may differ but
+# a swapped content word does not.
+TITLE_STOP = {"the", "a", "an", "and", "of", "to", "for", "in", "on", "with", "your", "you",
+              "edition", "ed", "vol", "volume", "part"}
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]*\)")
 EMPH_RE = re.compile(r"[*_`]")
@@ -120,10 +129,20 @@ def is_flagged(raw: str) -> bool:
     return any(w in low for w in FLAG_WORDS)
 
 
+def desc_flagged(desc: str) -> bool:
+    low = desc.lower()
+    return any(w in low for w in DESC_FLAG_WORDS)
+
+
 def flag_note(raw: str) -> str:
     """The guide's flag text, taken from the trailing parenthetical of a flagged cell."""
     m = re.search(r"\(([^)]*)\)\s*$", raw)
     return m.group(1).strip() if m else raw.strip()
+
+
+def guide_year(cell: str) -> int | None:
+    m = YEAR_RE.search(cell)
+    return int(m.group(0)) if m else None
 
 
 def author_of(raw: str) -> str:
@@ -135,9 +154,11 @@ def author_of(raw: str) -> str:
 
 
 def parse_source(text: str) -> list[dict]:
-    """Distinct books in the guide's order: title, author, flagged, note, sections."""
+    """Distinct books in the guide's order: title, author, flagged, note, guide_year,
+    sections. A book's flag or year may come from any of the tables that list it."""
     section = None
     in_table = False
+    has_year = False
     order: list[str] = []
     seen: dict[str, dict] = {}
     for ln in text.split("\n"):
@@ -147,6 +168,7 @@ def parse_source(text: str) -> list[dict]:
             continue
         if HEADER_RE.match(ln):
             in_table = True
+            has_year = "year" in [c.strip().lower() for c in split_cells(ln)]
             continue
         if not in_table:
             continue
@@ -162,13 +184,26 @@ def parse_source(text: str) -> list[dict]:
         title, raw_author = cells[0], cells[1]
         if not title or title.lower() == "book":
             continue
-        flagged = is_flagged(raw_author)
+        desc = cells[-1] if len(cells) > 2 else ""
+        year = guide_year(cells[2]) if has_year and len(cells) > 2 else None
+        flagged = is_flagged(raw_author) or desc_flagged(desc)
+        if is_flagged(raw_author):
+            note = flag_note(raw_author)
+        elif desc_flagged(desc):
+            note = desc
+        else:
+            note = ""
         k = norm(title)
         if k not in seen:
             seen[k] = {"title": title, "author": author_of(raw_author),
-                       "flagged": flagged, "note": flag_note(raw_author) if flagged else "",
-                       "sections": []}
+                       "flagged": flagged, "note": note, "guide_year": year, "sections": []}
             order.append(k)
+        else:
+            cur = seen[k]
+            if flagged and not cur["flagged"]:
+                cur["flagged"], cur["note"] = True, note
+            if cur.get("guide_year") is None and year is not None:
+                cur["guide_year"] = year
         if section and section not in seen[k]["sections"]:
             seen[k]["sections"].append(section)
     return [seen[k] for k in order]
@@ -186,15 +221,17 @@ def author_toks(a: str) -> set:
 
 
 def title_ok(row_title: str, doc_title: str) -> bool:
-    st, dt = norm(row_title), norm(doc_title)
-    if not st or not dt:
+    """Titles agree only when, ignoring common filler words, one title's significant words
+    are all present in the other (a subtitle or a volume tag may differ). A substantive
+    word swapped for another (Practice vs Tao of Network Security Monitoring) is rejected,
+    even though most words overlap and the author may be the same."""
+    if norm(row_title) == norm(doc_title):
+        return True
+    rs = toks(row_title) - TITLE_STOP
+    ds = toks(doc_title) - TITLE_STOP
+    if not rs or not ds:
         return False
-    if st == dt:
-        return True
-    if len(st) >= 4 and (st in dt or dt in st):
-        return True
-    rt, dtk = toks(row_title), toks(doc_title)
-    return bool(rt and dtk) and len(rt & dtk) / len(rt | dtk) >= TITLE_JACCARD
+    return rs <= ds or ds <= rs
 
 
 def is_summary_record(row_title: str, doc_title: str) -> bool:
@@ -202,7 +239,15 @@ def is_summary_record(row_title: str, doc_title: str) -> bool:
     return "summaryof" in norm(doc_title) and "summaryof" not in norm(row_title)
 
 
-def classify(title: str, author: str, flagged: bool, docs: list) -> dict:
+def year_ok(row_year, doc_year) -> bool:
+    """When the guide gives a year, a record whose first-published year is far from it is a
+    different work (The Practice of ... 2013 vs The Tao of ... 2004)."""
+    if not row_year or not doc_year:
+        return True
+    return abs(int(row_year) - int(doc_year)) <= YEAR_TOLERANCE
+
+
+def classify(title: str, author: str, flagged: bool, docs: list, row_year=None) -> dict:
     """Decide record / search / unverified for one book given Open Library candidates.
     Pure: --self-test drives it with planted docs, so the rule is tested without a network."""
     rec = {"status": "search", "ol_key": None, "ol_year": None,
@@ -216,13 +261,14 @@ def classify(title: str, author: str, flagged: bool, docs: list) -> dict:
     for d in docs:
         dt = d.get("title", "")
         da = d.get("author_name", []) or []
-        if not title_ok(title, dt) or is_summary_record(title, dt):
+        dy = d.get("first_publish_year")
+        if not title_ok(title, dt) or is_summary_record(title, dt) or not year_ok(row_year, dy):
             continue
         if atoks & author_toks(" ".join(da)):
             rec.update(status="record", ol_key=d.get("key"),
-                       ol_year=d.get("first_publish_year"), ol_title=dt, ol_authors=list(da))
+                       ol_year=dy, ol_title=dt, ol_authors=list(da))
             return rec
-    return rec                                        # title-only or no match -> search
+    return rec                                        # title-only, wrong year or no match -> search
 
 
 # --------------------------------------------------------------------------- resolve (online)
@@ -246,15 +292,16 @@ def _query(q: str, tries: int = 4) -> list:
 def resolve(book: dict) -> dict:
     """One book's resolution. A flagged row or one with no single author needs no request."""
     title, author, flagged = book["title"], book["author"], book["flagged"]
+    yr = book.get("guide_year")
     if flagged or not author_toks(author) or author.strip().lower() in NO_SINGLE_AUTHOR:
-        return classify(title, author, flagged, [])
+        return classify(title, author, flagged, [], yr)
     docs = _query(f"{title} {author}")
-    rec = classify(title, author, flagged, docs)
+    rec = classify(title, author, flagged, docs, yr)
     if rec["status"] != "record":
         stripped = re.sub(r"\(.*?\)", "", title).split(":")[0].strip()
         if stripped and norm(stripped) != norm(title):
             time.sleep(1.1)
-            rec2 = classify(title, author, flagged, _query(f"{stripped} {author}"))
+            rec2 = classify(title, author, flagged, _query(f"{stripped} {author}"), yr)
             if rec2["status"] == "record":
                 rec = rec2
     return rec
@@ -272,6 +319,8 @@ def refresh() -> None:
         r = resolve(b)
         rec = {"title": b["title"], "author": b["author"], "sections": list(b["sections"]),
                "status": r["status"], "ol_key": r["ol_key"]}
+        if b.get("guide_year"):
+            rec["guide_year"] = b["guide_year"]
         if b["flagged"]:
             rec["flagged"] = True
             rec["note"] = b["note"]
@@ -327,16 +376,32 @@ def sort_key(title: str) -> str:
     return re.sub(r"^(the|a|an)\s+", "", title.lower()).strip()
 
 
+def effective(b: dict, r: dict) -> dict:
+    """The classification for rendering, recomputed offline from the CURRENT guide row and
+    the snapshot's stored record. So a guide correction made since the last --refresh (an
+    author change, or a new not-a-book flag) is honoured without the network, and a stored
+    record is kept only while it still agrees with the row under today's rule."""
+    cand = []
+    if r.get("ol_key"):
+        cand = [{"title": r.get("ol_title") or b["title"], "author_name": r.get("ol_authors") or [],
+                 "key": r["ol_key"], "first_publish_year": r.get("ol_year")}]
+    return classify(b["title"], b["author"], b["flagged"], cand, b.get("guide_year"))
+
+
 def render_block(books: list[dict], order: list[str], snap: dict) -> str:
     by_key = {norm(r["title"]): r for r in snap["books"]}
     missing = [b["title"] for b in books if norm(b["title"]) not in by_key]
     if missing:
         sys.exit("[build_books] not in " + SNAPSHOT + " (run --refresh): " + ", ".join(missing))
+    eff = {norm(b["title"]): effective(b, by_key[norm(b["title"])]) for b in books}
     groups: dict[str, list[dict]] = {}
     for b in books:
         groups.setdefault(b["sections"][0], []).append(b)
     meta = snap["meta"]
-    c = meta["counts"]
+    c = {"distinct": len(books),
+         "record": sum(1 for e in eff.values() if e["status"] == "record"),
+         "search": sum(1 for e in eff.values() if e["status"] == "search"),
+         "unverified": sum(1 for e in eff.values() if e["status"] == "unverified")}
     lines = [START, ""]
     lines.append(
         "The books the [reading guide](CYBERSECURITY_BOOK_LIST.md) names, one entry each, "
@@ -360,17 +425,17 @@ def render_block(books: list[dict], order: list[str], snap: dict) -> str:
         lines.append("## " + sec)
         lines.append("")
         for b in items:
-            r = by_key[norm(b["title"])]
+            e = eff[norm(b["title"])]
             author = b["author"]
             also = [s for s in b["sections"] if s != sec]
             suffix = "  \n  Also listed under: " + ", ".join(also) if also else ""
-            status = r.get("status")
-            if status == "record" and r.get("ol_key"):
-                url = CATALOG + r["ol_key"]
-                year = (" (" + str(r["ol_year"]) + ")") if r.get("ol_year") else ""
+            status = e["status"]
+            if status == "record" and e.get("ol_key"):
+                url = CATALOG + e["ol_key"]
+                year = (" (" + str(e["ol_year"]) + ")") if e.get("ol_year") else ""
                 line = "- [**" + b["title"] + "**](" + url + ") - " + author + year
             elif status == "unverified":
-                note = r.get("note") or b.get("note") or ""
+                note = b.get("note") or ""
                 if not note:
                     tag = "*unverified*"
                 elif "unverified" in note.lower():
@@ -462,6 +527,49 @@ def self_test() -> int:
                  [{"title": "CEH Certified Ethical Hacker", "author_name": ["Matt Walker"],
                    "key": "/works/OLx"}])
     check("various -> search", r["status"] == "search")
+
+    # a substantive title-word substitution is rejected even when the author agrees
+    r = classify("The Practice of Network Security Monitoring", "Richard Bejtlich", False,
+                 [{"title": "The Tao of Network Security Monitoring",
+                   "author_name": ["Richard Bejtlich"], "key": "/works/OL5835429W",
+                   "first_publish_year": 2004}], row_year=2013)
+    check("word-substitution -> search", r["status"] == "search")
+
+    # when the guide gives a year, a record whose first-published year is far off is rejected
+    r = classify("Some Networking Book", "A Author", False,
+                 [{"title": "Some Networking Book", "author_name": ["A Author"],
+                   "key": "/works/OLy", "first_publish_year": 2004}], row_year=2013)
+    check("year-mismatch -> search", r["status"] == "search")
+    r = classify("Some Networking Book", "A Author", False,
+                 [{"title": "Some Networking Book", "author_name": ["A Author"],
+                   "key": "/works/OLy", "first_publish_year": 2013}], row_year=2013)
+    check("year-match -> record", r["status"] == "record")
+
+    # the not-a-book flag can live in the description column, not just the author cell
+    sample2 = ("## IR\n\n| Book | Author | Difficulty | Why Read It |\n"
+               "|---|---|---|---|\n"
+               "| The DFIR Report | Various | Intermediate | Not a book - thedfirreport.com |\n")
+    dfir = parse_source(sample2)[0]
+    check("desc-flag: flagged", dfir["flagged"] is True)
+    check("desc-flag: note kept", "not a book" in dfir["note"].lower())
+
+    # a subtitle or a volume tag may differ: still a record
+    r = classify("Penetration Testing", "Georgia Weidman", False,
+                 [{"title": "Penetration Testing: A Hands-On Introduction to Hacking",
+                   "author_name": ["Georgia Weidman"], "key": "/works/OL19547722W",
+                   "first_publish_year": 2014}])
+    check("subtitle -> record", r["status"] == "record")
+
+    # offline revalidation: a flag added to the guide row after --refresh demotes a stored
+    # record to unverified without the network
+    stored = {"title": "Penetration Testing", "status": "record", "ol_key": "/works/OL19547722W",
+              "ol_year": 2014, "ol_title": "Penetration Testing: A Hands-On Introduction to Hacking",
+              "ol_authors": ["Georgia Weidman"]}
+    row = {"title": "Penetration Testing", "author": "Georgia Weidman", "flagged": True,
+           "note": "not a book; unverified", "sections": ["x"]}
+    check("revalidate flag-added -> unverified", effective(row, stored)["status"] == "unverified")
+    row_ok = {**row, "flagged": False, "note": ""}
+    check("revalidate unchanged -> record", effective(row_ok, stored)["status"] == "record")
 
     if fails:
         print("FAIL self-test: " + "; ".join(fails))

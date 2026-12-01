@@ -55,7 +55,7 @@ No review recorded yet
 
 The books the [reading guide](CYBERSECURITY_BOOK_LIST.md) names, one entry each, grouped by its topics. A title in bold with a link goes to its catalogue record on [Open Library](https://openlibrary.org), a neutral library source; there are no store or affiliate links. A record is linked only when its title and at least one author agree with the guide's row. A title matched by name alone keeps a plain Open Library search-by-title link instead, tagged *catalogue search*, and shows no year. An entry the guide itself marks as a course, an online resource or otherwise not a single catalogued book keeps that mark, tagged *unverified*, and is left unlinked.
 
-Distinct books: **120** (64 linked to a catalogue record, 48 to a catalogue search, 8 unverified). Resolved against Open Library on 2026-11-30.
+Distinct books: **120** (61 linked to a catalogue record, 50 to a catalogue search, 9 unverified). Resolved against Open Library on 2026-11-30.
 
 ## Core / Must-Read (High Signal)
 
@@ -90,7 +90,7 @@ Distinct books: **120** (64 linked to a catalogue record, 48 to a catalogue sear
 
 ## Web Security & Bug Bounty
 
-- [**Browser Hackers Handbook**](https://openlibrary.org/works/OL19547654W) - Wade Alcorn (2014)
+- [**Browser Hackers Handbook**](https://openlibrary.org/search?q=Browser+Hackers+Handbook+Wade+Alcorn) - Wade Alcorn - *catalogue search*
 - [**The Tangled Web**](https://openlibrary.org/works/OL16215318W) - Michal Zalewski (2011)
 
 ## Application Security (SAST, DAST & Secure Development)
@@ -136,10 +136,10 @@ Distinct books: **120** (64 linked to a catalogue record, 48 to a catalogue sear
   Also listed under: Incident Response & Digital Forensics
 - [**Blue Team Field Manual (BTFM)**](https://openlibrary.org/works/OL22662642W) - White & Clark (2017)
 - [**Crafting the InfoSec Playbook**](https://openlibrary.org/search?q=Crafting+the+InfoSec+Playbook+Bollinger+et+al.) - Bollinger et al. - *catalogue search*
-- [**The DFIR Report**](https://openlibrary.org/search?q=The+DFIR+Report+Various) - Various - *catalogue search*
+- **The DFIR Report** - Various - *unverified: Not a book - thedfirreport.com - real intrusion analysis reports*
 - [**Incident Response & Computer Forensics**](https://openlibrary.org/search?q=Incident+Response+%26+Computer+Forensics+Luttgens+et+al.) - Luttgens et al. - *catalogue search*  
   Also listed under: Incident Response & Digital Forensics
-- [**The Practice of Network Security Monitoring**](https://openlibrary.org/works/OL5835429W) - Richard Bejtlich (2004)  
+- [**The Practice of Network Security Monitoring**](https://openlibrary.org/works/OL41909800W) - Richard Bejtlich (2013)  
   Also listed under: Networking (Critical Foundation), Incident Response & Digital Forensics
 - [**Security Operations Center**](https://openlibrary.org/works/OL25388313W) - Joseph Muniz (2015)
 
@@ -243,10 +243,10 @@ Distinct books: **120** (64 linked to a catalogue record, 48 to a catalogue sear
 
 ## Incident Response & Digital Forensics
 
-- [**Blue Team Handbook: Incident Response**](https://openlibrary.org/works/OL40247572W) - Don Murdoch (2017)
+- [**Blue Team Handbook: Incident Response**](https://openlibrary.org/search?q=Blue+Team+Handbook%3A+Incident+Response+Don+Murdoch) - Don Murdoch - *catalogue search*
 - [**Digital Forensics with Open Source Tools**](https://openlibrary.org/search?q=Digital+Forensics+with+Open+Source+Tools+Cory+Altheide+%26+Harlan+Carvey) - Cory Altheide & Harlan Carvey - *catalogue search*
-- [**The Rootkit Arsenal**](https://openlibrary.org/works/OL16318402W) - Bill Blunden (2012)
-- [**Windows Forensics Analysis Toolkit**](https://openlibrary.org/works/OL21076062W) - Harlan Carvey (2012)
+- [**The Rootkit Arsenal**](https://openlibrary.org/works/OL5859803W) - Bill Blunden (2009)
+- [**Windows Forensics Analysis Toolkit**](https://openlibrary.org/search?q=Windows+Forensics+Analysis+Toolkit+Harlan+Carvey) - Harlan Carvey - *catalogue search*
 
 ## Recent Publications (2022-2025)
 

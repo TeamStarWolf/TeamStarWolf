@@ -2,16 +2,16 @@
   "_about": "Open Library resolution for BOOKS.md, written by scripts/build_books.py --refresh. The book set, titles, authors and topics come from CYBERSECURITY_BOOK_LIST.md; this file records the catalogue match and the matched record's own title and authors for audit. Rebuild the page with: python scripts/build_books.py",
   "meta": {
     "generated_from": "CYBERSECURITY_BOOK_LIST.md",
-    "source_sha256": "a1ef849db95ebfb8e29870426e88cfbf586a407b40a3b4891d91f200d3211deb",
+    "source_sha256": "c0debe9e36674bc8b568ebb71c16693ec9b7d235abfe1e9ac3ba48c6578a1192",
     "resolved": "2026-11-30",
     "resolver": "Open Library search API (https://openlibrary.org/search.json)",
     "catalog": "https://openlibrary.org",
     "rule": "A record link needs the record's title and at least one author to agree with the guide's row; a title-only match gets a search link; a guide-flagged row stays unverified and is never linked to a record.",
     "counts": {
       "distinct": 120,
-      "record": 64,
-      "search": 48,
-      "unverified": 8
+      "record": 61,
+      "search": 50,
+      "unverified": 9
     }
   },
   "books": [
@@ -192,6 +192,7 @@
       ],
       "status": "record",
       "ol_key": "/works/OL25320353W",
+      "guide_year": 2021,
       "ol_year": 2021,
       "ol_title": "Bug Bounty Bootcamp",
       "ol_authors": [
@@ -228,15 +229,8 @@
       "sections": [
         "Web Security & Bug Bounty"
       ],
-      "status": "record",
-      "ol_key": "/works/OL19547654W",
-      "ol_year": 2014,
-      "ol_title": "The Browser Hacker's Handbook",
-      "ol_authors": [
-        "Wade Alcorn",
-        "Christian Frichot",
-        "Michele Orru"
-      ]
+      "status": "search",
+      "ol_key": null
     },
     {
       "title": "The Tangled Web",
@@ -516,7 +510,8 @@
         "Incident Response & Digital Forensics"
       ],
       "status": "search",
-      "ol_key": null
+      "ol_key": null,
+      "guide_year": 2014
     },
     {
       "title": "The Practice of Network Security Monitoring",
@@ -527,9 +522,10 @@
         "Incident Response & Digital Forensics"
       ],
       "status": "record",
-      "ol_key": "/works/OL5835429W",
-      "ol_year": 2004,
-      "ol_title": "The Tao of Network Security Monitoring",
+      "ol_key": "/works/OL41909800W",
+      "guide_year": 2013,
+      "ol_year": 2013,
+      "ol_title": "The practice of network security monitoring",
       "ol_authors": [
         "Richard Bejtlich"
       ]
@@ -558,7 +554,8 @@
         "Incident Response & Digital Forensics"
       ],
       "status": "search",
-      "ol_key": null
+      "ol_key": null,
+      "guide_year": 2013
     },
     {
       "title": "Crafting the InfoSec Playbook",
@@ -575,8 +572,10 @@
       "sections": [
         "Blue Team / Defense / SOC"
       ],
-      "status": "search",
-      "ol_key": null
+      "status": "unverified",
+      "ol_key": null,
+      "flagged": true,
+      "note": "Not a book - thedfirreport.com - real intrusion analysis reports"
     },
     {
       "title": "The Threat Intelligence Handbook",
@@ -601,6 +600,7 @@
       ],
       "status": "record",
       "ol_key": "/works/OL19542724W",
+      "guide_year": 2017,
       "ol_year": 2017,
       "ol_title": "Intelligence-Driven Incident Response",
       "ol_authors": [
@@ -932,7 +932,8 @@
         "Incident Response & Digital Forensics"
       ],
       "status": "search",
-      "ol_key": null
+      "ol_key": null,
+      "guide_year": 2014
     },
     {
       "title": "POC || GTFO",
@@ -1108,6 +1109,7 @@
       ],
       "status": "record",
       "ol_key": "/works/OL20806093W",
+      "guide_year": 2019,
       "ol_year": 2019,
       "ol_title": "Sandworm",
       "ol_authors": [
@@ -1123,6 +1125,7 @@
       ],
       "status": "record",
       "ol_key": "/works/OL24175346W",
+      "guide_year": 2021,
       "ol_year": 2021,
       "ol_title": "This Is How They Tell Me the World Ends",
       "ol_authors": [
@@ -1279,7 +1282,8 @@
         "Incident Response & Digital Forensics"
       ],
       "status": "search",
-      "ol_key": null
+      "ol_key": null,
+      "guide_year": 2011
     },
     {
       "title": "Windows Forensics Analysis Toolkit",
@@ -1287,13 +1291,8 @@
       "sections": [
         "Incident Response & Digital Forensics"
       ],
-      "status": "record",
-      "ol_key": "/works/OL21076062W",
-      "ol_year": 2012,
-      "ol_title": "Windows Forensic Analysis Toolkit",
-      "ol_authors": [
-        "Harlan Carvey"
-      ]
+      "status": "search",
+      "ol_key": null
     },
     {
       "title": "The Rootkit Arsenal",
@@ -1302,9 +1301,10 @@
         "Incident Response & Digital Forensics"
       ],
       "status": "record",
-      "ol_key": "/works/OL16318402W",
-      "ol_year": 2012,
-      "ol_title": "Rootkit arsenal",
+      "ol_key": "/works/OL5859803W",
+      "guide_year": 2009,
+      "ol_year": 2009,
+      "ol_title": "The rootkit arsenal",
       "ol_authors": [
         "Bill Blunden"
       ]
@@ -1315,13 +1315,9 @@
       "sections": [
         "Incident Response & Digital Forensics"
       ],
-      "status": "record",
-      "ol_key": "/works/OL40247572W",
-      "ol_year": 2017,
-      "ol_title": "Blue Team Handbook",
-      "ol_authors": [
-        "Don Murdoch"
-      ]
+      "status": "search",
+      "ol_key": null,
+      "guide_year": 2019
     },
     {
       "title": "Fancy Bear Goes Phishing",
@@ -1331,6 +1327,7 @@
       ],
       "status": "record",
       "ol_key": "/works/OL28868802W",
+      "guide_year": 2023,
       "ol_year": 2023,
       "ol_title": "Fancy Bear Goes Phishing",
       "ol_authors": [
@@ -1344,7 +1341,8 @@
         "Recent Publications (2022-2025)"
       ],
       "status": "search",
-      "ol_key": null
+      "ol_key": null,
+      "guide_year": 2022
     },
     {
       "title": "Hacking APIs",
@@ -1354,6 +1352,7 @@
       ],
       "status": "record",
       "ol_key": "/works/OL26943993W",
+      "guide_year": 2022,
       "ol_year": 2022,
       "ol_title": "Hacking APIs",
       "ol_authors": [
@@ -1367,7 +1366,8 @@
         "Recent Publications (2022-2025)"
       ],
       "status": "search",
-      "ol_key": null
+      "ol_key": null,
+      "guide_year": 2021
     },
     {
       "title": "Cybersecurity Ops with bash",
@@ -1376,7 +1376,8 @@
         "Recent Publications (2022-2025)"
       ],
       "status": "search",
-      "ol_key": null
+      "ol_key": null,
+      "guide_year": 2019
     },
     {
       "title": "Black Hat Python, 2nd Edition",
@@ -1385,7 +1386,8 @@
         "Recent Publications (2022-2025)"
       ],
       "status": "search",
-      "ol_key": null
+      "ol_key": null,
+      "guide_year": 2021
     },
     {
       "title": "The Hacker and the State",
@@ -1395,6 +1397,7 @@
       ],
       "status": "record",
       "ol_key": "/works/OL20745953W",
+      "guide_year": 2020,
       "ol_year": 2020,
       "ol_title": "Hacker and the State",
       "ol_authors": [
@@ -1409,6 +1412,7 @@
       ],
       "status": "record",
       "ol_key": "/works/OL804638W",
+      "guide_year": 1984,
       "ol_year": 1984,
       "ol_title": "Hackers",
       "ol_authors": [
@@ -1423,6 +1427,7 @@
       ],
       "status": "record",
       "ol_key": "/works/OL1888054W",
+      "guide_year": 1992,
       "ol_year": 1992,
       "ol_title": "The Hacker Crackdown",
       "ol_authors": [
@@ -1437,6 +1442,7 @@
       ],
       "status": "record",
       "ol_key": "/works/OL15183855W",
+      "guide_year": 2010,
       "ol_year": 2010,
       "ol_title": "Fatal System Error",
       "ol_authors": [
@@ -1451,6 +1457,7 @@
       ],
       "status": "record",
       "ol_key": "/works/OL16707736W",
+      "guide_year": 2012,
       "ol_year": 2012,
       "ol_title": "We are Anonymous",
       "ol_authors": [
@@ -1465,6 +1472,7 @@
       ],
       "status": "record",
       "ol_key": "/works/OL15746732W",
+      "guide_year": 2011,
       "ol_year": 2011,
       "ol_title": "Zero Day",
       "ol_authors": [

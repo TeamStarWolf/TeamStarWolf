@@ -1,6 +1,6 @@
 {
   "about": "The one menu every TeamStarWolf site shows in its top bar. Each site keeps an identical copy of the published version of this file and renders it in its own stack. Each application's dropdown mirrors that application's own top-level navigation as it stood on 2026-11-20 (the library's top-bar categories, the Hub's views, ATT&CK-Navi's workspaces, the top-level categories of the bookmarks page); change the menu here first, then in every copy. The bar starts with Home, then the four destinations, then GitHub. Home is a plain link with no menu. An entry with a \"pending\" note is agreed but its address does not work yet; a site must not ship it until the note is removed. Every item's menu is one level deep except Bookmarks, which nests two levels (category, then subsection, then links); a site whose bar does not nest shows an entry as a single link and ignores the sub-entries. Outside addresses appear only on Bookmarks leaves, each flagged \"external\". The file is plain ASCII on purpose: non-ASCII characters in an address are percent-encoded.",
-  "version": 8,
+  "version": 9,
   "home": { "label": "TeamStarWolf", "href": "https://teamstarwolf.com/", "note": "Target for a site's own brand mark where it shows one. The bar itself always carries the Home item below, so a site without a brand mark still has a way back." },
   "items": [
     { "id": "home", "label": "Home", "href": "https://teamstarwolf.com/" },
@@ -8,37 +8,207 @@
       "id": "library",
       "label": "Library",
       "href": "https://library.teamstarwolf.com/",
-      "menu_source": "The library's own top-bar categories (the navbar array in docs/site_nav.json), each opening the page that category opens there, plus four of the pages the library's own bar lists one level down. The library's Sites category is not repeated: the bar itself does that job.",
+      "source": { "repo": "TeamStarWolf/TeamStarWolf", "path": "_navbar.md", "commit": "d2160feb4e1abb10b8381e26d54ecbfd0b0fdccd" },
       "menu": [
-        { "label": "Start here", "href": "https://library.teamstarwolf.com/#/guides/HOW_TO_USE_THIS_LIBRARY" },
-        { "label": "Guides", "href": "https://library.teamstarwolf.com/#/guides/README" },
-        { "label": "Learning paths", "href": "https://library.teamstarwolf.com/#/disciplines/README" },
-        { "label": "Domains", "href": "https://library.teamstarwolf.com/#/hubs/README" },
-        { "label": "Case studies", "href": "https://library.teamstarwolf.com/#/case-studies/README" },
-        { "label": "Chronicles", "href": "https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=era" },
-        { "label": "References A to Z", "href": "https://library.teamstarwolf.com/#/INDEX" },
-        { "label": "Frameworks", "href": "https://library.teamstarwolf.com/#/explore" },
-        { "label": "Detections", "href": "https://library.teamstarwolf.com/#/detections/README" },
-        { "label": "Navigator layers", "href": "https://library.teamstarwolf.com/#/navigator/" },
-        { "label": "Vendor tools", "href": "https://library.teamstarwolf.com/#/tools/README" },
-        { "label": "About the data", "href": "https://library.teamstarwolf.com/#/ABOUT_THE_DATA" }
+        {
+          "label": "Start",
+          "href": "https://library.teamstarwolf.com/",
+          "menu": [
+            { "label": "Home", "href": "https://library.teamstarwolf.com/" },
+            { "label": "How to use this library", "href": "https://library.teamstarwolf.com/#/guides/HOW_TO_USE_THIS_LIBRARY" },
+            { "label": "Search tips", "href": "https://library.teamstarwolf.com/#/guides/HOW_TO_USE_THIS_LIBRARY?id=step-3-find-anything-three-ways" },
+            { "label": "What changed", "href": "https://library.teamstarwolf.com/#/CHANGELOG" },
+            { "label": "Index", "href": "https://library.teamstarwolf.com/#/INDEX" },
+            { "label": "Explore", "href": "https://library.teamstarwolf.com/#/explore" }
+          ]
+        },
+        {
+          "label": "Case studies",
+          "href": "https://library.teamstarwolf.com/#/case-studies/README",
+          "menu": [
+            { "label": "All case studies", "href": "https://library.teamstarwolf.com/#/case-studies/README" },
+            { "label": "Timeline", "href": "https://library.teamstarwolf.com/#/case-studies/TIMELINE" },
+            { "label": "Incidents", "href": "https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=incident" },
+            { "label": "Vulnerabilities", "href": "https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=vulnerability" },
+            { "label": "Campaigns", "href": "https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=campaign" },
+            { "label": "Threat actors", "href": "https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=actor" },
+            { "label": "Period records", "href": "https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=era" },
+            { "label": "Attack surfaces", "href": "https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=reference" }
+          ]
+        },
+        {
+          "label": "Chronicles",
+          "href": "https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=era",
+          "menu": [
+            { "label": "All chronicles", "href": "https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=era" },
+            { "label": "1990s", "href": "https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=era&from=1990&to=1999" },
+            { "label": "2000s", "href": "https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=era&from=2000&to=2009" },
+            { "label": "2010s", "href": "https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=era&from=2010&to=2019" },
+            { "label": "2020s", "href": "https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=era&from=2020" },
+            { "label": "2020", "href": "https://library.teamstarwolf.com/#/case-studies/CHRONICLE_2020" },
+            { "label": "2021", "href": "https://library.teamstarwolf.com/#/case-studies/CHRONICLE_2021" },
+            { "label": "2022", "href": "https://library.teamstarwolf.com/#/case-studies/CHRONICLE_2022" },
+            { "label": "2023", "href": "https://library.teamstarwolf.com/#/case-studies/CHRONICLE_2023" },
+            { "label": "2024", "href": "https://library.teamstarwolf.com/#/case-studies/CHRONICLE_2024" },
+            { "label": "2025", "href": "https://library.teamstarwolf.com/#/case-studies/CHRONICLE_2025" },
+            { "label": "2026", "href": "https://library.teamstarwolf.com/#/case-studies/CHRONICLE_2026" }
+          ]
+        },
+        {
+          "label": "Guides",
+          "href": "https://library.teamstarwolf.com/#/guides/README",
+          "menu": [
+            { "label": "Triage a New CVE in 30 Minutes", "href": "https://library.teamstarwolf.com/#/guides/TRIAGE_A_CVE" },
+            { "label": "Start a Vulnerability Management Program", "href": "https://library.teamstarwolf.com/#/guides/START_A_VULN_MGMT_PROGRAM" },
+            { "label": "Run an ATT&CK Coverage Gap Assessment", "href": "https://library.teamstarwolf.com/#/guides/RUN_A_COVERAGE_GAP_ASSESSMENT" },
+            { "label": "Build and Deploy Your First Detection", "href": "https://library.teamstarwolf.com/#/guides/BUILD_YOUR_FIRST_DETECTION" },
+            { "label": "Onboard a Log Source the Right Way", "href": "https://library.teamstarwolf.com/#/guides/ONBOARD_A_LOG_SOURCE" },
+            { "label": "Hunt for Living-off-the-Land Activity", "href": "https://library.teamstarwolf.com/#/guides/HUNT_FOR_LOTL_ACTIVITY" },
+            { "label": "Produce an Intelligence Product", "href": "https://library.teamstarwolf.com/#/guides/PRODUCE_AN_INTELLIGENCE_PRODUCT" },
+            { "label": "Respond to a Ransomware Incident", "href": "https://library.teamstarwolf.com/#/guides/RESPOND_TO_RANSOMWARE" },
+            { "label": "Run a Ransomware Tabletop Exercise", "href": "https://library.teamstarwolf.com/#/guides/RUN_A_RANSOMWARE_TABLETOP" },
+            { "label": "Investigate a Phishing Report", "href": "https://library.teamstarwolf.com/#/guides/INVESTIGATE_A_PHISHING_EMAIL" },
+            { "label": "Acquire & Triage an Endpoint", "href": "https://library.teamstarwolf.com/#/guides/ACQUIRE_AND_TRIAGE_AN_ENDPOINT" },
+            { "label": "Investigate a Cloud Compromise", "href": "https://library.teamstarwolf.com/#/guides/INVESTIGATE_A_CLOUD_COMPROMISE" },
+            { "label": "Harden a Windows Baseline", "href": "https://library.teamstarwolf.com/#/guides/HARDEN_A_WINDOWS_BASELINE" },
+            { "label": "Harden a Linux Host", "href": "https://library.teamstarwolf.com/#/guides/HARDEN_A_LINUX_HOST" },
+            { "label": "Harden a macOS Fleet with mSCP", "href": "https://library.teamstarwolf.com/#/guides/HARDEN_A_MACOS_FLEET" },
+            { "label": "All guides", "href": "https://library.teamstarwolf.com/#/guides/README" }
+          ]
+        },
+        {
+          "label": "Learning paths",
+          "href": "https://library.teamstarwolf.com/#/disciplines/README",
+          "menu": [
+            { "label": "Detection Engineering", "href": "https://library.teamstarwolf.com/#/disciplines/detection-engineering" },
+            { "label": "Threat Hunting", "href": "https://library.teamstarwolf.com/#/disciplines/threat-hunting" },
+            { "label": "Offensive Security", "href": "https://library.teamstarwolf.com/#/disciplines/offensive-security" },
+            { "label": "Red Teaming", "href": "https://library.teamstarwolf.com/#/disciplines/red-teaming" },
+            { "label": "Cloud Security", "href": "https://library.teamstarwolf.com/#/disciplines/cloud-security" },
+            { "label": "Container & Kubernetes Security", "href": "https://library.teamstarwolf.com/#/disciplines/container-kubernetes-security" },
+            { "label": "Governance, Risk & Compliance", "href": "https://library.teamstarwolf.com/#/disciplines/governance-risk-compliance" },
+            { "label": "Vulnerability Management", "href": "https://library.teamstarwolf.com/#/disciplines/vulnerability-management" },
+            { "label": "AI & LLM Security", "href": "https://library.teamstarwolf.com/#/disciplines/ai-llm-security" },
+            { "label": "AI/ML Security", "href": "https://library.teamstarwolf.com/#/disciplines/ai-ml-security" },
+            { "label": "All learning paths", "href": "https://library.teamstarwolf.com/#/disciplines/README" }
+          ]
+        },
+        {
+          "label": "Domains",
+          "href": "https://library.teamstarwolf.com/#/hubs/README",
+          "menu": [
+            { "label": "Threat-informed defense and ATT&CK", "href": "https://library.teamstarwolf.com/#/hubs/threat-informed-defense" },
+            { "label": "Detection and response", "href": "https://library.teamstarwolf.com/#/hubs/detection-and-response" },
+            { "label": "Threat intelligence and adversaries", "href": "https://library.teamstarwolf.com/#/hubs/threat-intelligence" },
+            { "label": "Offensive security", "href": "https://library.teamstarwolf.com/#/hubs/offensive-security" },
+            { "label": "Network security", "href": "https://library.teamstarwolf.com/#/hubs/network-security" },
+            { "label": "Cloud and infrastructure", "href": "https://library.teamstarwolf.com/#/hubs/cloud-and-infrastructure" },
+            { "label": "Platform hardening", "href": "https://library.teamstarwolf.com/#/hubs/platform-hardening" },
+            { "label": "Application and supply chain security", "href": "https://library.teamstarwolf.com/#/hubs/application-and-supply-chain" },
+            { "label": "Identity and data protection", "href": "https://library.teamstarwolf.com/#/hubs/identity-and-data-protection" },
+            { "label": "AI and emerging tech", "href": "https://library.teamstarwolf.com/#/hubs/ai-and-emerging-tech" },
+            { "label": "ICS, OT, and hardware", "href": "https://library.teamstarwolf.com/#/hubs/ics-ot-and-hardware" },
+            { "label": "GRC and security program", "href": "https://library.teamstarwolf.com/#/hubs/grc-and-security-program" },
+            { "label": "All domains", "href": "https://library.teamstarwolf.com/#/hubs/README" }
+          ]
+        },
+        {
+          "label": "References",
+          "href": "https://library.teamstarwolf.com/#/INDEX",
+          "menu": [
+            { "label": "Vulnerability Root Causes", "href": "https://library.teamstarwolf.com/#/VULNERABILITY_ROOT_CAUSES" },
+            { "label": "Secure Coding", "href": "https://library.teamstarwolf.com/#/SECURE_CODING_REFERENCE" },
+            { "label": "Vulnerability Management", "href": "https://library.teamstarwolf.com/#/VULNERABILITY_MANAGEMENT_REFERENCE" },
+            { "label": "Supply Chain Security", "href": "https://library.teamstarwolf.com/#/SUPPLY_CHAIN_SECURITY_REFERENCE" },
+            { "label": "CVE Reference", "href": "https://library.teamstarwolf.com/#/CVE_REFERENCE" },
+            { "label": "Incident Response", "href": "https://library.teamstarwolf.com/#/INCIDENT_RESPONSE_REFERENCE" },
+            { "label": "Notable Incidents", "href": "https://library.teamstarwolf.com/#/NOTABLE_INCIDENTS" },
+            { "label": "Malware Families", "href": "https://library.teamstarwolf.com/#/MALWARE_FAMILIES" },
+            { "label": "Threat Actors", "href": "https://library.teamstarwolf.com/#/THREAT_ACTORS" },
+            { "label": "Web Application Security", "href": "https://library.teamstarwolf.com/#/WEB_APPLICATION_SECURITY_REFERENCE" },
+            { "label": "AI and LLM Security", "href": "https://library.teamstarwolf.com/#/AI_SECURITY_REFERENCE" },
+            { "label": "Ransomware Defense", "href": "https://library.teamstarwolf.com/#/RANSOMWARE_DEFENSE_REFERENCE" },
+            { "label": "Cloud Security", "href": "https://library.teamstarwolf.com/#/CLOUD_SECURITY_REFERENCE" },
+            { "label": "All references (A to Z)", "href": "https://library.teamstarwolf.com/#/INDEX" }
+          ]
+        },
+        {
+          "label": "Frameworks",
+          "href": "https://library.teamstarwolf.com/#/explore",
+          "menu": [
+            { "label": "Explore all objects", "href": "https://library.teamstarwolf.com/#/explore" },
+            { "label": "ATT&CK techniques", "href": "https://library.teamstarwolf.com/#/mitre/techniques/README" },
+            { "label": "ATT&CK tactics", "href": "https://library.teamstarwolf.com/#/mitre/tactics/README" },
+            { "label": "Threat groups", "href": "https://library.teamstarwolf.com/#/mitre/groups/README" },
+            { "label": "Software", "href": "https://library.teamstarwolf.com/#/mitre/software/README" },
+            { "label": "Campaigns", "href": "https://library.teamstarwolf.com/#/mitre/campaigns/README" },
+            { "label": "Mitigations", "href": "https://library.teamstarwolf.com/#/mitre/mitigations/README" },
+            { "label": "CAPEC", "href": "https://library.teamstarwolf.com/#/mitre/capec/README" },
+            { "label": "D3FEND", "href": "https://library.teamstarwolf.com/#/mitre/d3fend/README" },
+            { "label": "ATLAS", "href": "https://library.teamstarwolf.com/#/mitre/atlas/README" },
+            { "label": "F3", "href": "https://library.teamstarwolf.com/#/mitre/f3/README" },
+            { "label": "Crosswalk", "href": "https://library.teamstarwolf.com/#/mitre/crosswalk" },
+            { "label": "Navigator layers", "href": "https://library.teamstarwolf.com/#/navigator/" }
+          ]
+        },
+        {
+          "label": "Data and tools",
+          "href": "https://library.teamstarwolf.com/#/detections/README",
+          "menu": [
+            { "label": "Detections", "href": "https://library.teamstarwolf.com/#/detections/README" },
+            { "label": "Detection strategies", "href": "https://library.teamstarwolf.com/#/detections/strategies/README" },
+            { "label": "Technique detail pages", "href": "https://library.teamstarwolf.com/#/techniques/README" },
+            { "label": "Coverage scores", "href": "https://library.teamstarwolf.com/#/scores/README" },
+            { "label": "Data and edges", "href": "https://library.teamstarwolf.com/#/data/README" },
+            { "label": "Scripts and checks", "href": "https://library.teamstarwolf.com/#/scripts/README" },
+            { "label": "Vendor tools", "href": "https://library.teamstarwolf.com/#/tools/README" },
+            { "label": "Security platforms", "href": "https://library.teamstarwolf.com/#/platforms/README" },
+            { "label": "AI tooling", "href": "https://library.teamstarwolf.com/#/ai-tooling/README" },
+            { "label": "Tools research", "href": "https://library.teamstarwolf.com/#/tools-research/README" },
+            { "label": "About the data", "href": "https://library.teamstarwolf.com/#/ABOUT_THE_DATA" },
+            { "label": "Contributing", "href": "https://library.teamstarwolf.com/#/CONTRIBUTING" }
+          ]
+        }
       ]
     },
     {
       "id": "hub",
       "label": "Intelligence Hub",
       "href": "https://teamstarwolf.github.io/intelligence-hub/",
+      "source": { "repo": "TeamStarWolf/intelligence-hub", "path": "site/index.html", "commit": "c90e17beaf327453284742a7f0b387128a8d29b8" },
       "menu": [
-        { "label": "Explore", "href": "https://teamstarwolf.github.io/intelligence-hub/#/explore" },
-        { "label": "Today", "href": "https://teamstarwolf.github.io/intelligence-hub/#/today" },
-        { "label": "Known exploited", "href": "https://teamstarwolf.github.io/intelligence-hub/#/kev" },
-        { "label": "CVEs", "href": "https://teamstarwolf.github.io/intelligence-hub/#/cves" },
-        { "label": "Advisories", "href": "https://teamstarwolf.github.io/intelligence-hub/#/advisories" },
-        { "label": "Patch Tuesday", "href": "https://teamstarwolf.github.io/intelligence-hub/#/patch-tuesday" },
+        {
+          "label": "Security",
+          "href": "https://teamstarwolf.github.io/intelligence-hub/#/today",
+          "menu": [
+            { "label": "Explore", "href": "https://teamstarwolf.github.io/intelligence-hub/#/explore" },
+            { "label": "Today", "href": "https://teamstarwolf.github.io/intelligence-hub/#/today" },
+            { "label": "Advisories", "href": "https://teamstarwolf.github.io/intelligence-hub/#/advisories" },
+            { "label": "Known exploited", "href": "https://teamstarwolf.github.io/intelligence-hub/#/kev" },
+            { "label": "Research", "href": "https://teamstarwolf.github.io/intelligence-hub/#/research" },
+            { "label": "News", "href": "https://teamstarwolf.github.io/intelligence-hub/#/news" },
+            { "label": "CVEs", "href": "https://teamstarwolf.github.io/intelligence-hub/#/cves" },
+            { "label": "Actors and malware", "href": "https://teamstarwolf.github.io/intelligence-hub/#/actors" },
+            { "label": "Patch Tuesday", "href": "https://teamstarwolf.github.io/intelligence-hub/#/patch-tuesday" }
+          ]
+        },
         { "label": "Service health", "href": "https://teamstarwolf.github.io/intelligence-hub/#/status" },
         { "label": "Podcasts", "href": "https://teamstarwolf.github.io/intelligence-hub/#/podcasts" },
-        { "label": "Reports", "href": "https://teamstarwolf.github.io/intelligence-hub/#/reports" },
-        { "label": "Feeds and exports", "href": "https://teamstarwolf.github.io/intelligence-hub/#/subscribe" }
+        {
+          "label": "Reference",
+          "href": "https://teamstarwolf.github.io/intelligence-hub/#/history",
+          "menu": [
+            { "label": "History", "href": "https://teamstarwolf.github.io/intelligence-hub/#/history" },
+            { "label": "Vendors", "href": "https://teamstarwolf.github.io/intelligence-hub/#/vendors" },
+            { "label": "Tags", "href": "https://teamstarwolf.github.io/intelligence-hub/#/tags" },
+            { "label": "Reports", "href": "https://teamstarwolf.github.io/intelligence-hub/#/reports" },
+            { "label": "Data", "href": "https://teamstarwolf.github.io/intelligence-hub/#/data" },
+            { "label": "Subscribe", "href": "https://teamstarwolf.github.io/intelligence-hub/#/subscribe" },
+            { "label": "Sources", "href": "https://teamstarwolf.github.io/intelligence-hub/#/sources" },
+            { "label": "Method", "href": "https://teamstarwolf.github.io/intelligence-hub/#/method" },
+            { "label": "About", "href": "https://teamstarwolf.github.io/intelligence-hub/#/about" }
+          ]
+        }
       ]
     },
     {

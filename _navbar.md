@@ -134,6 +134,7 @@
   - [Career Paths](/CAREER_PATHS.md)
   - [Certifications](/CERTIFICATIONS.md)
   - [Books and Reading List](/CYBERSECURITY_BOOK_LIST.md)
+  - [Books (catalogue index)](/BOOKS.md)
   - [YouTube Channels](/YOUTUBE_CHANNELS.md)
   - [X / Twitter Follow List](/TWITTER_FOLLOW_LIST.md)
   - [Conference Talks](/research/CONFERENCE_TALKS.md)

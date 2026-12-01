@@ -428,6 +428,14 @@ pages:
     corrected: "pr63-regulatory-updates"
     corrected_what: "PCI DSS version updated to v4.0.1 in one line"
     reviewed: null
+  CONFERENCES_AND_COMMUNITY_EVENTS.md:
+    audience: "Anyone looking to attend, speak at, volunteer for, or follow security conferences"
+    level: "Beginner"
+    read_when: "You are choosing a conference to attend or speak at, you want to take part in a village or capture-the-flag, or you want to follow talks online"
+    start_at: "[Taking part](#taking-part), [Tuning in](#tuning-in), [The events](#the-events)"
+    pairs_with: "[Hacker Culture Hobbies](disciplines/hacker-hobbies.md), [Conference Talks, Slides & Papers](research/CONFERENCE_TALKS.md), [CTF Methodology Reference](CTF_METHODOLOGY.md), [Cybersecurity Career Paths](CAREER_PATHS.md)"
+    learning_path: []
+    reviewed: null
   CONTAINER_SECURITY_REFERENCE.md:
     audience: "DevOps, platform, and security engineers who build and run containers"
     level: "Intermediate"

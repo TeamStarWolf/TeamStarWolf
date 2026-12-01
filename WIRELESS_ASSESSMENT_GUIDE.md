@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,037 words at 230 words a minute)
+About 9 min (2,043 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -86,7 +86,7 @@ Each class is described in outline, with equal attention to detection (what a de
 
 **What a defender sees.** A purely passive survey is invisible. NIST SP 800-153 states that because passive attacks "do not generate their own transmissions, there is nothing for an organization to monitor electronically," and that "the use of passive sensors cannot be detected through monitoring controls." What a WIDPS does catch is active scanning: "the use of active WLAN scanners (e.g., war driving tools) that generate WLAN traffic." The probe requests above are the clients' own transmissions, which the survey only listens to.
 
-**What stops it.** Passive listening on open airwaves cannot be prevented, so the protection is cryptographic rather than detective: a WPA2- or WPA3-protected network encrypts its data traffic, though a listener still receives the unencrypted management frames and any handshake that occurs, which the next section shows can be attacked offline (the page's reasoning). The network-side hardening is in the [Wireless Security Reference](WIRELESS_SECURITY_REFERENCE.md).
+**What stops it.** Passive listening on open airwaves cannot be prevented, so the protection is cryptographic rather than detective: a WPA2- or WPA3-protected network encrypts its data traffic, though a listener still receives the unencrypted management frames and any handshake that occurs, which the [WPA2 handshake capture and offline cracking](#wpa2-handshake-capture-and-offline-cracking) section below shows can be attacked offline (the page's reasoning). The network-side hardening is in the [Wireless Security Reference](WIRELESS_SECURITY_REFERENCE.md).
 
 ### Rogue access points and evil twins
 

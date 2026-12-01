@@ -4,7 +4,7 @@
 
 > Running a security program: governance, risk, compliance, architecture and controls, vulnerability and exposure management, careers, and reading lists.
 
-Part of the [domain hubs](/hubs/README.md). 40 reference documents in this domain; reading time is the page's words at 230 words a minute.
+Part of the [domain hubs](/hubs/README.md). 42 reference documents in this domain; reading time is the page's words at 230 words a minute.
 
 ## Governance, risk, and compliance
 
@@ -54,6 +54,7 @@ Part of the [domain hubs](/hubs/README.md). 40 reference documents in this domai
 | [Hands-On Labs](/LABS.md) | Free lab environments, CTF platforms, and home lab builds mapped to each security discipline | Lookup page (7 min end to end) |
 | [Home Lab Setup](/HOMELAB_SETUP.md) | Hardware, hypervisors, network architecture, and detection stacks for building a security lab | 27 min |
 | [CTF Methodology](/CTF_METHODOLOGY.md) | Systematic approach to web, forensics, crypto, reverse engineering, binary exploitation, and OSINT challenges | 14 min |
+| [Conferences and Community Events](/CONFERENCES_AND_COMMUNITY_EVENTS.md) | The main security conferences and community events: who runs each, when it usually runs, how to take part, and which stream or publish recordings | 5 min |
 | [Security Glossary](/GLOSSARY.md) | 100+ cybersecurity terms, acronyms, and definitions from APT to ZTNA | Lookup page (13 min end to end) |
 
 ## Reading lists and tool catalogs
@@ -62,6 +63,7 @@ Part of the [domain hubs](/hubs/README.md). 40 reference documents in this domai
 |---|---|---|
 | [Resources](/RESOURCES.md) | Books, courses, YouTube channels, podcasts, CTF platforms, and communities | Lookup page (8 min end to end) |
 | [Cybersecurity Book List](/CYBERSECURITY_BOOK_LIST.md) | Books, labs, and companion repos grouped for practical learning, with cert roadmaps and learning paths | 36 min |
+| [Books](/BOOKS.md) | Every book the reading guide names, one entry each, grouped by topic and linked to its Open Library catalogue record; titles with no confident match are flagged unverified | 1 min |
 | [YouTube Channel Library](/YOUTUBE_CHANNELS.md) | Active channels across multiple security disciplines | 7 min |
 | [X / Twitter Follow List](/TWITTER_FOLLOW_LIST.md) | Vetted accounts that regularly share original research, tooling, or operational insight | 7 min |
 | [Starred Repositories](/STARRED_REPOS.md) | Curated repos structured around Cybersecurity Technology | 15 min |

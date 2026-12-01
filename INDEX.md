@@ -36,6 +36,7 @@
 | [ATT&CK-Navi](https://github.com/TeamStarWolf/ATTACK-Navi) | MITRE ATT&CK workbench for coverage review, detection engineering, exposure mapping, and threat-intelligence correlation |
 | [Automotive Security Reference](AUTOMOTIVE_SECURITY_REFERENCE.md) | CAN bus attacks, ECU security, OTA update integrity, V2X/DSRC/C-V2X, key fob relay attacks, ADAS sensor spoofing, ISO 21434 |
 | [Blockchain Security Reference](BLOCKCHAIN_SECURITY_REFERENCE.md) | Smart contract auditing, Solidity vulnerabilities, DeFi attacks, Web3 security tools, consensus mechanism security |
+| [Books](BOOKS.md) | Every book the reading guide names, one entry each, grouped by topic and linked to its Open Library catalogue record; titles with no confident match are flagged unverified |
 | [Browser Security Reference](BROWSER_SECURITY_REFERENCE.md) | SOP, CORS attacks, CSP bypass, security headers, CSRF, clickjacking, cookie security, extension analysis, prototype pollution |
 | [Career Paths](CAREER_PATHS.md) | 15+ cybersecurity roles with skill maps, salary ranges, cert roadmaps, and career transition paths |
 | [Case Studies](case-studies/README.md) | Evidence-graded studies of how the threat landscape is changing, written from primary sources, with figures and PDF downloads |
@@ -49,7 +50,9 @@
 | [Cloud Security Benchmark](CLOUD_SECURITY_BENCHMARK.md) | CIS Benchmarks for AWS, Azure, and GCP with automated remediation and detection queries |
 | [Cloud Security Reference](CLOUD_SECURITY_REFERENCE.md) | AWS/Azure/GCP security services, IAM attacks, SSRF to IMDS, Pacu/ROADtools/AzureHound, CSPM, K8s security, cloud IR |
 | [Command Reference](commands/README.md) | Cheat-sheet pages for the command-line tools developers, administrators, and security engineers use: shells, version control, containers and infrastructure, the cloud CLIs, and security testing tools |
+| [Community](community/README.md) | Gathers the community, gear, lab, learning, and media pages: hardware and radio references, home-lab and CTF build pages, career and certification maps, and books, channels, feeds, and conference archives |
 | [Conference Talks & Papers](research/CONFERENCE_TALKS.md) | Black Hat, DEF CON, BSides, CCC, USENIX, and landmark talk archives, with guidance on finding associated research repos |
+| [Conferences and Community Events](CONFERENCES_AND_COMMUNITY_EVENTS.md) | The main security conferences and community events: who runs each, when it usually runs, how to take part, and which stream or publish recordings |
 | [Container Security Reference](CONTAINER_SECURITY_REFERENCE.md) | Docker/container security, image hardening, runtime protection (Falco/seccomp/AppArmor), container escape defense, registry security, secrets management, SBOM, MITRE ATT&CK containers |
 | [Controls Mapping](CONTROLS_MAPPING.md) | The cross-reference chain from security vendors to the NIST 800-53 controls they implement and on to the ATT&CK techniques those controls mitigate |
 | [Coverage Schema](COVERAGE_SCHEMA.md) | Data model for scoring vendor coverage gaps against ATT&CK techniques through NIST 800-53 controls |
@@ -225,6 +228,7 @@
 | [Windows Hardening](WINDOWS_HARDENING.md) | CIS benchmarks, GPO hardening, ASR rules, Defender for Endpoint, AppLocker/WDAC, and compliance scanning |
 | [Windows Hardening GPO Reference](WINDOWS_HARDENING_GPO.md) | Windows Group Policy hardening, attack surface reduction, service management, and enterprise mitigation strategies |
 | [Windows Hardening Reference](WINDOWS_HARDENING_REFERENCE.md) | Windows security hardening: accounts, GPO, Sysmon, WEF, PowerShell, Defender, AppControl, network, audit policy |
+| [Authorized Wireless Assessment Guide](WIRELESS_ASSESSMENT_GUIDE.md) | Authorized wireless testing: the technique classes, what a defender sees and what stops each, the setup commands, and the tools, each cited to its own documentation |
 | [Wireless Security Reference](WIRELESS_SECURITY_REFERENCE.md) | WiFi attacks (WPA2/WPA3, evil twin, PMKID), Bluetooth, SDR, RFID/NFC, and enterprise wireless hardening |
 | [X / Twitter Follow List](TWITTER_FOLLOW_LIST.md) | Vetted accounts that regularly share original research, tooling, or operational insight |
 | [YouTube Channel Library](YOUTUBE_CHANNELS.md) | Active channels across multiple security disciplines |

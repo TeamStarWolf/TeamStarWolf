@@ -474,6 +474,10 @@
       font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap;
       color: var(--tsw-text-muted); text-decoration: none;
     }
+    /* The Home item is the wolf mark (the #tsw-wolf insignia), not a text label: a >=44px
+       target that keeps the 44px band height, with the mark sized as on the mobile bar. */
+    .tsw-bar__link--home { padding: 0 10px; }
+    .tsw-bar__link--home .tsw-mark { width: 45px; height: 24px; }
     .tsw-bar__toggle, .tsw-bar__caret, .tsw-bar__menubtn {
       background: none; border: 0; cursor: pointer; color: inherit;
       display: inline-flex; align-items: center; justify-content: center;
@@ -1486,40 +1490,209 @@
   <div class="tsw-bar" role="navigation" aria-label="TeamStarWolf platform">
     <ul class="tsw-bar__list">
       <li class="tsw-bar__item tsw-bar__item--plain">
-        <a class="tsw-bar__link" href="https://teamstarwolf.com/">Home</a>
+        <a class="tsw-bar__link tsw-bar__link--home" href="https://teamstarwolf.com/" aria-label="TeamStarWolf home"><svg class="tsw-mark" viewBox="0 0 1181 633" role="img" aria-label="TeamStarWolf wolf insignia"><title>TeamStarWolf wolf insignia</title><use href="#tsw-wolf"></use></svg></a>
       </li>
       <li class="tsw-bar__item">
         <a class="tsw-bar__link" href="https://library.teamstarwolf.com/">Library</a>
         <button class="tsw-bar__toggle" type="button" aria-expanded="false" aria-label="Library menu"><span class="tsw-bar__chev" aria-hidden="true"></span></button>
         <div class="tsw-bar__panel">
-          <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/guides/HOW_TO_USE_THIS_LIBRARY">Start here</a>
-          <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/guides/README">Guides</a>
-          <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/disciplines/README">Learning paths</a>
-          <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/hubs/README">Domains</a>
-          <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/README">Case studies</a>
-          <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=era">Chronicles</a>
-          <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/INDEX">References A to Z</a>
-          <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/explore">Frameworks</a>
-          <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/detections/README">Detections</a>
-          <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/navigator/">Navigator layers</a>
-          <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/tools/README">Vendor tools</a>
-          <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/ABOUT_THE_DATA">About the data</a>
+          <div class="tsw-bar__group">
+            <a class="tsw-bar__mlink tsw-bar__mlink--parent" href="https://library.teamstarwolf.com/">Start</a>
+            <button class="tsw-bar__caret" type="button" aria-expanded="false" aria-label="Start submenu"><span class="tsw-bar__chev tsw-bar__chev--right" aria-hidden="true"></span></button>
+            <div class="tsw-bar__flyout">
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/">Home</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/guides/HOW_TO_USE_THIS_LIBRARY">How to use this library</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/guides/HOW_TO_USE_THIS_LIBRARY?id=step-3-find-anything-three-ways">Search tips</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/CHANGELOG">What changed</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/INDEX">Index</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/explore">Explore</a>
+            </div>
+          </div>
+          <div class="tsw-bar__group">
+            <a class="tsw-bar__mlink tsw-bar__mlink--parent" href="https://library.teamstarwolf.com/#/case-studies/README">Case studies</a>
+            <button class="tsw-bar__caret" type="button" aria-expanded="false" aria-label="Case studies submenu"><span class="tsw-bar__chev tsw-bar__chev--right" aria-hidden="true"></span></button>
+            <div class="tsw-bar__flyout">
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/README">All case studies</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/TIMELINE">Timeline</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=incident">Incidents</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=vulnerability">Vulnerabilities</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=campaign">Campaigns</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=actor">Threat actors</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=era">Period records</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=reference">Attack surfaces</a>
+            </div>
+          </div>
+          <div class="tsw-bar__group">
+            <a class="tsw-bar__mlink tsw-bar__mlink--parent" href="https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=era">Chronicles</a>
+            <button class="tsw-bar__caret" type="button" aria-expanded="false" aria-label="Chronicles submenu"><span class="tsw-bar__chev tsw-bar__chev--right" aria-hidden="true"></span></button>
+            <div class="tsw-bar__flyout">
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=era">All chronicles</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=era&amp;from=1990&amp;to=1999">1990s</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=era&amp;from=2000&amp;to=2009">2000s</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=era&amp;from=2010&amp;to=2019">2010s</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=era&amp;from=2020">2020s</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/CHRONICLE_2020">2020</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/CHRONICLE_2021">2021</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/CHRONICLE_2022">2022</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/CHRONICLE_2023">2023</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/CHRONICLE_2024">2024</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/CHRONICLE_2025">2025</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/case-studies/CHRONICLE_2026">2026</a>
+            </div>
+          </div>
+          <div class="tsw-bar__group">
+            <a class="tsw-bar__mlink tsw-bar__mlink--parent" href="https://library.teamstarwolf.com/#/guides/README">Guides</a>
+            <button class="tsw-bar__caret" type="button" aria-expanded="false" aria-label="Guides submenu"><span class="tsw-bar__chev tsw-bar__chev--right" aria-hidden="true"></span></button>
+            <div class="tsw-bar__flyout">
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/guides/TRIAGE_A_CVE">Triage a New CVE in 30 Minutes</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/guides/START_A_VULN_MGMT_PROGRAM">Start a Vulnerability Management Program</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/guides/RUN_A_COVERAGE_GAP_ASSESSMENT">Run an ATT&amp;CK Coverage Gap Assessment</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/guides/BUILD_YOUR_FIRST_DETECTION">Build and Deploy Your First Detection</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/guides/ONBOARD_A_LOG_SOURCE">Onboard a Log Source the Right Way</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/guides/HUNT_FOR_LOTL_ACTIVITY">Hunt for Living-off-the-Land Activity</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/guides/PRODUCE_AN_INTELLIGENCE_PRODUCT">Produce an Intelligence Product</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/guides/RESPOND_TO_RANSOMWARE">Respond to a Ransomware Incident</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/guides/RUN_A_RANSOMWARE_TABLETOP">Run a Ransomware Tabletop Exercise</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/guides/INVESTIGATE_A_PHISHING_EMAIL">Investigate a Phishing Report</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/guides/ACQUIRE_AND_TRIAGE_AN_ENDPOINT">Acquire &amp; Triage an Endpoint</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/guides/INVESTIGATE_A_CLOUD_COMPROMISE">Investigate a Cloud Compromise</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/guides/HARDEN_A_WINDOWS_BASELINE">Harden a Windows Baseline</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/guides/HARDEN_A_LINUX_HOST">Harden a Linux Host</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/guides/HARDEN_A_MACOS_FLEET">Harden a macOS Fleet with mSCP</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/guides/README">All guides</a>
+            </div>
+          </div>
+          <div class="tsw-bar__group">
+            <a class="tsw-bar__mlink tsw-bar__mlink--parent" href="https://library.teamstarwolf.com/#/disciplines/README">Learning paths</a>
+            <button class="tsw-bar__caret" type="button" aria-expanded="false" aria-label="Learning paths submenu"><span class="tsw-bar__chev tsw-bar__chev--right" aria-hidden="true"></span></button>
+            <div class="tsw-bar__flyout">
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/disciplines/detection-engineering">Detection Engineering</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/disciplines/threat-hunting">Threat Hunting</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/disciplines/offensive-security">Offensive Security</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/disciplines/red-teaming">Red Teaming</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/disciplines/cloud-security">Cloud Security</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/disciplines/container-kubernetes-security">Container &amp; Kubernetes Security</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/disciplines/governance-risk-compliance">Governance, Risk &amp; Compliance</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/disciplines/vulnerability-management">Vulnerability Management</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/disciplines/ai-llm-security">AI &amp; LLM Security</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/disciplines/ai-ml-security">AI/ML Security</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/disciplines/README">All learning paths</a>
+            </div>
+          </div>
+          <div class="tsw-bar__group">
+            <a class="tsw-bar__mlink tsw-bar__mlink--parent" href="https://library.teamstarwolf.com/#/hubs/README">Domains</a>
+            <button class="tsw-bar__caret" type="button" aria-expanded="false" aria-label="Domains submenu"><span class="tsw-bar__chev tsw-bar__chev--right" aria-hidden="true"></span></button>
+            <div class="tsw-bar__flyout">
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/hubs/threat-informed-defense">Threat-informed defense and ATT&amp;CK</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/hubs/detection-and-response">Detection and response</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/hubs/threat-intelligence">Threat intelligence and adversaries</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/hubs/offensive-security">Offensive security</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/hubs/network-security">Network security</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/hubs/cloud-and-infrastructure">Cloud and infrastructure</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/hubs/platform-hardening">Platform hardening</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/hubs/application-and-supply-chain">Application and supply chain security</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/hubs/identity-and-data-protection">Identity and data protection</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/hubs/ai-and-emerging-tech">AI and emerging tech</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/hubs/ics-ot-and-hardware">ICS, OT, and hardware</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/hubs/grc-and-security-program">GRC and security program</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/hubs/README">All domains</a>
+            </div>
+          </div>
+          <div class="tsw-bar__group">
+            <a class="tsw-bar__mlink tsw-bar__mlink--parent" href="https://library.teamstarwolf.com/#/INDEX">References</a>
+            <button class="tsw-bar__caret" type="button" aria-expanded="false" aria-label="References submenu"><span class="tsw-bar__chev tsw-bar__chev--right" aria-hidden="true"></span></button>
+            <div class="tsw-bar__flyout">
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/VULNERABILITY_ROOT_CAUSES">Vulnerability Root Causes</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/SECURE_CODING_REFERENCE">Secure Coding</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/VULNERABILITY_MANAGEMENT_REFERENCE">Vulnerability Management</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/SUPPLY_CHAIN_SECURITY_REFERENCE">Supply Chain Security</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/CVE_REFERENCE">CVE Reference</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/INCIDENT_RESPONSE_REFERENCE">Incident Response</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/NOTABLE_INCIDENTS">Notable Incidents</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/MALWARE_FAMILIES">Malware Families</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/THREAT_ACTORS">Threat Actors</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/WEB_APPLICATION_SECURITY_REFERENCE">Web Application Security</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/AI_SECURITY_REFERENCE">AI and LLM Security</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/RANSOMWARE_DEFENSE_REFERENCE">Ransomware Defense</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/CLOUD_SECURITY_REFERENCE">Cloud Security</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/INDEX">All references (A to Z)</a>
+            </div>
+          </div>
+          <div class="tsw-bar__group">
+            <a class="tsw-bar__mlink tsw-bar__mlink--parent" href="https://library.teamstarwolf.com/#/explore">Frameworks</a>
+            <button class="tsw-bar__caret" type="button" aria-expanded="false" aria-label="Frameworks submenu"><span class="tsw-bar__chev tsw-bar__chev--right" aria-hidden="true"></span></button>
+            <div class="tsw-bar__flyout">
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/explore">Explore all objects</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/mitre/techniques/README">ATT&amp;CK techniques</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/mitre/tactics/README">ATT&amp;CK tactics</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/mitre/groups/README">Threat groups</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/mitre/software/README">Software</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/mitre/campaigns/README">Campaigns</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/mitre/mitigations/README">Mitigations</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/mitre/capec/README">CAPEC</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/mitre/d3fend/README">D3FEND</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/mitre/atlas/README">ATLAS</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/mitre/f3/README">F3</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/mitre/crosswalk">Crosswalk</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/navigator/">Navigator layers</a>
+            </div>
+          </div>
+          <div class="tsw-bar__group">
+            <a class="tsw-bar__mlink tsw-bar__mlink--parent" href="https://library.teamstarwolf.com/#/detections/README">Data and tools</a>
+            <button class="tsw-bar__caret" type="button" aria-expanded="false" aria-label="Data and tools submenu"><span class="tsw-bar__chev tsw-bar__chev--right" aria-hidden="true"></span></button>
+            <div class="tsw-bar__flyout">
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/detections/README">Detections</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/detections/strategies/README">Detection strategies</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/techniques/README">Technique detail pages</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/scores/README">Coverage scores</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/data/README">Data and edges</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/scripts/README">Scripts and checks</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/tools/README">Vendor tools</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/platforms/README">Security platforms</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/ai-tooling/README">AI tooling</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/tools-research/README">Tools research</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/ABOUT_THE_DATA">About the data</a>
+              <a class="tsw-bar__mlink" href="https://library.teamstarwolf.com/#/CONTRIBUTING">Contributing</a>
+            </div>
+          </div>
         </div>
       </li>
       <li class="tsw-bar__item">
         <a class="tsw-bar__link" href="https://teamstarwolf.github.io/intelligence-hub/">Intelligence Hub</a>
         <button class="tsw-bar__toggle" type="button" aria-expanded="false" aria-label="Intelligence Hub menu"><span class="tsw-bar__chev" aria-hidden="true"></span></button>
         <div class="tsw-bar__panel">
-          <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/explore">Explore</a>
-          <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/today">Today</a>
-          <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/kev">Known exploited</a>
-          <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/cves">CVEs</a>
-          <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/advisories">Advisories</a>
-          <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/patch-tuesday">Patch Tuesday</a>
+          <div class="tsw-bar__group">
+            <a class="tsw-bar__mlink tsw-bar__mlink--parent" href="https://teamstarwolf.github.io/intelligence-hub/#/today">Security</a>
+            <button class="tsw-bar__caret" type="button" aria-expanded="false" aria-label="Security submenu"><span class="tsw-bar__chev tsw-bar__chev--right" aria-hidden="true"></span></button>
+            <div class="tsw-bar__flyout">
+              <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/explore">Explore</a>
+              <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/today">Today</a>
+              <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/advisories">Advisories</a>
+              <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/kev">Known exploited</a>
+              <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/research">Research</a>
+              <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/news">News</a>
+              <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/cves">CVEs</a>
+              <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/actors">Actors and malware</a>
+              <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/patch-tuesday">Patch Tuesday</a>
+            </div>
+          </div>
           <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/status">Service health</a>
           <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/podcasts">Podcasts</a>
-          <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/reports">Reports</a>
-          <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/subscribe">Feeds and exports</a>
+          <div class="tsw-bar__group">
+            <a class="tsw-bar__mlink tsw-bar__mlink--parent" href="https://teamstarwolf.github.io/intelligence-hub/#/history">Reference</a>
+            <button class="tsw-bar__caret" type="button" aria-expanded="false" aria-label="Reference submenu"><span class="tsw-bar__chev tsw-bar__chev--right" aria-hidden="true"></span></button>
+            <div class="tsw-bar__flyout">
+              <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/history">History</a>
+              <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/vendors">Vendors</a>
+              <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/tags">Tags</a>
+              <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/reports">Reports</a>
+              <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/data">Data</a>
+              <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/subscribe">Subscribe</a>
+              <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/sources">Sources</a>
+              <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/method">Method</a>
+              <a class="tsw-bar__mlink" href="https://teamstarwolf.github.io/intelligence-hub/#/about">About</a>
+            </div>
+          </div>
         </div>
       </li>
       <li class="tsw-bar__item">

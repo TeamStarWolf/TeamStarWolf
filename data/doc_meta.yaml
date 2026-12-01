@@ -325,6 +325,14 @@ pages:
     corrected: "pr51-tactic-rename"
     corrected_what: "Defense Evasion row (fund obfuscation) renamed Stealth"
     reviewed: null
+  BOOKS.md:
+    audience: "Readers who want a direct, linkable catalogue of the books the library recommends"
+    level: "Beginner"
+    read_when: "You want to look up or borrow a specific book the reading guide names, you want every recommended title in one place with a neutral catalogue link, or you are checking what the library cites"
+    start_at: "[Core / Must-Read](#core-must-read-high-signal), [Recent Publications (2022-2025)](#recent-publications-2022-2025), [Hacker Culture / History / Real-World Ops](#hacker-culture-history-real-world-ops)"
+    pairs_with: "[Cybersecurity Book List](CYBERSECURITY_BOOK_LIST.md), [Resources](RESOURCES.md), [Hands-On Labs](LABS.md)"
+    learning_path: []
+    reviewed: null
   BROWSER_SECURITY_REFERENCE.md:
     audience: "Web developers, application security engineers, and penetration testers"
     level: "Intermediate"
@@ -427,6 +435,14 @@ pages:
       - "disciplines/cloud-security.md"
     corrected: "pr63-regulatory-updates"
     corrected_what: "PCI DSS version updated to v4.0.1 in one line"
+    reviewed: null
+  CONFERENCES_AND_COMMUNITY_EVENTS.md:
+    audience: "Anyone looking to attend, speak at, volunteer for, or follow security conferences"
+    level: "Beginner"
+    read_when: "You are choosing a conference to attend or speak at, you want to take part in a village or capture-the-flag, or you want to follow talks online"
+    start_at: "[Taking part](#taking-part), [Tuning in](#tuning-in), [The events](#the-events)"
+    pairs_with: "[Hacker Culture Hobbies](disciplines/hacker-hobbies.md), [Conference Talks, Slides & Papers](research/CONFERENCE_TALKS.md), [CTF Methodology Reference](CTF_METHODOLOGY.md), [Cybersecurity Career Paths](CAREER_PATHS.md)"
+    learning_path: []
     reviewed: null
   CONTAINER_SECURITY_REFERENCE.md:
     audience: "DevOps, platform, and security engineers who build and run containers"
@@ -1434,6 +1450,14 @@ pages:
     corrected: "pr62-names-and-versions"
     corrected_what: "AlienVault heading now also names LevelBlue"
     reviewed: null
+  STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md:
+    audience: "Network, cabling, and data-center engineers, and the physical-security readers who assess Layer 1"
+    level: "Intermediate"
+    read_when: "You are specifying or terminating copper and fiber in a data center or building, you are choosing a cable category, fiber class, or connector for a link, or you are assessing the physical-layer attack surface and how to detect a tap"
+    start_at: "[Copper](#copper), [Fiber](#fiber), [The security view](#the-security-view)"
+    pairs_with: "[Data Center Infrastructure Reference](DATA_CENTER_INFRASTRUCTURE_REFERENCE.md), [Networking Fundamentals](NETWORKING_FUNDAMENTALS.md), [Network Security Architecture](NETWORK_SECURITY_ARCHITECTURE.md), [Physical Security Reference](PHYSICAL_SECURITY_REFERENCE.md)"
+    learning_path: []
+    reviewed: null
   SUPPLY_CHAIN_SECURITY_REFERENCE.md:
     audience: "Application security, DevSecOps, and platform engineers who own build and release pipelines"
     level: "Intermediate"
@@ -1624,12 +1648,20 @@ pages:
     corrected: "pr88-revoked-ids"
     corrected_what: "revoked T1070.001 re-keyed to T1685.005"
     reviewed: null
+  WIRELESS_ASSESSMENT_GUIDE.md:
+    audience: "Practitioners running authorized wireless penetration tests, and the defenders who harden Wi-Fi"
+    level: "Intermediate"
+    read_when: "You are planning or running an authorized wireless assessment, you want the detection and defence for each wireless attack class, or you are setting up a wireless test interface"
+    start_at: "[Authorization and the law](#authorization-and-the-law), [Setting up a test interface](#setting-up-a-test-interface), [Technique classes](#technique-classes)"
+    pairs_with: "[Wireless Security Reference](WIRELESS_SECURITY_REFERENCE.md), [SDR & RF Security Reference Library](SDR_RF_SECURITY_REFERENCE.md)"
+    learning_path: []
+    reviewed: null
   WIRELESS_SECURITY_REFERENCE.md:
     audience: "Wireless penetration testers and network engineers who secure Wi-Fi, Bluetooth, and other wireless links"
     level: "Intermediate to advanced"
     read_when: "You are assessing the security of a Wi-Fi, Bluetooth, cellular, RFID/NFC, or IoT wireless deployment, you are planning or running a wireless penetration test, or you are hardening a wireless network against real attacks"
     start_at: "[Wi-Fi Security Protocols](#_1-wi-fi-security-protocols), [Wi-Fi Attack Techniques](#_2-wi-fi-attack-techniques), [Wireless Hardening](#_9-wireless-hardening)"
-    pairs_with: "[Network Protocols Security](NETWORK_PROTOCOLS_SECURITY.md), [Red Team Reference](RED_TEAM_REFERENCE.md), [Radio Frequency (RF) Security](disciplines/radio-frequency-security.md), [IoT Security](disciplines/iot-security.md)"
+    pairs_with: "[Network Protocols Security](NETWORK_PROTOCOLS_SECURITY.md), [Red Team Reference](RED_TEAM_REFERENCE.md), [Radio Frequency (RF) Security](disciplines/radio-frequency-security.md), [SDR & RF Security Reference Library](SDR_RF_SECURITY_REFERENCE.md), [Authorized Wireless Assessment Guide](WIRELESS_ASSESSMENT_GUIDE.md), [IoT Security](disciplines/iot-security.md)"
     learning_path: []
     corrected: "pr88-revoked-ids"
     corrected_what: "revoked mobile IDs re-keyed: T1465, T1466 and T1467 to T1638, T1468 to T1430.001"

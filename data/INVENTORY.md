@@ -138,6 +138,13 @@ Each entry in a product's `capabilities` is one of:
   never from the title tag, the meta description, or other markup a reader does not see, so a
   reader who opens the page can find it. Record the product `name` and `platform` the same way, as
   the page shows them in visible text. Any gloss of the editor's goes in `note`.
+  To check that a phrase is visible, read the **served HTML** (what the page sends) with the
+  head, script, style, noscript and template elements removed, and search that text. Do not
+  rely on a browser pane's `innerText`: it silently drops anything an entrance animation, a
+  collapsed section or a hidden pane has not revealed. A paragraph held at `visibility: hidden`
+  or `opacity: 0` until it animates in is still sent in the HTML and seen by a reader, yet is
+  absent from `innerText`. Where a page sends no text without scripts, read it in a browser and
+  check `textContent` against the element's computed visibility, and record which method was used.
 - **unverified**: `{ "capability_id", "status": "unverified", "note" }`. The function was not
   confirmed on a vendor page. The note carries no URL and must not make an **affirmative**
   confirmation claim; an honest negated statement is fine (e.g. "Not confirmed on the vendor

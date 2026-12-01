@@ -17,7 +17,7 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 36 min (8,186 words at 230 words a minute)
+About 36 min (8,190 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -549,7 +549,7 @@ Practice: [Blue Team Labs Online](https://blueteamlabs.online) | [CyberDefenders
 
 | Book | Author | Difficulty | Why Read It |
 |------|--------|-----------|-------------|
-| The Threat Intelligence Handbook | CyberEdge Group | Beginner | Free PDF - SOC-focused TI fundamentals |
+| The Threat Intelligence Handbook | Recorded Future | Beginner | Free PDF - SOC-focused TI fundamentals (published by CyberEdge Group) |
 | Intelligence-Driven Incident Response | Rebekah Brown & Scott Roberts | Intermediate | F3EAD and Diamond Model applied to IR |
 | Hacking the Hacker | Roger Grimes | Beginner | Profiles of 26 top security researchers and their methods |
 | Applied Incident Response | Steve Anson | Intermediate | Practical IR with Windows forensics and TI context |
@@ -1207,6 +1207,7 @@ Read next: [Darknet Diaries Podcast](https://darknetdiaries.com) | [2600: The Ha
 - [Resources](/RESOURCES.md)
 - [Hands-On Labs](/LABS.md)
 - [Black Hat Arsenal Crosswalk](/research/BLACK_HAT_ARSENAL_CROSSWALK.md)
+- [Books](/BOOKS.md)
 - [YouTube Channel Library](/YOUTUBE_CHANNELS.md)
 
 <!-- related:end -->

@@ -8,17 +8,18 @@
   <meta property="og:title" content="TeamStarWolf: Cybersecurity Reference Library">
   <meta property="og:description" content="An open cybersecurity reference library for the community: references, how-to guides, and learning paths for defenders and learners, plus published mapping data.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://teamstarwolf.github.io/TeamStarWolf/">
+  <meta property="og:url" content="https://library.teamstarwolf.com/">
+  <link rel="canonical" href="https://library.teamstarwolf.com/">
   <meta property="og:site_name" content="TeamStarWolf">
   <!-- One card for every shared link: docsify serves a single index.html for all routes.
        Exported by scripts/build_brand_assets.py; og:image must be an absolute URL. -->
-  <meta property="og:image" content="https://teamstarwolf.github.io/TeamStarWolf/assets/brand/og-1200x630.jpg">
+  <meta property="og:image" content="https://library.teamstarwolf.com/assets/brand/og-1200x630.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The STARWOLF 64 logotype, with a red and white wolf head, on a dark navy background">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://teamstarwolf.github.io/TeamStarWolf/assets/brand/og-1200x630.jpg">
+  <meta name="twitter:image" content="https://library.teamstarwolf.com/assets/brand/og-1200x630.jpg">
   <title>TeamStarWolf: Cybersecurity Reference Library</title>
   <!-- Interim icon: the red "64" star cut from the STARWOLF 64 logotype (scripts/build_brand_assets.py). -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
@@ -929,6 +930,48 @@
     @media screen and (min-width: 769px) and (max-width: 1099px) {
       .app-nav { height: auto; min-height: 52px; line-height: 30px; padding-top: 6px; padding-bottom: 6px; }
       .content { padding-top: calc(var(--tsw-band-h) + var(--tsw-nav-h, 52px)); }
+    }
+    /* Compact category control. Below the desktop layout (601px to 1099px) the category list
+       would otherwise wrap to several rows (a tall fixed block). Instead the bar stays one
+       52px row with a single "Categories" disclosure button (injected by the plugin below)
+       that opens the list as a dropdown panel. Desktop (>=1100px, the bar fits one row) and
+       phone (<=600px, docsify folds the list into the sidebar) are unchanged, as is the
+       platform bar above. */
+    .tsw-catbtn { display: none; }
+    @media screen and (min-width: 601px) and (max-width: 1099px) {
+      .app-nav { height: 52px; min-height: 52px; line-height: 52px; padding-top: 0; padding-bottom: 0; overflow: visible; }
+      .tsw-catbtn {
+        display: inline-flex; align-items: center; gap: .34em; vertical-align: middle;
+        background: none; border: 0; cursor: pointer; font-family: inherit;
+        font-size: .85rem; font-weight: 600; color: var(--tsw-text-muted);
+        height: 52px; padding: 0 2px;
+      }
+      .tsw-catbtn:hover, .app-nav.tsw-cat-open .tsw-catbtn { color: var(--tsw-text); }
+      .tsw-catbtn::after {
+        content: ''; width: 6px; height: 6px; display: inline-block;
+        border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+        transform: translateY(-1px) rotate(45deg); transition: transform .15s ease;
+      }
+      .app-nav.tsw-cat-open .tsw-catbtn::after { transform: translateY(1px) rotate(-135deg); }
+      .tsw-catbtn:focus-visible { outline: 2px solid var(--tsw-link); outline-offset: 2px; border-radius: 4px; }
+      .app-nav > ul { display: none; }
+      .app-nav.tsw-cat-open > ul {
+        display: block; position: absolute; top: 100%; right: 8px; margin-top: 2px;
+        text-align: left; line-height: 1.4; min-width: 240px; max-width: calc(100vw - 32px);
+        max-height: calc(100vh - var(--tsw-band-h) - 60px); overflow-y: auto;
+        background: var(--tsw-surface); border: 1px solid var(--tsw-border);
+        border-radius: 10px; box-shadow: 0 10px 28px var(--tsw-shadow); padding: 6px; z-index: 15;
+      }
+      .app-nav.tsw-cat-open > ul > li { display: block; margin: 0; }
+      .app-nav.tsw-cat-open > ul > li > a { display: block; padding: 7px 12px; border-radius: 6px; font-size: .9rem; }
+      .app-nav.tsw-cat-open > ul > li > a:hover { background: var(--tsw-surface-2, rgba(127,127,127,.08)); }
+      /* sub-menus become inline accordions (reusing tsw-open from the keyboard plugin) */
+      .app-nav.tsw-cat-open > ul li ul {
+        position: static; display: none; box-shadow: none; border: 0; background: none;
+        max-height: none; min-width: 0; width: auto; max-width: none; margin: 0; padding: 0 0 4px 12px;
+      }
+      .app-nav.tsw-cat-open > ul li.tsw-open > ul,
+      .app-nav.tsw-cat-open > ul li:focus-within > ul { display: block; }
     }
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; animation: none !important; }
@@ -2908,6 +2951,43 @@
           }
           hook.doneEach(measure);
           window.addEventListener('resize', measure, { passive: true });
+        },
+        // Compact category control: inject a single "Categories" disclosure button into the
+        // category bar and wire its toggle. The button shows only below the desktop layout (the
+        // CSS above); it opens the category list as a dropdown panel so the bar stays one compact
+        // 52px row instead of wrapping to several tall rows. Keyboard: the button is focusable and
+        // toggles on Enter/Space; Escape or a click outside closes the panel.
+        function (hook) {
+          function wire() {
+            var nav = document.querySelector('body > nav.app-nav');
+            if (!nav || nav.querySelector(':scope > .tsw-catbtn')) { return; }
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tsw-catbtn';
+            btn.setAttribute('aria-expanded', 'false');
+            btn.setAttribute('aria-haspopup', 'true');
+            btn.textContent = 'Categories';
+            btn.addEventListener('click', function () {
+              var open = !nav.classList.contains('tsw-cat-open');
+              nav.classList.toggle('tsw-cat-open', open);
+              btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+            nav.insertBefore(btn, nav.firstChild);
+          }
+          function close() {
+            var nav = document.querySelector('body > nav.app-nav.tsw-cat-open');
+            if (!nav) { return; }
+            nav.classList.remove('tsw-cat-open');
+            var b = nav.querySelector(':scope > .tsw-catbtn');
+            if (b) { b.setAttribute('aria-expanded', 'false'); }
+          }
+          hook.doneEach(function () { wire(); close(); });
+          window.addEventListener('resize', function () { wire(); close(); }, { passive: true });
+          document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(); } });
+          document.addEventListener('click', function (e) {
+            var nav = document.querySelector('body > nav.app-nav.tsw-cat-open');
+            if (nav && !nav.contains(e.target)) { close(); }
+          });
         }
       ]
     };

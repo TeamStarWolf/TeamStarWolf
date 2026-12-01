@@ -49,6 +49,7 @@
 | [Cloud Security Benchmark](CLOUD_SECURITY_BENCHMARK.md) | CIS Benchmarks for AWS, Azure, and GCP with automated remediation and detection queries |
 | [Cloud Security Reference](CLOUD_SECURITY_REFERENCE.md) | AWS/Azure/GCP security services, IAM attacks, SSRF to IMDS, Pacu/ROADtools/AzureHound, CSPM, K8s security, cloud IR |
 | [Command Reference](commands/README.md) | Cheat-sheet pages for the command-line tools developers, administrators, and security engineers use: shells, version control, containers and infrastructure, the cloud CLIs, and security testing tools |
+| [Community](community/README.md) | Gathers the community, gear, lab, learning, and media pages: hardware and radio references, home-lab and CTF build pages, career and certification maps, and books, channels, feeds, and conference archives |
 | [Conference Talks & Papers](research/CONFERENCE_TALKS.md) | Black Hat, DEF CON, BSides, CCC, USENIX, and landmark talk archives, with guidance on finding associated research repos |
 | [Container Security Reference](CONTAINER_SECURITY_REFERENCE.md) | Docker/container security, image hardening, runtime protection (Falco/seccomp/AppArmor), container escape defense, registry security, secrets management, SBOM, MITRE ATT&CK containers |
 | [Controls Mapping](CONTROLS_MAPPING.md) | The cross-reference chain from security vendors to the NIST 800-53 controls they implement and on to the ATT&CK techniques those controls mitigate |

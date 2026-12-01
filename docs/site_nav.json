@@ -139,6 +139,25 @@
       ["Tools research", "/tools-research/README.md"],
       ["About the data", "/ABOUT_THE_DATA.md"],
       ["Contributing", "/CONTRIBUTING.md"]
+    ]},
+    {"label": "Community", "path": "/community/README.md", "children": [
+      ["Security Gadgets", "/SECURITY_GADGETS_REFERENCE.md"],
+      ["Hardware Security", "/HARDWARE_SECURITY_REFERENCE.md"],
+      ["Firmware & IoT Security", "/FIRMWARE_IOT_SECURITY_REFERENCE.md"],
+      ["SDR & RF Security", "/SDR_RF_SECURITY_REFERENCE.md"],
+      ["Wireless Security", "/WIRELESS_SECURITY_REFERENCE.md"],
+      ["Physical Security", "/PHYSICAL_SECURITY_REFERENCE.md"],
+      ["Home Lab Setup", "/HOMELAB_SETUP.md"],
+      ["Hands-On Labs", "/LABS.md"],
+      ["CTF Methodology", "/CTF_METHODOLOGY.md"],
+      ["Hacker Culture Hobbies", "/disciplines/hacker-hobbies.md"],
+      ["Career Paths", "/CAREER_PATHS.md"],
+      ["Certifications", "/CERTIFICATIONS.md"],
+      ["Books and Reading List", "/CYBERSECURITY_BOOK_LIST.md"],
+      ["YouTube Channels", "/YOUTUBE_CHANNELS.md"],
+      ["X / Twitter Follow List", "/TWITTER_FOLLOW_LIST.md"],
+      ["Conference Talks", "/research/CONFERENCE_TALKS.md"],
+      ["All community resources", "/community/README.md"]
     ]}
   ],
   "sections": [
@@ -437,7 +456,7 @@
           "PACKET_ANALYSIS_REFERENCE.md", "WIRELESS_SECURITY_REFERENCE.md", "SDR_RF_SECURITY_REFERENCE.md",
           "TELECOM_5G_SECURITY_REFERENCE.md"]},
         {"heading": "Physical and data-center infrastructure", "docs": [
-          "DATA_CENTER_INFRASTRUCTURE_REFERENCE.md"]}
+          "DATA_CENTER_INFRASTRUCTURE_REFERENCE.md", "STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md"]}
       ],
       "paths": ["network-security", "radio-frequency-security", "zero-trust-architecture"],
       "guides": [],

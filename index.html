@@ -3028,10 +3028,34 @@
               if (b) { b.setAttribute('aria-expanded', 'false'); }
             }
           }
-          hook.doneEach(function () { wire(); updateCatBar(); });
-          // Re-measure on resize. Called directly (not via requestAnimationFrame, which a
-          // background tab throttles): it is one cheap layout read, and the browser already
-          // coalesces resize to about one event per frame.
+          // Re-check the fit whenever the bar's available width changes without a window resize
+          // or a navigation. Two triggers, each set up once:
+          //  - a ResizeObserver on the bar, for any width change (zoom, a layout shift), as the
+          //    navbar-height plugin above also uses. Guarded on width: toggling .tsw-cat-compact
+          //    changes the bar's height, not its width, so this never loops on its own output.
+          //  - a MutationObserver on <body>'s class, because toggling the sidebar (body.close)
+          //    widens or narrows the bar by the sidebar's width yet fires neither resize nor
+          //    doneEach. updateCatBar touches the bar's class, not the body's, so no loop.
+          var observedNav = null, lastNavW = -1, bodyWatched = false;
+          function observeBar() {
+            var nav = document.querySelector('body > nav.app-nav');
+            if (nav && nav !== observedNav && window.ResizeObserver) {
+              observedNav = nav;
+              lastNavW = Math.round(nav.getBoundingClientRect().width);
+              new ResizeObserver(function (entries) {
+                var w = Math.round(entries[0].contentRect.width);
+                if (w !== lastNavW) { lastNavW = w; updateCatBar(); }
+              }).observe(nav);
+            }
+            if (!bodyWatched && window.MutationObserver) {
+              bodyWatched = true;
+              new MutationObserver(updateCatBar).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+            }
+          }
+          hook.doneEach(function () { wire(); observeBar(); updateCatBar(); });
+          // Also re-measure on window resize (and where ResizeObserver is absent). Called directly
+          // (not via requestAnimationFrame, which a background tab throttles): one cheap layout
+          // read, and the browser already coalesces resize to about one event per frame.
           window.addEventListener('resize', updateCatBar, { passive: true });
           document.addEventListener('keydown', function (e) {
             if (e.key !== 'Escape') { return; }

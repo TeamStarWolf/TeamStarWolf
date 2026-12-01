@@ -138,4 +138,5 @@
   - [YouTube Channels](/YOUTUBE_CHANNELS.md)
   - [X / Twitter Follow List](/TWITTER_FOLLOW_LIST.md)
   - [Conference Talks](/research/CONFERENCE_TALKS.md)
+  - [Conferences and Community Events](/CONFERENCES_AND_COMMUNITY_EVENTS.md)
   - [All community resources](/community/README.md)

@@ -57,11 +57,11 @@ Locked categories: `endpoint-xdr`, `vuln-exposure`, `siem-soar`, `email-network`
 | `id` | A `vendor:<slug>` id that already exists in `data/vocab/`. Unique. |
 | `name` | The company's name as its own site uses it today. |
 | `former_names` | Earlier names; sourced if present. |
-| `status` | `public`, `private`, `pe-owned` (owned by a private-equity firm), `acquired` (part of another company), `public-controlled` (listed but controlled by a named holder), or `defunct`. |
-| `stake` | `majority` or `full` for an `acquired` company (a majority investment versus a full acquisition); null otherwise. |
-| `holder` / `holder_name` | The parent or controlling holder: a `vendor:<slug>` when it is a vocabulary vendor, else a name. Required for `pe-owned`, `acquired`, `public-controlled`; absent for `public`/`private`. |
-| `ownership_since` | `YYYY`, `YYYY-MM` or `YYYY-MM-DD` of the acquisition; required for `acquired`/`pe-owned`; absent for `public`. |
-| `ticker` | Exchange and ticker, where known, for a listed company; absent for `private`. |
+| `status` | `public`, `private`, `pe-owned` (owned by a private-equity firm), `acquired` (part of another company), `public-controlled` (listed but controlled by a named holder), `subsidiary` (a division or wholly owned arm of a parent that did not acquire it from outside, e.g. AWS under Amazon.com, Inc.), or `defunct`. |
+| `stake` | `majority` or `full` for an `acquired` company (a majority investment versus a full acquisition); null otherwise (a `subsidiary` carries no stake). |
+| `holder` / `holder_name` | The parent or controlling holder: a `vendor:<slug>` when it is a vocabulary vendor, else a name. Required for `pe-owned`, `acquired`, `public-controlled`, `subsidiary`; absent for `public`/`private`. |
+| `ownership_since` | `YYYY`, `YYYY-MM` or `YYYY-MM-DD` of the acquisition; required for `acquired`/`pe-owned`; optional for `subsidiary` (only where a source dates the arrangement); absent for `public`. |
+| `ticker` | Exchange and ticker, where known, for a listed company; absent for `private` and `subsidiary` (a subsidiary has no ticker of its own). |
 | `announced_acquisition` | An announced-but-unclosed deal: `{ acquirer, acquirer_name, announced_date, source }`. The company's status is still what it is **today**. |
 | `domains` | The company's own hostnames; the first is the `official_url` host. Product pages and mapping sources must be on a company domain. A non-vendor host (e.g. wikipedia.org) may not be declared. |
 | `holder_domains` | The holder's or acquirer's hostnames; each must be the host of a source in the record. |

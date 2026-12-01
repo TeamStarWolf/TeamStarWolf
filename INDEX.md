@@ -228,6 +228,7 @@
 | [Windows Hardening](WINDOWS_HARDENING.md) | CIS benchmarks, GPO hardening, ASR rules, Defender for Endpoint, AppLocker/WDAC, and compliance scanning |
 | [Windows Hardening GPO Reference](WINDOWS_HARDENING_GPO.md) | Windows Group Policy hardening, attack surface reduction, service management, and enterprise mitigation strategies |
 | [Windows Hardening Reference](WINDOWS_HARDENING_REFERENCE.md) | Windows security hardening: accounts, GPO, Sysmon, WEF, PowerShell, Defender, AppControl, network, audit policy |
+| [Authorized Wireless Assessment Guide](WIRELESS_ASSESSMENT_GUIDE.md) | Authorized wireless testing: the technique classes, what a defender sees and what stops each, the setup commands, and the tools, each cited to its own documentation |
 | [Wireless Security Reference](WIRELESS_SECURITY_REFERENCE.md) | WiFi attacks (WPA2/WPA3, evil twin, PMKID), Bluetooth, SDR, RFID/NFC, and enterprise wireless hardening |
 | [X / Twitter Follow List](TWITTER_FOLLOW_LIST.md) | Vetted accounts that regularly share original research, tooling, or operational insight |
 | [YouTube Channel Library](YOUTUBE_CHANNELS.md) | Active channels across multiple security disciplines |

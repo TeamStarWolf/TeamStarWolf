@@ -1648,6 +1648,14 @@ pages:
     corrected: "pr88-revoked-ids"
     corrected_what: "revoked T1070.001 re-keyed to T1685.005"
     reviewed: null
+  WIRELESS_ASSESSMENT_GUIDE.md:
+    audience: "Practitioners running authorized wireless penetration tests, and the defenders who harden Wi-Fi"
+    level: "Intermediate"
+    read_when: "You are planning or running an authorized wireless assessment, you want the detection and defence for each wireless attack class, or you are setting up a wireless test interface"
+    start_at: "[Authorization and the law](#authorization-and-the-law), [Setting up a test interface](#setting-up-a-test-interface), [Technique classes](#technique-classes)"
+    pairs_with: "[Wireless Security Reference](WIRELESS_SECURITY_REFERENCE.md), [SDR & RF Security Reference Library](SDR_RF_SECURITY_REFERENCE.md)"
+    learning_path: []
+    reviewed: null
   WIRELESS_SECURITY_REFERENCE.md:
     audience: "Wireless penetration testers and network engineers who secure Wi-Fi, Bluetooth, and other wireless links"
     level: "Intermediate to advanced"

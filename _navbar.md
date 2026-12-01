@@ -139,4 +139,5 @@
   - [X / Twitter Follow List](/TWITTER_FOLLOW_LIST.md)
   - [Conference Talks](/research/CONFERENCE_TALKS.md)
   - [Conferences and Community Events](/CONFERENCES_AND_COMMUNITY_EVENTS.md)
+  - [Authorized Wireless Assessment](/WIRELESS_ASSESSMENT_GUIDE.md)
   - [All community resources](/community/README.md)

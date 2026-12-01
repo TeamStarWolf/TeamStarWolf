@@ -1923,6 +1923,6 @@ MITRE ATT&CK for Mobile (additional wireless relevance):
 - [Red Team Reference](/RED_TEAM_REFERENCE.md)
 - [Radio Frequency (RF) Security](/disciplines/radio-frequency-security.md)
 - [IoT Security](/disciplines/iot-security.md)
-- [SDR & RF Security Reference](/SDR_RF_SECURITY_REFERENCE.md)
+- [Authorized Wireless Assessment Guide](/WIRELESS_ASSESSMENT_GUIDE.md)
 
 <!-- related:end -->

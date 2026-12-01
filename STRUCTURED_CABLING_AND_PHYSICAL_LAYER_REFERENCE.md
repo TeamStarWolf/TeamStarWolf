@@ -21,7 +21,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (1,981 words at 230 words a minute)
+About 9 min (1,997 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -71,7 +71,7 @@ The cable categories, fiber classes, connector interfaces, and distance limits b
 
 ## Copper
 
-Balanced twisted-pair copper remains the common medium for horizontal runs to a workstation, access point, or server management port. The balanced twisted-pair standards specify performance **categories** (in common TIA usage Category 5e, 6, 6A, and 8, with matching ISO/IEC cabling classes) that differ in the bandwidth and data rate they support. ANSI/TIA-568.0-E engineers a horizontal copper channel to about 100 metres end to end (90 m of permanent-link cable plus 10 m of cordage); the higher categories trade distance for bandwidth at the top data rates, which is why a category is chosen against the rate and reach a link needs rather than taken as the newest. Shielding (unshielded versus foil- or braid-shielded constructions) is, as a matter of installation practice, selected for the electromagnetic environment.
+Balanced twisted-pair copper remains the common medium for horizontal runs to a workstation, access point, or server management port. The balanced twisted-pair standards specify performance **categories** (in common TIA usage Category 5e, 6, 6A, and 8, with matching ISO/IEC cabling classes) that differ in the bandwidth and data rate they support. ANSI/TIA-568.0-E engineers a horizontal copper channel to about 100 metres end to end (90 m of permanent-link cable plus 10 m of cordage); the higher categories trade distance for bandwidth at the top data rates (IEEE 802.3bq, for example, specifies 25GBASE-T and 40GBASE-T over up to 30 m of balanced twisted-pair), which is why a category is chosen against the rate and reach a link needs rather than taken as the newest. Shielding (unshielded versus foil- or braid-shielded constructions) is, as a matter of installation practice, selected for the electromagnetic environment.
 
 **Power over Ethernet (PoE)** carries power to a device over the same twisted pairs that carry its data, which in common use is how IP phones, cameras, access points, and sensors are powered from the switch. It is standardized in IEEE 802.3, where successive amendments (802.3af, 802.3at, and 802.3bt, now all in IEEE Std 802.3-2022) raised the power available; 802.3bt-2018 delivers power using all four pairs. PoE's power budget and heat are a design input for high-density cabling bundles as a matter of common practice, and ANSI/TIA-569-E includes considerations for supporting remote powering over twisted-pair cabling.
 
@@ -82,7 +82,7 @@ Optical fiber carries the backbone, the high-rate links, and any run that is too
 - **Multimode** fiber (the ISO/IEC OM classes, commonly OM3, OM4, and OM5) carries shorter, lower-cost links inside and between buildings; in common usage the higher OM grades support higher rates over a given distance.
 - **Single-mode** fiber (the OS classes; ANSI/TIA-568.3-E lists OS1a and OS2 and moves the older OS1 to a grandfathered annex) carries the longest links and the highest rates, and is the default for anything beyond the multimode reach.
 
-Fiber is terminated with connectors whose interfaces are standardized in the IEC 61754 series (for example the LC family in IEC 61754-20 and the MPO family in IEC 61754-7-1); the common types in a modern data center are, as a matter of practice, the small LC duplex connector for individual links and the multi-fiber MPO connector (also sold under the MTP vendor trade name) for high-density and parallel-optics trunks, with the end-face polish matched across any mated pair: an angled APC face and a flat UPC face must not be connected to each other, and APC is chosen where a link needs the lower back-reflection it gives. In common practice, loss budgets (how much optical loss a link may have and still work) are the governing design number for a fiber run.
+Fiber is terminated with connectors whose interfaces are standardized in the IEC 61754 series (for example the LC family in IEC 61754-20 and the MPO family in IEC 61754-7-1); the common types in a modern data center are, as a matter of practice, the small LC duplex connector for individual links and the multi-fiber MPO connector (also sold under the MTP vendor trade name) for high-density and parallel-optics trunks, with the end-face polish matched across any mated pair: an angled (APC) face and an unangled (UPC) face must not be connected to each other, and APC is chosen where a link needs the lower back-reflection it gives. In common practice, loss budgets (how much optical loss a link may have and still work) are the governing design number for a fiber run.
 
 ## Transceivers and the active link
 

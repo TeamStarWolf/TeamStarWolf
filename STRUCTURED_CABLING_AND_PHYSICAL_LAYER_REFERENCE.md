@@ -21,7 +21,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (1,957 words at 230 words a minute)
+About 9 min (1,981 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -82,7 +82,7 @@ Optical fiber carries the backbone, the high-rate links, and any run that is too
 - **Multimode** fiber (the ISO/IEC OM classes, commonly OM3, OM4, and OM5) carries shorter, lower-cost links inside and between buildings; in common usage the higher OM grades support higher rates over a given distance.
 - **Single-mode** fiber (the OS classes; ANSI/TIA-568.3-E lists OS1a and OS2 and moves the older OS1 to a grandfathered annex) carries the longest links and the highest rates, and is the default for anything beyond the multimode reach.
 
-Fiber is terminated with connectors whose interfaces are standardized in the IEC 61754 series (for example the LC family in IEC 61754-20 and the MPO family in IEC 61754-7-1); the common types in a modern data center are, as a matter of practice, the small LC duplex connector for individual links and the multi-fiber MPO connector (also sold under the MTP vendor trade name) for high-density and parallel-optics trunks, with UPC or APC end-face polishes chosen for the return loss the link needs. In common practice, loss budgets (how much optical loss a link may have and still work) are the governing design number for a fiber run.
+Fiber is terminated with connectors whose interfaces are standardized in the IEC 61754 series (for example the LC family in IEC 61754-20 and the MPO family in IEC 61754-7-1); the common types in a modern data center are, as a matter of practice, the small LC duplex connector for individual links and the multi-fiber MPO connector (also sold under the MTP vendor trade name) for high-density and parallel-optics trunks, with the end-face polish matched across any mated pair: an angled APC face and a flat UPC face must not be connected to each other, and APC is chosen where a link needs the lower back-reflection it gives. In common practice, loss budgets (how much optical loss a link may have and still work) are the governing design number for a fiber run.
 
 ## Transceivers and the active link
 

@@ -931,51 +931,65 @@
       .app-nav { height: auto; min-height: 52px; line-height: 30px; padding-top: 6px; padding-bottom: 6px; }
       .content { padding-top: calc(var(--tsw-band-h) + var(--tsw-nav-h, 52px)); }
     }
-    /* Compact category control. Below the desktop layout (601px to 1099px) the category list
-       would otherwise wrap to several rows (a tall fixed block). Instead the bar stays one
-       52px row with a single "Categories" disclosure button (injected by the plugin below)
-       that opens the list as a dropdown panel. Desktop (>=1100px, the bar fits one row) and
-       phone (<=600px, docsify folds the list into the sidebar) are unchanged, as is the
-       platform bar above. */
-    .tsw-catbtn { display: none; }
-    @media screen and (min-width: 601px) and (max-width: 1099px) {
-      .app-nav { height: 52px; min-height: 52px; line-height: 52px; padding-top: 0; padding-bottom: 0; overflow: visible; }
-      .tsw-catbtn {
-        display: inline-flex; align-items: center; gap: .34em; vertical-align: middle;
-        background: none; border: 0; cursor: pointer; font-family: inherit;
-        font-size: .85rem; font-weight: 600; color: var(--tsw-text-muted);
-        height: 52px; padding: 0 2px;
-      }
-      .tsw-catbtn:hover, .app-nav.tsw-cat-open .tsw-catbtn { color: var(--tsw-text); }
-      .tsw-catbtn::after {
-        content: ''; width: 6px; height: 6px; display: inline-block;
-        border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
-        transform: translateY(-1px) rotate(45deg); transition: transform .15s ease;
-      }
-      .app-nav.tsw-cat-open .tsw-catbtn::after { transform: translateY(1px) rotate(-135deg); }
-      .tsw-catbtn:focus-visible { outline: 2px solid var(--tsw-link); outline-offset: 2px; border-radius: 4px; }
-      .app-nav > ul { display: none; }
-      .app-nav.tsw-cat-open > ul {
-        display: block; position: absolute; top: 100%; right: 8px; margin-top: 2px;
-        text-align: left; line-height: 1.4; min-width: 240px; max-width: calc(100vw - 32px);
-        max-height: calc(100vh - var(--tsw-band-h) - 60px); overflow-y: auto;
-        background: var(--tsw-surface); border: 1px solid var(--tsw-border);
-        border-radius: 10px; box-shadow: 0 10px 28px var(--tsw-shadow); padding: 6px; z-index: 15;
-      }
-      .app-nav.tsw-cat-open > ul > li { display: block; margin: 0; }
-      .app-nav.tsw-cat-open > ul > li > a { display: block; padding: 7px 12px; border-radius: 6px; font-size: .9rem; }
-      .app-nav.tsw-cat-open > ul > li > a:hover { background: var(--tsw-surface-2, rgba(127,127,127,.08)); }
-      /* sub-menus become inline accordions: open on a pointer tap (tsw-open) or keyboard focus.
-         An explicit close (tsw-shut) must win over :focus-within, or a second tap could not
-         collapse the menu while the link still holds focus, and aria-expanded would disagree
-         with what is shown. Tab-to-reveal is unaffected: arriving focus on a fresh category
-         carries no tsw-shut (the focusin handler clears it from items focus has left). */
-      .app-nav.tsw-cat-open > ul li ul {
-        position: static; display: none; box-shadow: none; border: 0; background: none;
-        max-height: none; min-width: 0; width: auto; max-width: none; margin: 0; padding: 0 0 4px 12px;
-      }
-      .app-nav.tsw-cat-open > ul li.tsw-open > ul,
-      .app-nav.tsw-cat-open > ul li:focus-within:not(.tsw-shut) > ul { display: block; }
+    /* Compact category control. The library now has ten categories, and that list does not fit
+       one row below ~1434px; left alone it wraps into a second row that overlays the page (the
+       bar is a fixed 52px with overflow visible). So the plugin below MEASURES whether the list
+       wraps at the current width and, when it does, adds .tsw-cat-compact to collapse it to one
+       "Categories" disclosure button that opens the list as a dropdown panel. It re-checks on
+       resize and after the navbar renders, so the control follows the real fit, not a fixed
+       breakpoint (a new category shifts that fit on its own). The media query at the end is only
+       the no-script fallback, disabled once the plugin sets html.tsw-cat-js; it is set at 1499px,
+       a width where ten categories fit one row with room to spare. Above that (and at <=600px,
+       where docsify folds the list into the sidebar) the full bar shows; the platform bar is
+       unchanged.
+       Button chrome is defined once here (hidden by default); .tsw-cat-compact and the no-script
+       fallback only switch it on and hide the list. */
+    .tsw-catbtn {
+      display: none; align-items: center; gap: .34em; vertical-align: middle;
+      background: none; border: 0; cursor: pointer; font-family: inherit;
+      font-size: .85rem; font-weight: 600; color: var(--tsw-text-muted);
+      height: 52px; padding: 0 2px;
+    }
+    .tsw-catbtn:hover, .app-nav.tsw-cat-open .tsw-catbtn { color: var(--tsw-text); }
+    .tsw-catbtn::after {
+      content: ''; width: 6px; height: 6px; display: inline-block;
+      border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+      transform: translateY(-1px) rotate(45deg); transition: transform .15s ease;
+    }
+    .app-nav.tsw-cat-open .tsw-catbtn::after { transform: translateY(1px) rotate(-135deg); }
+    .tsw-catbtn:focus-visible { outline: 2px solid var(--tsw-link); outline-offset: 2px; border-radius: 4px; }
+    /* Compact state: the bar is one 52px row with the button; the list becomes a dropdown panel. */
+    .app-nav.tsw-cat-compact { height: 52px; min-height: 52px; line-height: 52px; padding-top: 0; padding-bottom: 0; overflow: visible; }
+    .app-nav.tsw-cat-compact .tsw-catbtn { display: inline-flex; }
+    .app-nav.tsw-cat-compact > ul { display: none; }
+    .app-nav.tsw-cat-compact.tsw-cat-open > ul {
+      display: block; position: absolute; top: 100%; right: 8px; margin-top: 2px;
+      text-align: left; line-height: 1.4; min-width: 240px; max-width: calc(100vw - 32px);
+      max-height: calc(100vh - var(--tsw-band-h) - 60px); overflow-y: auto;
+      background: var(--tsw-surface); border: 1px solid var(--tsw-border);
+      border-radius: 10px; box-shadow: 0 10px 28px var(--tsw-shadow); padding: 6px; z-index: 15;
+    }
+    .app-nav.tsw-cat-compact.tsw-cat-open > ul > li { display: block; margin: 0; }
+    .app-nav.tsw-cat-compact.tsw-cat-open > ul > li > a { display: block; padding: 7px 12px; border-radius: 6px; font-size: .9rem; }
+    .app-nav.tsw-cat-compact.tsw-cat-open > ul > li > a:hover { background: var(--tsw-surface-2, rgba(127,127,127,.08)); }
+    /* sub-menus become inline accordions: open on a pointer tap (tsw-open) or keyboard focus.
+       An explicit close (tsw-shut) must win over :focus-within, or a second tap could not
+       collapse the menu while the link still holds focus, and aria-expanded would disagree
+       with what is shown. Tab-to-reveal is unaffected: arriving focus on a fresh category
+       carries no tsw-shut (the focusin handler clears it from items focus has left). */
+    .app-nav.tsw-cat-compact.tsw-cat-open > ul li ul {
+      position: static; display: none; box-shadow: none; border: 0; background: none;
+      max-height: none; min-width: 0; width: auto; max-width: none; margin: 0; padding: 0 0 4px 12px;
+    }
+    .app-nav.tsw-cat-compact.tsw-cat-open > ul li.tsw-open > ul,
+    .app-nav.tsw-cat-compact.tsw-cat-open > ul li:focus-within:not(.tsw-shut) > ul { display: block; }
+    /* No-script fallback: until the plugin sets html.tsw-cat-js and measures, collapse the list
+       below 1499px so a wrapped second row cannot overlay the page. (Every category also stays
+       reachable in the docsify sidebar.) */
+    @media screen and (min-width: 601px) and (max-width: 1499px) {
+      html:not(.tsw-cat-js) .app-nav { height: 52px; min-height: 52px; line-height: 52px; padding-top: 0; padding-bottom: 0; overflow: visible; }
+      html:not(.tsw-cat-js) .app-nav .tsw-catbtn { display: inline-flex; }
+      html:not(.tsw-cat-js) .app-nav > ul { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; animation: none !important; }
@@ -2957,11 +2971,14 @@
           window.addEventListener('resize', measure, { passive: true });
         },
         // Compact category control: inject a single "Categories" disclosure button into the
-        // category bar and wire its toggle. The button shows only below the desktop layout (the
-        // CSS above); it opens the category list as a dropdown panel so the bar stays one compact
-        // 52px row instead of wrapping to several tall rows. Inside the panel, a pointer tap or
-        // keyboard focus on a category expands its links (the keyboard plugin above). Keyboard:
-        // the button is focusable and toggles on Enter/Space; Escape or a click outside closes it.
+        // category bar, wire its toggle, and switch the bar to the button whenever the category
+        // list does not fit one row. updateCatBar() measures the real layout (does any item wrap
+        // to a second row) and adds or removes .tsw-cat-compact, re-checked after each render and
+        // on resize, so the control follows the actual fit rather than a fixed width; the CSS
+        // media query is only the no-script fallback until this runs (it sets html.tsw-cat-js).
+        // In the panel, a pointer tap or keyboard focus on a category expands its links (the
+        // keyboard plugin above). Keyboard: the button toggles on Enter/Space; Escape or a click
+        // outside closes it.
         function (hook) {
           function wire() {
             var nav = document.querySelector('body > nav.app-nav');
@@ -2986,8 +3003,36 @@
             var b = nav.querySelector(':scope > .tsw-catbtn');
             if (b) { b.setAttribute('aria-expanded', 'false'); }
           }
-          hook.doneEach(function () { wire(); close(); });
-          window.addEventListener('resize', function () { wire(); close(); }, { passive: true });
+          // Does the category list fit one row at this width? Measure it as a full bar (remove the
+          // compact class first) and add it back when any item has wrapped to a lower row. Reading
+          // offsetTop forces a synchronous layout but no paint, so the measurement does not flash.
+          function updateCatBar() {
+            var nav = document.querySelector('body > nav.app-nav');
+            if (!nav) { return; }
+            var ul = nav.querySelector(':scope > ul');
+            if (!ul || ul.children.length < 2) { return; }
+            // Disable the no-script fallback FIRST: it hides the list below 1499px, and a hidden
+            // list reports no wrap. With it off, the next two class states (full bar vs compact)
+            // are what the measurement below chooses; neither paints until this function returns.
+            document.documentElement.classList.add('tsw-cat-js');
+            var wasOpen = nav.classList.contains('tsw-cat-open');
+            nav.classList.remove('tsw-cat-compact');
+            var items = ul.children, firstTop = items[0].offsetTop, maxTop = firstTop, i;
+            for (i = 1; i < items.length; i++) { if (items[i].offsetTop > maxTop) { maxTop = items[i].offsetTop; } }
+            if (maxTop > firstTop + 4) {              // wrapped: collapse to the button
+              nav.classList.add('tsw-cat-compact');
+              if (wasOpen) { nav.classList.add('tsw-cat-open'); }
+            } else {                                   // fits one row: full bar, panel closed
+              nav.classList.remove('tsw-cat-open');
+              var b = nav.querySelector(':scope > .tsw-catbtn');
+              if (b) { b.setAttribute('aria-expanded', 'false'); }
+            }
+          }
+          hook.doneEach(function () { wire(); updateCatBar(); });
+          // Re-measure on resize. Called directly (not via requestAnimationFrame, which a
+          // background tab throttles): it is one cheap layout read, and the browser already
+          // coalesces resize to about one event per frame.
+          window.addEventListener('resize', updateCatBar, { passive: true });
           document.addEventListener('keydown', function (e) {
             if (e.key !== 'Escape') { return; }
             var nav = document.querySelector('body > nav.app-nav.tsw-cat-open');

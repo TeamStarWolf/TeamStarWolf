@@ -267,6 +267,13 @@ jobs:
       - name: Platform-band behaviour (DOM stand-in; hover, 220ms close, flip, single-open, keyboard)
         run: node scripts/test_platform_band.js
 
+      # Guards the category bar against the wrapped-second-row overlay: the shell must MEASURE the
+      # list and collapse it to the "Categories" button when it does not fit, with a no-script
+      # fallback pinned above the fit width. Fails if the measurement or fallback is weakened, or
+      # the navbar grows past the count last verified in a browser (then re-run --procedure).
+      - name: Category bar collapses when the list does not fit (no overlay)
+        run: node scripts/check_category_bar.js
+
       - name: Explore page and assets/explore.json match data/
         run: python scripts/build_explore.py --check
 

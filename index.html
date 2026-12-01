@@ -2988,7 +2988,16 @@
           }
           hook.doneEach(function () { wire(); close(); });
           window.addEventListener('resize', function () { wire(); close(); }, { passive: true });
-          document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(); } });
+          document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Escape') { return; }
+            var nav = document.querySelector('body > nav.app-nav.tsw-cat-open');
+            var inNav = nav && nav.contains(document.activeElement);
+            close();
+            // Escape closes the panel: return focus to the visible disclosure button, not into
+            // the category list that just hid (where a keyboard user would lose their place).
+            var b = nav && nav.querySelector(':scope > .tsw-catbtn');
+            if (inNav && b && getComputedStyle(b).display !== 'none') { b.focus(); }
+          });
           document.addEventListener('click', function (e) {
             var nav = document.querySelector('body > nav.app-nav.tsw-cat-open');
             if (nav && !nav.contains(e.target)) { close(); }
@@ -3090,7 +3099,11 @@
           setOpen(li, getComputedStyle(li.querySelector(':scope > ul')).display === 'none');
         } else if (e.key === 'Escape') {
           setOpen(li, false);
-          li.querySelector(':scope > a').focus();
+          // In the compact panel the whole list hides on Escape and the category control returns
+          // focus to the Categories button; do not pull focus into the now-hidden category link.
+          // (Checked by the button's visibility, so this holds whichever Escape handler runs first.)
+          var catbtn = document.querySelector('body > nav.app-nav > .tsw-catbtn');
+          if (!catbtn || getComputedStyle(catbtn).display === 'none') { li.querySelector(':scope > a').focus(); }
         }
       });
       // A pointer tap on a parent category opens it in place: in the phone sidebar, and in the

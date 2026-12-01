@@ -1,6 +1,6 @@
 {
   "about": "The one menu every TeamStarWolf site shows in its top bar. Each site keeps an identical copy of the published version of this file and renders it in its own stack. Each application's dropdown mirrors that application's own top-level navigation as it stood on 2026-11-20 (the library's top-bar categories, the Hub's views, ATT&CK-Navi's workspaces, the top-level categories of the bookmarks page); change the menu here first, then in every copy. The bar starts with Home, then the four destinations, then GitHub. Home is a plain link with no menu. An entry with a \"pending\" note is agreed but its address does not work yet; a site must not ship it until the note is removed. Every item's menu is one level deep except Bookmarks, which nests two levels (category, then subsection, then links); a site whose bar does not nest shows an entry as a single link and ignores the sub-entries. Outside addresses appear only on Bookmarks leaves, each flagged \"external\". The file is plain ASCII on purpose: non-ASCII characters in an address are percent-encoded.",
-  "version": 8,
+  "version": 9,
   "home": { "label": "TeamStarWolf", "href": "https://teamstarwolf.com/", "note": "Target for a site's own brand mark where it shows one. The bar itself always carries the Home item below, so a site without a brand mark still has a way back." },
   "items": [
     { "id": "home", "label": "Home", "href": "https://teamstarwolf.com/" },
@@ -17,6 +17,7 @@
         { "label": "Case studies", "href": "https://library.teamstarwolf.com/#/case-studies/README" },
         { "label": "Chronicles", "href": "https://library.teamstarwolf.com/#/case-studies/TIMELINE?kind=era" },
         { "label": "References A to Z", "href": "https://library.teamstarwolf.com/#/INDEX" },
+        { "label": "Community", "href": "https://library.teamstarwolf.com/#/community/README" },
         { "label": "Frameworks", "href": "https://library.teamstarwolf.com/#/explore" },
         { "label": "Detections", "href": "https://library.teamstarwolf.com/#/detections/README" },
         { "label": "Navigator layers", "href": "https://library.teamstarwolf.com/#/navigator/" },

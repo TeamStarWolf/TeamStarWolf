@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 33 min (7,641 words at 230 words a minute)
+About 33 min (7,665 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -82,12 +82,12 @@ Documented capabilities:
 
 - PineAP: the Mark VII's rogue-access-point engine. It collects SSIDs from the probe requests of nearby clients and access points and can advertise a Broadcast SSID Pool; the PineAP page documents its modes, filters, the impersonation BSSID, and Open, Evil WPA and Evil Enterprise access points. Beacon-interval and TX-power settings are not documented on that page.
 - Evil Portal and DNSspoof are modules in the official Mark VII module repository (`github.com/hak5/pineapple-modules`): Evil Portal provides captive-portal skeletons (its portal pages are PHP), and DNSspoof maps a queried hostname to a chosen address. SSLsplit is not in the official Mark VII module repository.
-- A token-authenticated REST API drives device management: modules, campaigns, configuration and log retrieval.
+- A token-authenticated REST API drives device management; the developer documentation groups it into notifications, dashboard, campaigns, PineAP, recon, modules and settings.
 - With Cloud C2, a connected server takes over most of the Pineapple's configuration and operation (recon, PineAP, filters) and can receive exfiltrated reports.
 
 Reports are saved locally under `/root/loot/` and can also be sent to a connected Cloud C2 server; Hak5's documented Campaign modes drive a recon-and-capture run rather than a hand-built sequence. The attack class here is the rogue or evil-twin access point; defenders counter it, as a matter of general practice rather than from a maker page, with wireless intrusion detection, WPA2/WPA3-Enterprise with server-certificate validation, and by not auto-joining open networks.
 
-WiFi Coconut: a companion USB device with 14 integrated 2.4 GHz radios that passively sniff the whole 2.4 GHz band at once and can feed Kismet. The WiFi Coconut is not currently sold (its last shop page showed production temporarily suspended); its documentation remains online.
+WiFi Coconut: a companion USB device with 14 integrated 2.4 GHz radios that passively sniff the whole 2.4 GHz band at once and can feed Kismet. The WiFi Coconut is not currently sold: its shop page, in the most recent capture (December 2025), showed production temporarily suspended; its documentation remains online.
 
 ### 1.2 USB Rubber Ducky
 
@@ -207,7 +207,7 @@ It is self-hosted on a VPS or local server: the server binary (currently `c2-3.2
 
 ### Sources for the Hak5 section
 
-Hak5 product documentation and official repositories, read 2026-11-30. The documentation and repositories each device's facts are drawn from are listed per device below; facts about current products, radios, tiers and prices come from the device's Hak5 shop product page, read 2026-11-30 from the live shop and, where the live page returned a bot challenge, the most recent Internet Archive capture. Not every device is a current shop product: the original LAN Turtle has been succeeded in the shop by the LAN Turtle Hub, and the WiFi Coconut is not currently sold (production temporarily suspended); the documentation site still hosts a manual for each. The O.MG Cable is made by Mischief Gadgets (o.mg.lol) and retailed by Hak5.
+Hak5 product documentation and official repositories, read 2026-11-30. The documentation and repositories each device's facts are drawn from are listed per device below; facts about current products, radios and tiers come from the device's Hak5 shop product page, read 2026-11-30 from the live shop and, where the live page returned a bot challenge, the most recent Internet Archive capture. Not every device is a current shop product: the original LAN Turtle has been succeeded in the shop by the LAN Turtle Hub, and the WiFi Coconut is not currently sold (production temporarily suspended as of the most recent capture of its shop page, December 2025); the documentation site still hosts a manual for each. The O.MG Cable is made by Mischief Gadgets (o.mg.lol) and retailed by Hak5.
 
 - WiFi Pineapple Mark VII: docs <https://documentation.hak5.org/wifi-pineapple/>; modules <https://github.com/hak5/pineapple-modules>; developer docs <https://github.com/hak5/mk7-docs>; shop (radios, MK7AC) <https://web.archive.org/web/20261115230653/https://shop.hak5.org/products/wifi-pineapple>
 - WiFi Coconut: docs <https://documentation.hak5.org/wifi-coconut/>; software <https://github.com/hak5/hak5-wifi-coconut>; shop (production suspended) <https://web.archive.org/web/20251224032914/https://shop.hak5.org/products/wifi-coconut>
@@ -215,7 +215,7 @@ Hak5 product documentation and official repositories, read 2026-11-30. The docum
 - Bash Bunny (Mark II): docs <https://documentation.hak5.org/bash-bunny/>; payloads <https://github.com/hak5/bashbunny-payloads>; shop (Mark II) <https://web.archive.org/web/20261027134620/https://shop.hak5.org/products/bash-bunny>
 - Shark Jack: docs <https://documentation.hak5.org/shark-jack/>; payloads <https://github.com/hak5/sharkjack-payloads>
 - LAN Turtle: docs <https://documentation.hak5.org/lan-turtle/>; modules <https://github.com/hak5/lanturtle-modules>; shop (succeeded by the LAN Turtle Hub) <https://web.archive.org/web/20261022071714/https://shop.hak5.org/products/lan-turtle>
-- Packet Squirrel (Mark II): docs <https://documentation.hak5.org/packet-squirrel-mark-ii/>; payloads <https://github.com/hak5/packetsquirrel-payloads>; shop (Linux base, prices) <https://shop.hak5.org/products/packet-squirrel-mark-ii>
+- Packet Squirrel (Mark II): docs <https://documentation.hak5.org/packet-squirrel-mark-ii/>; payloads <https://github.com/hak5/packetsquirrel-payloads>; shop (Linux base) <https://shop.hak5.org/products/packet-squirrel-mark-ii>
 - Key Croc: docs <https://documentation.hak5.org/key-croc/>; payloads <https://github.com/hak5/keycroc-payloads>
 - O.MG Cable (made by Mischief Gadgets): <https://o.mg.lol/>; firmware behavior <https://github.com/O-MG/O.MG-Firmware>; payloads hosted by Hak5 <https://github.com/hak5/omg-payloads>; shop (tiers, variants, keylogger) <https://web.archive.org/web/20261107134019/https://shop.hak5.org/products/omg-cable>
 - Screen Crab: docs <https://documentation.hak5.org/screen-crab/>; shop (capture, power) <https://web.archive.org/web/20261108214521/https://shop.hak5.org/products/screen-crab>

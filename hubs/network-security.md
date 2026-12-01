@@ -4,7 +4,7 @@
 
 > Network fundamentals, protocols, architecture, edge devices, packet analysis, and wireless, RF, and telecom security.
 
-Part of the [domain hubs](/hubs/README.md). 13 reference documents in this domain; reading time is the page's words at 230 words a minute.
+Part of the [domain hubs](/hubs/README.md). 14 reference documents in this domain; reading time is the page's words at 230 words a minute.
 
 ## References
 
@@ -19,6 +19,7 @@ Part of the [domain hubs](/hubs/README.md). 13 reference documents in this domai
 | [Internet-Facing Services and External Exposure](/INTERNET_FACING_SERVICES_REFERENCE.md) | The services enterprises expose externally (SMB, RDP, databases, HTTP/S, SMTP, DNS, SSH, FTP, web servers, load balancers, edge appliances): why each is risky when reachable, how to discover external exposure, and how to harden and reduce the attack surface | 5 min |
 | [Packet Analysis Reference](/PACKET_ANALYSIS_REFERENCE.md) | Wireshark display filters, tcpdump BPF syntax, Zeek logs and scripting, JA3 fingerprinting, and attack pattern detection in pcaps | 9 min |
 | [Wireless Security Reference](/WIRELESS_SECURITY_REFERENCE.md) | WiFi attacks (WPA2/WPA3, evil twin, PMKID), Bluetooth, SDR, RFID/NFC, and enterprise wireless hardening | 30 min |
+| [Authorized Wireless Assessment Guide](/WIRELESS_ASSESSMENT_GUIDE.md) | Authorized wireless testing: the technique classes, what a defender sees and what stops each, the setup commands, and the tools, each cited to its own documentation | 9 min |
 | [SDR & RF Security Reference](/SDR_RF_SECURITY_REFERENCE.md) | Software-Defined Radio and RF security: HackRF/RTL-SDR, GNU Radio, GSM/LTE/Bluetooth/Zigbee/P25 analysis, TEMPEST | 19 min |
 | [Telecom & 5G Security Reference](/TELECOM_5G_SECURITY_REFERENCE.md) | MITRE FiGHT framework, SS7/Diameter signaling defense, GSMA FS.11/FS.19, 5G SBA/SUCI/SEPP, network slicing, O-RAN WG11, Salt Typhoon advisories and CISA hardening guidance | 20 min |
 

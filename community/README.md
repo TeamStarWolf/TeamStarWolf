@@ -13,6 +13,7 @@ These are the ways into the field that sit alongside the technical references: w
 | [Firmware & IoT Security Reference](/FIRMWARE_IOT_SECURITY_REFERENCE.md) | Firmware extraction and analysis, embedded and IoT device security, and the common weaknesses in connected devices |
 | [SDR & RF Security Reference](/SDR_RF_SECURITY_REFERENCE.md) | Software-defined radio and the radio-frequency spectrum: capture, analysis, and the security of wireless signalling |
 | [Wireless Security Reference](/WIRELESS_SECURITY_REFERENCE.md) | Wi-Fi, Bluetooth, and other short-range wireless: the protocols, their weaknesses, and how assessments are run |
+| [Authorized Wireless Assessment Guide](/WIRELESS_ASSESSMENT_GUIDE.md) | Running an authorized wireless assessment: the technique classes, what the defender sees and what stops each, and harmless setup commands |
 | [Physical Security Reference](/PHYSICAL_SECURITY_REFERENCE.md) | Locks, badges, surveillance, and the physical-access side of security, including physical network attacks |
 
 ## Build a lab and practice

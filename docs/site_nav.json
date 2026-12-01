@@ -159,6 +159,7 @@
       ["X / Twitter Follow List", "/TWITTER_FOLLOW_LIST.md"],
       ["Conference Talks", "/research/CONFERENCE_TALKS.md"],
       ["Conferences and Community Events", "/CONFERENCES_AND_COMMUNITY_EVENTS.md"],
+      ["Authorized Wireless Assessment", "/WIRELESS_ASSESSMENT_GUIDE.md"],
       ["All community resources", "/community/README.md"]
     ]}
   ],
@@ -455,7 +456,7 @@
         {"heading": "References", "docs": [
           "NETWORKING_FUNDAMENTALS.md", "NETWORK_PROTOCOLS_REFERENCE.md", "NETWORK_PROTOCOLS_SECURITY.md",
           "NETWORK_SECURITY_ARCHITECTURE.md", "NETWORKING_ARCHITECTURE_REFERENCE.md", "EDGE_DEVICE_SECURITY_REFERENCE.md", "INTERNET_FACING_SERVICES_REFERENCE.md",
-          "PACKET_ANALYSIS_REFERENCE.md", "WIRELESS_SECURITY_REFERENCE.md", "SDR_RF_SECURITY_REFERENCE.md",
+          "PACKET_ANALYSIS_REFERENCE.md", "WIRELESS_SECURITY_REFERENCE.md", "WIRELESS_ASSESSMENT_GUIDE.md", "SDR_RF_SECURITY_REFERENCE.md",
           "TELECOM_5G_SECURITY_REFERENCE.md"]},
         {"heading": "Physical and data-center infrastructure", "docs": [
           "DATA_CENTER_INFRASTRUCTURE_REFERENCE.md", "STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md"]}

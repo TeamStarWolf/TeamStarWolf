@@ -30,7 +30,7 @@ Stat: 4 | fixed by the provider, no customer patch
 Stat: 3 of 4 | crossed a tenant or account boundary
 - Named: Azure Cosmos DB, Azure Database for PostgreSQL Flexible Server, AWS AppSync, Google Cloud Platform.
 - No CVE means no CVSS from an assigning authority; severity is the finder's and the provider's words, not a score.
-Notes: Wiz states the PostgreSQL flaw got no CVE identifier [3]. The providers' CVE policy changed in 2024 [13][14]; none of the four has a CVE as of 25 November 2026 [17][18].
+Notes: Wiz states the PostgreSQL flaw got no CVE identifier [3]. The providers' CVE policy changed in 2024 [13][14]; none of the four has a CVE as of 25 November 2026 (searched cve.org, NVD, the GitHub Advisory Database and open-cvdb [17]; Inferred).
 
 ## PART 1 | ChaosDB, Azure Cosmos DB
 
@@ -70,7 +70,7 @@ Notes: Mechanism, dates and Google's handling from the finder's archived write-u
 - Wiz says so for ExtraReplica: the issue received no CVE identifier, unlike a software vulnerability.
 - That practice changed: Microsoft issues cloud-service CVEs since June 2024, Google Cloud since November 2024, not applied back to these four.
 Caption: No CVE does not mean no severity: three carried cross-tenant data-access impact and one gave hidden, revivable account access.
-Notes: The no-CVE statement is Wiz's [3]; the policy change is Microsoft's and Google's own [13][14]. Searched the CVE Program, GitHub Advisory Database and Wiz open-cvdb [17].
+Notes: The no-CVE statement is Wiz's [3]; the policy change is Microsoft's and Google's own [13][14]. Searched cve.org, the NVD keyword API, the GitHub Advisory Database and open-cvdb [17].
 
 ## HOW EACH PROVIDER ANSWERED | Statements in their own words
 
@@ -104,7 +104,7 @@ Notes: Per-service steps from [1][3][4][5][10]; the admin check after GhostToken
 | T1588.004 | Digital Certificates | ExtraReplica used a certificate for an attacker-owned domain |
 | T1199 / T1078.004 / T1059.009 | Trusted Relationship, Cloud Accounts, Cloud API | AppSync: trusted service assumes a cross-account role and acts via the API |
 | T1528 / T1550.001 / T1671 | Steal / use Application Access Token, Cloud Application Integration | GhostToken: an OAuth app holds and revives a token, and persists as an integration |
-Caption: These map to cloud and identity platforms within ATT&CK's Enterprise matrix. T1530 and T1564 from an earlier draft were dropped as weak fits.
+Caption: Most map to cloud and identity platforms in ATT&CK's Enterprise matrix; T1588.004 is a PRE technique. T1530 and T1564 were dropped as weak fits.
 Notes: Names, tactics and platforms from the library's ATT&CK v20.0 reference [9]; ties from [3][5][10] and Wiz's walkthrough [16]. Each row states its analytical boundary in the study.
 
 ## CROSS-CUTTING THEMES | The customer's half of a shared model

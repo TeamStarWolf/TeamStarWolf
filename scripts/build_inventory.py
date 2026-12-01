@@ -98,9 +98,16 @@ CATEGORY_LABELS = {
     "ot-ics": "Operational technology and ICS",
     "backup-resilience": "Backup, recovery, and cyber resilience",
 }
-COMPANY_STATUS = ("public", "private", "pe-owned", "acquired", "public-controlled", "defunct")
-STATUS_NEEDS_HOLDER = ("pe-owned", "acquired", "public-controlled")
+COMPANY_STATUS = ("public", "private", "pe-owned", "acquired", "public-controlled",
+                  "subsidiary", "defunct")
+STATUS_NEEDS_HOLDER = ("pe-owned", "acquired", "public-controlled", "subsidiary")
 STATUS_NEEDS_SINCE = ("pe-owned", "acquired")
+# A subsidiary (a division or wholly owned arm whose parent did not acquire it from outside,
+# e.g. AWS under Amazon.com, Inc.) carries a holder but no ticker and no stake of its own, and
+# ownership_since only where a source dates the arrangement. A public or private record whose
+# note names such a parent is the mistake this phrase set catches - it should be a subsidiary.
+PARENT_IN_NOTE_RE = re.compile(r"subsidiary of|a division of|a business unit of|wholly[- ]owned",
+                               re.I)
 PRODUCT_STATUS = ("current", "renamed", "eol", "discontinued")
 STAKE_VALUES = ("majority", "full")
 
@@ -448,6 +455,9 @@ def validate(src: dict) -> dict:
             errors.append(f"{where}: status {st} needs a holder or holder_name")
         if st in ("public", "private") and (holder is not None or holder_name is not None):
             errors.append(f"{where}: a {st} company must not name a holder")
+        if st in ("public", "private") and _is_str(r.get("note")) and PARENT_IN_NOTE_RE.search(r["note"]):
+            errors.append(f"{where}: a {st} company's note names a parent; use status 'subsidiary' "
+                          f"with a holder")
         if holder_domains and holder is None and holder_name is None:
             errors.append(f"{where}: holder_domains needs a holder or holder_name (the status names none)")
         if st in STATUS_NEEDS_SINCE and r["ownership_since"] is None:
@@ -462,11 +472,11 @@ def validate(src: dict) -> dict:
             errors.append(f"{where}: stake must be null, 'majority' or 'full'")
         if st == "acquired" and stake not in STAKE_VALUES:
             errors.append(f"{where}: an acquired company needs stake 'majority' or 'full'")
-        if st in ("public", "private") and stake is not None:
+        if st in ("public", "private", "subsidiary") and stake is not None:
             errors.append(f"{where}: a {st} company must not carry a stake")
         # ticker
-        if st == "private" and r["ticker"] is not None:
-            errors.append(f"{where}: a private company must not carry a ticker")
+        if st in ("private", "subsidiary") and r["ticker"] is not None:
+            errors.append(f"{where}: a {st} company must not carry a ticker")
         if r["ticker"] is not None:
             _text_problems(f"{where} ticker", r["ticker"], errors)
         # announced acquisition
@@ -1031,6 +1041,15 @@ def self_test() -> int:
     expect("C24 HTML in name", fails_with("pipe, newline", products=[base_product(name="Falcon <b>Cloud</b>")]))
     expect("C25 public company names a holder", fails_with("must not name a holder",
            companies=[base_company(holder_name="Someone")]))
+    expect("C25a subsidiary without a holder", fails_with("needs a holder", companies=[base_company(
+           status="subsidiary", ticker=None,
+           sources={"status": {"url": "https://ir.crowdstrike.com/", "read_date": RD}})]))
+    expect("C25b subsidiary with a ticker", fails_with("must not carry a ticker", companies=[base_company(
+           status="subsidiary", holder_name="Amazon.com, Inc.", holder_domains=["amazon.com"],
+           ticker="NASDAQ: AMZN",
+           sources={"status": {"url": "https://www.amazon.com/", "read_date": RD}})]))
+    expect("C25c public note names a parent", fails_with("names a parent", companies=[base_company(
+           note="A wholly-owned subsidiary of Example Corporation.")]))
     expect("C26 acquired without holder", fails_with("needs a holder", companies=[base_company(
            status="acquired", stake="full", ownership_since="2024-03-18", ticker=None, holder_domains=["cisco.com"],
            sources={"status": {"url": "https://newsroom.cisco.com/x", "read_date": RD}})]))
@@ -1180,7 +1199,7 @@ def self_test() -> int:
     if fails:
         print("SELF-TEST FAILED: " + "; ".join(fails))
         return 1
-    print("OK: build_inventory self-test (91 controls: schema, ids, vocab/d3fend/csf/cis "
+    print("OK: build_inventory self-test (94 controls: schema, ids, vocab/d3fend/csf/cis "
           "cross-refs and item placement, framework items checked for existence against the exact "
           "active CSF 2.0 Subcategory set (withdrawn 1.1 ids rejected, active neighbours pass, 106 "
           "total) and the CIS Safeguard count per Control, non-empty framework items, per-fact "

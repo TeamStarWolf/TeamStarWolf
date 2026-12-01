@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 21 min (4,923 words at 230 words a minute)
+About 22 min (4,988 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -74,7 +74,7 @@ Evidence grade: the protocol behaviour and default state are **Confirmed** from 
 
 | Field | Value |
 |---|---|
-| What it is | Multipath TCP, a TCP extension carrying one connection over multiple paths (subflows), standardized in RFC 8684 (v1), earlier RFC 6824 (v0) |
+| What it is | Multipath TCP, a TCP extension carrying one connection over multiple paths (subflows), standardized in [RFC 8684](https://www.rfc-editor.org/rfc/rfc8684) (v1), earlier [RFC 6824](https://www.rfc-editor.org/rfc/rfc6824) (v0) |
 | In Linux since | Kernel 5.6 (2020); actively developed since |
 | Default state | `net.mptcp.enabled` is a per-namespace boolean that defaults to 1 (MPTCP sockets can be created) |
 | How an app uses it | The application must open the socket with `IPPROTO_MPTCP` (protocol number 262) instead of `IPPROTO_TCP`; ordinary TCP code never touches MPTCP |
@@ -122,7 +122,7 @@ Linux has carried a mainline MPTCP implementation since kernel 5.6 in 2020, and 
 
 ### Why it is opt-in, and therefore usually unused
 
-The decisive fact for exposure is that MPTCP is opt-in at the application level (**Confirmed**: kernel documentation). A program gets MPTCP only by creating its socket with the MPTCP protocol instead of TCP:
+The decisive fact for exposure is that MPTCP is opt-in at the application level (**Confirmed**: [kernel MPTCP documentation](https://docs.kernel.org/networking/mptcp.html)). A program gets MPTCP only by creating its socket with the MPTCP protocol instead of TCP:
 
 ```c
 socket(AF_INET, SOCK_STREAM, IPPROTO_MPTCP);  /* IPPROTO_MPTCP is 262 */
@@ -134,7 +134,7 @@ This opt-in design is also why enabling MPTCP by default costs almost nothing in
 
 ### The default switch
 
-The relevant control is a per-namespace sysctl (**Confirmed**: kernel `mptcp-sysctl` documentation):
+The relevant control is a per-namespace sysctl (**Confirmed**: [kernel `mptcp-sysctl` documentation](https://docs.kernel.org/networking/mptcp-sysctl.html)):
 
 | Sysctl | Type | Default | Meaning |
 |---|---|---|---|
@@ -319,9 +319,10 @@ MPTCP is a clean example of a kind of risk that standard vulnerability managemen
 
 ## Sources
 
-- The Linux kernel networking documentation for MPTCP (`Documentation/networking/mptcp.rst`), for the opt-in design, the `IPPROTO_MPTCP` protocol number 262, the `socket()` errno values (`EINVAL`, `EPROTONOSUPPORT`, `ENOPROTOOPT`), the fallback-to-plain-TCP behaviour, the plain accepted-socket behaviour of MPTCP listen sockets, and the force-enable techniques (`mptcpize` via LD_PRELOAD, `mptcpify` via eBPF, SystemTAP).
-- The Linux kernel MPTCP sysctl documentation (`Documentation/networking/mptcp-sysctl.rst`), for the `net.mptcp.enabled` boolean, its default of 1, its per-namespace scope, and the other MPTCP sysctl knobs and their defaults.
-- RFC 8684 (Multipath TCP version 1) and the earlier RFC 6824 (version 0), for the protocol's purpose and design.
+- The Linux kernel networking documentation for MPTCP (`Documentation/networking/mptcp.rst`), for the opt-in design, the `IPPROTO_MPTCP` protocol number 262, the `socket()` errno values (`EINVAL`, `EPROTONOSUPPORT`, `ENOPROTOOPT`), the fallback-to-plain-TCP behaviour, the plain accepted-socket behaviour of MPTCP listen sockets, and the force-enable techniques (`mptcpize` via LD_PRELOAD, `mptcpify` via eBPF, SystemTAP): [docs.kernel.org/networking/mptcp.html](https://docs.kernel.org/networking/mptcp.html) (read 30 November 2026).
+- The Linux kernel MPTCP sysctl documentation (`Documentation/networking/mptcp-sysctl.rst`), for the `net.mptcp.enabled` boolean, its default of 1, its per-namespace scope, and the other MPTCP sysctl knobs and their defaults: [docs.kernel.org/networking/mptcp-sysctl.html](https://docs.kernel.org/networking/mptcp-sysctl.html) (read 30 November 2026).
+- [RFC 8684](https://www.rfc-editor.org/rfc/rfc8684) (Multipath TCP version 1) and the earlier [RFC 6824](https://www.rfc-editor.org/rfc/rfc6824) (version 0), for the protocol's purpose and design (read 30 November 2026).
+- The CVE and vendor advisory records cited below are named in prose, not linked: this study's central MPTCP flaws carry 2026 identifiers whose authoritative records this study grades from the kernel and vendor advisories it names, and no stable public page is linked for them here.
 - Red Hat's vulnerability page for CVE-2026-31669, for the use-after-free in IPv6 subflow child sockets, the "at least a denial of service via kernel crash" and "memory corruption class" impact statements, the CVSS 7.5 rating against cve.org's 9.8, and the statements that there is no known attack scenario and no confirmed practical trigger under default configurations.
 - Kernel stable-tree advisories and distribution vendor trackers for the other MPTCP flaws cited (CVE-2026-80588 receive-path memory growth, CVE-2025-40258 race-condition use-after-free, CVE-2022-50071 subflow resource leak with its `net.mptcp.enabled=0` workaround, and CVE-2021-47152 data-stream corruption); third-party aggregators were found to disagree on attack vector and severity, so the authoritative advisory governs in each case.
 - The companion TeamStarWolf case study on CVE-2026-98432, for the IPv4 TCP use-after-free, the MPTCP listener that supplied the heap control the one demonstrated remote-code-execution exploit needed, and the grading of that exploit claim as Reported.

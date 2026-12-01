@@ -53,9 +53,9 @@ No review recorded yet
 
 <!-- books:start (written by scripts/build_books.py from data/books.yaml; do not edit) -->
 
-The books the [reading guide](CYBERSECURITY_BOOK_LIST.md) names, one entry each, grouped by its topics. A title in bold with a link goes to its catalogue record on [Open Library](https://openlibrary.org), a neutral library source; there are no store or affiliate links. A title this pass did not match to a single record keeps a plain Open Library search-by-title link as a fallback, tagged *catalogue search*. An entry the guide itself marks as a course or online resource rather than a book, or that has no catalogue record, is left unlinked and tagged *unverified*.
+The books the [reading guide](CYBERSECURITY_BOOK_LIST.md) names, one entry each, grouped by its topics. A title in bold with a link goes to its catalogue record on [Open Library](https://openlibrary.org), a neutral library source; there are no store or affiliate links. A record is linked only when its title and at least one author agree with the guide's row. A title matched by name alone keeps a plain Open Library search-by-title link instead, tagged *catalogue search*, and shows no year. An entry the guide itself marks as a course, an online resource or otherwise not a single catalogued book keeps that mark, tagged *unverified*, and is left unlinked.
 
-Distinct books: **119** (68 linked to a catalogue record, 45 to a catalogue search, 6 unverified). Resolved against Open Library on 2026-11-26. Re-running `scripts/build_books.py --refresh` matches more of the search-fallback titles to a specific record.
+Distinct books: **120** (64 linked to a catalogue record, 48 to a catalogue search, 8 unverified). Resolved against Open Library on 2026-11-30.
 
 ## Core / Must-Read (High Signal)
 
@@ -72,7 +72,7 @@ Distinct books: **119** (68 linked to a catalogue record, 45 to a catalogue sear
 
 ## Offensive Security & Pentesting
 
-- [**Advanced Penetration Testing**](https://openlibrary.org/works/OL21607720W) - Wil Allsopp (2017)
+- [**Advanced Penetration Testing**](https://openlibrary.org/works/OL19546009W) - Wil Allsopp (2017)
 - [**Attacking Network Protocols**](https://openlibrary.org/works/OL19543311W) - James Forshaw (2017)  
   Also listed under: Networking (Critical Foundation)
 - [**Black Hat Python**](https://openlibrary.org/works/OL19547345W) - Justin Seitz (2014)  
@@ -100,7 +100,7 @@ Distinct books: **119** (68 linked to a catalogue record, 45 to a catalogue sear
 - [**The Art of Software Security Assessment**](https://openlibrary.org/search?q=The+Art+of+Software+Security+Assessment+Dowd%2C+McDonald+%26+Schuh) - Dowd, McDonald & Schuh - *catalogue search*  
   Also listed under: Research / Exploit Culture / Fuzzing
 - [**Building Secure Software**](https://openlibrary.org/search?q=Building+Secure+Software+Viega+%26+McGraw) - Viega & McGraw - *catalogue search*
-- **The DevSecOps Handbook** - Kim et al. - *unverified: no catalogue record found; unverified, checked 2026-11-20* ([catalogue search](https://openlibrary.org/search?q=The+DevSecOps+Handbook+Kim+et+al.))
+- **The DevSecOps Handbook** - Kim et al. - *unverified: no catalogue record found; unverified, checked 2026-11-20*
 - [**Iron-Clad Java**](https://openlibrary.org/works/OL37476134W) - Manico & Detlefsen (2014)
 - [**Threat Modeling: Designing for Security**](https://openlibrary.org/works/OL19978521W) - Adam Shostack (2014)
 - [**Writing Secure Code (2nd ed.)**](https://openlibrary.org/search?q=Writing+Secure+Code+%282nd+ed.%29+Howard+%26+LeBlanc) - Howard & LeBlanc - *catalogue search*
@@ -109,14 +109,14 @@ Distinct books: **119** (68 linked to a catalogue record, 45 to a catalogue sear
 
 - [**The Art of Invisibility**](https://openlibrary.org/works/OL17635845W) - Kevin Mitnick (2017)  
   Also listed under: Hacker Culture / History / Real-World Ops
-- **Attacking and Defending Active Directory** - Nikhil Mittal - *unverified: Altered Security CRTP course, not a book* ([catalogue search](https://openlibrary.org/search?q=Attacking+and+Defending+Active+Directory+Nikhil+Mittal))
+- **Attacking and Defending Active Directory** - Nikhil Mittal - *unverified: Altered Security CRTP course, not a book*
 - [**Windows Internals (Part 1 & 2)**](https://openlibrary.org/search?q=Windows+Internals+%28Part+1+%26+2%29+Russinovich+et+al.) - Russinovich et al. - *catalogue search*  
   Also listed under: Systems / Low-Level / Exploit Dev
 
 ## Reverse Engineering & Malware Analysis
 
 - [**The Ghidra Book**](https://openlibrary.org/search?q=The+Ghidra+Book+Eagle+%26+Nance) - Eagle & Nance - *catalogue search*
-- [**Learning Malware Analysis**](https://openlibrary.org/works/OL38112415W) - Monnappa K A (2018)
+- [**Learning Malware Analysis**](https://openlibrary.org/works/OL19542647W) - Monnappa K A (2018)
 - [**Malware Analyst's Cookbook**](https://openlibrary.org/search?q=Malware+Analyst%27s+Cookbook+Ligh+et+al.) - Ligh et al. - *catalogue search*
 - [**Practical Binary Analysis**](https://openlibrary.org/works/OL20171035W) - Dennis Andriesse (2018)
 - [**Reversing: Secrets of RE**](https://openlibrary.org/works/OL5894552W) - Eldad Eilam (2005)
@@ -139,7 +139,7 @@ Distinct books: **119** (68 linked to a catalogue record, 45 to a catalogue sear
 - [**The DFIR Report**](https://openlibrary.org/search?q=The+DFIR+Report+Various) - Various - *catalogue search*
 - [**Incident Response & Computer Forensics**](https://openlibrary.org/search?q=Incident+Response+%26+Computer+Forensics+Luttgens+et+al.) - Luttgens et al. - *catalogue search*  
   Also listed under: Incident Response & Digital Forensics
-- [**The Practice of Network Security Monitoring**](https://openlibrary.org/works/OL41909800W) - Richard Bejtlich (2013)  
+- [**The Practice of Network Security Monitoring**](https://openlibrary.org/works/OL5835429W) - Richard Bejtlich (2004)  
   Also listed under: Networking (Critical Foundation), Incident Response & Digital Forensics
 - [**Security Operations Center**](https://openlibrary.org/works/OL25388313W) - Joseph Muniz (2015)
 
@@ -149,7 +149,7 @@ Distinct books: **119** (68 linked to a catalogue record, 45 to a catalogue sear
 - [**Hacking the Hacker**](https://openlibrary.org/works/OL17823095W) - Roger Grimes (2017)
 - [**Intelligence-Driven Incident Response**](https://openlibrary.org/works/OL19542724W) - Rebekah Brown & Scott Roberts (2017)  
   Also listed under: Incident Response & Digital Forensics
-- [**The Threat Intelligence Handbook**](https://openlibrary.org/works/OL43774555W) - CyberEdge Group (2018)
+- [**The Threat Intelligence Handbook**](https://openlibrary.org/works/OL43774555W) - Recorded Future (2018)
 
 ## OSINT / Privacy / Social Engineering
 
@@ -162,11 +162,11 @@ Distinct books: **119** (68 linked to a catalogue record, 45 to a catalogue sear
 
 ## Cloud Security
 
-- **AWS Security Handbook** - Marzia Kjell - *unverified: unverified, checked 2026-11-20* ([catalogue search](https://openlibrary.org/search?q=AWS+Security+Handbook+Marzia+Kjell))
+- **AWS Security Handbook** - Marzia Kjell - *unverified: unverified, checked 2026-11-20*
 - [**CCSP Official Study Guide**](https://openlibrary.org/search?q=CCSP+Official+Study+Guide+Chapple+%26+Seidl) - Chapple & Seidl - *catalogue search*
 - [**Cloud Security and Privacy**](https://openlibrary.org/works/OL15884298W) - Tim Mather (2009)
 - [**Hacking Kubernetes**](https://openlibrary.org/search?q=Hacking+Kubernetes+Rice+%26+Hausenblas) - Rice & Hausenblas - *catalogue search*
-- **Hacking the Cloud** - Various - *unverified: online* ([catalogue search](https://openlibrary.org/search?q=Hacking+the+Cloud+Various))
+- **Hacking the Cloud** - Various - *unverified: online*
 - [**Kubernetes Security and Observability**](https://openlibrary.org/search?q=Kubernetes+Security+and+Observability+Creane+%26+Gupta) - Creane & Gupta - *catalogue search*
 
 ## Mobile Security
@@ -179,7 +179,7 @@ Distinct books: **119** (68 linked to a catalogue record, 45 to a catalogue sear
 ## Hardware / IoT / ICS Security
 
 - [**The Car Hacker's Handbook**](https://openlibrary.org/works/OL20022418W) - Craig Smith (2016)
-- **Hacking Embedded Linux** - Craig Smith - *unverified: unverified, checked 2026-11-20* ([catalogue search](https://openlibrary.org/search?q=Hacking+Embedded+Linux+Craig+Smith))
+- **Hacking Embedded Linux** - Craig Smith - *unverified: unverified, checked 2026-11-20*
 - [**Hacking the Xbox**](https://openlibrary.org/works/OL8838876W) - Andrew "bunnie" Huang (2003)
 - [**The Hardware Hacker**](https://openlibrary.org/works/OL17631024W) - Andrew "bunnie" Huang (2017)
 - [**Industrial Network Security**](https://openlibrary.org/search?q=Industrial+Network+Security+Knapp+%26+Langill) - Knapp & Langill - *catalogue search*
@@ -189,14 +189,15 @@ Distinct books: **119** (68 linked to a catalogue record, 45 to a catalogue sear
 
 - [**The Art of Memory Forensics**](https://openlibrary.org/search?q=The+Art+of+Memory+Forensics+Ligh+et+al.) - Ligh et al. - *catalogue search*  
   Also listed under: Incident Response & Digital Forensics
-- [**Linux Hardening in Hostile Networks**](https://openlibrary.org/works/OL25783468W) - Kyle Rankin (2017)
+- [**Linux Hardening in Hostile Networks**](https://openlibrary.org/works/OL19543547W) - Kyle Rankin (2017)
 - [**The Shellcoder's Handbook**](https://openlibrary.org/search?q=The+Shellcoder%27s+Handbook+Koziol+et+al.) - Koziol et al. - *catalogue search*
 
 ## Research / Exploit Culture / Fuzzing
 
 - [**The Fuzzing Book**](https://openlibrary.org/search?q=The+Fuzzing+Book+Zeller+et+al.) - Zeller et al. - *catalogue search*
 - [**Fuzzing for Software Security Testing**](https://openlibrary.org/works/OL20574246W) - Takanen, DeMott, Miller (2018)
-- [**POC \**](https://openlibrary.org/works/OL21160957W) - \ (2017)
+- [**POC || GTFO**](https://openlibrary.org/search?q=POC+%7C%7C+GTFO+Manul+Laphroaig+%28ed.%29) - Manul Laphroaig (ed.) - *catalogue search*
+- [**POC || GTFO II**](https://openlibrary.org/search?q=POC+%7C%7C+GTFO+II+Manul+Laphroaig+%28ed.%29) - Manul Laphroaig (ed.) - *catalogue search*
 
 ## Networking (Critical Foundation)
 
@@ -214,9 +215,9 @@ Distinct books: **119** (68 linked to a catalogue record, 45 to a catalogue sear
 ## Hacker Culture / History / Real-World Ops
 
 - [**The Art of Intrusion**](https://openlibrary.org/works/OL15174074W) - Kevin Mitnick (2005)
-- [**Countdown to Zero Day**](https://openlibrary.org/works/OL21096925W) - Kim Zetter (2015)
+- [**Countdown to Zero Day**](https://openlibrary.org/works/OL19323198W) - Kim Zetter (2014)
 - [**The Cuckoo's Egg**](https://openlibrary.org/works/OL3741565W) - Clifford Stoll (1989)
-- [**The Fifth Domain**](https://openlibrary.org/works/OL27940471W) - Clarke & Knake (2022)
+- [**The Fifth Domain**](https://openlibrary.org/search?q=The+Fifth+Domain+Clarke+%26+Knake) - Clarke & Knake - *catalogue search*
 - [**Ghost in the Wires**](https://openlibrary.org/works/OL16132451W) - Kevin Mitnick (2011)
 - [**Kingpin**](https://openlibrary.org/works/OL15473897W) - Kevin Poulsen (2010)
 - [**Permanent Record**](https://openlibrary.org/works/OL20080323W) - Edward Snowden (2019)
@@ -227,16 +228,16 @@ Distinct books: **119** (68 linked to a catalogue record, 45 to a catalogue sear
 
 ## AI / ML Security
 
-- [**Adversarial Machine Learning**](https://openlibrary.org/works/OL20568660W) - Biggio & Roli (2018)
-- **AI and the Future of Cybersecurity** - Various - *unverified: unverified, checked 2026-11-20* ([catalogue search](https://openlibrary.org/search?q=AI+and+the+Future+of+Cybersecurity+Various))
-- [**Hacking AI**](https://openlibrary.org/works/OL25593817W) - Various (2021)
+- **Adversarial Machine Learning** - Biggio & Roli - *unverified: their work is the 2018 survey paper "Wild Patterns", not a book; unverified, checked 2026-11-20*
+- **AI and the Future of Cybersecurity** - Various - *unverified: unverified, checked 2026-11-20*
+- **Hacking AI** - Various - *unverified: unverified, checked 2026-11-20*
 
 ## Certifications & Foundations
 
 - [**CEH Certified Ethical Hacker**](https://openlibrary.org/search?q=CEH+Certified+Ethical+Hacker+Various) - Various - *catalogue search*
 - [**CISSP Official Practice Tests**](https://openlibrary.org/search?q=CISSP+Official+Practice+Tests+Chapple+%26+Stewart) - Chapple & Stewart - *catalogue search*
 - [**CISSP Official Study Guide**](https://openlibrary.org/search?q=CISSP+Official+Study+Guide+Chapple+%26+Stewart) - Chapple & Stewart - *catalogue search*
-- [**CompTIA Network+ Guide**](https://openlibrary.org/works/OL20011418W) - Mike Meyers (2015)
+- [**CompTIA Network+ Guide**](https://openlibrary.org/works/OL15206383W) - Mike Meyers (2009)
 - [**CompTIA PenTest+ Guide**](https://openlibrary.org/search?q=CompTIA+PenTest%2B+Guide+Various) - Various - *catalogue search*
 - [**CompTIA Security+ Study Guide**](https://openlibrary.org/search?q=CompTIA+Security%2B+Study+Guide+Chapple+%26+Seidl) - Chapple & Seidl - *catalogue search*
 
@@ -244,7 +245,7 @@ Distinct books: **119** (68 linked to a catalogue record, 45 to a catalogue sear
 
 - [**Blue Team Handbook: Incident Response**](https://openlibrary.org/works/OL40247572W) - Don Murdoch (2017)
 - [**Digital Forensics with Open Source Tools**](https://openlibrary.org/search?q=Digital+Forensics+with+Open+Source+Tools+Cory+Altheide+%26+Harlan+Carvey) - Cory Altheide & Harlan Carvey - *catalogue search*
-- [**The Rootkit Arsenal**](https://openlibrary.org/works/OL5859803W) - Bill Blunden (2009)
+- [**The Rootkit Arsenal**](https://openlibrary.org/works/OL16318402W) - Bill Blunden (2012)
 - [**Windows Forensics Analysis Toolkit**](https://openlibrary.org/works/OL21076062W) - Harlan Carvey (2012)
 
 ## Recent Publications (2022-2025)

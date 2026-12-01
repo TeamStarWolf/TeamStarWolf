@@ -11,20 +11,35 @@ Two layers keep the facts single-sourced:
 
   * CYBERSECURITY_BOOK_LIST.md is authoritative for which books exist and for each book's
     title, author and topic. This script reads the "| Book | Author | ... |" tables, cleans
-    the cells, and keeps the guide's section order. A book listed under several topics is
-    shown once, under the first.
+    the cells (splitting on unescaped pipes only, so a title like "POC || GTFO" survives),
+    and keeps the guide's section order. A book listed under several topics is shown once,
+    under the first.
   * data/books.yaml is the resolution layer: for each book, the Open Library work it
-    resolved to (ol_key), or status "unverified" when no confident match was found. The
-    guide already flags some entries in the author cell (a course, an online resource, or
-    "unverified"); those are carried straight through as unverified, never guessed.
+    resolved to, with that record's own title and authors recorded for audit.
+
+How a book is classified (the rule the reviewer set, enforced here and stated on the page):
+
+  * record   - the Open Library record's title AND at least one of its authors agree with
+               the guide's row. Only then is the title linked to the record, with the
+               record's first-published year.
+  * search   - the title agrees but the author does not, or the row has no single author
+               (for example "Various"): the title links to an Open Library search instead,
+               tagged "catalogue search", with no year (the year is only as good as a
+               record match).
+  * unverified - the guide itself marks the row as a course, an online resource or
+               otherwise not a single catalogued book: that mark is kept and the entry is
+               never attached to a record. The guide is the curated source; this index
+               does not undo its corrections.
 
 Only --refresh reaches the network (the Open Library search API); it rewrites
-data/books.yaml. The default build and --check are offline and deterministic, so CI never
-depends on a live service.
+data/books.yaml. A row the guide flags, or one with no single author, is classified
+without a request. The default build, --check and --self-test are offline and
+deterministic, so CI never depends on a live service.
 
     python scripts/build_books.py            # write the books:start..books:end block in BOOKS.md
     python scripts/build_books.py --refresh  # re-resolve against Open Library, rewrite data/books.yaml
     python scripts/build_books.py --check     # fail on drift or a book missing from data/books.yaml
+    python scripts/build_books.py --self-test # planted parse and classification cases
 """
 from __future__ import annotations
 
@@ -54,23 +69,40 @@ CATALOG = "https://openlibrary.org"
 API = "https://openlibrary.org/search.json"
 UA = "teamstarwolf-library-build (+https://github.com/TeamStarWolf/TeamStarWolf)"
 # The author cell sometimes carries the guide's own editorial flag; such a book is never
-# matched to a catalogue record on a guess.
+# matched to a catalogue record. A benign note like "(ed.)" is not one of these.
 FLAG_WORDS = ("unverified", "not a book", "no catalogue", "no catalog", "course",
               "survey paper", "online)", "(online")
-MATCH_MIN = 0.6
+# "Various" and the like are not a single author to agree with, so they never make a record.
+NO_SINGLE_AUTHOR = ("various", "")
+TITLE_JACCARD = 0.6
 
 LINK_RE = re.compile(r"\[([^\]]+)\]\([^)]*\)")
 EMPH_RE = re.compile(r"[*_`]")
 SEP_RE = re.compile(r"^\|[\s:|-]+\|$")
 HEADER_RE = re.compile(r"^\|\s*Book\s*\|\s*Author\s*\|")
+UNESCAPED_PIPE_RE = re.compile(r"(?<!\\)\|")
 
 
 # --------------------------------------------------------------------------- parse source
 
 def clean(cell: str) -> str:
+    cell = cell.replace("\\|", "|")          # an escaped pipe is a literal pipe in the text
     cell = LINK_RE.sub(r"\1", cell)
     cell = EMPH_RE.sub("", cell)
     return re.sub(r"\s+", " ", cell).strip()
+
+
+def split_cells(line: str) -> list[str]:
+    """A table row's cells, splitting on unescaped pipes only so a title such as
+    "POC \\|\\| GTFO" is one cell, not three."""
+    inner = line.strip()
+    inner = UNESCAPED_PIPE_RE.sub("\0", inner)      # mark the real separators
+    parts = inner.split("\0")
+    if parts and parts[0].strip() == "":
+        parts = parts[1:]
+    if parts and parts[-1].strip() == "":
+        parts = parts[:-1]
+    return [clean(p) for p in parts]
 
 
 def norm(s: str) -> str:
@@ -81,23 +113,27 @@ def toks(s: str) -> set:
     return set(re.findall(r"[a-z0-9]+", s.lower()))
 
 
-def split_author(raw: str) -> tuple[str, str]:
-    """(author, note): the guide flags some entries in a trailing parenthetical."""
-    note = ""
-    m = re.search(r"\(([^)]*)\)\s*$", raw)
-    if m:
-        note = m.group(1).strip()
-        raw = raw[:m.start()].strip()
-    return raw, note
-
-
 def is_flagged(raw: str) -> bool:
     low = raw.lower()
     return any(w in low for w in FLAG_WORDS)
 
 
+def flag_note(raw: str) -> str:
+    """The guide's flag text, taken from the trailing parenthetical of a flagged cell."""
+    m = re.search(r"\(([^)]*)\)\s*$", raw)
+    return m.group(1).strip() if m else raw.strip()
+
+
+def author_of(raw: str) -> str:
+    """Display author: a flagged cell drops its flag parenthetical; a benign one (an
+    editor note such as "(ed.)") is kept as written."""
+    if is_flagged(raw):
+        return re.sub(r"\([^)]*\)\s*$", "", raw).strip()
+    return raw
+
+
 def parse_source(text: str) -> list[dict]:
-    """Distinct books in the guide's order: title, author, note, sections (first wins)."""
+    """Distinct books in the guide's order: title, author, flagged, note, sections."""
     section = None
     in_table = False
     order: list[str] = []
@@ -117,20 +153,19 @@ def parse_source(text: str) -> list[dict]:
         if not ln.startswith("|"):
             in_table = False
             continue
-        parts = [p.strip() for p in ln.split("|")[1:-1]]
-        if len(parts) < 2:
+        cells = split_cells(ln)
+        if len(cells) < 2:
             in_table = False
             continue
-        title = clean(parts[0])
-        raw_author = clean(parts[1])
+        title, raw_author = cells[0], cells[1]
         if not title or title.lower() == "book":
             continue
-        author, note = split_author(raw_author)
         flagged = is_flagged(raw_author)
         k = norm(title)
         if k not in seen:
-            seen[k] = {"title": title, "author": author, "note": note,
-                       "flagged": flagged, "sections": []}
+            seen[k] = {"title": title, "author": author_of(raw_author),
+                       "flagged": flagged, "note": flag_note(raw_author) if flagged else "",
+                       "sections": []}
             order.append(k)
         if section and section not in seen[k]["sections"]:
             seen[k]["sections"].append(section)
@@ -138,11 +173,54 @@ def parse_source(text: str) -> list[dict]:
 
 
 def section_order(text: str) -> list[str]:
-    out = []
-    for ln in text.split("\n"):
-        if ln.startswith("## "):
-            out.append(clean(ln[3:]))
-    return out
+    return [clean(ln[3:]) for ln in text.split("\n") if ln.startswith("## ")]
+
+
+# --------------------------------------------------------------------------- classify
+
+def author_toks(a: str) -> set:
+    a = a.replace("et al.", "").replace("&", " ").replace(",", " ")
+    return {t for t in toks(a) if len(t) > 2}
+
+
+def title_ok(row_title: str, doc_title: str) -> bool:
+    st, dt = norm(row_title), norm(doc_title)
+    if not st or not dt:
+        return False
+    if st == dt:
+        return True
+    if len(st) >= 4 and (st in dt or dt in st):
+        return True
+    rt, dtk = toks(row_title), toks(doc_title)
+    return bool(rt and dtk) and len(rt & dtk) / len(rt | dtk) >= TITLE_JACCARD
+
+
+def is_summary_record(row_title: str, doc_title: str) -> bool:
+    """A "Summary of ... <book>" study guide is a different work from the book."""
+    return "summaryof" in norm(doc_title) and "summaryof" not in norm(row_title)
+
+
+def classify(title: str, author: str, flagged: bool, docs: list) -> dict:
+    """Decide record / search / unverified for one book given Open Library candidates.
+    Pure: --self-test drives it with planted docs, so the rule is tested without a network."""
+    rec = {"status": "search", "ol_key": None, "ol_year": None,
+           "ol_title": None, "ol_authors": None}
+    if flagged:
+        rec["status"] = "unverified"
+        return rec
+    atoks = author_toks(author)
+    if not atoks or author.strip().lower() in NO_SINGLE_AUTHOR:
+        return rec                                    # no single author to agree with
+    for d in docs:
+        dt = d.get("title", "")
+        da = d.get("author_name", []) or []
+        if not title_ok(title, dt) or is_summary_record(title, dt):
+            continue
+        if atoks & author_toks(" ".join(da)):
+            rec.update(status="record", ol_key=d.get("key"),
+                       ol_year=d.get("first_publish_year"), ol_title=dt, ol_authors=list(da))
+            return rec
+    return rec                                        # title-only or no match -> search
 
 
 # --------------------------------------------------------------------------- resolve (online)
@@ -163,58 +241,20 @@ def _query(q: str, tries: int = 4) -> list:
     return []
 
 
-def _author_toks(a: str) -> set:
-    a = a.replace("et al.", "").replace("&", " ").replace(",", " ")
-    return {t for t in toks(a) if len(t) > 2}
-
-
-def _best(title: str, author: str, docs: list) -> tuple[dict | None, float]:
-    st = norm(title)
-    stoks = toks(title)
-    atoks = _author_toks(author)
-    best_doc, best_score = None, -1.0
-    for d in docs:
-        ndt = norm(d.get("title", ""))
-        dtoks = toks(d.get("title", ""))
-        if st == ndt:
-            ts = 1.0
-        elif st and (st in ndt or ndt in st):
-            ts = 0.9
-        elif stoks and dtoks:
-            ts = len(stoks & dtoks) / len(stoks | dtoks)
-        else:
-            ts = 0.0
-        da = _author_toks(" ".join(d.get("author_name", [])))
-        ascore = 0.5 if not atoks else (1.0 if atoks & da else 0.0)
-        score = ts * 0.75 + ascore * 0.25
-        if score > best_score:
-            best_doc, best_score = d, score
-    return best_doc, best_score
-
-
 def resolve(book: dict) -> dict:
-    """One book's resolution record against Open Library."""
-    title, author = book["title"], book["author"]
-    rec = {"status": "unverified", "ol_key": None, "ol_year": None}
-    if book["flagged"] or author.lower() in ("various", ""):
-        # respect the guide's own flag / non-single-book entries: accept only an exact
-        # title match on a title-only query, else leave unverified.
-        doc, _ = _best(title, "", _query(title))
-        if doc and norm(doc.get("title", "")) == norm(title):
-            rec.update(status="verified", ol_key=doc["key"],
-                       ol_year=doc.get("first_publish_year"))
-        return rec
-    doc, score = _best(title, author, _query(f"{title} {author}"))
-    if not doc or score < MATCH_MIN:
+    """One book's resolution. A flagged row or one with no single author needs no request."""
+    title, author, flagged = book["title"], book["author"], book["flagged"]
+    if flagged or not author_toks(author) or author.strip().lower() in NO_SINGLE_AUTHOR:
+        return classify(title, author, flagged, [])
+    docs = _query(f"{title} {author}")
+    rec = classify(title, author, flagged, docs)
+    if rec["status"] != "record":
         stripped = re.sub(r"\(.*?\)", "", title).split(":")[0].strip()
         if stripped and norm(stripped) != norm(title):
             time.sleep(1.1)
-            d2, s2 = _best(stripped, author, _query(f"{stripped} {author}"))
-            if d2 and s2 > score:
-                doc, score = d2, s2
-    if doc and score >= MATCH_MIN:
-        rec.update(status="verified", ol_key=doc["key"],
-                   ol_year=doc.get("first_publish_year"))
+            rec2 = classify(title, author, flagged, _query(f"{stripped} {author}"))
+            if rec2["status"] == "record":
+                rec = rec2
     return rec
 
 
@@ -230,34 +270,46 @@ def refresh() -> None:
         r = resolve(b)
         rec = {"title": b["title"], "author": b["author"], "sections": list(b["sections"]),
                "status": r["status"], "ol_key": r["ol_key"]}
-        if b["note"]:
+        if b["flagged"]:
+            rec["flagged"] = True
             rec["note"] = b["note"]
         if r["ol_year"]:
             rec["ol_year"] = r["ol_year"]
+        if r["ol_title"]:
+            rec["ol_title"] = r["ol_title"]
+        if r["ol_authors"]:
+            rec["ol_authors"] = r["ol_authors"]
         records.append(rec)
-        time.sleep(1.1)
-    verified = sum(1 for r in records if r["status"] == "verified")
+        if not (b["flagged"] or not author_toks(b["author"])
+                or b["author"].strip().lower() in NO_SINGLE_AUTHOR):
+            time.sleep(1.4)
+    counts = {s: sum(1 for r in records if r["status"] == s)
+              for s in ("record", "search", "unverified")}
     doc = {
         "_about": "Open Library resolution for BOOKS.md, written by scripts/build_books.py "
-                  "--refresh. The book set, titles, authors and topics come from "
-                  + SOURCE + "; this file only records the catalogue match. Rebuild the page "
-                  "with: python scripts/build_books.py",
+                  "--refresh. The book set, titles, authors and topics come from " + SOURCE
+                  + "; this file records the catalogue match and the matched record's own "
+                  "title and authors for audit. Rebuild the page with: "
+                  "python scripts/build_books.py",
         "meta": {
             "generated_from": SOURCE,
             "source_sha256": sha,
             "resolved": datetime.date.today().isoformat(),
             "resolver": "Open Library search API (" + API + ")",
             "catalog": CATALOG,
-            "counts": {"distinct": len(records), "verified": verified,
-                       "unverified": len(records) - verified},
+            "rule": "A record link needs the record's title and at least one author to "
+                    "agree with the guide's row; a title-only match gets a search link; a "
+                    "guide-flagged row stays unverified and is never linked to a record.",
+            "counts": {"distinct": len(records), **counts},
         },
         "books": records,
     }
     text = yaml.safe_dump(doc, sort_keys=False, allow_unicode=True, width=100)
     with open(os.path.join(ROOT, SNAPSHOT), "w", encoding="utf-8", newline="\n") as fh:
         fh.write(text)
-    print("[build_books] wrote " + SNAPSHOT + " (" + str(verified) + " verified, "
-          + str(len(records) - verified) + " unverified)")
+    print("[build_books] wrote " + SNAPSHOT + " (record " + str(counts["record"])
+          + ", search " + str(counts["search"]) + ", unverified " + str(counts["unverified"])
+          + ")")
 
 
 # --------------------------------------------------------------------------- render (offline)
@@ -282,34 +334,22 @@ def render_block(books: list[dict], order: list[str], snap: dict) -> str:
     for b in books:
         groups.setdefault(b["sections"][0], []).append(b)
     meta = snap["meta"]
-
-    def kind(b: dict) -> str:
-        r = by_key[norm(b["title"])]
-        if r["status"] == "verified" and r.get("ol_key"):
-            return "record"
-        if b.get("note") or r.get("note"):
-            return "flagged"
-        return "search"
-
-    n_record = sum(1 for b in books if kind(b) == "record")
-    n_search = sum(1 for b in books if kind(b) == "search")
-    n_flagged = sum(1 for b in books if kind(b) == "flagged")
+    c = meta["counts"]
     lines = [START, ""]
     lines.append(
         "The books the [reading guide](CYBERSECURITY_BOOK_LIST.md) names, one entry each, "
         "grouped by its topics. A title in bold with a link goes to its catalogue record on "
         "[Open Library](" + CATALOG + "), a neutral library source; there are no store or "
-        "affiliate links. A title this pass did not match to a single record keeps a plain "
-        "Open Library search-by-title link as a fallback, tagged *catalogue search*. An entry "
-        "the guide itself marks as a course or online resource rather than a book, or that has "
-        "no catalogue record, is left unlinked and tagged *unverified*.")
+        "affiliate links. A record is linked only when its title and at least one author "
+        "agree with the guide's row. A title matched by name alone keeps a plain Open Library "
+        "search-by-title link instead, tagged *catalogue search*, and shows no year. An entry "
+        "the guide itself marks as a course, an online resource or otherwise not a single "
+        "catalogued book keeps that mark, tagged *unverified*, and is left unlinked.")
     lines.append("")
-    lines.append("Distinct books: **" + str(meta["counts"]["distinct"]) + "** ("
-                 + str(n_record) + " linked to a catalogue record, " + str(n_search)
-                 + " to a catalogue search, " + str(n_flagged) + " unverified). Resolved "
-                 "against Open Library on " + meta["resolved"] + ". Re-running "
-                 "`scripts/build_books.py --refresh` matches more of the search-fallback "
-                 "titles to a specific record.")
+    lines.append("Distinct books: **" + str(c["distinct"]) + "** (" + str(c["record"])
+                 + " linked to a catalogue record, " + str(c["search"]) + " to a catalogue "
+                 "search, " + str(c["unverified"]) + " unverified). Resolved against Open "
+                 "Library on " + meta["resolved"] + ".")
     lines.append("")
     for sec in order:
         if sec not in groups:
@@ -321,21 +361,19 @@ def render_block(books: list[dict], order: list[str], snap: dict) -> str:
             r = by_key[norm(b["title"])]
             author = b["author"]
             also = [s for s in b["sections"] if s != sec]
-            suffix = ""
-            if also:
-                suffix = "  \n  Also listed under: " + ", ".join(also)
-            search = CATALOG + "/search?" + urllib.parse.urlencode({"q": b["title"] + " " + author})
-            if r["status"] == "verified" and r.get("ol_key"):
+            suffix = "  \n  Also listed under: " + ", ".join(also) if also else ""
+            status = r.get("status")
+            if status == "record" and r.get("ol_key"):
                 url = CATALOG + r["ol_key"]
                 year = (" (" + str(r["ol_year"]) + ")") if r.get("ol_year") else ""
                 line = "- [**" + b["title"] + "**](" + url + ") - " + author + year
-            elif b.get("note") or r.get("note"):
-                note = b.get("note") or r.get("note")
-                line = ("- **" + b["title"] + "** - " + author + " - *unverified: " + note
-                        + "* ([catalogue search](" + search + "))")
+            elif status == "unverified":
+                note = r.get("note") or b.get("note")
+                tag = "*unverified: " + note + "*" if note else "*unverified*"
+                line = "- **" + b["title"] + "** - " + author + " - " + tag
             else:
-                line = ("- [**" + b["title"] + "**](" + search + ") - " + author
-                        + " - *catalogue search*")
+                search = CATALOG + "/search?" + urllib.parse.urlencode({"q": b["title"] + " " + author})
+                line = "- [**" + b["title"] + "**](" + search + ") - " + author + " - *catalogue search*"
             lines.append(line + suffix)
         lines.append("")
     lines.append(END)
@@ -364,18 +402,82 @@ def build(write: bool) -> str:
     return new
 
 
+# --------------------------------------------------------------------------- self-test
+
+def self_test() -> int:
+    fails = []
+
+    def check(name, cond):
+        if not cond:
+            fails.append(name)
+
+    # 1. an escaped pipe in a title is one cell, both volumes survive, and "(ed.)" is kept
+    sample = ("## Hacker Culture\n\n"
+              "| Book | Author | Difficulty | Why Read It |\n"
+              "|------|--------|-----------|-------------|\n"
+              "| POC \\|\\| GTFO | Manul Laphroaig (ed.) | Advanced | culture |\n"
+              "| POC \\|\\| GTFO II | Manul Laphroaig (ed.) | Advanced | volume two |\n")
+    books = parse_source(sample)
+    check("escaped-pipe: two volumes", len(books) == 2)
+    check("escaped-pipe: title literal", books[0]["title"] == "POC || GTFO")
+    check("escaped-pipe: editor note kept", books[0]["author"] == "Manul Laphroaig (ed.)")
+    check("escaped-pipe: not flagged", books[0]["flagged"] is False)
+
+    # 2. title matches but the author does not -> search, not a record
+    r = classify("Adversarial Machine Learning", "Biggio & Roli", False,
+                 [{"title": "Adversarial Machine Learning",
+                   "author_name": ["Yevgeniy Vorobeychik", "Murat Kantarcioglu"],
+                   "key": "/works/OL20568660W", "first_publish_year": 2018}])
+    check("wrong-author -> search", r["status"] == "search" and r["ol_key"] is None)
+
+    # 3. a guide-flagged row stays unverified and is never attached to a record
+    r = classify("Hacking AI", "Various", True,
+                 [{"title": "Hacking AI", "author_name": ["Some Author"],
+                   "key": "/works/OL25593817W"}])
+    check("flagged -> unverified", r["status"] == "unverified" and r["ol_key"] is None)
+
+    # 4. a "Summary of ..." study guide is not the book
+    r = classify("The Fifth Domain", "Clarke & Knake", False,
+                 [{"title": "Summary of Richard A. Clarke & Robert K. Knake's the Fifth Domain",
+                   "author_name": ["IRB Media"], "key": "/works/OL27940471W",
+                   "first_publish_year": 2022}])
+    check("summary-of -> not a record", r["status"] == "search")
+
+    # positive: title and author agree -> record with the record's year
+    r = classify("Practical Malware Analysis", "Sikorski & Honig", False,
+                 [{"title": "Practical Malware Analysis", "author_name": ["Michael Sikorski"],
+                   "key": "/works/OL16509463W", "first_publish_year": 2012}])
+    check("title+author -> record", r["status"] == "record"
+          and r["ol_key"] == "/works/OL16509463W" and r["ol_year"] == 2012)
+
+    # no single author ("Various") -> search, never a record
+    r = classify("CEH Certified Ethical Hacker", "Various", False,
+                 [{"title": "CEH Certified Ethical Hacker", "author_name": ["Matt Walker"],
+                   "key": "/works/OLx"}])
+    check("various -> search", r["status"] == "search")
+
+    if fails:
+        print("FAIL self-test: " + "; ".join(fails))
+        return 1
+    print("OK: build_books self-test (parse and classify)")
+    return 0
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--refresh", action="store_true", help="re-resolve against Open Library")
     ap.add_argument("--check", action="store_true", help="fail on drift or a missing resolution")
+    ap.add_argument("--self-test", dest="self_test", action="store_true",
+                    help="planted parse and classification cases")
     args = ap.parse_args()
+    if args.self_test:
+        return self_test()
     if args.refresh:
         refresh()
         return 0
     if args.check:
         new = build(write=False)
-        current = read_text(PAGE)
-        if new != current:
+        if new != read_text(PAGE):
             print("FAIL: BOOKS.md is out of date; run: python scripts/build_books.py")
             return 1
         print("OK: BOOKS.md matches data/books.yaml and " + SOURCE)

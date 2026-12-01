@@ -48,6 +48,12 @@ On GitHub, or without JavaScript, the timeline does not load; this list holds th
   - 10 November 2026: N-central 2026.4 Hotfix 2 (2026.4.1.26) posted; N-able publishes seven CVE records, two at CVSS v4.0 9.3
   - 11 November 2026: All hosted N-central servers upgraded (status update, 01:04 dashboard time)
   - 11 November 2026: N-able blog: unauthenticated paths fixed, more hotfixes to come, calls claims it ignored disclosure inaccurate
+- [CISA KEV Additions of 27 November 2026: Two GeoServer Chain Flaws and the Second Drupal Installer Flaw](/case-studies/KEV_ADDITIONS_2026_11_27.md). Vulnerability, November 2026. Sectors: technology, government, cross-sector. CVEs: CVE-2026-120705, CVE-2026-129243, CVE-2026-136716. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/KEV_Additions_2026_11_27_Case_Study.pdf).
+  - 18 November 2026: Drupal publishes SA-CORE-2026-017 for the core installer flaw CVE-2026-132165
+  - 23 November 2026: GeoServer publishes advisories for the five-step chain and the fixed releases 3.0.2, 2.28.6 and 2.27.7
+  - 25 November 2026: Drupal publishes SA-CORE-2026-019 for CVE-2026-136716 and states it is being exploited; SecurityWeek reports watchTowr probes of the two GeoServer flaws
+  - 27 November 2026: CISA adds CVE-2026-120705, CVE-2026-129243 and CVE-2026-136716 to KEV with a due date of 30 November
+  - 30 November 2026: The CVE records for the two GeoServer flaws are published
 - [CISA KEV Additions of 20 November 2026: VMware vCenter, Cisco Expressway, Apache Roller and SAP NetWeaver](/case-studies/KEV_ADDITIONS_2026_11_20.md). Vulnerability, November 2026. Sectors: technology, cross-sector. CVEs: CVE-2026-123890, CVE-2026-76466, CVE-2026-129448, CVE-2025-42884. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/KEV_Additions_2026_11_20_Case_Study.pdf).
   - 11 November 2025: SAP publishes the CVE-2025-42884 record and Security Note 3660969 on its November 2025 Security Patch Day
   - 13 July 2026: Build timestamp of the BONESAW utility, which Mandiant notes can be edited before compilation

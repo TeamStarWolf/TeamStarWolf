@@ -1,0 +1,826 @@
+_about: 'Open Library resolution for BOOKS.md, written by scripts/build_books.py --refresh. The book set,
+  titles, authors and topics come from CYBERSECURITY_BOOK_LIST.md; this file only records the catalogue
+  match. Rebuild the page with: python scripts/build_books.py'
+meta:
+  generated_from: CYBERSECURITY_BOOK_LIST.md
+  source_sha256: 880b2e9ca618b20ac2e83720b4256f079171cd2df5349e684096ab043cd4e484
+  resolved: '2026-11-26'
+  resolver: Open Library search API (https://openlibrary.org/search.json)
+  catalog: https://openlibrary.org
+  counts:
+    distinct: 119
+    verified: 68
+    unverified: 51
+books:
+- title: The Web Application Hacker's Handbook
+  author: Stuttard & Pinto
+  sections:
+  - Core / Must-Read (High Signal)
+  - Web Security & Bug Bounty
+  status: unverified
+  ol_key: null
+- title: Penetration Testing
+  author: Georgia Weidman
+  sections:
+  - Core / Must-Read (High Signal)
+  status: verified
+  ol_key: /works/OL19547722W
+  ol_year: 2014
+- title: The Hacker Playbook 3
+  author: Peter Kim
+  sections:
+  - Core / Must-Read (High Signal)
+  - Active Directory & Windows Security
+  status: verified
+  ol_key: /works/OL19542870W
+  ol_year: 2018
+- title: Practical Malware Analysis
+  author: Sikorski & Honig
+  sections:
+  - Core / Must-Read (High Signal)
+  - Reverse Engineering & Malware Analysis
+  status: unverified
+  ol_key: null
+- title: Serious Cryptography
+  author: Jean-Philippe Aumasson
+  sections:
+  - Core / Must-Read (High Signal)
+  - Cryptography
+  status: unverified
+  ol_key: null
+- title: Security Engineering
+  author: Ross Anderson
+  sections:
+  - Core / Must-Read (High Signal)
+  status: verified
+  ol_key: /works/OL8229364W
+  ol_year: 2001
+- title: 'Metasploit: The Penetration Tester''s Guide'
+  author: Kennedy et al.
+  sections:
+  - Offensive Security & Pentesting
+  status: unverified
+  ol_key: null
+- title: Black Hat Python
+  author: Justin Seitz
+  sections:
+  - Offensive Security & Pentesting
+  - Programming for Hackers
+  status: verified
+  ol_key: /works/OL19547345W
+  ol_year: 2014
+- title: 'Hacking: The Art of Exploitation'
+  author: Jon Erickson
+  sections:
+  - Offensive Security & Pentesting
+  - Systems / Low-Level / Exploit Dev
+  status: verified
+  ol_key: /works/OL5603179W
+  ol_year: 2003
+- title: Attacking Network Protocols
+  author: James Forshaw
+  sections:
+  - Offensive Security & Pentesting
+  - Networking (Critical Foundation)
+  status: verified
+  ol_key: /works/OL19543311W
+  ol_year: 2017
+- title: Real-World Bug Hunting
+  author: Peter Yaworski
+  sections:
+  - Offensive Security & Pentesting
+  status: unverified
+  ol_key: null
+- title: Advanced Penetration Testing
+  author: Wil Allsopp
+  sections:
+  - Offensive Security & Pentesting
+  status: verified
+  ol_key: /works/OL21607720W
+  ol_year: 2017
+- title: Red Team Field Manual (RTFM)
+  author: Ben Clark
+  sections:
+  - Offensive Security & Pentesting
+  status: verified
+  ol_key: /works/OL24343734W
+  ol_year: 2014
+- title: Bug Bounty Bootcamp
+  author: Vickie Li
+  sections:
+  - Offensive Security & Pentesting
+  - Web Security & Bug Bounty
+  - Recent Publications (2022-2025)
+  status: verified
+  ol_key: /works/OL25320353W
+  ol_year: 2021
+- title: Web Hacking 101
+  author: Peter Yaworski
+  sections:
+  - Offensive Security & Pentesting
+  - Web Security & Bug Bounty
+  status: unverified
+  ol_key: null
+- title: 'Penetration Testing: A Hands-On Introduction'
+  author: Georgia Weidman
+  sections:
+  - Offensive Security & Pentesting
+  status: verified
+  ol_key: /works/OL19547722W
+  ol_year: 2014
+- title: Browser Hackers Handbook
+  author: Wade Alcorn
+  sections:
+  - Web Security & Bug Bounty
+  status: verified
+  ol_key: /works/OL19547654W
+  ol_year: 2014
+- title: The Tangled Web
+  author: Michal Zalewski
+  sections:
+  - Web Security & Bug Bounty
+  status: verified
+  ol_key: /works/OL16215318W
+  ol_year: 2011
+- title: Building Secure Software
+  author: Viega & McGraw
+  sections:
+  - Application Security (SAST, DAST & Secure Development)
+  status: unverified
+  ol_key: null
+- title: The Art of Software Security Assessment
+  author: Dowd, McDonald & Schuh
+  sections:
+  - Application Security (SAST, DAST & Secure Development)
+  - Research / Exploit Culture / Fuzzing
+  status: unverified
+  ol_key: null
+- title: Writing Secure Code (2nd ed.)
+  author: Howard & LeBlanc
+  sections:
+  - Application Security (SAST, DAST & Secure Development)
+  status: unverified
+  ol_key: null
+- title: The DevSecOps Handbook
+  author: Kim et al.
+  sections:
+  - Application Security (SAST, DAST & Secure Development)
+  status: unverified
+  ol_key: null
+  note: no catalogue record found; unverified, checked 2026-11-20
+- title: Alice and Bob Learn Application Security
+  author: Tanya Janca
+  sections:
+  - Application Security (SAST, DAST & Secure Development)
+  status: verified
+  ol_key: /works/OL22143370W
+  ol_year: 2020
+- title: 'Threat Modeling: Designing for Security'
+  author: Adam Shostack
+  sections:
+  - Application Security (SAST, DAST & Secure Development)
+  status: verified
+  ol_key: /works/OL19978521W
+  ol_year: 2014
+- title: Iron-Clad Java
+  author: Manico & Detlefsen
+  sections:
+  - Application Security (SAST, DAST & Secure Development)
+  status: verified
+  ol_key: /works/OL37476134W
+  ol_year: 2014
+- title: Agile Application Security
+  author: Bell et al.
+  sections:
+  - Application Security (SAST, DAST & Secure Development)
+  status: unverified
+  ol_key: null
+- title: Windows Internals (Part 1 & 2)
+  author: Russinovich et al.
+  sections:
+  - Active Directory & Windows Security
+  - Systems / Low-Level / Exploit Dev
+  status: unverified
+  ol_key: null
+- title: Attacking and Defending Active Directory
+  author: Nikhil Mittal
+  sections:
+  - Active Directory & Windows Security
+  status: unverified
+  ol_key: null
+  note: Altered Security CRTP course, not a book
+- title: The Art of Invisibility
+  author: Kevin Mitnick
+  sections:
+  - Active Directory & Windows Security
+  - Hacker Culture / History / Real-World Ops
+  status: verified
+  ol_key: /works/OL17635845W
+  ol_year: 2017
+- title: Practical Binary Analysis
+  author: Dennis Andriesse
+  sections:
+  - Reverse Engineering & Malware Analysis
+  status: verified
+  ol_key: /works/OL20171035W
+  ol_year: 2018
+- title: The Ghidra Book
+  author: Eagle & Nance
+  sections:
+  - Reverse Engineering & Malware Analysis
+  status: unverified
+  ol_key: null
+- title: Malware Analyst's Cookbook
+  author: Ligh et al.
+  sections:
+  - Reverse Engineering & Malware Analysis
+  status: unverified
+  ol_key: null
+- title: Rootkits and Bootkits
+  author: Matrosov et al.
+  sections:
+  - Reverse Engineering & Malware Analysis
+  - Systems / Low-Level / Exploit Dev
+  status: unverified
+  ol_key: null
+- title: 'Reversing: Secrets of RE'
+  author: Eldad Eilam
+  sections:
+  - Reverse Engineering & Malware Analysis
+  status: verified
+  ol_key: /works/OL5894552W
+  ol_year: 2005
+- title: Learning Malware Analysis
+  author: Monnappa K A
+  sections:
+  - Reverse Engineering & Malware Analysis
+  status: verified
+  ol_key: /works/OL38112415W
+  ol_year: 2018
+- title: Cryptography Engineering
+  author: Ferguson, Schneier, Kohno
+  sections:
+  - Cryptography
+  status: verified
+  ol_key: /works/OL16596906W
+  ol_year: 2010
+- title: Understanding Cryptography
+  author: Paar & Pelzl
+  sections:
+  - Cryptography
+  status: unverified
+  ol_key: null
+- title: Real-World Cryptography
+  author: David Wong
+  sections:
+  - Cryptography
+  status: unverified
+  ol_key: null
+- title: An Introduction to Mathematical Cryptography
+  author: Hoffstein et al.
+  sections:
+  - Cryptography
+  status: unverified
+  ol_key: null
+- title: Blue Team Field Manual (BTFM)
+  author: White & Clark
+  sections:
+  - Blue Team / Defense / SOC
+  status: verified
+  ol_key: /works/OL22662642W
+  ol_year: 2017
+- title: Incident Response & Computer Forensics
+  author: Luttgens et al.
+  sections:
+  - Blue Team / Defense / SOC
+  - Incident Response & Digital Forensics
+  status: unverified
+  ol_key: null
+- title: The Practice of Network Security Monitoring
+  author: Richard Bejtlich
+  sections:
+  - Blue Team / Defense / SOC
+  - Networking (Critical Foundation)
+  - Incident Response & Digital Forensics
+  status: verified
+  ol_key: /works/OL41909800W
+  ol_year: 2013
+- title: Security Operations Center
+  author: Joseph Muniz
+  sections:
+  - Blue Team / Defense / SOC
+  status: verified
+  ol_key: /works/OL25388313W
+  ol_year: 2015
+- title: Applied Network Security Monitoring
+  author: Sanders & Smith
+  sections:
+  - Blue Team / Defense / SOC
+  - Incident Response & Digital Forensics
+  status: unverified
+  ol_key: null
+- title: Crafting the InfoSec Playbook
+  author: Bollinger et al.
+  sections:
+  - Blue Team / Defense / SOC
+  status: unverified
+  ol_key: null
+- title: The DFIR Report
+  author: Various
+  sections:
+  - Blue Team / Defense / SOC
+  status: unverified
+  ol_key: null
+- title: The Threat Intelligence Handbook
+  author: CyberEdge Group
+  sections:
+  - Threat Intelligence & Hunting
+  status: verified
+  ol_key: /works/OL43774555W
+  ol_year: 2018
+- title: Intelligence-Driven Incident Response
+  author: Rebekah Brown & Scott Roberts
+  sections:
+  - Threat Intelligence & Hunting
+  - Incident Response & Digital Forensics
+  status: verified
+  ol_key: /works/OL19542724W
+  ol_year: 2017
+- title: Hacking the Hacker
+  author: Roger Grimes
+  sections:
+  - Threat Intelligence & Hunting
+  status: verified
+  ol_key: /works/OL17823095W
+  ol_year: 2017
+- title: Applied Incident Response
+  author: Steve Anson
+  sections:
+  - Threat Intelligence & Hunting
+  status: verified
+  ol_key: /works/OL21669845W
+  ol_year: 2020
+- title: OSINT Techniques
+  author: Michael Bazzell
+  sections:
+  - OSINT / Privacy / Social Engineering
+  status: unverified
+  ol_key: null
+- title: Extreme Privacy
+  author: Michael Bazzell
+  sections:
+  - OSINT / Privacy / Social Engineering
+  status: verified
+  ol_key: /works/OL20702276W
+  ol_year: 2019
+- title: Open Source Intelligence Techniques (older ed.)
+  author: Michael Bazzell
+  sections:
+  - OSINT / Privacy / Social Engineering
+  status: verified
+  ol_key: /works/OL18174847W
+  ol_year: 2012
+- title: 'Social Engineering: The Science of Human Hacking'
+  author: Christopher Hadnagy
+  sections:
+  - OSINT / Privacy / Social Engineering
+  status: verified
+  ol_key: /works/OL16495169W
+  ol_year: 2011
+- title: People Hacker
+  author: Jenny Radcliffe
+  sections:
+  - OSINT / Privacy / Social Engineering
+  status: verified
+  ol_key: /works/OL28022265W
+  ol_year: 2023
+- title: The Art of Deception
+  author: Kevin Mitnick
+  sections:
+  - OSINT / Privacy / Social Engineering
+  status: verified
+  ol_key: /works/OL15188875W
+  ol_year: 2001
+- title: CCSP Official Study Guide
+  author: Chapple & Seidl
+  sections:
+  - Cloud Security
+  status: unverified
+  ol_key: null
+- title: Hacking the Cloud
+  author: Various
+  sections:
+  - Cloud Security
+  status: unverified
+  ol_key: null
+  note: online
+- title: AWS Security Handbook
+  author: Marzia Kjell
+  sections:
+  - Cloud Security
+  status: unverified
+  ol_key: null
+  note: unverified, checked 2026-11-20
+- title: Cloud Security and Privacy
+  author: Tim Mather
+  sections:
+  - Cloud Security
+  status: verified
+  ol_key: /works/OL15884298W
+  ol_year: 2009
+- title: Kubernetes Security and Observability
+  author: Creane & Gupta
+  sections:
+  - Cloud Security
+  status: unverified
+  ol_key: null
+- title: Hacking Kubernetes
+  author: Rice & Hausenblas
+  sections:
+  - Cloud Security
+  status: unverified
+  ol_key: null
+- title: The Mobile Application Hacker's Handbook
+  author: Chell et al.
+  sections:
+  - Mobile Security
+  status: unverified
+  ol_key: null
+- title: Android Security Internals
+  author: Nikolay Elenkov
+  sections:
+  - Mobile Security
+  status: verified
+  ol_key: /works/OL19547281W
+  ol_year: 2014
+- title: iOS Application Security
+  author: David Thiel
+  sections:
+  - Mobile Security
+  status: verified
+  ol_key: /works/OL19546682W
+  ol_year: 2016
+- title: Hacking and Securing iOS Applications
+  author: Jonathan Zdziarski
+  sections:
+  - Mobile Security
+  status: verified
+  ol_key: /works/OL16600798W
+  ol_year: 2012
+- title: The Hardware Hacker
+  author: Andrew "bunnie" Huang
+  sections:
+  - Hardware / IoT / ICS Security
+  status: verified
+  ol_key: /works/OL17631024W
+  ol_year: 2017
+- title: Practical IoT Hacking
+  author: Fotios Chantzis et al.
+  sections:
+  - Hardware / IoT / ICS Security
+  status: unverified
+  ol_key: null
+- title: Hacking Embedded Linux
+  author: Craig Smith
+  sections:
+  - Hardware / IoT / ICS Security
+  status: unverified
+  ol_key: null
+  note: unverified, checked 2026-11-20
+- title: The Car Hacker's Handbook
+  author: Craig Smith
+  sections:
+  - Hardware / IoT / ICS Security
+  status: verified
+  ol_key: /works/OL20022418W
+  ol_year: 2016
+- title: Industrial Network Security
+  author: Knapp & Langill
+  sections:
+  - Hardware / IoT / ICS Security
+  status: unverified
+  ol_key: null
+- title: Hacking the Xbox
+  author: Andrew "bunnie" Huang
+  sections:
+  - Hardware / IoT / ICS Security
+  status: verified
+  ol_key: /works/OL8838876W
+  ol_year: 2003
+- title: The Shellcoder's Handbook
+  author: Koziol et al.
+  sections:
+  - Systems / Low-Level / Exploit Dev
+  status: unverified
+  ol_key: null
+- title: Linux Hardening in Hostile Networks
+  author: Kyle Rankin
+  sections:
+  - Systems / Low-Level / Exploit Dev
+  status: verified
+  ol_key: /works/OL25783468W
+  ol_year: 2017
+- title: The Art of Memory Forensics
+  author: Ligh et al.
+  sections:
+  - Systems / Low-Level / Exploit Dev
+  - Incident Response & Digital Forensics
+  status: unverified
+  ol_key: null
+- title: POC \
+  author: \
+  sections:
+  - Research / Exploit Culture / Fuzzing
+  status: verified
+  ol_key: /works/OL21160957W
+  ol_year: 2017
+- title: Fuzzing for Software Security Testing
+  author: Takanen, DeMott, Miller
+  sections:
+  - Research / Exploit Culture / Fuzzing
+  status: verified
+  ol_key: /works/OL20574246W
+  ol_year: 2018
+- title: The Fuzzing Book
+  author: Zeller et al.
+  sections:
+  - Research / Exploit Culture / Fuzzing
+  status: unverified
+  ol_key: null
+- title: 'Computer Networking: A Top-Down Approach'
+  author: Kurose & Ross
+  sections:
+  - Networking (Critical Foundation)
+  status: verified
+  ol_key: /works/OL56272W
+  ol_year: 1900
+- title: TCP/IP Illustrated (Vol 1)
+  author: W. Richard Stevens
+  sections:
+  - Networking (Critical Foundation)
+  status: unverified
+  ol_key: null
+- title: Network+ Certification All-in-One
+  author: Mike Meyers
+  sections:
+  - Networking (Critical Foundation)
+  status: unverified
+  ol_key: null
+- title: Violent Python
+  author: TJ O'Connor
+  sections:
+  - Programming for Hackers
+  status: unverified
+  ol_key: null
+- title: Gray Hat Python
+  author: Justin Seitz
+  sections:
+  - Programming for Hackers
+  status: verified
+  ol_key: /works/OL13766685W
+  ol_year: 2009
+- title: Black Hat Go
+  author: Steele, Patten, Branden
+  sections:
+  - Programming for Hackers
+  status: unverified
+  ol_key: null
+- title: Rust for Rustaceans
+  author: Jon Gjengset
+  sections:
+  - Programming for Hackers
+  status: verified
+  ol_key: /works/OL25331893W
+  ol_year: 2021
+- title: Ghost in the Wires
+  author: Kevin Mitnick
+  sections:
+  - Hacker Culture / History / Real-World Ops
+  status: verified
+  ol_key: /works/OL16132451W
+  ol_year: 2011
+- title: The Art of Intrusion
+  author: Kevin Mitnick
+  sections:
+  - Hacker Culture / History / Real-World Ops
+  status: verified
+  ol_key: /works/OL15174074W
+  ol_year: 2005
+- title: The Cuckoo's Egg
+  author: Clifford Stoll
+  sections:
+  - Hacker Culture / History / Real-World Ops
+  status: verified
+  ol_key: /works/OL3741565W
+  ol_year: 1989
+- title: Sandworm
+  author: Andy Greenberg
+  sections:
+  - Hacker Culture / History / Real-World Ops
+  - Recent Publications (2022-2025)
+  status: verified
+  ol_key: /works/OL20806093W
+  ol_year: 2019
+- title: This Is How They Tell Me the World Ends
+  author: Nicole Perlroth
+  sections:
+  - Hacker Culture / History / Real-World Ops
+  - Recent Publications (2022-2025)
+  status: verified
+  ol_key: /works/OL24175346W
+  ol_year: 2021
+- title: Permanent Record
+  author: Edward Snowden
+  sections:
+  - Hacker Culture / History / Real-World Ops
+  status: verified
+  ol_key: /works/OL20080323W
+  ol_year: 2019
+- title: Kingpin
+  author: Kevin Poulsen
+  sections:
+  - Hacker Culture / History / Real-World Ops
+  status: verified
+  ol_key: /works/OL15473897W
+  ol_year: 2010
+- title: Countdown to Zero Day
+  author: Kim Zetter
+  sections:
+  - Hacker Culture / History / Real-World Ops
+  status: verified
+  ol_key: /works/OL21096925W
+  ol_year: 2015
+- title: The Fifth Domain
+  author: Clarke & Knake
+  sections:
+  - Hacker Culture / History / Real-World Ops
+  status: verified
+  ol_key: /works/OL27940471W
+  ol_year: 2022
+- title: Hacking AI
+  author: Various
+  sections:
+  - AI / ML Security
+  status: verified
+  ol_key: /works/OL25593817W
+  note: unverified, checked 2026-11-20
+  ol_year: 2021
+- title: Adversarial Machine Learning
+  author: Biggio & Roli
+  sections:
+  - AI / ML Security
+  status: verified
+  ol_key: /works/OL20568660W
+  note: their work is the 2018 survey paper "Wild Patterns", not a book; unverified, checked 2026-11-20
+  ol_year: 2018
+- title: AI and the Future of Cybersecurity
+  author: Various
+  sections:
+  - AI / ML Security
+  status: unverified
+  ol_key: null
+  note: unverified, checked 2026-11-20
+- title: CISSP Official Study Guide
+  author: Chapple & Stewart
+  sections:
+  - Certifications & Foundations
+  status: unverified
+  ol_key: null
+- title: CISSP Official Practice Tests
+  author: Chapple & Stewart
+  sections:
+  - Certifications & Foundations
+  status: unverified
+  ol_key: null
+- title: CompTIA Security+ Study Guide
+  author: Chapple & Seidl
+  sections:
+  - Certifications & Foundations
+  status: unverified
+  ol_key: null
+- title: CompTIA Network+ Guide
+  author: Mike Meyers
+  sections:
+  - Certifications & Foundations
+  status: verified
+  ol_key: /works/OL20011418W
+  ol_year: 2015
+- title: CompTIA PenTest+ Guide
+  author: Various
+  sections:
+  - Certifications & Foundations
+  status: unverified
+  ol_key: null
+- title: CEH Certified Ethical Hacker
+  author: Various
+  sections:
+  - Certifications & Foundations
+  status: unverified
+  ol_key: null
+- title: Digital Forensics with Open Source Tools
+  author: Cory Altheide & Harlan Carvey
+  sections:
+  - Incident Response & Digital Forensics
+  status: unverified
+  ol_key: null
+- title: Windows Forensics Analysis Toolkit
+  author: Harlan Carvey
+  sections:
+  - Incident Response & Digital Forensics
+  status: verified
+  ol_key: /works/OL21076062W
+  ol_year: 2012
+- title: The Rootkit Arsenal
+  author: Bill Blunden
+  sections:
+  - Incident Response & Digital Forensics
+  status: verified
+  ol_key: /works/OL5859803W
+  ol_year: 2009
+- title: 'Blue Team Handbook: Incident Response'
+  author: Don Murdoch
+  sections:
+  - Incident Response & Digital Forensics
+  status: verified
+  ol_key: /works/OL40247572W
+  ol_year: 2017
+- title: Fancy Bear Goes Phishing
+  author: Scott Shapiro
+  sections:
+  - Recent Publications (2022-2025)
+  status: verified
+  ol_key: /works/OL28868802W
+  ol_year: 2023
+- title: The Art of Cyberwarfare
+  author: Jon DiMaggio
+  sections:
+  - Recent Publications (2022-2025)
+  status: unverified
+  ol_key: null
+- title: Hacking APIs
+  author: Corey Ball
+  sections:
+  - Recent Publications (2022-2025)
+  status: verified
+  ol_key: /works/OL26943993W
+  ol_year: 2022
+- title: Practical Threat Intelligence and Data-Driven Threat Hunting
+  author: Valentina Palacin
+  sections:
+  - Recent Publications (2022-2025)
+  status: unverified
+  ol_key: null
+- title: Cybersecurity Ops with bash
+  author: Paul Troncone & Carl Albing
+  sections:
+  - Recent Publications (2022-2025)
+  status: unverified
+  ol_key: null
+- title: Black Hat Python, 2nd Edition
+  author: Justin Seitz & Tim Arnold
+  sections:
+  - Recent Publications (2022-2025)
+  status: unverified
+  ol_key: null
+- title: The Hacker and the State
+  author: Ben Buchanan
+  sections:
+  - Recent Publications (2022-2025)
+  status: verified
+  ol_key: /works/OL20745953W
+  ol_year: 2020
+- title: 'Hackers: Heroes of the Computer Revolution'
+  author: Steven Levy
+  sections:
+  - Hacker Culture Classics (Extended)
+  status: verified
+  ol_key: /works/OL804638W
+  ol_year: 1984
+- title: The Hacker Crackdown
+  author: Bruce Sterling
+  sections:
+  - Hacker Culture Classics (Extended)
+  status: verified
+  ol_key: /works/OL1888054W
+  ol_year: 1992
+- title: Fatal System Error
+  author: Joseph Menn
+  sections:
+  - Hacker Culture Classics (Extended)
+  status: verified
+  ol_key: /works/OL15183855W
+  ol_year: 2010
+- title: We Are Anonymous
+  author: Parmy Olson
+  sections:
+  - Hacker Culture Classics (Extended)
+  status: verified
+  ol_key: /works/OL16707736W
+  ol_year: 2012
+- title: Zero Day
+  author: Mark Russinovich
+  sections:
+  - Hacker Culture Classics (Extended)
+  status: verified
+  ol_key: /works/OL15746732W
+  ol_year: 2011

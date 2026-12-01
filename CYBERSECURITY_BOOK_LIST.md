@@ -1207,6 +1207,7 @@ Read next: [Darknet Diaries Podcast](https://darknetdiaries.com) | [2600: The Ha
 - [Resources](/RESOURCES.md)
 - [Hands-On Labs](/LABS.md)
 - [Black Hat Arsenal Crosswalk](/research/BLACK_HAT_ARSENAL_CROSSWALK.md)
+- [Books](/BOOKS.md)
 - [YouTube Channel Library](/YOUTUBE_CHANNELS.md)
 
 <!-- related:end -->

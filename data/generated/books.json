@@ -1,0 +1,1482 @@
+{
+  "_about": "Open Library resolution for BOOKS.md, written by scripts/build_books.py --refresh. The book set, titles, authors and topics come from CYBERSECURITY_BOOK_LIST.md; this file records the catalogue match and the matched record's own title and authors for audit. One row per guide title: a book the guide names under two titles (with and without a subtitle) is resolved separately here, and BOOKS.md merges rows that resolved to the same work into one entry, so the page's distinct-book count can be below the row count. Rebuild the page with: python scripts/build_books.py",
+  "meta": {
+    "generated_from": "CYBERSECURITY_BOOK_LIST.md",
+    "source_sha256": "c0debe9e36674bc8b568ebb71c16693ec9b7d235abfe1e9ac3ba48c6578a1192",
+    "resolved": "2026-11-30",
+    "resolver": "Open Library search API (https://openlibrary.org/search.json)",
+    "catalog": "https://openlibrary.org",
+    "rule": "A record link needs the record's title and at least one author to agree with the guide's row; a title-only match gets a search link; a guide-flagged row stays unverified and is never linked to a record.",
+    "counts": {
+      "distinct": 120,
+      "record": 61,
+      "search": 50,
+      "unverified": 9
+    }
+  },
+  "books": [
+    {
+      "title": "The Web Application Hacker's Handbook",
+      "author": "Stuttard & Pinto",
+      "sections": [
+        "Core / Must-Read (High Signal)",
+        "Web Security & Bug Bounty"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Penetration Testing",
+      "author": "Georgia Weidman",
+      "sections": [
+        "Core / Must-Read (High Signal)"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL19547722W",
+      "ol_year": 2014,
+      "ol_title": "Penetration Testing",
+      "ol_authors": [
+        "Georgia Weidman"
+      ]
+    },
+    {
+      "title": "The Hacker Playbook 3",
+      "author": "Peter Kim",
+      "sections": [
+        "Core / Must-Read (High Signal)",
+        "Active Directory & Windows Security"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL19542870W",
+      "ol_year": 2018,
+      "ol_title": "The Hacker Playbook 3: Practical Guide To Penetration Testing",
+      "ol_authors": [
+        "Peter Kim"
+      ]
+    },
+    {
+      "title": "Practical Malware Analysis",
+      "author": "Sikorski & Honig",
+      "sections": [
+        "Core / Must-Read (High Signal)",
+        "Reverse Engineering & Malware Analysis"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Serious Cryptography",
+      "author": "Jean-Philippe Aumasson",
+      "sections": [
+        "Core / Must-Read (High Signal)",
+        "Cryptography"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Security Engineering",
+      "author": "Ross Anderson",
+      "sections": [
+        "Core / Must-Read (High Signal)"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL8229364W",
+      "ol_year": 2001,
+      "ol_title": "Security Engineering",
+      "ol_authors": [
+        "Ross J. Anderson"
+      ]
+    },
+    {
+      "title": "Metasploit: The Penetration Tester's Guide",
+      "author": "Kennedy et al.",
+      "sections": [
+        "Offensive Security & Pentesting"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Black Hat Python",
+      "author": "Justin Seitz",
+      "sections": [
+        "Offensive Security & Pentesting",
+        "Programming for Hackers"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL19547345W",
+      "ol_year": 2014,
+      "ol_title": "Black Hat Python",
+      "ol_authors": [
+        "Justin Seitz",
+        "Tim Arnold"
+      ]
+    },
+    {
+      "title": "Hacking: The Art of Exploitation",
+      "author": "Jon Erickson",
+      "sections": [
+        "Offensive Security & Pentesting",
+        "Systems / Low-Level / Exploit Dev"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL5603179W",
+      "ol_year": 2003,
+      "ol_title": "Hacking",
+      "ol_authors": [
+        "Jon Erickson",
+        "Jon Erickson"
+      ]
+    },
+    {
+      "title": "Attacking Network Protocols",
+      "author": "James Forshaw",
+      "sections": [
+        "Offensive Security & Pentesting",
+        "Networking (Critical Foundation)"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL19543311W",
+      "ol_year": 2017,
+      "ol_title": "Attacking Network Protocols: A Hacker's Guide to Capture, Analysis, and Exploitation",
+      "ol_authors": [
+        "James Forshaw"
+      ]
+    },
+    {
+      "title": "Real-World Bug Hunting",
+      "author": "Peter Yaworski",
+      "sections": [
+        "Offensive Security & Pentesting"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Advanced Penetration Testing",
+      "author": "Wil Allsopp",
+      "sections": [
+        "Offensive Security & Pentesting"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL19546009W",
+      "ol_year": 2017,
+      "ol_title": "Advanced Penetration Testing: Hacking the World's Most Secure Networks",
+      "ol_authors": [
+        "Wil Allsopp"
+      ]
+    },
+    {
+      "title": "Red Team Field Manual (RTFM)",
+      "author": "Ben Clark",
+      "sections": [
+        "Offensive Security & Pentesting"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL24343734W",
+      "ol_year": 2014,
+      "ol_title": "RTFM",
+      "ol_authors": [
+        "Ben Clark",
+        "Nick Downer"
+      ]
+    },
+    {
+      "title": "Bug Bounty Bootcamp",
+      "author": "Vickie Li",
+      "sections": [
+        "Offensive Security & Pentesting",
+        "Web Security & Bug Bounty",
+        "Recent Publications (2022-2025)"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL25320353W",
+      "guide_year": 2021,
+      "ol_year": 2021,
+      "ol_title": "Bug Bounty Bootcamp",
+      "ol_authors": [
+        "Vickie Li"
+      ]
+    },
+    {
+      "title": "Web Hacking 101",
+      "author": "Peter Yaworski",
+      "sections": [
+        "Offensive Security & Pentesting",
+        "Web Security & Bug Bounty"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Penetration Testing: A Hands-On Introduction",
+      "author": "Georgia Weidman",
+      "sections": [
+        "Offensive Security & Pentesting"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL19547722W",
+      "ol_year": 2014,
+      "ol_title": "Penetration Testing",
+      "ol_authors": [
+        "Georgia Weidman"
+      ]
+    },
+    {
+      "title": "Browser Hackers Handbook",
+      "author": "Wade Alcorn",
+      "sections": [
+        "Web Security & Bug Bounty"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "The Tangled Web",
+      "author": "Michal Zalewski",
+      "sections": [
+        "Web Security & Bug Bounty"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL16215318W",
+      "ol_year": 2011,
+      "ol_title": "The tangled Web",
+      "ol_authors": [
+        "Michal Zalewski"
+      ]
+    },
+    {
+      "title": "Building Secure Software",
+      "author": "Viega & McGraw",
+      "sections": [
+        "Application Security (SAST, DAST & Secure Development)"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "The Art of Software Security Assessment",
+      "author": "Dowd, McDonald & Schuh",
+      "sections": [
+        "Application Security (SAST, DAST & Secure Development)",
+        "Research / Exploit Culture / Fuzzing"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Writing Secure Code (2nd ed.)",
+      "author": "Howard & LeBlanc",
+      "sections": [
+        "Application Security (SAST, DAST & Secure Development)"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "The DevSecOps Handbook",
+      "author": "Kim et al.",
+      "sections": [
+        "Application Security (SAST, DAST & Secure Development)"
+      ],
+      "status": "unverified",
+      "ol_key": null,
+      "flagged": true,
+      "note": "no catalogue record found; unverified, checked 2026-11-20"
+    },
+    {
+      "title": "Alice and Bob Learn Application Security",
+      "author": "Tanya Janca",
+      "sections": [
+        "Application Security (SAST, DAST & Secure Development)"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL22143370W",
+      "ol_year": 2020,
+      "ol_title": "Alice and Bob Learn Application Security",
+      "ol_authors": [
+        "Tanya Janca"
+      ]
+    },
+    {
+      "title": "Threat Modeling: Designing for Security",
+      "author": "Adam Shostack",
+      "sections": [
+        "Application Security (SAST, DAST & Secure Development)"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL19978521W",
+      "ol_year": 2014,
+      "ol_title": "Threat modeling",
+      "ol_authors": [
+        "Adam Shostack"
+      ]
+    },
+    {
+      "title": "Iron-Clad Java",
+      "author": "Manico & Detlefsen",
+      "sections": [
+        "Application Security (SAST, DAST & Secure Development)"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL37476134W",
+      "ol_year": 2014,
+      "ol_title": "Iron-Clad Java",
+      "ol_authors": [
+        "Jim Manico",
+        "August Detlefsen"
+      ]
+    },
+    {
+      "title": "Agile Application Security",
+      "author": "Bell et al.",
+      "sections": [
+        "Application Security (SAST, DAST & Secure Development)"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Windows Internals (Part 1 & 2)",
+      "author": "Russinovich et al.",
+      "sections": [
+        "Active Directory & Windows Security",
+        "Systems / Low-Level / Exploit Dev"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Attacking and Defending Active Directory",
+      "author": "Nikhil Mittal",
+      "sections": [
+        "Active Directory & Windows Security"
+      ],
+      "status": "unverified",
+      "ol_key": null,
+      "flagged": true,
+      "note": "Altered Security CRTP course, not a book"
+    },
+    {
+      "title": "The Art of Invisibility",
+      "author": "Kevin Mitnick",
+      "sections": [
+        "Active Directory & Windows Security",
+        "Hacker Culture / History / Real-World Ops"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL17635845W",
+      "ol_year": 2017,
+      "ol_title": "The Art of Invisibility",
+      "ol_authors": [
+        "Kevin D. Mitnick",
+        "Robert Vamosi"
+      ]
+    },
+    {
+      "title": "Practical Binary Analysis",
+      "author": "Dennis Andriesse",
+      "sections": [
+        "Reverse Engineering & Malware Analysis"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL20171035W",
+      "ol_year": 2018,
+      "ol_title": "Practical Binary Analysis",
+      "ol_authors": [
+        "Dennis Andriesse"
+      ]
+    },
+    {
+      "title": "The Ghidra Book",
+      "author": "Eagle & Nance",
+      "sections": [
+        "Reverse Engineering & Malware Analysis"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Malware Analyst's Cookbook",
+      "author": "Ligh et al.",
+      "sections": [
+        "Reverse Engineering & Malware Analysis"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Rootkits and Bootkits",
+      "author": "Matrosov et al.",
+      "sections": [
+        "Reverse Engineering & Malware Analysis",
+        "Systems / Low-Level / Exploit Dev"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Reversing: Secrets of RE",
+      "author": "Eldad Eilam",
+      "sections": [
+        "Reverse Engineering & Malware Analysis"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL5894552W",
+      "ol_year": 2005,
+      "ol_title": "Reversing",
+      "ol_authors": [
+        "Eldad Eilam"
+      ]
+    },
+    {
+      "title": "Learning Malware Analysis",
+      "author": "Monnappa K A",
+      "sections": [
+        "Reverse Engineering & Malware Analysis"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL19542647W",
+      "ol_year": 2018,
+      "ol_title": "Learning Malware Analysis: Explore the concepts, tools, and techniques to analyze and investigate Windows malware",
+      "ol_authors": [
+        "Monnappa K A"
+      ]
+    },
+    {
+      "title": "Cryptography Engineering",
+      "author": "Ferguson, Schneier, Kohno",
+      "sections": [
+        "Cryptography"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL16596906W",
+      "ol_year": 2010,
+      "ol_title": "Cryptography engineering",
+      "ol_authors": [
+        "Niels Ferguson",
+        "Bruce Schneier",
+        "Tadayoshi Kohno"
+      ]
+    },
+    {
+      "title": "Understanding Cryptography",
+      "author": "Paar & Pelzl",
+      "sections": [
+        "Cryptography"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Real-World Cryptography",
+      "author": "David Wong",
+      "sections": [
+        "Cryptography"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "An Introduction to Mathematical Cryptography",
+      "author": "Hoffstein et al.",
+      "sections": [
+        "Cryptography"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Blue Team Field Manual (BTFM)",
+      "author": "White & Clark",
+      "sections": [
+        "Blue Team / Defense / SOC"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL22662642W",
+      "ol_year": 2017,
+      "ol_title": "BTFM",
+      "ol_authors": [
+        "Alan J White",
+        "Ben Clark"
+      ]
+    },
+    {
+      "title": "Incident Response & Computer Forensics",
+      "author": "Luttgens et al.",
+      "sections": [
+        "Blue Team / Defense / SOC",
+        "Incident Response & Digital Forensics"
+      ],
+      "status": "search",
+      "ol_key": null,
+      "guide_year": 2014
+    },
+    {
+      "title": "The Practice of Network Security Monitoring",
+      "author": "Richard Bejtlich",
+      "sections": [
+        "Blue Team / Defense / SOC",
+        "Networking (Critical Foundation)",
+        "Incident Response & Digital Forensics"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL41909800W",
+      "guide_year": 2013,
+      "ol_year": 2013,
+      "ol_title": "The practice of network security monitoring",
+      "ol_authors": [
+        "Richard Bejtlich"
+      ]
+    },
+    {
+      "title": "Security Operations Center",
+      "author": "Joseph Muniz",
+      "sections": [
+        "Blue Team / Defense / SOC"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL25388313W",
+      "ol_year": 2015,
+      "ol_title": "Security Operations Center",
+      "ol_authors": [
+        "Joseph Muniz",
+        "Gary McIntyre",
+        "Nadhem AlFardan"
+      ]
+    },
+    {
+      "title": "Applied Network Security Monitoring",
+      "author": "Sanders & Smith",
+      "sections": [
+        "Blue Team / Defense / SOC",
+        "Incident Response & Digital Forensics"
+      ],
+      "status": "search",
+      "ol_key": null,
+      "guide_year": 2013
+    },
+    {
+      "title": "Crafting the InfoSec Playbook",
+      "author": "Bollinger et al.",
+      "sections": [
+        "Blue Team / Defense / SOC"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "The DFIR Report",
+      "author": "Various",
+      "sections": [
+        "Blue Team / Defense / SOC"
+      ],
+      "status": "unverified",
+      "ol_key": null,
+      "flagged": true,
+      "note": "Not a book - thedfirreport.com - real intrusion analysis reports"
+    },
+    {
+      "title": "The Threat Intelligence Handbook",
+      "author": "Recorded Future",
+      "sections": [
+        "Threat Intelligence & Hunting"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL43774555W",
+      "ol_year": 2018,
+      "ol_title": "The Threat Intelligence Handbook",
+      "ol_authors": [
+        "Recorded Future"
+      ]
+    },
+    {
+      "title": "Intelligence-Driven Incident Response",
+      "author": "Rebekah Brown & Scott Roberts",
+      "sections": [
+        "Threat Intelligence & Hunting",
+        "Incident Response & Digital Forensics"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL19542724W",
+      "guide_year": 2017,
+      "ol_year": 2017,
+      "ol_title": "Intelligence-Driven Incident Response",
+      "ol_authors": [
+        "Scott J. Roberts",
+        "Rebekah Brown"
+      ]
+    },
+    {
+      "title": "Hacking the Hacker",
+      "author": "Roger Grimes",
+      "sections": [
+        "Threat Intelligence & Hunting"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL17823095W",
+      "ol_year": 2017,
+      "ol_title": "HACKING THE HACKER",
+      "ol_authors": [
+        "Roger A. Grimes"
+      ]
+    },
+    {
+      "title": "Applied Incident Response",
+      "author": "Steve Anson",
+      "sections": [
+        "Threat Intelligence & Hunting"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL21669845W",
+      "ol_year": 2020,
+      "ol_title": "Applied Incident Response",
+      "ol_authors": [
+        "Steve Anson"
+      ]
+    },
+    {
+      "title": "OSINT Techniques",
+      "author": "Michael Bazzell",
+      "sections": [
+        "OSINT / Privacy / Social Engineering"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Extreme Privacy",
+      "author": "Michael Bazzell",
+      "sections": [
+        "OSINT / Privacy / Social Engineering"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL20702276W",
+      "ol_year": 2019,
+      "ol_title": "Extreme Privacy",
+      "ol_authors": [
+        "Michael Bazzell"
+      ]
+    },
+    {
+      "title": "Open Source Intelligence Techniques (older ed.)",
+      "author": "Michael Bazzell",
+      "sections": [
+        "OSINT / Privacy / Social Engineering"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL18174847W",
+      "ol_year": 2012,
+      "ol_title": "Open source intelligence techniques",
+      "ol_authors": [
+        "Michael Bazzell"
+      ]
+    },
+    {
+      "title": "Social Engineering: The Science of Human Hacking",
+      "author": "Christopher Hadnagy",
+      "sections": [
+        "OSINT / Privacy / Social Engineering"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL16495169W",
+      "ol_year": 2011,
+      "ol_title": "Social Engineering",
+      "ol_authors": [
+        "Christopher Hadnagy"
+      ]
+    },
+    {
+      "title": "People Hacker",
+      "author": "Jenny Radcliffe",
+      "sections": [
+        "OSINT / Privacy / Social Engineering"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL28022265W",
+      "ol_year": 2023,
+      "ol_title": "People Hacker",
+      "ol_authors": [
+        "Jenny Radcliffe"
+      ]
+    },
+    {
+      "title": "The Art of Deception",
+      "author": "Kevin Mitnick",
+      "sections": [
+        "OSINT / Privacy / Social Engineering"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL15188875W",
+      "ol_year": 2001,
+      "ol_title": "The Art of Deception",
+      "ol_authors": [
+        "Kevin D. Mitnick",
+        "William L. Simon"
+      ]
+    },
+    {
+      "title": "CCSP Official Study Guide",
+      "author": "Chapple & Seidl",
+      "sections": [
+        "Cloud Security"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Hacking the Cloud",
+      "author": "Various",
+      "sections": [
+        "Cloud Security"
+      ],
+      "status": "unverified",
+      "ol_key": null,
+      "flagged": true,
+      "note": "online"
+    },
+    {
+      "title": "AWS Security Handbook",
+      "author": "Marzia Kjell",
+      "sections": [
+        "Cloud Security"
+      ],
+      "status": "unverified",
+      "ol_key": null,
+      "flagged": true,
+      "note": "unverified, checked 2026-11-20"
+    },
+    {
+      "title": "Cloud Security and Privacy",
+      "author": "Tim Mather",
+      "sections": [
+        "Cloud Security"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL15884298W",
+      "ol_year": 2009,
+      "ol_title": "Cloud security and privacy",
+      "ol_authors": [
+        "Tim Mather"
+      ]
+    },
+    {
+      "title": "Kubernetes Security and Observability",
+      "author": "Creane & Gupta",
+      "sections": [
+        "Cloud Security"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Hacking Kubernetes",
+      "author": "Rice & Hausenblas",
+      "sections": [
+        "Cloud Security"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "The Mobile Application Hacker's Handbook",
+      "author": "Chell et al.",
+      "sections": [
+        "Mobile Security"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Android Security Internals",
+      "author": "Nikolay Elenkov",
+      "sections": [
+        "Mobile Security"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL19547281W",
+      "ol_year": 2014,
+      "ol_title": "Android Security Internals: An In-Depth Guide to Android's Security Architecture",
+      "ol_authors": [
+        "Nikolay Elenkov"
+      ]
+    },
+    {
+      "title": "iOS Application Security",
+      "author": "David Thiel",
+      "sections": [
+        "Mobile Security"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL19546682W",
+      "ol_year": 2016,
+      "ol_title": "iOS Application Security",
+      "ol_authors": [
+        "David Thiel"
+      ]
+    },
+    {
+      "title": "Hacking and Securing iOS Applications",
+      "author": "Jonathan Zdziarski",
+      "sections": [
+        "Mobile Security"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL16600798W",
+      "ol_year": 2012,
+      "ol_title": "Hacking and securing iOS applications",
+      "ol_authors": [
+        "Jonathan Zdziarski"
+      ]
+    },
+    {
+      "title": "The Hardware Hacker",
+      "author": "Andrew \"bunnie\" Huang",
+      "sections": [
+        "Hardware / IoT / ICS Security"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL17631024W",
+      "ol_year": 2017,
+      "ol_title": "The Hardware Hacker",
+      "ol_authors": [
+        "Andrew \"Bunnie\" Huang"
+      ]
+    },
+    {
+      "title": "Practical IoT Hacking",
+      "author": "Fotios Chantzis et al.",
+      "sections": [
+        "Hardware / IoT / ICS Security"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Hacking Embedded Linux",
+      "author": "Craig Smith",
+      "sections": [
+        "Hardware / IoT / ICS Security"
+      ],
+      "status": "unverified",
+      "ol_key": null,
+      "flagged": true,
+      "note": "unverified, checked 2026-11-20"
+    },
+    {
+      "title": "The Car Hacker's Handbook",
+      "author": "Craig Smith",
+      "sections": [
+        "Hardware / IoT / ICS Security"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL20022418W",
+      "ol_year": 2016,
+      "ol_title": "The Car Hacker's Handbook",
+      "ol_authors": [
+        "Smith, Craig (Reverse engineer)"
+      ]
+    },
+    {
+      "title": "Industrial Network Security",
+      "author": "Knapp & Langill",
+      "sections": [
+        "Hardware / IoT / ICS Security"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Hacking the Xbox",
+      "author": "Andrew \"bunnie\" Huang",
+      "sections": [
+        "Hardware / IoT / ICS Security"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL8838876W",
+      "ol_year": 2003,
+      "ol_title": "Hacking the Xbox",
+      "ol_authors": [
+        "Andrew \"Bunnie\" Huang"
+      ]
+    },
+    {
+      "title": "The Shellcoder's Handbook",
+      "author": "Koziol et al.",
+      "sections": [
+        "Systems / Low-Level / Exploit Dev"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Linux Hardening in Hostile Networks",
+      "author": "Kyle Rankin",
+      "sections": [
+        "Systems / Low-Level / Exploit Dev"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL19543547W",
+      "ol_year": 2017,
+      "ol_title": "Linux Hardening in Hostile Networks: Server Security from TLS to Tor (Pearson Open Source Software Development Series)",
+      "ol_authors": [
+        "Kyle Rankin"
+      ]
+    },
+    {
+      "title": "The Art of Memory Forensics",
+      "author": "Ligh et al.",
+      "sections": [
+        "Systems / Low-Level / Exploit Dev",
+        "Incident Response & Digital Forensics"
+      ],
+      "status": "search",
+      "ol_key": null,
+      "guide_year": 2014
+    },
+    {
+      "title": "POC || GTFO",
+      "author": "Manul Laphroaig (ed.)",
+      "sections": [
+        "Research / Exploit Culture / Fuzzing"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "POC || GTFO II",
+      "author": "Manul Laphroaig (ed.)",
+      "sections": [
+        "Research / Exploit Culture / Fuzzing"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Fuzzing for Software Security Testing",
+      "author": "Takanen, DeMott, Miller",
+      "sections": [
+        "Research / Exploit Culture / Fuzzing"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL20574246W",
+      "ol_year": 2018,
+      "ol_title": "Fuzzing for Software Security Testing and Quality Assurance",
+      "ol_authors": [
+        "Ari Takanen",
+        "Jared Demott",
+        "Miller, Charles"
+      ]
+    },
+    {
+      "title": "The Fuzzing Book",
+      "author": "Zeller et al.",
+      "sections": [
+        "Research / Exploit Culture / Fuzzing"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Computer Networking: A Top-Down Approach",
+      "author": "Kurose & Ross",
+      "sections": [
+        "Networking (Critical Foundation)"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL56272W",
+      "ol_title": "Computer networking",
+      "ol_authors": [
+        "James F. Kurose",
+        "Keith W. Ross"
+      ]
+    },
+    {
+      "title": "TCP/IP Illustrated (Vol 1)",
+      "author": "W. Richard Stevens",
+      "sections": [
+        "Networking (Critical Foundation)"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Network+ Certification All-in-One",
+      "author": "Mike Meyers",
+      "sections": [
+        "Networking (Critical Foundation)"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Violent Python",
+      "author": "TJ O'Connor",
+      "sections": [
+        "Programming for Hackers"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Gray Hat Python",
+      "author": "Justin Seitz",
+      "sections": [
+        "Programming for Hackers"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL13766685W",
+      "ol_year": 2009,
+      "ol_title": "Gray hat Python",
+      "ol_authors": [
+        "Justin Seitz"
+      ]
+    },
+    {
+      "title": "Black Hat Go",
+      "author": "Steele, Patten, Branden",
+      "sections": [
+        "Programming for Hackers"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Rust for Rustaceans",
+      "author": "Jon Gjengset",
+      "sections": [
+        "Programming for Hackers"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL25331893W",
+      "ol_year": 2021,
+      "ol_title": "Rust for Rustaceans",
+      "ol_authors": [
+        "Jon Gjengset"
+      ]
+    },
+    {
+      "title": "Ghost in the Wires",
+      "author": "Kevin Mitnick",
+      "sections": [
+        "Hacker Culture / History / Real-World Ops"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL16132451W",
+      "ol_year": 2011,
+      "ol_title": "Ghost in the wires",
+      "ol_authors": [
+        "Kevin D. Mitnick"
+      ]
+    },
+    {
+      "title": "The Art of Intrusion",
+      "author": "Kevin Mitnick",
+      "sections": [
+        "Hacker Culture / History / Real-World Ops"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL15174074W",
+      "ol_year": 2005,
+      "ol_title": "The Art of Intrusion",
+      "ol_authors": [
+        "Kevin D. Mitnick",
+        "William L. Simon"
+      ]
+    },
+    {
+      "title": "The Cuckoo's Egg",
+      "author": "Clifford Stoll",
+      "sections": [
+        "Hacker Culture / History / Real-World Ops"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL3741565W",
+      "ol_year": 1989,
+      "ol_title": "The Cuckoo’s Egg",
+      "ol_authors": [
+        "Clifford Stoll"
+      ]
+    },
+    {
+      "title": "Sandworm",
+      "author": "Andy Greenberg",
+      "sections": [
+        "Hacker Culture / History / Real-World Ops",
+        "Recent Publications (2022-2025)"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL20806093W",
+      "guide_year": 2019,
+      "ol_year": 2019,
+      "ol_title": "Sandworm",
+      "ol_authors": [
+        "Andy Greenberg"
+      ]
+    },
+    {
+      "title": "This Is How They Tell Me the World Ends",
+      "author": "Nicole Perlroth",
+      "sections": [
+        "Hacker Culture / History / Real-World Ops",
+        "Recent Publications (2022-2025)"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL24175346W",
+      "guide_year": 2021,
+      "ol_year": 2021,
+      "ol_title": "This Is How They Tell Me the World Ends",
+      "ol_authors": [
+        "Nicole Perlroth"
+      ]
+    },
+    {
+      "title": "Permanent Record",
+      "author": "Edward Snowden",
+      "sections": [
+        "Hacker Culture / History / Real-World Ops"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL20080323W",
+      "ol_year": 2019,
+      "ol_title": "Permanent Record",
+      "ol_authors": [
+        "Edward Snowden"
+      ]
+    },
+    {
+      "title": "Kingpin",
+      "author": "Kevin Poulsen",
+      "sections": [
+        "Hacker Culture / History / Real-World Ops"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL15473897W",
+      "ol_year": 2010,
+      "ol_title": "Kingpin",
+      "ol_authors": [
+        "Kevin Poulsen"
+      ]
+    },
+    {
+      "title": "Countdown to Zero Day",
+      "author": "Kim Zetter",
+      "sections": [
+        "Hacker Culture / History / Real-World Ops"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL19323198W",
+      "ol_year": 2014,
+      "ol_title": "Countdown to Zero Day: Stuxnet and the Launch of the World's First Digital Weapon",
+      "ol_authors": [
+        "Kim Zetter"
+      ]
+    },
+    {
+      "title": "The Fifth Domain",
+      "author": "Clarke & Knake",
+      "sections": [
+        "Hacker Culture / History / Real-World Ops"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Hacking AI",
+      "author": "Various",
+      "sections": [
+        "AI / ML Security"
+      ],
+      "status": "unverified",
+      "ol_key": null,
+      "flagged": true,
+      "note": "unverified, checked 2026-11-20"
+    },
+    {
+      "title": "Adversarial Machine Learning",
+      "author": "Biggio & Roli",
+      "sections": [
+        "AI / ML Security"
+      ],
+      "status": "unverified",
+      "ol_key": null,
+      "flagged": true,
+      "note": "their work is the 2018 survey paper \"Wild Patterns\", not a book; unverified, checked 2026-11-20"
+    },
+    {
+      "title": "AI and the Future of Cybersecurity",
+      "author": "Various",
+      "sections": [
+        "AI / ML Security"
+      ],
+      "status": "unverified",
+      "ol_key": null,
+      "flagged": true,
+      "note": "unverified, checked 2026-11-20"
+    },
+    {
+      "title": "CISSP Official Study Guide",
+      "author": "Chapple & Stewart",
+      "sections": [
+        "Certifications & Foundations"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "CISSP Official Practice Tests",
+      "author": "Chapple & Stewart",
+      "sections": [
+        "Certifications & Foundations"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "CompTIA Security+ Study Guide",
+      "author": "Chapple & Seidl",
+      "sections": [
+        "Certifications & Foundations"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "CompTIA Network+ Guide",
+      "author": "Mike Meyers",
+      "sections": [
+        "Certifications & Foundations"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL15206383W",
+      "ol_year": 2009,
+      "ol_title": "CompTIA network+ exam guide",
+      "ol_authors": [
+        "Mike Meyers"
+      ]
+    },
+    {
+      "title": "CompTIA PenTest+ Guide",
+      "author": "Various",
+      "sections": [
+        "Certifications & Foundations"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "CEH Certified Ethical Hacker",
+      "author": "Various",
+      "sections": [
+        "Certifications & Foundations"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "Digital Forensics with Open Source Tools",
+      "author": "Cory Altheide & Harlan Carvey",
+      "sections": [
+        "Incident Response & Digital Forensics"
+      ],
+      "status": "search",
+      "ol_key": null,
+      "guide_year": 2011
+    },
+    {
+      "title": "Windows Forensics Analysis Toolkit",
+      "author": "Harlan Carvey",
+      "sections": [
+        "Incident Response & Digital Forensics"
+      ],
+      "status": "search",
+      "ol_key": null
+    },
+    {
+      "title": "The Rootkit Arsenal",
+      "author": "Bill Blunden",
+      "sections": [
+        "Incident Response & Digital Forensics"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL5859803W",
+      "guide_year": 2009,
+      "ol_year": 2009,
+      "ol_title": "The rootkit arsenal",
+      "ol_authors": [
+        "Bill Blunden"
+      ]
+    },
+    {
+      "title": "Blue Team Handbook: Incident Response",
+      "author": "Don Murdoch",
+      "sections": [
+        "Incident Response & Digital Forensics"
+      ],
+      "status": "search",
+      "ol_key": null,
+      "guide_year": 2019
+    },
+    {
+      "title": "Fancy Bear Goes Phishing",
+      "author": "Scott Shapiro",
+      "sections": [
+        "Recent Publications (2022-2025)"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL28868802W",
+      "guide_year": 2023,
+      "ol_year": 2023,
+      "ol_title": "Fancy Bear Goes Phishing",
+      "ol_authors": [
+        "Scott J. Shapiro"
+      ]
+    },
+    {
+      "title": "The Art of Cyberwarfare",
+      "author": "Jon DiMaggio",
+      "sections": [
+        "Recent Publications (2022-2025)"
+      ],
+      "status": "search",
+      "ol_key": null,
+      "guide_year": 2022
+    },
+    {
+      "title": "Hacking APIs",
+      "author": "Corey Ball",
+      "sections": [
+        "Recent Publications (2022-2025)"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL26943993W",
+      "guide_year": 2022,
+      "ol_year": 2022,
+      "ol_title": "Hacking APIs",
+      "ol_authors": [
+        "Corey J. Ball"
+      ]
+    },
+    {
+      "title": "Practical Threat Intelligence and Data-Driven Threat Hunting",
+      "author": "Valentina Palacin",
+      "sections": [
+        "Recent Publications (2022-2025)"
+      ],
+      "status": "search",
+      "ol_key": null,
+      "guide_year": 2021
+    },
+    {
+      "title": "Cybersecurity Ops with bash",
+      "author": "Paul Troncone & Carl Albing",
+      "sections": [
+        "Recent Publications (2022-2025)"
+      ],
+      "status": "search",
+      "ol_key": null,
+      "guide_year": 2019
+    },
+    {
+      "title": "Black Hat Python, 2nd Edition",
+      "author": "Justin Seitz & Tim Arnold",
+      "sections": [
+        "Recent Publications (2022-2025)"
+      ],
+      "status": "search",
+      "ol_key": null,
+      "guide_year": 2021
+    },
+    {
+      "title": "The Hacker and the State",
+      "author": "Ben Buchanan",
+      "sections": [
+        "Recent Publications (2022-2025)"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL20745953W",
+      "guide_year": 2020,
+      "ol_year": 2020,
+      "ol_title": "Hacker and the State",
+      "ol_authors": [
+        "Ben Buchanan"
+      ]
+    },
+    {
+      "title": "Hackers: Heroes of the Computer Revolution",
+      "author": "Steven Levy",
+      "sections": [
+        "Hacker Culture Classics (Extended)"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL804638W",
+      "guide_year": 1984,
+      "ol_year": 1984,
+      "ol_title": "Hackers",
+      "ol_authors": [
+        "Steven Levy"
+      ]
+    },
+    {
+      "title": "The Hacker Crackdown",
+      "author": "Bruce Sterling",
+      "sections": [
+        "Hacker Culture Classics (Extended)"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL1888054W",
+      "guide_year": 1992,
+      "ol_year": 1992,
+      "ol_title": "The Hacker Crackdown",
+      "ol_authors": [
+        "Bruce Sterling"
+      ]
+    },
+    {
+      "title": "Fatal System Error",
+      "author": "Joseph Menn",
+      "sections": [
+        "Hacker Culture Classics (Extended)"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL15183855W",
+      "guide_year": 2010,
+      "ol_year": 2010,
+      "ol_title": "Fatal System Error",
+      "ol_authors": [
+        "Joseph Menn"
+      ]
+    },
+    {
+      "title": "We Are Anonymous",
+      "author": "Parmy Olson",
+      "sections": [
+        "Hacker Culture Classics (Extended)"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL16707736W",
+      "guide_year": 2012,
+      "ol_year": 2012,
+      "ol_title": "We are Anonymous",
+      "ol_authors": [
+        "Parmy Olson"
+      ]
+    },
+    {
+      "title": "Zero Day",
+      "author": "Mark Russinovich",
+      "sections": [
+        "Hacker Culture Classics (Extended)"
+      ],
+      "status": "record",
+      "ol_key": "/works/OL15746732W",
+      "guide_year": 2011,
+      "ol_year": 2011,
+      "ol_title": "Zero Day",
+      "ol_authors": [
+        "Mark E. Russinovich"
+      ]
+    }
+  ]
+}

@@ -36,6 +36,7 @@ These are the ways into the field that sit alongside the technical references: w
 | Resource | What it covers |
 |---|---|
 | [Books and Reading List](/CYBERSECURITY_BOOK_LIST.md) | The current home for the library's book and long-form reading list, grouped by topic |
+| [Books (catalogue index)](/BOOKS.md) | Every book the reading list names, one entry each, linked to its Open Library catalogue record; the direct, linkable index of the titles |
 | [YouTube Channel Library](/YOUTUBE_CHANNELS.md) | Security channels worth following, grouped by what they cover |
 | [X / Twitter Follow List](/TWITTER_FOLLOW_LIST.md) | Accounts that post research, advisories, and tooling, grouped by focus |
 | [Conference Talks, Slides, and Papers](/research/CONFERENCE_TALKS.md) | Where to find talks, slides, papers, and code from the main security conferences |

@@ -311,5 +311,6 @@ A curated reference of books, courses, platforms, communities, and standards for
 - [Career Paths](/CAREER_PATHS.md)
 - [Hands-On Labs](/LABS.md)
 - [Cybersecurity Book List](/CYBERSECURITY_BOOK_LIST.md)
+- [Books](/BOOKS.md)
 
 <!-- related:end -->

@@ -1661,7 +1661,7 @@ pages:
     level: "Intermediate to advanced"
     read_when: "You are assessing the security of a Wi-Fi, Bluetooth, cellular, RFID/NFC, or IoT wireless deployment, you are planning or running a wireless penetration test, or you are hardening a wireless network against real attacks"
     start_at: "[Wi-Fi Security Protocols](#_1-wi-fi-security-protocols), [Wi-Fi Attack Techniques](#_2-wi-fi-attack-techniques), [Wireless Hardening](#_9-wireless-hardening)"
-    pairs_with: "[Network Protocols Security](NETWORK_PROTOCOLS_SECURITY.md), [Red Team Reference](RED_TEAM_REFERENCE.md), [Radio Frequency (RF) Security](disciplines/radio-frequency-security.md), [SDR & RF Security Reference Library](SDR_RF_SECURITY_REFERENCE.md), [IoT Security](disciplines/iot-security.md)"
+    pairs_with: "[Network Protocols Security](NETWORK_PROTOCOLS_SECURITY.md), [Red Team Reference](RED_TEAM_REFERENCE.md), [Radio Frequency (RF) Security](disciplines/radio-frequency-security.md), [SDR & RF Security Reference Library](SDR_RF_SECURITY_REFERENCE.md), [Authorized Wireless Assessment Guide](WIRELESS_ASSESSMENT_GUIDE.md), [IoT Security](disciplines/iot-security.md)"
     learning_path: []
     corrected: "pr88-revoked-ids"
     corrected_what: "revoked mobile IDs re-keyed: T1465, T1466 and T1467 to T1638, T1468 to T1430.001"

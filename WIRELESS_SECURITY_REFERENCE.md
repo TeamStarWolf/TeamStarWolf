@@ -37,7 +37,7 @@ You are assessing the security of a Wi-Fi, Bluetooth, cellular, RFID/NFC, or IoT
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
-[Network Protocols Security](NETWORK_PROTOCOLS_SECURITY.md), [Red Team Reference](RED_TEAM_REFERENCE.md), [Radio Frequency (RF) Security](disciplines/radio-frequency-security.md), [SDR & RF Security Reference Library](SDR_RF_SECURITY_REFERENCE.md), [IoT Security](disciplines/iot-security.md)
+[Network Protocols Security](NETWORK_PROTOCOLS_SECURITY.md), [Red Team Reference](RED_TEAM_REFERENCE.md), [Radio Frequency (RF) Security](disciplines/radio-frequency-security.md), [SDR & RF Security Reference Library](SDR_RF_SECURITY_REFERENCE.md), [Authorized Wireless Assessment Guide](WIRELESS_ASSESSMENT_GUIDE.md), [IoT Security](disciplines/iot-security.md)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
@@ -1923,6 +1923,6 @@ MITRE ATT&CK for Mobile (additional wireless relevance):
 - [Red Team Reference](/RED_TEAM_REFERENCE.md)
 - [Radio Frequency (RF) Security](/disciplines/radio-frequency-security.md)
 - [SDR & RF Security Reference](/SDR_RF_SECURITY_REFERENCE.md)
-- [IoT Security](/disciplines/iot-security.md)
+- [Authorized Wireless Assessment Guide](/WIRELESS_ASSESSMENT_GUIDE.md)
 
 <!-- related:end -->

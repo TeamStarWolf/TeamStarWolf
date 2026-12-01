@@ -51,7 +51,7 @@ No review recorded yet
 
 <!-- meta:end -->
 
-<!-- books:start (written by scripts/build_books.py from data/books.json; do not edit) -->
+<!-- books:start (written by scripts/build_books.py from data/generated/books.json; do not edit) -->
 
 The books the [reading guide](CYBERSECURITY_BOOK_LIST.md) names, one entry each, grouped by its topics. A title in bold with a link goes to its catalogue record on [Open Library](https://openlibrary.org), a neutral library source; there are no store or affiliate links. A record is linked only when its title and at least one author agree with the guide's row. A title matched by name alone keeps a plain Open Library search-by-title link instead, tagged *catalogue search*, and shows no year. An entry the guide itself marks as a course, an online resource or otherwise not a single catalogued book keeps that mark, tagged *unverified*, and is left unlinked.
 

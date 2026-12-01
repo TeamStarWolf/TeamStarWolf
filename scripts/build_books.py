@@ -14,7 +14,7 @@ Two layers keep the facts single-sourced:
     the cells (splitting on unescaped pipes only, so a title like "POC || GTFO" survives),
     and keeps the guide's section order. A book listed under several topics is shown once,
     under the first.
-  * data/books.json is the resolution layer: for each book, the Open Library work it
+  * data/generated/books.json is the resolution layer: for each book, the Open Library work it
     resolved to, with that record's own title and authors recorded for audit. It is JSON,
     read with the standard library, so the build and its checks need no third-party module
     (the rest of the data pipeline avoids a PyYAML dependency the same way).
@@ -34,13 +34,13 @@ How a book is classified (the rule the reviewer set, enforced here and stated on
                does not undo its corrections.
 
 Only --refresh reaches the network (the Open Library search API); it rewrites
-data/books.json. A row the guide flags, or one with no single author, is classified
+data/generated/books.json. A row the guide flags, or one with no single author, is classified
 without a request. The default build, --check and --self-test are offline and
 deterministic, so CI never depends on a live service.
 
     python scripts/build_books.py            # write the books:start..books:end block in BOOKS.md
-    python scripts/build_books.py --refresh  # re-resolve against Open Library, rewrite data/books.json
-    python scripts/build_books.py --check     # fail on drift or a book missing from data/books.json
+    python scripts/build_books.py --refresh  # re-resolve against Open Library, rewrite data/generated/books.json
+    python scripts/build_books.py --check     # fail on drift or a book missing from data/generated/books.json
     python scripts/build_books.py --self-test # planted parse and classification cases
 """
 from __future__ import annotations
@@ -60,9 +60,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from repo_files import ROOT, read_text  # noqa: E402
 
 SOURCE = "CYBERSECURITY_BOOK_LIST.md"
-SNAPSHOT = "data/books.json"
+SNAPSHOT = "data/generated/books.json"
 PAGE = "BOOKS.md"
-START = "<!-- books:start (written by scripts/build_books.py from data/books.json; do not edit) -->"
+START = "<!-- books:start (written by scripts/build_books.py from data/generated/books.json; do not edit) -->"
 END = "<!-- books:end -->"
 # Match the block by its markers, not the exact "from ..." text, so the start line can be
 # rewritten in place.

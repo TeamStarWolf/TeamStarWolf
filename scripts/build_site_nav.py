@@ -641,7 +641,7 @@ def platform_band_problems(pnav: dict) -> list[str]:
     except OSError:
         out.append(PLATFORM_NAV + ": cannot read the file")
 
-    def check_node(node, where: str, depth: int, in_bookmarks: bool) -> None:
+    def check_node(node, where: str, depth: int, is_tree: bool, in_bookmarks: bool) -> None:
         if not isinstance(node, dict):
             out.append(PLATFORM_NAV + ": " + where + " is not an object")
             return
@@ -670,21 +670,23 @@ def platform_band_problems(pnav: dict) -> list[str]:
                 out.append(PLATFORM_NAV + ": " + label + ": " + bad + " (" + href + ")")
         if menu is None:
             return
-        # Bookmarks may nest item > category > subsection (a menu on each); every other item
-        # is one level. A menu on a node deeper than that is too deep.
-        max_menu_depth = 2 if in_bookmarks else 0
+        # A tree item - one whose menu holds sub-menus, like Library, the Hub or Bookmarks -
+        # may nest item > category > subsection (a menu on each); a flat item is one level. A
+        # menu deeper than the item's kind allows is too deep. (External leaves stay
+        # Bookmarks-only, below, keyed to the id, not to the tree shape.)
+        max_menu_depth = 2 if is_tree else 0
         if depth > max_menu_depth:
             out.append(PLATFORM_NAV + ": " + label + " nests a menu too deep"
                        + (" (Bookmarks: two levels)" if in_bookmarks else " (one level only)"))
         elif not isinstance(menu, list):
             out.append(PLATFORM_NAV + ": " + label + " menu is not a list")
         else:
-            cap = BAND_MAX_BOOKMARKS if in_bookmarks else BAND_MAX
+            cap = BAND_MAX_BOOKMARKS if is_tree else BAND_MAX
             if len(menu) > cap:
                 out.append(PLATFORM_NAV + ": menu '" + label + "' has " + str(len(menu))
                            + " entries (max " + str(cap) + ")")
             for i, s in enumerate(menu):
-                check_node(s, label + "[" + str(i) + "]", depth + 1, in_bookmarks)
+                check_node(s, label + "[" + str(i) + "]", depth + 1, is_tree, in_bookmarks)
 
     hhref = (pnav.get("home") or {}).get("href")
     if isinstance(hhref, str) and hhref and band_href_bad(hhref):
@@ -695,7 +697,9 @@ def platform_band_problems(pnav: dict) -> list[str]:
         if key is not None and n > 1:
             out.append(PLATFORM_NAV + ": item id '" + str(key) + "' is used " + str(n) + " times")
     for idx, it in enumerate(items):
-        check_node(it, "item[" + str(idx) + "]", 0,
+        tmenu = it.get("menu") if isinstance(it, dict) else None
+        is_tree = isinstance(tmenu, list) and any(isinstance(s, dict) and s.get("menu") for s in tmenu)
+        check_node(it, "item[" + str(idx) + "]", 0, is_tree,
                    isinstance(it, dict) and it.get("id") == "bookmarks")
 
     # the Library menu both covers every library navbar category and points only at the
@@ -807,8 +811,18 @@ def platform_band(pnav: dict) -> str:
         menu = [e for e in it.get("menu", []) if "pending" not in e]
         li_class = "tsw-bar__item" if menu else "tsw-bar__item tsw-bar__item--plain"
         out.append('      <li class="' + li_class + '">')
-        out.append('        <a class="tsw-bar__link" href="' + html_esc(it["href"]) + '">'
-                   + html_esc(it["label"]) + "</a>")
+        if it.get("id") == "home":
+            # The Home item renders the brand mark - the shared #tsw-wolf insignia - in place of
+            # a text label: a home link whose accessible name is "TeamStarWolf home", holding a
+            # labelled svg (role img, its own title) that points at the symbol defined on the page.
+            out.append('        <a class="tsw-bar__link tsw-bar__link--home" href="'
+                       + html_esc(it["href"]) + '" aria-label="TeamStarWolf home">'
+                       '<svg class="tsw-mark" viewBox="0 0 1181 633" role="img"'
+                       ' aria-label="TeamStarWolf wolf insignia">'
+                       '<title>TeamStarWolf wolf insignia</title><use href="#tsw-wolf"></use></svg></a>')
+        else:
+            out.append('        <a class="tsw-bar__link" href="' + html_esc(it["href"]) + '">'
+                       + html_esc(it["label"]) + "</a>")
         if menu:
             out.append('        <button class="tsw-bar__toggle" type="button" aria-expanded="false"'
                        ' aria-label="' + html_esc(it["label"]) + ' menu">'
@@ -829,6 +843,16 @@ def with_platform_band(html: str, pnav: dict) -> str:
         raise SystemExit(INDEX_HTML + ": no '<!-- platform-band:start -->' ... "
                          "'<!-- platform-band:end -->' block")
     return html[:m.start(2)] + platform_band(pnav) + html[m.end(2):]
+
+
+def band_symbol_problems(html: str, pnav: dict) -> list[str]:
+    """The Home mark points at the shared #tsw-wolf insignia symbol, which must be defined on
+    every page that carries the bar. If the generated band references the symbol, the page has
+    to define it, or the mark renders empty."""
+    if 'href="#tsw-wolf"' in platform_band(pnav) and 'id="tsw-wolf"' not in html:
+        return [INDEX_HTML + ': the Home mark references #tsw-wolf but no <symbol id="tsw-wolf">'
+                ' is defined on the page']
+    return []
 
 
 def band_self_test() -> int:
@@ -870,16 +894,33 @@ def band_self_test() -> int:
     # A top-level item with no menu, and one with an empty menu, both render as a plain link:
     # the --plain class, a link, and no toggle/panel/aria-expanded; and both pass the nesting,
     # list and cap checks (an item with no menu must pass them).
-    for nomenu in ({"id": "home", "label": "Home", "href": "https://teamstarwolf.com/"},
-                   {"id": "home", "label": "Home", "href": "https://teamstarwolf.com/", "menu": []}):
+    for nomenu in ({"id": "x", "label": "X", "href": "https://teamstarwolf.com/"},
+                   {"id": "x", "label": "X", "href": "https://teamstarwolf.com/", "menu": []}):
         fx = {**base, "items": [nomenu]}
-        assert not any("Home" in p for p in platform_band_problems(fx)), \
+        assert not any("X" in p for p in platform_band_problems(fx)), \
             ("a menu-less top item must pass the checks", platform_band_problems(fx))
         mk = platform_band(fx)
         assert "tsw-bar__item--plain" in mk, "a menu-less top item is not marked as a plain link"
-        assert ">Home</a>" in mk, "the plain link's label is missing"
+        assert ">X</a>" in mk, "the plain link's label is missing"
         assert "tsw-bar__toggle" not in mk and "tsw-bar__panel" not in mk, "a plain link must have no toggle or panel"
         assert "aria-expanded" not in mk, "a plain link must have no aria-expanded"
+    # The Home item renders the brand mark, not a text label, and references the shared symbol;
+    # it stays a menu-less plain item, so the behaviour script treats it as a plain link. This
+    # fails if Home falls back to a label or the insignia use is missing.
+    hm = platform_band({**base, "items": [{"id": "home", "label": "Home", "href": "https://teamstarwolf.com/"}]})
+    assert "tsw-bar__item--plain" in hm, "Home must stay a menu-less plain item"
+    assert 'class="tsw-bar__link tsw-bar__link--home"' in hm, "Home missing the home-link class"
+    assert 'aria-label="TeamStarWolf home"' in hm, "Home link missing its accessible name"
+    assert 'class="tsw-mark"' in hm and 'href="#tsw-wolf"' in hm, "Home does not render the wolf mark"
+    assert ('role="img"' in hm and 'aria-label="TeamStarWolf wolf insignia"' in hm
+            and "<title>TeamStarWolf wolf insignia</title>" in hm), "insignia role/label/title missing"
+    assert ">Home</a>" not in hm, "Home fell back to a text label"
+    assert "tsw-bar__toggle" not in hm and "aria-expanded" not in hm, "the Home mark must have no disclosure"
+    hpnav = {**base, "items": [{"id": "home", "label": "Home", "href": "https://teamstarwolf.com/"}]}
+    assert band_symbol_problems('<svg class="tsw-defs"><symbol id="tsw-wolf"></symbol></svg>', hpnav) == [], \
+        "a page that defines the symbol should pass"
+    assert any("#tsw-wolf" in p for p in band_symbol_problems("<html>no symbol here</html>", hpnav)), \
+        "a missing insignia symbol was not caught"
     # an item whose only menu entry is pending collapses to a plain link (nothing left to show)
     allpending = {**base, "items": [{"id": "home", "label": "Home", "href": "https://teamstarwolf.com/",
         "menu": [{"label": "Later", "href": "https://teamstarwolf.com/x", "pending": "x"}]}]}
@@ -896,11 +937,21 @@ def band_self_test() -> int:
                platform_band_problems({**base, "items": [{"id": "x", "href": "https://teamstarwolf.com/"}]})), "missing label"
     assert any("has no href" in p for p in
                platform_band_problems({**base, "items": [{"id": "x", "label": "X", "href": None}]})), "null href"
+    # Three levels of folders is too deep even for a tree item (a tree may nest two:
+    # item > category > subsection > links). x > L1 > L2 > L3 > L4 puts a menu at depth 3.
     deep = {**base, "items": [{"id": "x", "label": "X", "href": "https://teamstarwolf.com/", "menu": [
         {"label": "L1", "href": "https://teamstarwolf.com/", "menu": [
             {"label": "L2", "href": "https://teamstarwolf.com/", "menu": [
-                {"label": "L3", "href": "https://teamstarwolf.com/"}]}]}]}]}
+                {"label": "L3", "href": "https://teamstarwolf.com/", "menu": [
+                    {"label": "L4", "href": "https://teamstarwolf.com/"}]}]}]}]}]}
     assert any("too deep" in p for p in platform_band_problems(deep)), "deep nesting not caught"
+    # A two-level tree on a non-Bookmarks item (the Library/Hub shape) is allowed by shape, not
+    # keyed to the bookmarks id: item > folder > links passes.
+    twotree = {**base, "items": [{"id": "x", "label": "X", "href": "https://teamstarwolf.com/",
+        "menu": [{"label": "Folder", "href": "https://teamstarwolf.com/", "menu": [
+            {"label": "Leaf", "href": "https://teamstarwolf.com/"}]}]}]}
+    assert not any("too deep" in p for p in platform_band_problems(twotree)), \
+        ("a two-level non-Bookmarks tree wrongly flagged by shape", platform_band_problems(twotree))
     # Library target must exist in the navbar (reverse check)
     libtest = {**base, "items": [{"id": "library", "label": "Library", "href": "https://library.teamstarwolf.com/",
                "menu": [{"label": "Bogus", "href": "https://library.teamstarwolf.com/#/NOT_A_REAL_ROUTE_XYZ"}]}]}
@@ -957,11 +1008,13 @@ def band_self_test() -> int:
         "menu": [{"label": "SubSub", "href": GH,
             "menu": [{"label": "Leaf", "href": "https://nvd.nist.gov/", "external": True}]}]}]}])
     assert any("too deep" in p for p in platform_band_problems(threelevels)), "three-level Bookmarks not caught"
-    big16 = bm([{"label": str(i), "href": "https://nvd.nist.gov/", "external": True} for i in range(17)])
-    assert any("max 16" in p for p in platform_band_problems(big16)), "16-entry Bookmarks cap not enforced"
-    assert not any("max 16" in p for p in platform_band_problems(
-        bm([{"label": str(i), "href": "https://nvd.nist.gov/", "external": True} for i in range(16)]))), \
-        "exactly 16 Bookmarks entries wrongly flagged"
+    big16 = bm([{"label": "Cat", "href": GH, "menu": [
+        {"label": str(i), "href": "https://nvd.nist.gov/", "external": True} for i in range(17)]}])
+    assert any("max 16" in p for p in platform_band_problems(big16)), "16-entry tree cap not enforced"
+    ok16 = bm([{"label": "Cat", "href": GH, "menu": [
+        {"label": str(i), "href": "https://nvd.nist.gov/", "external": True} for i in range(16)]}])
+    assert not any("max 16" in p for p in platform_band_problems(ok16)), \
+        "exactly 16 tree entries wrongly flagged"
     extmarkup = platform_band(bm([{"label": "NVD", "href": "https://nvd.nist.gov/", "external": True}]))
     assert 'target="_blank"' in extmarkup and 'rel="noopener noreferrer"' in extmarkup, "external link attributes missing"
     assert "tsw-bar__ext" in extmarkup and "opens in a new tab on an external site" in extmarkup, "external marker/note missing"
@@ -1105,6 +1158,7 @@ def problems(cfg: dict, gen: dict[str, str]) -> list[str]:
     out += index_problems(files, read_text("INDEX.md") or "")
     out += platform_band_problems(load_platform_nav())
     out += band_overlay_problems(read_text(INDEX_HTML) or "")
+    out += band_symbol_problems(read_text(INDEX_HTML) or "", load_platform_nav())
     return out
 
 

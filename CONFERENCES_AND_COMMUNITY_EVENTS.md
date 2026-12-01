@@ -19,7 +19,7 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 4 min (973 words at 230 words a minute)
+About 5 min (1,124 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -64,9 +64,9 @@ It does not re-list the DEF CON villages or catalogue talk archives, which the l
 Most events open more doors than a ticket, and these are common across the community:
 
 - **A call for papers or presentations (CFP)** invites talks; many events also run a call for trainings, workshops, or tools.
-- **Villages and competitions** (capture-the-flag, lockpick villages, hardware labs) are hands-on and usually open to any attendee.
-- **Volunteering.** Large events run on volunteers (the Chaos Communication Congress calls them Angels), which is often the cheapest way in.
-- **Local and year-round community.** Security BSides is a framework of independent local events, and DEF CON Groups meet through the year; for most people the first step is a local BSides.
+- **Villages and competitions** (capture-the-flag, lockpick villages, hardware labs) are hands-on and, at most events, part of the attendee experience.
+- **Volunteering.** Large events run on volunteers (the Chaos Communication Congress calls them Angels) and is a way to see an event from the inside; the Congress, for example, gives Angels who work at least fifteen hours a voucher to buy a ticket.
+- **Local and year-round community.** Security BSides is a framework of independent local events, and DEF CON Groups meet through the year; a good first step is often a local BSides.
 
 Each event's own site is where its CFP deadlines, tickets, and village lists live; this page links them.
 
@@ -74,43 +74,43 @@ Each event's own site is where its CFP deadlines, tickets, and village lists liv
 
 Some events put their talks online, live or afterward:
 
-- The **Chaos Communication Congress** live-streams its talks and publishes recordings on media.ccc.de.
+- The **Chaos Communication Congress** live-streams its talks (streaming.media.ccc.de) and publishes recordings on media.ccc.de.
 - **DEF CON** publishes recordings on its media server (media.defcon.org) and YouTube; **Black Hat** and **REcon** post recordings to their YouTube channels.
 - **RSA Conference** publishes year-round virtual content: webcasts, seminars, and an on-demand library.
-- **Wild West Hackin' Fest** offers a paid virtual-conference registration alongside in-person attendance.
+- **Wild West Hackin' Fest** offers virtual registration with streams and recordings alongside in-person attendance, and publishes many talks on its Past Talks page.
 
-Where an event's site did not state a stream or a recording archive on the day this page was checked, that is noted as "not stated" below. The [Conference Talks, Slides and Papers](research/CONFERENCE_TALKS.md) reference is the place to find archived talks across conferences.
+Many publish slides and videos on their past-event or talk pages after the event. The [Conference Talks, Slides and Papers](research/CONFERENCE_TALKS.md) reference is the place to find archived talks across conferences.
 
 ## The events
 
-A selection, not a ranking; many more run regionally, and the first step for most people is a local [Security BSides](https://bsides.org/). Each name links the event's official site, read 2026-11-30. "Usually" gives a typical month or season; see each site for the current year's dates, venue, and cost.
+A selection, not a ranking; many more run regionally, and a good first step for many is a local [Security BSides](https://bsides.org/). Each name links the event's official site, read 2026-11-30. "Usually" gives a typical month or season; see each site for the current year's dates, venue, and cost.
 
 | Event | What it is | Usually | Tune in | How to take part |
 |---|---|---|---|---|
-| [DEF CON](https://defcon.org/) | A long-running hacker conference in Las Vegas, US; villages, talks, and contests | August | Recordings on its media server (media.defcon.org) and YouTube | Villages, contests, CFP; year-round DEF CON Groups |
-| [Black Hat USA](https://www.blackhat.com/) | Briefings, Trainings, and the Arsenal open-source tool demos, in Las Vegas, US | Late July to August | Recordings on its YouTube | Submit to the Briefings or Arsenal; paid trainings |
-| [Security BSides](https://bsides.org/) | A community framework of independent local events worldwide | Year-round, by city | Varies by event | Organize or join a local BSides; present; become a chapter |
-| [Chaos Communication Congress](https://events.ccc.de/) | The Chaos Computer Club's congress, in Germany | Late December | Live-streamed and recorded on media.ccc.de | Volunteer (Angels) or interpret; tickets via the site |
-| [USENIX Security Symposium](https://www.usenix.org/conferences) | An academic security-research symposium | August | Not stated on the site; see Conference Talks for archives | Call for papers; registration |
-| [RSA Conference](https://www.rsaconference.com/) | A large industry conference, in San Francisco, US | Month not shown on the site when checked | Year-round virtual content: webcasts, seminars, an on-demand library | Register; free membership tier; submissions |
-| [Wild West Hackin' Fest](https://wildwesthackinfest.com/) | A community conference run by Black Hills Information Security, US | Varies by edition | Paid virtual-conference registration offered | In-person or virtual registration; training, villages, CTF |
-| [REcon](https://recon.cx/) | Reverse engineering and advanced exploitation, in Montreal, Canada | June | Recordings on its YouTube | Registration; trainings; CFP |
-| [TROOPERS](https://troopers.de/) | An IT-security conference in Heidelberg, Germany | June | Not stated on the site | Call for Trainings and Call for Papers; registration |
-| [Hardwear.io](https://hardwear.io/) | A hardware-security conference and trainings, in the US and the Netherlands | Varies by edition (US usually May, Netherlands usually November) | Not stated on the site | Trainings, talks, a hardware CTF |
-| [Nullcon](https://nullcon.net/) | A research-led conference, training, and CTFs, in Goa, India and in Berlin | Varies by edition (Goa usually late February) | Not stated on the site | Trainings, CTFs, villages |
+| [DEF CON](https://defcon.org/) | Run by DEF CON Communications; a long-running hacker conference in Las Vegas, US; villages, talks, and contests | August | Recordings on its media server (media.defcon.org) and YouTube | Villages, contests, CFP; year-round DEF CON Groups |
+| [Black Hat USA](https://www.blackhat.com/) | Run by Informa; Briefings, Trainings, and the Arsenal open-source tool demos, in Las Vegas, US | Early August | Recordings on its YouTube, typically 90 to 120 days after; slides on the site sooner | Submit to the Briefings or Arsenal; paid trainings |
+| [Security BSides](https://bsides.org/) | A decentralized, community-run framework of independent local events worldwide | Year-round, by city | Varies by event | Organize or join a local BSides; present; become an approved chapter |
+| [Chaos Communication Congress](https://events.ccc.de/congress/) | The Chaos Computer Club's congress, in Hamburg, Germany | Late December | Live-streamed (streaming.media.ccc.de) and recorded on media.ccc.de | Volunteer (Angels) or interpret; tickets via the site |
+| [USENIX Security Symposium](https://www.usenix.org/conferences) | Run by the USENIX Association; an academic security-research symposium | August | Open access: papers are free once the event begins, and any video or slides posted afterward are free too | Call for papers; registration |
+| [RSAC, formerly RSA Conference](https://www.rsaconference.com/) | Run by RSA Conference LLC; a large industry conference, in San Francisco, US | Spring (late March to early May) | Year-round virtual content: webcasts, seminars, an on-demand library | Register; free membership tier; submissions |
+| [Wild West Hackin' Fest](https://wildwesthackinfest.com/) | Founded by John Strand; a community conference held in Deadwood, SD and Denver, CO, US | Fall (Deadwood) and February (Denver) | Virtual registration with streams and recordings; many talks free on its Past Talks page | In-person or virtual registration; submit a talk, workshop, or village; volunteer |
+| [REcon](https://recon.cx/) | Run by the REcon team; reverse engineering and advanced exploitation, in Montreal, Canada | June | Videos on its YouTube and slides on its site | Registration; trainings; CFP |
+| [TROOPERS](https://troopers.de/) | Run by ERNW; an IT-security conference in Heidelberg, Germany | June | Slides and videos linked from each talk page in the yearly archives | Call for Trainings and Call for Papers; registration |
+| [Hardwear.io](https://hardwear.io/) | Run by Payatu; a hardware-security conference and trainings, in the US and the Netherlands | Varies by edition (US usually May, Netherlands October or November) | Talk videos on YouTube and slides on each past-event page | Trainings, talks, a hardware CTF |
+| [Nullcon](https://nullcon.net/) | A research-led conference, training, and CTFs, in Goa, India and other cities (recently Berlin, Hyderabad, and New York) | Varies by edition (Goa usually late February to early March) | Event-coverage videos on its YouTube channel | Trainings, CTFs, villages |
 
-ShmooCon, an east-coast hacker convention in Washington, DC, is not listed in the table: as read on 2026-11-30 its site was partly unavailable and showed no edition after January 2025, so its continuation could not be confirmed from its own site, and it is left out of the attend-and-tune-in list rather than pointing readers at tickets or a call for papers that may not reopen. Its past talks are archived through [Conference Talks, Slides and Papers](research/CONFERENCE_TALKS.md).
+ShmooCon, an east-coast hacker convention in Washington, DC, is not in the table because it has ended: the organizers' own posts on its home page called the January 2025 edition the final ShmooCon (an [archived copy](https://web.archive.org/web/20250111011632/https://www.shmoocon.org/) of 2025-01-11 shows the post "just one more sleep until the final ShmooCon!"), and the live site now returns an error. Its past talks are archived through [Conference Talks, Slides and Papers](research/CONFERENCE_TALKS.md).
 
 ## Sources
 
-Each event's own website, read 2026-11-30 and linked at its name above; recordings are on the media servers and channels named in the table. For talk archives across conferences, see [Conference Talks, Slides and Papers](research/CONFERENCE_TALKS.md); for the DEF CON villages and a wider conference list, see [Hacker Culture Hobbies](disciplines/hacker-hobbies.md).
+Each event's own website, read 2026-11-30 and linked at its name above; where a live site blocked automated access that day (DEF CON, Black Hat, RSAC) it was read through an Internet Archive capture of November 2026. Recordings are on the media servers and channels named in the table. For talk archives across conferences, see [Conference Talks, Slides and Papers](research/CONFERENCE_TALKS.md); for the DEF CON villages and a wider conference list, see [Hacker Culture Hobbies](disciplines/hacker-hobbies.md).
 
 - DEF CON: <https://defcon.org/>; recordings <https://media.defcon.org/>
 - Black Hat: <https://www.blackhat.com/>
 - Security BSides: <https://bsides.org/>
-- Chaos Communication Congress: <https://events.ccc.de/>; recordings and streams <https://media.ccc.de/>
+- Chaos Communication Congress: <https://events.ccc.de/congress/>; live streams <https://streaming.media.ccc.de/>; recordings <https://media.ccc.de/>
 - USENIX Security Symposium: <https://www.usenix.org/conferences>
-- ShmooCon: <https://www.shmoocon.org/>
+- ShmooCon (ended; the live site now returns an error): archived home page <https://web.archive.org/web/20250111011632/https://www.shmoocon.org/>
 - RSA Conference: <https://www.rsaconference.com/>
 - Wild West Hackin' Fest: <https://wildwesthackinfest.com/>
 - REcon: <https://recon.cx/>

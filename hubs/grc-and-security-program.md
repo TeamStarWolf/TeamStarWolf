@@ -54,7 +54,7 @@ Part of the [domain hubs](/hubs/README.md). 41 reference documents in this domai
 | [Hands-On Labs](/LABS.md) | Free lab environments, CTF platforms, and home lab builds mapped to each security discipline | Lookup page (7 min end to end) |
 | [Home Lab Setup](/HOMELAB_SETUP.md) | Hardware, hypervisors, network architecture, and detection stacks for building a security lab | 27 min |
 | [CTF Methodology](/CTF_METHODOLOGY.md) | Systematic approach to web, forensics, crypto, reverse engineering, binary exploitation, and OSINT challenges | 14 min |
-| [Conferences and Community Events](/CONFERENCES_AND_COMMUNITY_EVENTS.md) | The security community's conferences and events, framed for taking part and tuning in: who runs each, when in the year it usually runs, how to get involved, and which ones stream talks or publish recordings. | 4 min |
+| [Conferences and Community Events](/CONFERENCES_AND_COMMUNITY_EVENTS.md) | The main security conferences and community events: who runs each, when it usually runs, how to take part, and which stream or publish recordings | 5 min |
 | [Security Glossary](/GLOSSARY.md) | 100+ cybersecurity terms, acronyms, and definitions from APT to ZTNA | Lookup page (13 min end to end) |
 
 ## Reading lists and tool catalogs

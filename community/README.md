@@ -39,7 +39,7 @@ These are the ways into the field that sit alongside the technical references: w
 | [YouTube Channel Library](/YOUTUBE_CHANNELS.md) | Security channels worth following, grouped by what they cover |
 | [X / Twitter Follow List](/TWITTER_FOLLOW_LIST.md) | Accounts that post research, advisories, and tooling, grouped by focus |
 | [Conference Talks, Slides, and Papers](/research/CONFERENCE_TALKS.md) | Where to find talks, slides, papers, and code from the main security conferences |
-| [Conferences and Community Events](/CONFERENCES_AND_COMMUNITY_EVENTS.md) | The security conferences and community events: when each usually runs, how to take part, and which stream or publish recordings |
+| [Conferences and Community Events](/CONFERENCES_AND_COMMUNITY_EVENTS.md) | The main security conferences and community events: who runs each, when it usually runs, how to take part, and which stream or publish recordings |
 
 ---
 

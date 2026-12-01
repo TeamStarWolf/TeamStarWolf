@@ -8,17 +8,18 @@
   <meta property="og:title" content="TeamStarWolf: Cybersecurity Reference Library">
   <meta property="og:description" content="An open cybersecurity reference library for the community: references, how-to guides, and learning paths for defenders and learners, plus published mapping data.">
   <meta property="og:type" content="website">
-  <meta property="og:url" content="https://teamstarwolf.github.io/TeamStarWolf/">
+  <meta property="og:url" content="https://library.teamstarwolf.com/">
+  <link rel="canonical" href="https://library.teamstarwolf.com/">
   <meta property="og:site_name" content="TeamStarWolf">
   <!-- One card for every shared link: docsify serves a single index.html for all routes.
        Exported by scripts/build_brand_assets.py; og:image must be an absolute URL. -->
-  <meta property="og:image" content="https://teamstarwolf.github.io/TeamStarWolf/assets/brand/og-1200x630.jpg">
+  <meta property="og:image" content="https://library.teamstarwolf.com/assets/brand/og-1200x630.jpg">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:alt" content="The STARWOLF 64 logotype, with a red and white wolf head, on a dark navy background">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:image" content="https://teamstarwolf.github.io/TeamStarWolf/assets/brand/og-1200x630.jpg">
+  <meta name="twitter:image" content="https://library.teamstarwolf.com/assets/brand/og-1200x630.jpg">
   <title>TeamStarWolf: Cybersecurity Reference Library</title>
   <!-- Interim icon: the red "64" star cut from the STARWOLF 64 logotype (scripts/build_brand_assets.py). -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/brand/favicon-32.png">
@@ -929,6 +930,66 @@
     @media screen and (min-width: 769px) and (max-width: 1099px) {
       .app-nav { height: auto; min-height: 52px; line-height: 30px; padding-top: 6px; padding-bottom: 6px; }
       .content { padding-top: calc(var(--tsw-band-h) + var(--tsw-nav-h, 52px)); }
+    }
+    /* Compact category control. The library now has ten categories, and that list does not fit
+       one row below ~1434px; left alone it wraps into a second row that overlays the page (the
+       bar is a fixed 52px with overflow visible). So the plugin below MEASURES whether the list
+       wraps at the current width and, when it does, adds .tsw-cat-compact to collapse it to one
+       "Categories" disclosure button that opens the list as a dropdown panel. It re-checks on
+       resize and after the navbar renders, so the control follows the real fit, not a fixed
+       breakpoint (a new category shifts that fit on its own). The media query at the end is only
+       the no-script fallback, disabled once the plugin sets html.tsw-cat-js; it is set at 1499px,
+       a width where ten categories fit one row with room to spare. Above that (and at <=600px,
+       where docsify folds the list into the sidebar) the full bar shows; the platform bar is
+       unchanged.
+       Button chrome is defined once here (hidden by default); .tsw-cat-compact and the no-script
+       fallback only switch it on and hide the list. */
+    .tsw-catbtn {
+      display: none; align-items: center; gap: .34em; vertical-align: middle;
+      background: none; border: 0; cursor: pointer; font-family: inherit;
+      font-size: .85rem; font-weight: 600; color: var(--tsw-text-muted);
+      height: 52px; padding: 0 2px;
+    }
+    .tsw-catbtn:hover, .app-nav.tsw-cat-open .tsw-catbtn { color: var(--tsw-text); }
+    .tsw-catbtn::after {
+      content: ''; width: 6px; height: 6px; display: inline-block;
+      border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor;
+      transform: translateY(-1px) rotate(45deg); transition: transform .15s ease;
+    }
+    .app-nav.tsw-cat-open .tsw-catbtn::after { transform: translateY(1px) rotate(-135deg); }
+    .tsw-catbtn:focus-visible { outline: 2px solid var(--tsw-link); outline-offset: 2px; border-radius: 4px; }
+    /* Compact state: the bar is one 52px row with the button; the list becomes a dropdown panel. */
+    .app-nav.tsw-cat-compact { height: 52px; min-height: 52px; line-height: 52px; padding-top: 0; padding-bottom: 0; overflow: visible; }
+    .app-nav.tsw-cat-compact .tsw-catbtn { display: inline-flex; }
+    .app-nav.tsw-cat-compact > ul { display: none; }
+    .app-nav.tsw-cat-compact.tsw-cat-open > ul {
+      display: block; position: absolute; top: 100%; right: 8px; margin-top: 2px;
+      text-align: left; line-height: 1.4; min-width: 240px; max-width: calc(100vw - 32px);
+      max-height: calc(100vh - var(--tsw-band-h) - 60px); overflow-y: auto;
+      background: var(--tsw-surface); border: 1px solid var(--tsw-border);
+      border-radius: 10px; box-shadow: 0 10px 28px var(--tsw-shadow); padding: 6px; z-index: 15;
+    }
+    .app-nav.tsw-cat-compact.tsw-cat-open > ul > li { display: block; margin: 0; }
+    .app-nav.tsw-cat-compact.tsw-cat-open > ul > li > a { display: block; padding: 7px 12px; border-radius: 6px; font-size: .9rem; }
+    .app-nav.tsw-cat-compact.tsw-cat-open > ul > li > a:hover { background: var(--tsw-surface-2, rgba(127,127,127,.08)); }
+    /* sub-menus become inline accordions: open on a pointer tap (tsw-open) or keyboard focus.
+       An explicit close (tsw-shut) must win over :focus-within, or a second tap could not
+       collapse the menu while the link still holds focus, and aria-expanded would disagree
+       with what is shown. Tab-to-reveal is unaffected: arriving focus on a fresh category
+       carries no tsw-shut (the focusin handler clears it from items focus has left). */
+    .app-nav.tsw-cat-compact.tsw-cat-open > ul li ul {
+      position: static; display: none; box-shadow: none; border: 0; background: none;
+      max-height: none; min-width: 0; width: auto; max-width: none; margin: 0; padding: 0 0 4px 12px;
+    }
+    .app-nav.tsw-cat-compact.tsw-cat-open > ul li.tsw-open > ul,
+    .app-nav.tsw-cat-compact.tsw-cat-open > ul li:focus-within:not(.tsw-shut) > ul { display: block; }
+    /* No-script fallback: until the plugin sets html.tsw-cat-js and measures, collapse the list
+       below 1499px so a wrapped second row cannot overlay the page. (Every category also stays
+       reachable in the docsify sidebar.) */
+    @media screen and (min-width: 601px) and (max-width: 1499px) {
+      html:not(.tsw-cat-js) .app-nav { height: 52px; min-height: 52px; line-height: 52px; padding-top: 0; padding-bottom: 0; overflow: visible; }
+      html:not(.tsw-cat-js) .app-nav .tsw-catbtn { display: inline-flex; }
+      html:not(.tsw-cat-js) .app-nav > ul { display: none; }
     }
     @media (prefers-reduced-motion: reduce) {
       * { transition: none !important; animation: none !important; }
@@ -2908,6 +2969,108 @@
           }
           hook.doneEach(measure);
           window.addEventListener('resize', measure, { passive: true });
+        },
+        // Compact category control: inject a single "Categories" disclosure button into the
+        // category bar, wire its toggle, and switch the bar to the button whenever the category
+        // list does not fit one row. updateCatBar() measures the real layout (does any item wrap
+        // to a second row) and adds or removes .tsw-cat-compact, re-checked after each render and
+        // on resize, so the control follows the actual fit rather than a fixed width; the CSS
+        // media query is only the no-script fallback until this runs (it sets html.tsw-cat-js).
+        // In the panel, a pointer tap or keyboard focus on a category expands its links (the
+        // keyboard plugin above). Keyboard: the button toggles on Enter/Space; Escape or a click
+        // outside closes it.
+        function (hook) {
+          function wire() {
+            var nav = document.querySelector('body > nav.app-nav');
+            if (!nav || nav.querySelector(':scope > .tsw-catbtn')) { return; }
+            var btn = document.createElement('button');
+            btn.type = 'button';
+            btn.className = 'tsw-catbtn';
+            btn.setAttribute('aria-expanded', 'false');
+            btn.setAttribute('aria-haspopup', 'true');
+            btn.textContent = 'Categories';
+            btn.addEventListener('click', function () {
+              var open = !nav.classList.contains('tsw-cat-open');
+              nav.classList.toggle('tsw-cat-open', open);
+              btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            });
+            nav.insertBefore(btn, nav.firstChild);
+          }
+          function close() {
+            var nav = document.querySelector('body > nav.app-nav.tsw-cat-open');
+            if (!nav) { return; }
+            nav.classList.remove('tsw-cat-open');
+            var b = nav.querySelector(':scope > .tsw-catbtn');
+            if (b) { b.setAttribute('aria-expanded', 'false'); }
+          }
+          // Does the category list fit one row at this width? Measure it as a full bar (remove the
+          // compact class first) and add it back when any item has wrapped to a lower row. Reading
+          // offsetTop forces a synchronous layout but no paint, so the measurement does not flash.
+          function updateCatBar() {
+            var nav = document.querySelector('body > nav.app-nav');
+            if (!nav) { return; }
+            var ul = nav.querySelector(':scope > ul');
+            if (!ul || ul.children.length < 2) { return; }
+            // Disable the no-script fallback FIRST: it hides the list below 1499px, and a hidden
+            // list reports no wrap. With it off, the next two class states (full bar vs compact)
+            // are what the measurement below chooses; neither paints until this function returns.
+            document.documentElement.classList.add('tsw-cat-js');
+            var wasOpen = nav.classList.contains('tsw-cat-open');
+            nav.classList.remove('tsw-cat-compact');
+            var items = ul.children, firstTop = items[0].offsetTop, maxTop = firstTop, i;
+            for (i = 1; i < items.length; i++) { if (items[i].offsetTop > maxTop) { maxTop = items[i].offsetTop; } }
+            if (maxTop > firstTop + 4) {              // wrapped: collapse to the button
+              nav.classList.add('tsw-cat-compact');
+              if (wasOpen) { nav.classList.add('tsw-cat-open'); }
+            } else {                                   // fits one row: full bar, panel closed
+              nav.classList.remove('tsw-cat-open');
+              var b = nav.querySelector(':scope > .tsw-catbtn');
+              if (b) { b.setAttribute('aria-expanded', 'false'); }
+            }
+          }
+          // Re-check the fit whenever the bar's available width changes without a window resize
+          // or a navigation. Two triggers, each set up once:
+          //  - a ResizeObserver on the bar, for any width change (zoom, a layout shift), as the
+          //    navbar-height plugin above also uses. Guarded on width: toggling .tsw-cat-compact
+          //    changes the bar's height, not its width, so this never loops on its own output.
+          //  - a MutationObserver on <body>'s class, because toggling the sidebar (body.close)
+          //    widens or narrows the bar by the sidebar's width yet fires neither resize nor
+          //    doneEach. updateCatBar touches the bar's class, not the body's, so no loop.
+          var observedNav = null, lastNavW = -1, bodyWatched = false;
+          function observeBar() {
+            var nav = document.querySelector('body > nav.app-nav');
+            if (nav && nav !== observedNav && window.ResizeObserver) {
+              observedNav = nav;
+              lastNavW = Math.round(nav.getBoundingClientRect().width);
+              new ResizeObserver(function (entries) {
+                var w = Math.round(entries[0].contentRect.width);
+                if (w !== lastNavW) { lastNavW = w; updateCatBar(); }
+              }).observe(nav);
+            }
+            if (!bodyWatched && window.MutationObserver) {
+              bodyWatched = true;
+              new MutationObserver(updateCatBar).observe(document.body, { attributes: true, attributeFilter: ['class'] });
+            }
+          }
+          hook.doneEach(function () { wire(); observeBar(); updateCatBar(); });
+          // Also re-measure on window resize (and where ResizeObserver is absent). Called directly
+          // (not via requestAnimationFrame, which a background tab throttles): one cheap layout
+          // read, and the browser already coalesces resize to about one event per frame.
+          window.addEventListener('resize', updateCatBar, { passive: true });
+          document.addEventListener('keydown', function (e) {
+            if (e.key !== 'Escape') { return; }
+            var nav = document.querySelector('body > nav.app-nav.tsw-cat-open');
+            var inNav = nav && nav.contains(document.activeElement);
+            close();
+            // Escape closes the panel: return focus to the visible disclosure button, not into
+            // the category list that just hid (where a keyboard user would lose their place).
+            var b = nav && nav.querySelector(':scope > .tsw-catbtn');
+            if (inNav && b && getComputedStyle(b).display !== 'none') { b.focus(); }
+          });
+          document.addEventListener('click', function (e) {
+            var nav = document.querySelector('body > nav.app-nav.tsw-cat-open');
+            if (nav && !nav.contains(e.target)) { close(); }
+          });
         }
       ]
     };
@@ -2970,6 +3133,9 @@
       function place(li) {
         var nav = li && li.closest('nav.app-nav'), menu = li && li.querySelector(':scope > ul');
         if (!nav || !menu) { return; }
+        // In the compact category panel (601-1099px) the sub-menu is a static inline accordion,
+        // not a bar fly-out, so it needs no sideways placement and must keep its own max-width.
+        if (li.closest('.app-nav.tsw-cat-open')) { return; }
         menu.style.left = ''; menu.style.right = '';
         var hidden = getComputedStyle(menu).display === 'none';
         if (hidden) { menu.style.visibility = 'hidden'; menu.style.display = 'block'; }
@@ -3002,19 +3168,29 @@
           setOpen(li, getComputedStyle(li.querySelector(':scope > ul')).display === 'none');
         } else if (e.key === 'Escape') {
           setOpen(li, false);
-          li.querySelector(':scope > a').focus();
+          // In the compact panel the whole list hides on Escape and the category control returns
+          // focus to the Categories button; do not pull focus into the now-hidden category link.
+          // (Checked by the button's visibility, so this holds whichever Escape handler runs first.)
+          var catbtn = document.querySelector('body > nav.app-nav > .tsw-catbtn');
+          if (!catbtn || getComputedStyle(catbtn).display === 'none') { li.querySelector(':scope > a').focus(); }
         }
       });
-      // A tap on a folded category in the phone sidebar opens it in place. Capture phase, so
-      // docsify's own handler (which closes the sidebar on any tap) does not see it; a click
-      // from the keyboard (Enter, detail 0) follows the link.
+      // A pointer tap on a parent category opens it in place: in the phone sidebar, and in the
+      // compact category panel (601-1099px), which has no hover to reveal a sub-menu. Capture
+      // phase, so docsify's own handler (which closes the sidebar on any tap) does not see it; a
+      // click from the keyboard (Enter, detail 0) follows the link, and Space still toggles (above).
+      // Only parents (a direct-child <a> that owns a <ul>) toggle; leaf links navigate as normal.
       document.addEventListener('click', function (e) {
-        var a = e.target && e.target.closest && e.target.closest('.sidebar > nav li > a');
+        var a = e.target && e.target.closest && e.target.closest('.sidebar > nav li > a, .app-nav.tsw-cat-open > ul > li > a');
         var li = a && a.parentElement, menu = li && li.querySelector(':scope > ul');
         if (!menu || e.detail === 0) { return; }
         e.preventDefault();
         e.stopPropagation();
-        setOpen(li, getComputedStyle(menu).display === 'none');
+        // Toggle on the class, not computed display: in the compact panel the tap first focuses
+        // the link, so :focus-within has already set display to block before this runs, and a
+        // display check would read "open" and fold it shut (collapsing once focus leaves - the
+        // touch case). The class is the single source of truth for a pointer toggle.
+        setOpen(li, !li.classList.contains('tsw-open'));
       }, true);
       document.addEventListener('mouseover', function (e) {
         var li = menuItem(e.target);

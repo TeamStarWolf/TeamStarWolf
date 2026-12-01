@@ -1,0 +1,6 @@
+# library.teamstarwolf.com - the TeamStarWolf cybersecurity reference library.
+# A docsify single-page app: every page is served from / and addressed by a #/ route,
+# so there are no separate crawlable page URLs, and no sitemap.xml (the home page is the
+# canonical URL; see the og:url and rel=canonical in index.html). Crawling is welcome.
+User-agent: *
+Allow: /

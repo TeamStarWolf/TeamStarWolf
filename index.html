@@ -965,7 +965,7 @@
       .app-nav.tsw-cat-open > ul > li { display: block; margin: 0; }
       .app-nav.tsw-cat-open > ul > li > a { display: block; padding: 7px 12px; border-radius: 6px; font-size: .9rem; }
       .app-nav.tsw-cat-open > ul > li > a:hover { background: var(--tsw-surface-2, rgba(127,127,127,.08)); }
-      /* sub-menus become inline accordions (reusing tsw-open from the keyboard plugin) */
+      /* sub-menus become inline accordions: open on a pointer tap (tsw-open) or keyboard focus */
       .app-nav.tsw-cat-open > ul li ul {
         position: static; display: none; box-shadow: none; border: 0; background: none;
         max-height: none; min-width: 0; width: auto; max-width: none; margin: 0; padding: 0 0 4px 12px;
@@ -2955,8 +2955,9 @@
         // Compact category control: inject a single "Categories" disclosure button into the
         // category bar and wire its toggle. The button shows only below the desktop layout (the
         // CSS above); it opens the category list as a dropdown panel so the bar stays one compact
-        // 52px row instead of wrapping to several tall rows. Keyboard: the button is focusable and
-        // toggles on Enter/Space; Escape or a click outside closes the panel.
+        // 52px row instead of wrapping to several tall rows. Inside the panel, a pointer tap or
+        // keyboard focus on a category expands its links (the keyboard plugin above). Keyboard:
+        // the button is focusable and toggles on Enter/Space; Escape or a click outside closes it.
         function (hook) {
           function wire() {
             var nav = document.querySelector('body > nav.app-nav');
@@ -3050,6 +3051,9 @@
       function place(li) {
         var nav = li && li.closest('nav.app-nav'), menu = li && li.querySelector(':scope > ul');
         if (!nav || !menu) { return; }
+        // In the compact category panel (601-1099px) the sub-menu is a static inline accordion,
+        // not a bar fly-out, so it needs no sideways placement and must keep its own max-width.
+        if (li.closest('.app-nav.tsw-cat-open')) { return; }
         menu.style.left = ''; menu.style.right = '';
         var hidden = getComputedStyle(menu).display === 'none';
         if (hidden) { menu.style.visibility = 'hidden'; menu.style.display = 'block'; }
@@ -3085,16 +3089,22 @@
           li.querySelector(':scope > a').focus();
         }
       });
-      // A tap on a folded category in the phone sidebar opens it in place. Capture phase, so
-      // docsify's own handler (which closes the sidebar on any tap) does not see it; a click
-      // from the keyboard (Enter, detail 0) follows the link.
+      // A pointer tap on a parent category opens it in place: in the phone sidebar, and in the
+      // compact category panel (601-1099px), which has no hover to reveal a sub-menu. Capture
+      // phase, so docsify's own handler (which closes the sidebar on any tap) does not see it; a
+      // click from the keyboard (Enter, detail 0) follows the link, and Space still toggles (above).
+      // Only parents (a direct-child <a> that owns a <ul>) toggle; leaf links navigate as normal.
       document.addEventListener('click', function (e) {
-        var a = e.target && e.target.closest && e.target.closest('.sidebar > nav li > a');
+        var a = e.target && e.target.closest && e.target.closest('.sidebar > nav li > a, .app-nav.tsw-cat-open > ul > li > a');
         var li = a && a.parentElement, menu = li && li.querySelector(':scope > ul');
         if (!menu || e.detail === 0) { return; }
         e.preventDefault();
         e.stopPropagation();
-        setOpen(li, getComputedStyle(menu).display === 'none');
+        // Toggle on the class, not computed display: in the compact panel the tap first focuses
+        // the link, so :focus-within has already set display to block before this runs, and a
+        // display check would read "open" and fold it shut (collapsing once focus leaves - the
+        // touch case). The class is the single source of truth for a pointer toggle.
+        setOpen(li, !li.classList.contains('tsw-open'));
       }, true);
       document.addEventListener('mouseover', function (e) {
         var li = menuItem(e.target);

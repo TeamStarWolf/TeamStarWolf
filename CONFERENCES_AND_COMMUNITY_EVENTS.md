@@ -19,7 +19,7 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 4 min (951 words at 230 words a minute)
+About 4 min (973 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -92,7 +92,6 @@ A selection, not a ranking; many more run regionally, and the first step for mos
 | [Security BSides](https://bsides.org/) | A community framework of independent local events worldwide | Year-round, by city | Varies by event | Organize or join a local BSides; present; become a chapter |
 | [Chaos Communication Congress](https://events.ccc.de/) | The Chaos Computer Club's congress, in Germany | Late December | Live-streamed and recorded on media.ccc.de | Volunteer (Angels) or interpret; tickets via the site |
 | [USENIX Security Symposium](https://www.usenix.org/conferences) | An academic security-research symposium | August | Not stated on the site; see Conference Talks for archives | Call for papers; registration |
-| [ShmooCon](https://www.shmoocon.org/) | An east-coast hacker convention, in Washington, DC, US | January | See the note below | CFP; tickets (historically sell out fast) |
 | [RSA Conference](https://www.rsaconference.com/) | A large industry conference, in San Francisco, US | Month not shown on the site when checked | Year-round virtual content: webcasts, seminars, an on-demand library | Register; free membership tier; submissions |
 | [Wild West Hackin' Fest](https://wildwesthackinfest.com/) | A community conference run by Black Hills Information Security, US | Varies by edition | Paid virtual-conference registration offered | In-person or virtual registration; training, villages, CTF |
 | [REcon](https://recon.cx/) | Reverse engineering and advanced exploitation, in Montreal, Canada | June | Recordings on its YouTube | Registration; trainings; CFP |
@@ -100,7 +99,7 @@ A selection, not a ranking; many more run regionally, and the first step for mos
 | [Hardwear.io](https://hardwear.io/) | A hardware-security conference and trainings, in the US and the Netherlands | Varies by edition (US usually May, Netherlands usually November) | Not stated on the site | Trainings, talks, a hardware CTF |
 | [Nullcon](https://nullcon.net/) | A research-led conference, training, and CTFs, in Goa, India and in Berlin | Varies by edition (Goa usually late February) | Not stated on the site | Trainings, CTFs, villages |
 
-ShmooCon: as read on 2026-11-30 its site was partly unavailable and showed no edition after January 2025, so its current status could not be confirmed from the site; check [shmoocon.org](https://www.shmoocon.org/) before planning around it.
+ShmooCon, an east-coast hacker convention in Washington, DC, is not listed in the table: as read on 2026-11-30 its site was partly unavailable and showed no edition after January 2025, so its continuation could not be confirmed from its own site, and it is left out of the attend-and-tune-in list rather than pointing readers at tickets or a call for papers that may not reopen. Its past talks are archived through [Conference Talks, Slides and Papers](research/CONFERENCE_TALKS.md).
 
 ## Sources
 

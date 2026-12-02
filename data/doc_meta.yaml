@@ -144,7 +144,7 @@ corrections:
   pr481-cloud-sec-accuracy:
     date: "2026-12-02"
     pr: 481
-    what: "cloud-provider defaults and the Azure cert refreshed from provider docs: AWS security-group / NACL defaults, CloudTrail event-history retention, GCP VPC Service Controls scope, GCP Data Access and Policy Denied audit-log defaults, and AZ-500 retired in favour of SC-500"
+    what: "cloud reference refreshed from provider docs: current CIS Foundations versions (AWS v7.1.0 / Azure v7.0.0 / GCP v5.0.1), Azure Policy effect evaluation order, Key Vault integrated CAs, PRT 90-day validity, GuardDuty finding names, GCP Policy Denied source and requireSslPolicy, CSPM tooling (Prowler, Steampipe-to-Powerpipe, Cartography, archived terrascan), current AWS/GCP cert codes and the retired AZ-500, and the FedRAMP post-modernization authorization model"
 reviews: {}
 pages:
   ACTIVE_DIRECTORY_ATTACKS.md:

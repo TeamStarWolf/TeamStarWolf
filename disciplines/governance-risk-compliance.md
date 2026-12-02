@@ -17,7 +17,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 8 min (1,849 words at 230 words a minute)
+About 8 min (1,867 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -204,11 +204,11 @@ GRC is framework-heavy but fundamentally about communication and process. Start 
 | Framework | Type | Certifiable? | Who Needs It | Key Controls |
 |---|---|---|---|---|
 | NIST CSF 2.0 | Voluntary | No (but widely assessed) | US organizations, critical infrastructure | 6 functions: Govern, Identify, Protect, Detect, Respond, Recover |
-| NIST SP 800-53 R5 (release 5.2.0, Aug 2025) | Control catalog (baselines in 800-53B, assessment in 800-53A) | Not certified on its own; the control catalog behind FedRAMP Certification and FISMA authorizations | Federal agencies and contractors | 20 control families; 300 base controls and 714 enhancements (release 5.2.0) |
+| NIST SP 800-53 R5 (release 5.2.0, Aug 2025) | Control catalog (baselines in 800-53B, assessment in 800-53A) | Not certified on its own; the control catalog behind FedRAMP Rev5 Certification and agency FISMA authorizations | Federal agencies and contractors | 20 control families; 300 base controls and 714 enhancements (release 5.2.0) |
 | ISO 27001:2022 | International standard | Yes (third-party audit) | Global organizations seeking trust/compliance | 93 controls in Annex A across 4 themes (Organizational, People, Physical, Technological), 11 new in the 2022 edition |
 | SOC 2 Type II | AICPA examination | No certification: a CPA attestation report | SaaS, cloud providers | 5 Trust Services Criteria (Security mandatory + Privacy/Availability/Confidentiality/Processing Integrity) |
 | PCI DSS v4.0.1 | Payment standard | Validated, not certified: a Report on Compliance (QSA, or ISA where allowed) or an SAQ, as the acquirer or payment brand requires | Any entity storing/processing card data | 12 core requirements; v4.0 added 64 new requirements, 51 of them future-dated to 31 March 2025 and now in effect |
-| CMMC 2.0 | US DoD standard | L1 self-assessment and affirmation (no certificate); L2 self-assessment or C3PAO certification assessment, as the solicitation specifies; L3 DCMA DIBCAC certification assessment after a Final Level 2 (C3PAO) status | Defense contractors (DIB) | L1:15 requirements (FAR 52.204-21), L2:110 (NIST 800-171), L3:+24 (NIST 800-172) |
+| CMMC 2.0 | US DoD standard | L1 self-assessment and affirmation (no certificate); L2 self-assessment or C3PAO certification assessment, as the solicitation specifies; L3 DCMA DIBCAC certification assessment after a Final Level 2 (C3PAO) status | Defense contractors (DIB) | L1:15 requirements (FAR 52.204-21; NIST mapped these to 17 in SP 800-171 Rev. 2, the count older CMMC material used), L2:110 (NIST 800-171), L3:+24 (NIST 800-172) |
 | HIPAA Security Rule | US law | No certification, but auditable | Healthcare covered entities and BAs | Administrative, Physical, Technical safeguards |
 | GDPR | EU law | Voluntary certification (Art 42); fines under Art 83 | Orgs established in the EU, or offering goods/services to or monitoring people in the EU (Art 3) | Data minimization, consent, DSAR; controller notifies the supervisory authority without undue delay, where feasible within 72h, unless the breach is unlikely to risk individuals' rights; processors notify the controller without undue delay (Art 33) |
 

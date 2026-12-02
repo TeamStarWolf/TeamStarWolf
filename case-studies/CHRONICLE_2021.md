@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 74 min (17,010 words at 230 words a minute)
+About 74 min (17,017 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -624,7 +624,7 @@ The study's techniques are saved as an ATT&CK Navigator layer, [navigator/librar
 
 ## Sources
 
-All sources were opened on 3 November 2026, except [66] and [67], which were opened again on 10 November 2026, [136], opened on 19 November 2026, and [137] to [148], added in the December 2026 revision and opened on 2 December 2026. "Primary" means the organization that published the fact; grades apply to the source as used here. Addresses shown as code rather than as links refuse automated link checkers (the EU declaration, and the NSA and MITRE D3FEND releases). Some government pages, including the US Department of Justice press releases as well as those EU, NSA and MITRE pages, refuse scripted clients; open them in a browser if a link does not load.
+All sources were opened on 3 November 2026, except [66] and [67], which were opened again on 10 November 2026, [136], opened on 19 November 2026, and [137] to [148], added in the December 2026 revision and opened on 2 December 2026. "Primary" means the organization that published the fact; grades apply to the source as used here. Addresses shown as code rather than as links refuse automated link checkers (the EU declaration, the NSA and MITRE D3FEND releases, and the CourtListener docket). Some government pages, including the US Department of Justice press releases as well as those EU, NSA and MITRE pages and the CourtListener docket, refuse scripted clients; open them in a browser if a link does not load.
 
 | # | Source | URL | Opened | Grade |
 |---|---|---|---|---|
@@ -777,7 +777,7 @@ All sources were opened on 3 November 2026, except [66] and [67], which were ope
 | 147 | NSA, "NSA Funds Development, Release of D3FEND", 22 Jun 2021 | `https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/2665993/nsa-funds-development-release-of-d3fend/` | 2026-12-02 | Confirmed |
 | 148 | MITRE, "MITRE Launches D3FEND 1.0 - A Milestone in Cybersecurity Ontology", 16 Jan 2025 | `https://www.mitre.org/news-insights/news-release/mitre-launches-d3fend-10-milestone-cybersecurity-ontology` | 2026-12-02 | Confirmed |
 | 149 | DOJ, "Department of Justice Seizes $2.3 Million in Cryptocurrency Paid to the Ransomware Extortionists Darkside" (Colonial Pipeline), 7 Jun 2021 | https://www.justice.gov/archives/opa/pr/department-justice-seizes-23-million-cryptocurrency-paid-ransomware-extortionists-darkside | 2026-12-02 | Confirmed |
-| 150 | CourtListener (PACER/RECAP), docket for Apple Inc. v. NSO Group Technologies Limited, 3:21-cv-09078 (N.D. Cal.); entries 96 (Apple's Rule 41(a)(2) motion) and 103 (12 Nov 2024 order) | https://www.courtlistener.com/docket/61570971/apple-inc-v-nso-group-technologies-limited/ | 2026-12-02 | Confirmed |
+| 150 | CourtListener (PACER/RECAP), docket for Apple Inc. v. NSO Group Technologies Limited, 3:21-cv-09078 (N.D. Cal.); entries 96 (Apple's Rule 41(a)(2) motion) and 103 (12 Nov 2024 order) | `https://www.courtlistener.com/docket/61570971/apple-inc-v-nso-group-technologies-limited/` | 2026-12-02 | Confirmed |
 
 *© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. License: [ATT&CK Terms of Use](https://attack.mitre.org/resources/legal-and-branding/terms-of-use/). ATT&CK® and MITRE ATT&CK® are registered trademarks of The MITRE Corporation. This project is not affiliated with or endorsed by MITRE.*
 

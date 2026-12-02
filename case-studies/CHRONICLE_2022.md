@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 85 min (19,499 words at 230 words a minute)
+About 85 min (19,505 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -92,7 +92,7 @@ Evidence grade: the events, attributions, directives, sanctions and laws are **C
 ### Top recommendations
 
 1. **Require MFA broadly, and prioritize phishing-resistant methods.** Require MFA for all users and services, prioritize phishing-resistant methods such as FIDO2 keys for privileged accounts, remote access and high-risk users, and expand them across the organization; where push MFA must remain for a time, enable number matching. The year's identity breaches beat push prompts, SIM-swapped phone numbers and fail-open configurations; FIDO2 keys held at Cloudflare, and Twilio adopted them afterward (Confirmed [48][42][22]; CISA's guidance [117]).
-2. **Treat edge and management appliances as tier-zero assets on the KEV clock.** Patch internet-facing VPN, collaboration and identity products within days; for the VMware Horizon systems in CISA's Log4Shell advisory, assume any left without the December 2021 fixes or workarounds are compromised (Confirmed [41][29]).
+2. **Treat edge and management appliances as tier-zero assets on the KEV clock.** Patch internet-facing VPN, collaboration and identity products within days; for the VMware Horizon systems in CISA's Log4Shell advisory, assume any left without the December 2021 fixes or workarounds are compromised (Confirmed [41]).
 3. **Review who can reach your management plane.** KA-SAT's management segment, Okta's support tooling and MSP trust relationships show how one foothold can reach many customers (Confirmed [19][9][118]); every path into a management segment needs an owner, MFA and a review date (Inferred).
 4. **Hunt for long dwell, not just new alerts.** Fourteen months in Albania and a year at a defense contractor were found late (Confirmed [46][2]); retrospective hunting found the federal Log4Shell compromise in AA22-320A (Confirmed [68]).
 5. **Plan for destruction, not only for encryption.** Offline, immutable, tested backups and offline installation media are the controls the wiper and ransomware advisories share (Confirmed [17][69][70]).
@@ -698,7 +698,7 @@ The study's Enterprise techniques are saved as an ATT&CK Navigator layer, [navig
 
 ### Discrepancies in the record
 
-- **Harmony's date.** Harmony dates the first transactions to 05:30 PST on 23 June [40]; the FBI describes the theft as reported on 24 June, and Treasury's sanctions release dates the heist itself to 24 June (Confirmed [134][49]). The 23-to-24 June gap is a difference between Harmony's transaction record and the later US records, not a time-zone artifact; 05:30 Pacific on 23 June is still 23 June UTC.
+- **Harmony's date.** Harmony dates the first transactions to 05:30 PST on 23 June [40]; the FBI describes the theft as reported on 24 June, and Treasury's sanctions release dates the heist itself to 24 June (Confirmed [134][49]). In this study's reading the 23-to-24 June gap is a difference between Harmony's transaction record and the later US records rather than a time-zone artifact, since 05:30 Pacific on 23 June is still 23 June UTC (Inferred).
 - **Viasat's scope.** Viasat's page as opened at news.viasat.com says a majority of active modems in Ukraine were disabled, along with many elsewhere in Europe; the version at viasat.com speaks of several thousand customers in Ukraine and tens of thousands elsewhere (Confirmed [19]).
 - **Okta's count.** A maximum of 366 potentially affected customers on 22 March; two tenants reached, with no successful configuration changes or resets, in the concluded investigation (Confirmed [9]).
 - **CVE-2022-40684's weakness.** Fortinet gives CWE-288; NVD lists CWE-287 and names CWE-288 in its description (Confirmed [62][115]).

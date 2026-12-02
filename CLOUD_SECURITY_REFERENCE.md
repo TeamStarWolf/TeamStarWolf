@@ -47,7 +47,7 @@ You need to look up an AWS/Azure/GCP security control or its configuration, you 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-10-01, PCI DSS version updated to v4.0.1 in one line ([#63](https://github.com/TeamStarWolf/TeamStarWolf/pull/63))
+2026-12-02, AWS security-group / NACL defaults, CloudTrail event-history retention, GCP VPC Service Controls scope, GCP Data Access and Policy Denied audit-log defaults, and AZ-500 retired in favour of SC-500 ([#481](https://github.com/TeamStarWolf/TeamStarWolf/pull/481))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

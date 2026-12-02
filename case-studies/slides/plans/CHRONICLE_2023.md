@@ -131,7 +131,7 @@ Notes: Supply chain [17][42][102][83]. SAS token [58]. Storm-0558 [39]. Storm-13
 ## PART 11 | Governments moved liability and disclosure onto companies
 
 - **National Cybersecurity Strategy,** 2 March: shift liability toward software makers.
-- **SEC rules,** 26 July: material incidents on Form 8-K Item 1.05 within four business days.
+- **SEC rules,** 26 July: file Form 8-K Item 1.05 within four business days after determining an incident is material; materiality to be determined without unreasonable delay after discovery.
 - **SEC charges** against SolarWinds and its CISO, 30 October.
 - **Executive orders:** commercial spyware (27 March) and AI, EO 14110 (30 October).
 - **NIST CSF 2.0 draft,** 8 August, added Govern; NIS2 entered into force in January.
@@ -172,5 +172,5 @@ Notes: Recommendations [26][70][69][82][65][77][37][39][28][78][79], with the ge
 - **Identity and sessions beat patching:** Citrix Bleed, forged tokens and help-desk calls.
 - **Overstated:** advisory ATT&CK tables as complete, MGM's $100M as a ransom, actor names for the casinos.
 - **Understated:** ransomware money, cloud intrusions without premium logs, and dwell time for stealthy actors.
-- **Discrepancy:** Microsoft counted about 25 Storm-0558 victims; the CSRB counted 22 organizations.
+- **Discrepancy:** Microsoft reported email access at about 25 organizations (plus related consumer accounts); the CSRB later counted 22 organizations and more than 500 individuals.
 Notes: Edge [115]. Identity [69][36][77][85]. Overstated [134][57][34][88][56][77]. Understated [120][88][39][118][25][28]. Discrepancies [35][39]. The themes are the study's reading (Inferred).

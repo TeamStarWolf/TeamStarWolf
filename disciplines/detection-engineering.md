@@ -39,7 +39,7 @@ You are writing Sigma rules, or you are learning the log sources and event IDs d
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-10-12, revoked T1070.001 re-keyed to T1685.005 ([#83](https://github.com/TeamStarWolf/TeamStarWolf/pull/83), ATT&CK v19.2)
+2026-12-02, Sigma date and validation guidance, AMSI framing, ATT&CK Data Sources deprecated for Detection Strategies, Sysmon Event 11/3 and 1102/104 semantics, and DetectionLab's end of maintenance ([#482](https://github.com/TeamStarWolf/TeamStarWolf/pull/482))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

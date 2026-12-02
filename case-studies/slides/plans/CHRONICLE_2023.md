@@ -103,7 +103,7 @@ Notes: Horizon [5]. 3CX and X_TRADER [15][17][18]. JumpCloud [42][41]. Kimsuky [
 - **Scattered Spider:** help-desk calls, SIM swaps and MFA fatigue (AA23-320A).
 - **23andMe:** credential stuffing on about 14,000 accounts (18,222 per the 2025 OPC/ICO findings) reached millions of profiles.
 Caption: Each of these let an actor skip a login; session and token revocation answers all of them (Inferred).
-Notes: Citrix Bleed [69]. Okta [64][65]. Caesars and MGM [56][57]; the MGM actor link is Reported [88]. Scattered Spider [77]. ALPHV affiliates [85]. 23andMe [66][67]. CircleCI [102].
+Notes: Citrix Bleed [69]. Okta [64][65]. Caesars and MGM [56][57]; the MGM actor link is Reported [88]. Scattered Spider [77]. ALPHV affiliates [85]. 23andMe [66][67][142]. CircleCI [102].
 
 ## PART 7 | A ransomware advisory most months, and takedowns of the plumbing
 
@@ -135,7 +135,7 @@ Notes: Supply chain [17][42][102][83]. SAS token [58]. Storm-0558 [39]. Storm-13
 - **SEC charges** against SolarWinds and its CISO, 30 October (dismissed with prejudice 20 Nov 2025).
 - **Executive orders:** commercial spyware (27 March) and AI, EO 14110 (30 October; revoked by EO 14148 on 20 Jan 2025).
 - **NIST CSF 2.0 draft,** 8 August, added Govern; NIS2 entered into force in January.
-Notes: Strategy [122]. Secure by Design [125]. SEC rules [46]; Microsoft's January 2024 8-K [87]. SolarWinds charges [74]. Spyware EO [124]. EO 14110 [127]. CSF 2.0 [126]. NIS2 [121]. Ransomware Vulnerability Warning Pilot [123].
+Notes: Strategy [122]. Secure by Design [125]. SEC rules [46][152]; Microsoft's January 2024 8-K [87]. SolarWinds charges [74], dismissal [146]. Spyware EO [124]. EO 14110 [127], revocation [147]. CSF 2.0 [126]. NIS2 [121]. Ransomware Vulnerability Warning Pilot [123].
 
 ## MITRE MAPPINGS | 123 Enterprise rows and 12 ICS, entry and identity at the centre
 

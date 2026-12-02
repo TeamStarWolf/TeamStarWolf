@@ -22,7 +22,7 @@ Stat: 187 | KEV entries added in 2023, 121 of them 2023 ids
 Stat: 97 | zero-days exploited in the wild (TAG and Mandiant)
 Stat: $1B+ | ransomware payments, a Chainalysis estimate
 Stat: 123 | Enterprise technique rows, plus 12 ICS
-- Storm-0558 reached about 25 organizations per Microsoft, 22 per the CSRB.
+- Storm-0558 reached about 25 organizations per Microsoft; the CSRB counted 22 organizations and more than 500 individuals.
 - AA24-317A's most exploited list is led by Citrix, Cisco, FortiOS and MOVEit flaws.
 - IC3 counted adjusted ransomware losses just over $59.6 million, which it calls artificially low.
 Notes: KEV counts computed from catalog version 2026.11.10 [89]. Zero-days [116]. Chainalysis, Reported [88]. Storm-0558 [35][39]. Most exploited [115]. IC3 [120]. MITRE binding counts from Part 13 of the study.
@@ -101,7 +101,7 @@ Notes: Horizon [5]. 3CX and X_TRADER [15][17][18]. JumpCloud [42][41]. Kimsuky [
 - **Okta:** a saved service account credential opened the support case system; 134 customers' files were viewed.
 - **The casinos:** Caesars disclosed social engineering of an outsourced IT support vendor.
 - **Scattered Spider:** help-desk calls, SIM swaps and MFA fatigue (AA23-320A).
-- **23andMe:** credential stuffing on about 14,000 accounts reached millions of profiles.
+- **23andMe:** credential stuffing on about 14,000 accounts (18,222 per the 2025 OPC/ICO findings) reached millions of profiles.
 Caption: Each of these let an actor skip a login; session and token revocation answers all of them (Inferred).
 Notes: Citrix Bleed [69]. Okta [64][65]. Caesars and MGM [56][57]; the MGM actor link is Reported [88]. Scattered Spider [77]. ALPHV affiliates [85]. 23andMe [66][67]. CircleCI [102].
 
@@ -132,8 +132,8 @@ Notes: Supply chain [17][42][102][83]. SAS token [58]. Storm-0558 [39]. Storm-13
 
 - **National Cybersecurity Strategy,** 2 March: shift liability toward software makers.
 - **SEC rules,** 26 July: file Form 8-K Item 1.05 within four business days after determining an incident is material; materiality to be determined without unreasonable delay after discovery.
-- **SEC charges** against SolarWinds and its CISO, 30 October.
-- **Executive orders:** commercial spyware (27 March) and AI, EO 14110 (30 October).
+- **SEC charges** against SolarWinds and its CISO, 30 October (dismissed with prejudice 20 Nov 2025).
+- **Executive orders:** commercial spyware (27 March) and AI, EO 14110 (30 October; revoked by EO 14148 on 20 Jan 2025).
 - **NIST CSF 2.0 draft,** 8 August, added Govern; NIS2 entered into force in January.
 Notes: Strategy [122]. Secure by Design [125]. SEC rules [46]; Microsoft's January 2024 8-K [87]. SolarWinds charges [74]. Spyware EO [124]. EO 14110 [127]. CSF 2.0 [126]. NIS2 [121]. Ransomware Vulnerability Warning Pilot [123].
 

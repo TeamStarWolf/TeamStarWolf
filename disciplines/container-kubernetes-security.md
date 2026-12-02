@@ -19,7 +19,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 21 min (4,886 words at 230 words a minute)
+About 21 min (4,903 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -83,7 +83,7 @@ Begin with the fundamentals of how containers actually work (namespaces, cgroups
 - [Falco Documentation and Labs](https://falco.org/docs/): Free getting-started labs for deploying Falco, writing detection rules, and integrating with SIEM; the best way to understand container runtime threat detection hands-on
 - [Aqua Cloud Native Academy](https://www.aquasec.com/cloud-native-academy/): Free cloud-native security learning content covering container security, Kubernetes hardening, and supply chain security; practitioner-level and consistently updated
 
-Not free, but the most realistic CKS preparation: the [Killer.sh CKS Simulator](https://killer.sh) gives two exam-grade sessions (CKS-A and CKS-B) that mirror the real exam interface. The Linux Foundation bundles two simulator attempts with a CKS exam registration and describes it as the simulator "provided by Killer.sh" (not an official Linux Foundation product); Killer Shell also sells standalone access (about $40 for two sessions).
+Not free, but the most realistic CKS preparation: the [Killer.sh CKS Simulator](https://killer.sh) is a Killer Shell product giving two exam-grade sessions (CKS-A and CKS-B) that mirror the real exam interface. Killer Shell's FAQ says two sessions are included when you buy a CKA, CKS, or CKAD exam from the Linux Foundation; bought separately they are $39.99 for two sessions (killer.sh/pricing).
 
 ---
 
@@ -493,7 +493,7 @@ Peirates: Kubernetes Post-Exploitation
 | Cryptomining workload (T1496) | `Detect crypto miners using the Stratum protocol` rule (sandbox) | N/A | Tetragon process execution policy; egress NetworkPolicy blocking mining pool IP ranges |
 | Container filesystem write | `Write below binary dir` rule (sandbox) | N/A | `readOnlyRootFilesystem: true` in the container securityContext |
 
-> Check numbers follow the CIS Kubernetes Benchmark v1.10 as implemented by kube-bench (`cfg/cis-1.10`), which kube-bench maps to Kubernetes 1.28; clusters on 1.29 and later use a newer file (`cfg/cis-1.11`) whose numbering differs, so run kube-bench and read its own output rather than relying on a fixed number. Falco rule names are the display names from the `falcosecurity/rules` project, with the ruleset file noted: only the stable rules load by default; incubating and sandbox rules must be enabled explicitly.
+> Check numbers follow the CIS Kubernetes Benchmark v1.10 as implemented by kube-bench (`cfg/cis-1.10`). kube-bench maps each Kubernetes version to a benchmark file, and newer versions map to newer files whose numbering differs: as of kube-bench's `cfg/config.yaml` on 2026-11-30 (commit `acf34ec`), 1.28 → `cis-1.10`, 1.29–1.31 → `cis-1.11`, 1.32–1.33 → `cis-1.12`, and 1.34–1.35 → `cis-2.0`. Run kube-bench and read its own output rather than relying on a fixed number. Falco rule names are the display names from the `falcosecurity/rules` project, with the ruleset file noted: only the stable rules load by default; incubating and sandbox rules must be enabled explicitly.
 
 Example Falco Rule: Unexpected Service Account Token Read
 

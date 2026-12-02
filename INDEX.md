@@ -72,6 +72,7 @@
 |---|---|
 | [D3FEND Countermeasure Reference](D3FEND_REFERENCE.md) | <!-- stat-d3fend_countermeasures:start -->156<!-- stat-d3fend_countermeasures:end --> MITRE D3FEND defensive techniques (7 tactics) mapped to the <!-- stat-d3fend_current_attack_techniques:start -->387<!-- stat-d3fend_current_attack_techniques:end --> current ATT&CK techniques they counter |
 | [Data and Edges](data/README.md) | The JSON Lines datasets behind the framework pages and the relationships between them, with the upstream release each file is built from |
+| [Data Center Infrastructure Reference](DATA_CENTER_INFRASTRUCTURE_REFERENCE.md) | The physical layer under every server: the racks, power, cooling, and facility systems of an enterprise data center, and the security that layer needs |
 | [Data Formats and Regular Expressions](formats/README.md) | Reference pages for markup, data, and configuration formats and for regular expressions: syntax, tooling that parses and validates them, and format-specific security pitfalls |
 | [Data Security Reference](DATA_SECURITY_REFERENCE.md) | CSF 2.0 PR.DS, classification tiers and Purview sensitivity labels, DSPM discovery, DLP channels and false-positive economics, encryption at rest/in transit/in use, egress controls, SP 800-171r3/CMMC drivers, program metrics |
 | [Databases](databases/README.md) | Reference pages for database engines: relational, analytical, NoSQL, search, graph, and time-series stores, with each one's data model, query surface, and security |
@@ -201,6 +202,7 @@
 | [Software Frameworks](frameworks/README.md) | In-depth pages for backend, frontend, full-stack, and mobile application frameworks: architecture, request flow, and framework-specific security |
 | [Space Systems Security Reference](SPACE_SECURITY_REFERENCE.md) | SPARTA framework (9 tactics, 90 countermeasures), space/ground/link/user segments, CCSDS SDLS, GNSS interference resilience, Viasat KA-SAT case study, SPD-5 and NIST IR 8270/8401 |
 | [Starred Repositories](STARRED_REPOS.md) | Curated repos structured around Cybersecurity Technology |
+| [Structured Cabling and Physical Layer Reference](STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md) | OSI Layer 1 in the data center and the building: the copper and fiber that carry every link, the plant that organizes it, and the physical-layer attack surface it creates |
 | [Supply Chain Security Reference](SUPPLY_CHAIN_SECURITY_REFERENCE.md) | SBOM (CycloneDX/SPDX), Sigstore/cosign, SLSA framework, dependency security, CI/CD pipeline hardening, malicious package detection, OSS risk management |
 
 ## T-Z
@@ -223,6 +225,7 @@
 | [Vendor Tool Pages](tools/README.md) | Per-vendor tool pages grouped by area: what each tool covers and how it fits a security program |
 | [Vulnerability Management](VULNERABILITY_MANAGEMENT_REFERENCE.md) | CVSS v3.1/v4.0 scoring, EPSS prioritization, CISA KEV, scanning tools, patch management, and program KPIs |
 | [Vulnerability Prioritization Reference](VULNERABILITY_PRIORITIZATION_REFERENCE.md) | SSVC decision models (CERT/CC trees, CISA Track/Track*/Attend/Act), KEV semantics and BOD 26-04 timelines, EPSS probability vs percentile, Vulnrichment, CSAF/VEX/OpenVEX, CTID KEV->ATT&CK mappings, SLA policy design |
+| [Vulnerability Root Causes](VULNERABILITY_ROOT_CAUSES.md) | The root-cause layer of the library: the recurring weakness classes beneath findings, grounded in the MITRE CWE pillars, sitting below attack vectors and above what a scan reports, each linked to its deep reference and control |
 | [Web App Pentesting](WEB_APPLICATION_PENTESTING.md) | Testing methodology, SQLi/XSS/SSRF/SSTI payloads, JWT attacks, auth bypass, business logic testing, Burp Suite and ffuf reference |
 | [Web Application Security Reference](WEB_APPLICATION_SECURITY_REFERENCE.md) | OWASP Top 10, SQL injection, XSS, authentication attacks, SSRF/XXE, API security, WAF bypass, secure coding, bug bounty methodology |
 | [Windows Hardening](WINDOWS_HARDENING.md) | CIS benchmarks, GPO hardening, ASR rules, Defender for Endpoint, AppLocker/WDAC, and compliance scanning |

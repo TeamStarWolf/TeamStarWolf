@@ -19,7 +19,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (1,972 words at 230 words a minute)
+About 10 min (2,348 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -65,7 +65,7 @@ No review recorded yet
 | Google Responsible AI Practices | https://ai.google/responsibilities/responsible-ai-practices/ | Fairness, interpretability, and security in ML system design |
 | Microsoft Responsible AI Resources | https://www.microsoft.com/en-us/ai/responsible-ai | Azure AI security architecture and responsible AI tooling |
 | Adversarial Robustness Toolbox Tutorials | https://github.com/Trusted-AI/adversarial-robustness-toolbox/tree/main/notebooks | Hands-on Jupyter notebooks for ART attacks and defenses |
-| garak Documentation | https://github.com/leondz/garak | LLM vulnerability scanner: probing models for harmful outputs, prompt injection, and leakage |
+| garak Documentation | https://docs.garak.ai/ | LLM vulnerability scanner (maintained by NVIDIA): probing models for harmful outputs, prompt injection, and leakage |
 | CleverHans Tutorials | https://github.com/cleverhans-lab/cleverhans | Adversarial example generation and defense implementation tutorials |
 
 ## Tools & Repositories
@@ -76,8 +76,8 @@ No review recorded yet
 | Foolbox | Fast and flexible adversarial attack library supporting 40+ attack methods; works with PyTorch, TensorFlow, and JAX | https://github.com/bethgelab/foolbox |
 | CleverHans | Reference implementation of adversarial example attacks and defenses; originally from Google Brain and OpenAI | https://github.com/cleverhans-lab/cleverhans |
 | TextAttack | Adversarial attacks, data augmentation, and adversarial training for NLP models | https://github.com/QData/TextAttack |
-| garak | LLM vulnerability scanner: probes language models for prompt injection, data leakage, hallucination, harmful outputs, and jailbreak susceptibility | https://github.com/leondz/garak |
-| ModelScan | Scans ML model files (pickle, ONNX, TensorFlow SavedModel) for malicious serialization payloads and supply chain attacks | https://github.com/protectai/modelscan |
+| garak | LLM vulnerability scanner (maintained by NVIDIA): probes language models for prompt injection, data leakage, hallucination, harmful outputs, and jailbreak susceptibility | https://github.com/NVIDIA/garak |
+| ModelScan | Scans ML model files (Pickle and its variants, H5/Keras, TensorFlow SavedModel; no ONNX) for unsafe serialization payloads. Serialization scanning does not certify a model is free of behavioral backdoors | https://github.com/protectai/modelscan |
 | Counterfit | Microsoft's CLI for security testing of AI systems: supports black-box and white-box attacks across multiple frameworks | https://github.com/Azure/counterfit |
 | PrivacyMeter | Membership inference attack framework for evaluating training data privacy leakage from deployed models | https://github.com/privacytrustlab/ml_privacy_meter |
 | Audit-AI | Fairness and bias auditing toolkit with security implications for discriminatory model behavior | https://github.com/pymetrics/audit-ai |
@@ -102,7 +102,7 @@ No review recorded yet
 
 | Control | Family | Relevance |
 |---------|--------|-----------|
-| SA-11 | System and Services Acquisition | Developer Testing and Evaluation: mandates adversarial testing of ML systems before deployment |
+| SA-11 | System and Services Acquisition | Developer Testing and Evaluation: organization-defined test types with an assessment plan, evidence and flaw remediation. For an applicable ML system, scope defensively-framed adversarial evaluation into the test plan and retain results; the base control is not an AI-testing mandate, and AI risk guidance is in the NIST AI RMF |
 | SA-15 | System and Services Acquisition | Development Process Standards: requires security requirements in ML development, including data lineage and model validation |
 | RA-3 | Risk Assessment | Risk Assessment: AI-specific risk assessment including adversarial threats, model failure modes, and data privacy risks |
 | SI-3 | System and Information Integrity | Malicious Code Protection: analogous to model scanning for backdoors and trojaned model artifacts |
@@ -133,7 +133,7 @@ Each phase of the ML lifecycle presents distinct security threats:
 |-------|-------------|-------------------|
 | Data Collection | Data poisoning, adversarial web scraping, copyright/PII violations in training data | Data lineage tracking, input validation, anomaly detection on collected data |
 | Data Preprocessing | Feature store tampering, label flipping, embedding injection | Signed data artifacts, access controls on feature stores, reproducible preprocessing |
-| Model Training | Backdoor injection via poisoned data, supply chain attack on base models, compute resource theft | Isolated training environments, model provenance, differential privacy, reproducible training |
+| Model Training | Backdoor injection via poisoned data, supply chain attack on base models, compute resource theft | Isolated training environments, dataset provenance and signed data, restricted and logged write access, anomaly auditing of training data, reproducible training; differential privacy where individual-level privacy is the goal (a formal privacy-loss bound, not a poisoning defense) |
 | Model Evaluation | Gaming evaluation metrics, test set contamination | Held-out test sets with strict access controls, multiple evaluation metrics, red-team evaluation |
 | Deployment | Model file malware (pickle exploits), insecure serving infrastructure, container escape | ModelScan, signed model artifacts, container security, API authentication |
 | Inference | Adversarial examples, model extraction, membership inference, evasion attacks | Rate limiting, input validation, output monitoring, adversarial training |
@@ -153,9 +153,9 @@ See [Adversarial AI Attacks](/disciplines/adversarial-ai-attacks.md) and [AI LLM
 
 | Certification | Issuer | Level | Notes |
 |--------------|--------|-------|-------|
-| CISSP (AI/ML Governance Domain) | (ISC)² | Advanced | Covers AI governance, ML system risk, and ethical considerations in security programs |
+| CISSP | (ISC)² | Advanced | A broad security credential across eight domains, the first being Security and Risk Management; ISC2 interweaves AI-specific security tasks across those domains rather than as a separate AI/ML domain |
 | Google Professional ML Engineer | Google | Intermediate | ML pipeline design, model deployment, and MLOps: foundational for ML security understanding |
-| AWS Certified Machine Learning: Specialty | AWS | Intermediate | SageMaker, ML pipelines, and data security controls in AWS ML environments |
+| AWS Certified Machine Learning Engineer - Associate | AWS | Associate | Building, deploying and operationalizing ML workloads on AWS, including access control and data security; the current AWS ML certification (the earlier AWS Certified Machine Learning - Specialty exam was retired, with its last exam day on 31 March 2026) |
 | Stanford AI Professional Certificate | Stanford Online | Intermediate | Broad AI/ML foundations with modules on AI ethics and responsible deployment |
 | CDMP (Certified Data Management Professional) | DAMA | Intermediate | Data governance and quality: foundational for training data security |
 | CompTIA AI Essentials | CompTIA | Entry | Entry-level AI concepts including basic security and ethical considerations |
@@ -183,7 +183,7 @@ ML Pipeline Attack Surface
 
 | Pipeline Stage | Attack Surface | Threat | Defense |
 |---------------|---------------|--------|---------|
-| Data collection | Web scraping, third-party data sources | Data poisoning, privacy violation | Curate sources; anomaly detection; differential privacy |
+| Data collection | Web scraping, third-party data sources | Data poisoning, privacy violation | Curate sources; verify provenance; anomaly detection on inputs; differential privacy only where individual-level privacy is a goal (not a poisoning control) |
 | Data labeling | Crowdsourced labeling (MTurk, Scale AI) | Label poisoning; backdoor injection | Label verification; redundant labeling; label poisoning detection |
 | Model training | Cloud compute, shared infrastructure | Model theft via co-tenancy; gradient inversion in FL | Confidential computing (TEEs); secure aggregation in FL |
 | Model storage | S3 buckets, MLflow, Hugging Face | Model exfiltration; malicious deserialization | Access controls; model signing; malicious file scanning |
@@ -194,7 +194,7 @@ MLOps Security Tooling
 
 | Tool | Purpose |
 |------|---------|
-| ModelScan | Scan model files for malicious code (supports PyTorch, TensorFlow, ONNX formats) |
+| ModelScan | Scan model files for unsafe serialization (Pickle variants, H5/Keras, TensorFlow SavedModel; no ONNX today, so verify support per artifact against the release docs) |
 | Garak | LLM vulnerability scanner (jailbreaks, injection, toxicity probes) |
 | Adversarial Robustness Toolbox (ART) | IBM; adversarial attack generation and defense evaluation |
 | Foolbox | Adversarial example library; 30+ attack algorithms |
@@ -222,10 +222,12 @@ EU AI Act (2024): Risk Tiers
 
 | Risk Level | Examples | Requirements |
 |-----------|---------|-------------|
-| Unacceptable (Banned) | Social scoring, subliminal manipulation, real-time biometric surveillance (public) | Prohibited |
+| Unacceptable (Banned) | Social scoring, subliminal manipulation; real-time remote biometric identification in public for law enforcement, which is prohibited but with narrow statutory exceptions (Member States may authorize it by law for specified serious crimes, victim or missing-person searches, or an imminent threat to life or terror, under prior judicial or administrative authorization) | Prohibited (in force since 2 Feb 2025) |
 | High Risk | Critical infrastructure, employment screening, credit scoring, law enforcement | Conformity assessment, transparency, human oversight, logging |
 | Limited Risk | Chatbots, deepfakes | Transparency obligations (disclose AI nature) |
 | Minimal Risk | Spam filters, recommendations | No specific requirements |
+
+The table is a summary. The AI Act classifies high-risk systems by intended use: Annex I (AI as a safety component of products already under EU product law) and the Annex III use cases; conformity assessment, transparency, human oversight and logging follow from that classification. Application is phased: the prohibitions apply since 2 February 2025 and the governance and general-purpose-model rules since 2 August 2025. Under the AI Omnibus (in force 27 July 2026), the high-risk rules apply from 2 December 2027 for Annex III use cases and from 2 August 2028 for AI embedded in regulated products (Annex I). Source: the European Commission's regulatory-framework and FAQ pages for Regulation (EU) 2024/1689.
 
 Responsible AI Principles
 - Fairness: Detect and mitigate algorithmic bias (demographic parity, equalized odds)
@@ -243,9 +245,11 @@ from fairlearn.metrics import demographic_parity_difference, equalized_odds_diff
 dpd = demographic_parity_difference(y_true, y_pred, sensitive_features=gender)
 eod = equalized_odds_difference(y_true, y_pred, sensitive_features=gender)
 
-print(f"Demographic Parity Difference: {dpd}")  # 0 = perfect fairness
+print(f"Demographic Parity Difference: {dpd}")  # 0 = equal selection rates across groups, not proof of fairness
 print(f"Equalized Odds Difference: {eod}")
 ```
+
+A demographic parity difference of 0 means the groups evaluated have equal observed selection rates under the chosen data and grouping. It does not establish fairness, comparable error rates, or the absence of selection or measurement bias. Report group sizes and uncertainty, inspect error-rate differences and data quality, and choose fairness measures that reflect the real harms in the use case.
 
 ## Related Disciplines
 

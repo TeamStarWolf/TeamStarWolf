@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 20 min (4,560 words at 230 words a minute)
+About 20 min (4,588 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -131,7 +131,7 @@ CISA's KEV entries name the chain. The KEV text for both CVEs says each can be c
 
 ### Exploitation status and who found it
 
-SecurityWeek reported on 25 November 2026 that watchTowr had observed attempts to exploit CVE-2026-120705 and CVE-2026-129243, describing them as error-based probes that validate a server is vulnerable by creating and invoking stored queries. The report says watchTowr had not reported any instance of successful remote code execution, and that no other reports of exploitation attempts were apparent at the time of writing (Reported [11]). The Hacker News, reporting watchTowr the same day, instead named CVE-2026-120705 and CVE-2026-129244, the data-directory-path disclosure step, as the pair it saw exploited; the two accounts differ on the second CVE, while CISA listed 120705 and 129243 (Reported [11][16]). CISA added its two CVEs to KEV two days later, and its SSVC entries list exploitation as active and automatable yes (Confirmed [1][2][3][4]).
+SecurityWeek reported on 25 November 2026 that watchTowr had observed attempts to exploit CVE-2026-120705 and CVE-2026-129243, describing them as error-based probes that validate a server is vulnerable by creating and invoking stored queries. The report says watchTowr had not reported any instance of successful remote code execution, and that no other reports of exploitation attempts were apparent at the time of writing (Reported [11]). The Hacker News, reporting the same day, summarizes the exploited pair as CVE-2026-120705 and CVE-2026-129243, matching SecurityWeek and the catalog; but within the same article a watchTowr researcher is quoted naming the activity on its honeypots as CVE-2026-120705 and CVE-2026-129244, the data-directory-path disclosure step. The quoted statement and the article's own summary name different second CVEs, and this study records the discrepancy without resolving it (Reported [11][16]). CISA added its two CVEs to KEV two days later, and its SSVC entries list exploitation as active and automatable yes (Confirmed [1][2][3][4]).
 
 The same report credits the five-step chain to Jonah Burgess, also known as CryptoCat, of Rapid7, who reported it to the project in early August 2026 and published technical details and proof-of-concept code in the week of the report. It adds that Eye Security independently found some of the flaws, reported them in late September, and demonstrated unauthenticated code execution on Linux and Windows by combining CVE-2026-120705, CVE-2026-129245 and CVE-2026-120704, a separate SQLite JDBC extension-loading flaw fixed in the same release (Reported [11]; Confirmed for the fix [7]). These are researchers' demonstrations under their own conditions, and they are not evidence that any production server was breached.
 

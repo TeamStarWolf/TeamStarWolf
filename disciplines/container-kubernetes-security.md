@@ -19,7 +19,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 21 min (4,762 words at 230 words a minute)
+About 21 min (4,769 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -486,7 +486,7 @@ Peirates: Kubernetes Post-Exploitation
 | nsenter / setns from container | custom rule (no stock Falco rule) | 5.2.3: Minimize sharing the host PID namespace | Tetragon blocking `setns` syscall from container context; `hostPID: false` in pod spec |
 | Docker socket mount | Socket read detection rules | 5.2.12: Minimize HostPath volumes | Kyverno/Gatekeeper blocking `/var/run/docker.sock` in hostPath |
 | Sensitive hostPath mount | `Read sensitive file trusted after startup` (stable) | 5.2.12: Minimize HostPath volumes | Gatekeeper `K8sPSPHostFilesystem` with explicit safe-path allowlist |
-| SA token read by unexpected process | `Read sensitive file untrusted` on `/var/run/secrets/` (stable) | 5.1.6: Mount SA tokens only where necessary | `automountServiceAccountToken: false`; RBAC least privilege per workload |
+| SA token read by unexpected process | custom rule on `/var/run/secrets/` (see the example below; no stock rule covers this path) | 5.1.6: Mount SA tokens only where necessary | `automountServiceAccountToken: false`; RBAC least privilege per workload |
 | Anonymous API server access | Audit log: `user=system:anonymous` | 1.2.1: `--anonymous-auth=false` | Network policy blocking external access to API server port 6443 |
 | ClusterRoleBinding escalation | Audit log: create/patch on `clusterrolebindings` | 5.1.1: Restrict cluster-admin to where required | KubiScan continuous monitoring; Gatekeeper blocking wildcard RBAC grants |
 | etcd unauthenticated access | N/A (network layer) | 2.2: etcd `--client-cert-auth`; 1.2.27/1.2.28: encryption-provider config | Network segmentation; etcd port 2379 control-plane-only |
@@ -676,8 +676,10 @@ spec:
     ports:
     - protocol: TCP
       port: 8080
-  - to:                         # DNS resolution to kube-dns / CoreDNS
-    - namespaceSelector: {}
+  - to:                         # DNS resolution to kube-dns / CoreDNS in kube-system only
+    - namespaceSelector:
+        matchLabels:
+          kubernetes.io/metadata.name: kube-system
       podSelector:
         matchLabels:
           k8s-app: kube-dns

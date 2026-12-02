@@ -753,6 +753,12 @@
     }
     .markdown-section blockquote p { margin: .35rem 0; color: var(--tsw-text); }
 
+    /* The quiet "Edit this page on GitHub" link at the top of every page: a muted inline
+       link in the page header, not the old bordered banner. The link stays on every page. */
+    .markdown-section .tsw-edit { margin: 0 0 1rem; font-size: var(--t-13); line-height: 1.5; }
+    .markdown-section .tsw-edit a { color: var(--tsw-text-dim); text-decoration: none; }
+    .markdown-section .tsw-edit a:hover { color: var(--tsw-link); text-decoration: underline; text-underline-offset: 2px; }
+
     /* ---------- Tables: this library is table-heavy ---------- */
     .markdown-section table {
       display: block; width: 100%; overflow-x: auto;
@@ -1456,10 +1462,6 @@
       .markdown-section .tsw-meta table.tsw-meta-card th,
       .markdown-section .tsw-meta table.tsw-meta-card td { padding: 0; border: 0; }
       .markdown-section .tsw-meta table.tsw-meta-card th { white-space: normal; font-size: var(--t-13); line-height: 1.35; margin-bottom: 1px; }
-      /* The "Edit this page on GitHub" line takes one short line on a phone: the "/" key
-         hint is for keyboards, so the card starts higher on the first screen. */
-      .markdown-section .tsw-keyhint { display: none; }
-      .markdown-section blockquote:has(.tsw-keyhint) { margin: .6rem 0 1rem; padding-top: .45rem; padding-bottom: .45rem; }
     }
     .markdown-section details.tsw-fold { margin: .8rem 0 1.2rem; border: 1px solid var(--tsw-border-soft); border-radius: 10px; }
     .markdown-section details.tsw-fold:hover { border-color: var(--tsw-border); }
@@ -1627,7 +1629,7 @@
   <!-- The theme and search buttons come before #app in the page so that, after "Skip to
        content" and the navbar (which docsify puts first in the body), they are the next tab
        stops; after #app they were reached only after every link on the page. -->
-  <button id="tsw-theme" type="button" aria-label="Switch to light theme" title="Switch to light theme">
+  <button id="tsw-theme" type="button" aria-label="Switch to the light theme" title="Switch to the light theme">
     <svg class="tsw-i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M5.3 18.7l1.6-1.6M17.1 6.9l1.6-1.6"/></svg>
     <svg class="tsw-i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 14.2A8.5 8.5 0 0 1 9.8 3.5a8.5 8.5 0 1 0 10.7 10.7z"/></svg>
   </button>
@@ -2941,7 +2943,7 @@
         function (hook, vm) {
           hook.beforeEach(function (html) {
             var url = 'https://github.com/TeamStarWolf/TeamStarWolf/blob/main/' + vm.route.file;
-            return '> [Edit this page on GitHub](' + url + ').<span class="tsw-keyhint"> Press <kbd>/</kbd> to search.</span>\n\n' + html;
+            return '<div class="tsw-edit"><a href="' + url + '" target="_blank" rel="noopener">Edit this page on GitHub</a></div>\n\n' + html;
           });
         },
         // The search box at the top of the sidebar: a button that opens the search overlay
@@ -3200,7 +3202,7 @@
         root.setAttribute('data-theme', t);
         var meta = document.querySelector('meta[name="theme-color"]');
         if (meta) { meta.setAttribute('content', t === 'light' ? '#f4f3fa' : '#0a0a12'); }
-        var label = 'Switch to ' + (t === 'light' ? 'dark' : 'light') + ' theme';
+        var label = 'Switch to the ' + (t === 'light' ? 'dark' : 'light') + ' theme';
         if (btn) { btn.setAttribute('aria-label', label); btn.setAttribute('title', label); }
       }
       apply(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark');

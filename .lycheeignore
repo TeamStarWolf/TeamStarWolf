@@ -36,3 +36,9 @@ github\.com/TeamStarWolf/TeamStarWolf/(blob|tree|raw)/
 ^https?://([a-z0-9-]+\.)*bit\.ly([/:?#]|$)
 ^https?://([a-z0-9-]+\.)*tinyurl\.com([/:?#]|$)
 ^https?://t\.co/
+
+# Package-repository base address inside an apt install command, not a web page:
+# the Trivy install block's `deb ... https://aquasecurity.github.io/trivy-repo/deb generic main`
+# names the apt repo root, which returns 404 to a browser while apt resolves dists/ beneath it.
+# Scoped to the base only; the key file (/trivy-repo/deb/public.key) is a real 200 and still checked.
+^https?://aquasecurity\.github\.io/trivy-repo/deb/?$

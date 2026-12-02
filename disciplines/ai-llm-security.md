@@ -117,7 +117,7 @@ This exercise applies the segmentation, authority-expansion, and scope-drift con
 - [NVIDIA-NeMo/Guardrails](https://github.com/NVIDIA-NeMo/Guardrails): Open-source toolkit for adding programmable guardrails to LLM-based applications; topical, safety, and security rails defined in a custom DSL (the old NVIDIA/NeMo-Guardrails address redirects here)
 
 ### AI Attack Frameworks
-- [Azure/counterfit](https://github.com/Azure/counterfit): Microsoft's security testing tool for AI/ML models; CLI for adversarial attacks against ML models to assess robustness; now archived on GitHub (read-only; last updated July 2025), so for maintained AI/ML attack testing use PyRIT or ART above
+- [Azure/counterfit](https://github.com/Azure/counterfit): Microsoft's security testing tool for AI/ML models; CLI for adversarial attacks against ML models to assess robustness; now archived on GitHub (read-only; last updated July 2025), so for maintained AI/ML attack testing use PyRIT (above) or ART (below)
 - [Trusted-AI/adversarial-robustness-toolbox](https://github.com/Trusted-AI/adversarial-robustness-toolbox): IBM's Adversarial Robustness Toolbox (ART); comprehensive framework for attacks and defenses across evasion, poisoning, extraction, and inference threats
 - [microsoft/CyberBattleSim](https://github.com/microsoft/CyberBattleSim): Microsoft Research simulation using reinforcement learning agents to model network lateral movement; demonstrates AI-driven autonomous attack concepts
 

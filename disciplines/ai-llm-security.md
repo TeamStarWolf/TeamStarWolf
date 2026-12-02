@@ -19,7 +19,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 19 min (4,357 words at 230 words a minute)
+About 20 min (4,622 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -89,7 +89,7 @@ This exercise applies the segmentation, authority-expansion, and scope-drift con
 ## Free Training
 
 - [Anthropic Courses](https://github.com/anthropics/courses): Anthropic's official free courses covering prompt engineering, tool use, AI safety, and responsible Claude deployment; the most practical starting point for understanding LLM behavior from the model creator's perspective
-- [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/): The definitive free reference for LLM application security risks; covers prompt injection, insecure output handling, training data poisoning, model denial of service, and supply-chain vulnerabilities
+- [OWASP Top 10 for LLM Applications (2026)](https://genai.owasp.org/top-10-for-llm-applications-2026/): The OWASP GenAI Security Project's current free reference for LLM application security risks; the 2026 edition covers prompt injection, sensitive information disclosure, excessive agency, supply chain, and unbounded consumption, among others
 - [DEF CON AI Village Talks](https://www.youtube.com/@AIVillage): Free YouTube archive of AI Village talks from DEF CON covering jailbreaking, red-teaming, AI-enabled attacks, and adversarial ML from leading practitioners
 - [Microsoft AI Red Team Resources](https://learn.microsoft.com/en-us/security/ai-red-team/): Microsoft's public guidance on AI red-teaming methodology, threat modeling for AI systems, and lessons from their internal AI Red Team
 - [MITRE ATLAS](https://atlas.mitre.org): Free adversarial threat landscape framework for AI systems; the ATT&CK equivalent for machine learning with real-world case studies from actual model attacks
@@ -158,19 +158,19 @@ The AI security market is nascent but growing rapidly. These platforms address t
 
 ## NIST 800-53 Control Alignment
 
-NIST SP 800-53 predates the current AI security landscape, but many controls map directly to AI/LLM security concerns. NIST is also developing AI-specific guidance (AI RMF, NIST AI 600-1) that complements 800-53. The controls below are the most directly applicable to organizations deploying LLM systems in regulated environments. NIST SP 800-218A (Secure Software Development for AI) extends the SSDF specifically to AI/ML development.
+NIST SP 800-53 predates the current AI security landscape, but many controls map directly to AI/LLM security concerns. NIST has also published AI-specific guidance that complements 800-53: the AI Risk Management Framework (AI RMF 1.0, January 2023), a voluntary framework for managing AI risk across the lifecycle, and its Generative AI Profile (NIST AI 600-1, July 2024). NIST SP 800-218A (July 2024, "Secure Software Development Practices for Generative AI and Dual-Use Foundation Models: An SSDF Community Profile") adds generative-AI practices to the SSDF (SP 800-218). The practices below can support the listed controls; they do not by themselves satisfy a control or establish conformance, so document which controls each one supports and keep separate implementation and assessment evidence. The controls are the most directly applicable to organizations deploying LLM systems in regulated environments.
 
 | Control ID | Control Name | How AI/LLM Security Addresses It |
 |---|---|---|
-| [SA-11](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=SA-11) | Developer Testing and Evaluation | Red-teaming LLM systems before production deployment (using garak, PyRIT) satisfies the developer testing requirement; adversarial ML testing is a form of security testing that must be integrated into the AI development lifecycle |
+| [SA-11](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=SA-11) | Developer Testing and Evaluation | Red-teaming LLM systems before production deployment (using garak, PyRIT) supports the developer testing requirement; adversarial ML testing is a form of security testing that must be integrated into the AI development lifecycle |
 | [SA-15](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=SA-15) | Development Process, Standards, and Tools | Secure AI development practices (including training data provenance, model version control, and supply chain integrity for model weights) map to SA-15 development process requirements |
-| [RA-3](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=RA-3) | Risk Assessment | AI/ML system risk assessments using MITRE ATLAS as a threat model and OWASP LLM Top 10 as a vulnerability taxonomy satisfy RA-3 for AI deployments; the NIST AI RMF provides the governance structure |
-| [SI-10](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=SI-10) | Information Input Validation | Prompt injection defenses and input sanitization for LLM applications are a form of input validation; guardrails (NeMo-Guardrails, llm-guard) satisfy SI-10 for AI-powered interfaces |
-| [SI-7](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=SI-7) | Software, Firmware, and Information Integrity | Model weight integrity verification, SBOM tracking for ML dependencies, and supply chain controls for training datasets satisfy SI-7 for AI system components |
-| [AC-3](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=AC-3) | Access Enforcement | LLM API access controls, model registry permissions, and fine-grained authorization for AI service endpoints satisfy AC-3; prevents unauthorized model access and misuse |
-| [AU-2](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=AU-2) | Event Logging | Logging LLM inputs and outputs for security monitoring satisfies AU-2; audit trails of AI interactions are necessary for detecting prompt injection campaigns and policy violations |
-| [CM-7](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=CM-7) | Least Functionality | Restricting LLM tool-use capabilities, limiting external data access in agentic workflows, and applying principle of least privilege to AI agent permissions satisfies CM-7 |
-| [SC-28](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=SC-28) | Protection of Information at Rest | Encrypting training datasets, model weights, and fine-tuning data at rest satisfies SC-28 for AI assets; particularly relevant when training data contains sensitive organizational information |
+| [RA-3](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=RA-3) | Risk Assessment | AI/ML system risk assessments using MITRE ATLAS as a threat model and OWASP LLM Top 10 as a vulnerability taxonomy support RA-3 for AI deployments; the NIST AI RMF (voluntary) provides governance structure |
+| [SI-10](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=SI-10) | Information Input Validation | Prompt injection defenses and input sanitization for LLM applications are a form of input validation; guardrails (NeMo-Guardrails, llm-guard) support SI-10 for AI-powered interfaces |
+| [SI-7](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=SI-7) | Software, Firmware, and Information Integrity | Model weight integrity verification, SBOM tracking for ML dependencies, and supply chain controls for training datasets support SI-7 for AI system components |
+| [AC-3](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=AC-3) | Access Enforcement | LLM API access controls, model registry permissions, and fine-grained authorization for AI service endpoints support AC-3; helps prevent unauthorized model access and misuse |
+| [AU-2](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=AU-2) | Event Logging | Log security-relevant events (the authenticated principal, the approved tool and destination, the decision, timestamp and outcome) to support AU-2; minimize and redact sensitive content, restrict log access, and set retention by purpose and policy. Capture raw conversation content only with documented authorization and need, since logging raw inputs and outputs can itself store uploaded secrets, PII and model output |
+| [CM-7](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=CM-7) | Least Functionality | Restricting LLM tool-use capabilities, limiting external data access in agentic workflows, and applying principle of least privilege to AI agent permissions supports CM-7 |
+| [SC-28](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=SC-28) | Protection of Information at Rest | Encrypting training datasets, model weights, and fine-tuning data at rest supports SC-28 for AI assets; particularly relevant when training data contains sensitive organizational information |
 
 ---
 
@@ -207,10 +207,10 @@ NIST SP 800-53 predates the current AI security landscape, but many controls map
 | Type | Resource | Notes |
 |---|---|---|
 | Framework | [MITRE ATLAS](https://atlas.mitre.org) | Adversarial threat landscape for AI/ML systems; organized like ATT&CK with real-world case studies; the authoritative starting framework for AI threat modeling |
-| Framework | [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/) | Ten critical LLM application risk categories with scenarios and mitigations; the most widely adopted framework for LLM deployment risk assessment |
-| Framework | NIST AI Risk Management Framework | Comprehensive governance framework for AI system risk across the full lifecycle; the compliance baseline for regulated AI deployments |
+| Framework | [OWASP Top 10 for LLM Applications (2026)](https://genai.owasp.org/top-10-for-llm-applications-2026/) | Ten critical LLM application risk categories with scenarios and mitigations; the most widely adopted framework for LLM deployment risk assessment (OWASP GenAI Security Project) |
+| Framework | [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) | A voluntary framework for managing AI system risk across the lifecycle (AI RMF 1.0, January 2023); a governance structure, not a compliance mandate |
 | Framework | [Google SAIF](https://safety.google/cybersecurity-advancements/saif/) | Google's Secure AI Framework; six core elements for securing AI development and deployment |
-| Standard | NIST AI 600-1 | NIST's guidance on generative AI risks including adversarial manipulation, data privacy, and model bias; the emerging federal standard for GenAI security |
+| Profile | [NIST AI 600-1](https://doi.org/10.6028/NIST.AI.600-1) | The published Generative AI Profile of the AI RMF (July 2024); generative-AI risks (adversarial manipulation, data privacy, bias) and suggested actions, a voluntary profile rather than a federal standard |
 | Standard | [NIST SP 800-218A](https://csrc.nist.gov/pubs/sp/800/218/a/final) | Secure software development practices extended specifically to AI/ML systems; the SSDF for AI development pipelines |
 | Tool | [NVIDIA garak](https://github.com/NVIDIA/garak) | LLM vulnerability scanner with 100+ probe types; the most comprehensive automated LLM red-teaming tool available for free |
 | Tool | [Microsoft PyRIT](https://github.com/microsoft/PyRIT) | Python Risk Identification Toolkit for orchestrating automated AI red-teaming at scale |
@@ -228,8 +228,8 @@ NIST SP 800-53 predates the current AI security landscape, but many controls map
 Note: AI security is an emerging field and formal certification infrastructure is still maturing. Most practitioners build credibility through research, CTF performance, public tooling, and published work rather than credentials alone. Certifications that exist today may not reflect the field's current state: prioritize demonstrated skill.
 
 - GDAT (GIAC Defending Advanced Threats): Covers advanced defensive techniques including AI-enabled security tools and adversarial threat detection; the most applicable GIAC certification for AI security practitioners focused on defense
-- AWS Certified Machine Learning (Specialty): Includes security domains for AI workloads on AWS; valuable for practitioners securing AI deployments in AWS environments; covers model protection and access control
-- Azure AI Engineer Associate (AI-102): Azure AI security controls, responsible AI principles, and secure AI service deployment in the Microsoft ecosystem
+- AWS Certified Machine Learning Engineer - Associate: validates building, deploying and operationalizing ML workloads on AWS, including access control and model protection; the current AWS ML certification. The earlier AWS Certified Machine Learning - Specialty exam was retired, with its last exam day on 31 March 2026
+- Azure AI Apps and Agents Developer Associate (AI-103): building and securing Azure AI apps and agents, responsible AI principles, and secure AI service deployment in the Microsoft ecosystem; it replaced the retired Azure AI Engineer Associate (AI-102) on 30 June 2026
 - AI Bug Bounty Programs: Anthropic, OpenAI, Google, and Meta run active bug bounty programs accepting AI-specific vulnerability reports; successful findings serve as stronger credentials than most formal certifications in this space
 
 ---
@@ -264,8 +264,8 @@ Note: AI security is an emerging field and formal certification infrastructure i
 ## Key Resources
 
 - [MITRE ATLAS](https://atlas.mitre.org): The authoritative adversarial threat landscape framework for AI/ML systems; the ATT&CK equivalent for machine learning with real-world case studies
-- [OWASP LLM Top 10](https://owasp.org/www-project-top-10-for-large-language-model-applications/): The most widely adopted framework for LLM application security risk; ten critical vulnerability categories with scenarios and mitigation guidance
-- NIST AI Risk Management Framework: NIST's comprehensive framework for managing risk across the AI system lifecycle; the governance foundation for regulated environments
+- [OWASP Top 10 for LLM Applications (2026)](https://genai.owasp.org/top-10-for-llm-applications-2026/): The most widely adopted framework for LLM application security risk; ten critical categories with scenarios and mitigation guidance (OWASP GenAI Security Project)
+- [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework): NIST's voluntary framework for managing risk across the AI system lifecycle; a governance structure, not a compliance mandate
 - [Google SAIF](https://safety.google/cybersecurity-advancements/saif/): Google's Secure AI Framework covering six core elements for building and securing AI systems
 - [Anthropic Safety Research](https://www.anthropic.com/research): Published research on Constitutional AI, interpretability, and safety evaluation from a leading frontier model developer
 - [ATT&CK-Navi](https://teamstarwolf.github.io/ATTACK-Navi/): AI-assisted security analysis in practice; uses data-driven technique correlation to help analysts reason over ATT&CK at scale; the same class of capability that AI security practitioners are both building and defending against
@@ -309,7 +309,7 @@ OWASP Top 10 for LLM Applications (2023, legacy taxonomy; see currency note)
 Secure LLM Architecture Principles
 - Privilege separation: System prompt, user input, external data in separate trust zones
 - Output validation: Treat LLM outputs as untrusted; validate before passing to other systems
-- RAG security: Retrieval-Augmented Generation retrieves from trusted documents only; access control on document store
+- RAG security: apply per-user authorization before retrieval, and treat all retrieved text, tool results, uploads and model output as untrusted data, not as instructions. A trusted document store does not make retrieved text safe to act on, so enforce permissions, argument validation, egress limits and approval for consequential actions in the application and tool layers, independently of the model
 - Agentic safety: Human-in-the-loop gates for irreversible actions; minimal tool permissions; audit trail for all actions
 - Guardrails: Input and output filtering (NeMo Guardrails, Guardrails AI, Azure AI Content Safety)
 
@@ -323,7 +323,7 @@ Hallucination Mitigation
 - RAG (Retrieval-Augmented Generation): Ground responses in retrieved documents; cite sources
 - Constitutional AI: Self-critique and revision loop to reduce harmful/false outputs
 - Fact-checking layer: Separate verification model or external API check for factual claims
-- Uncertainty quantification: Return confidence scores; flag low-confidence outputs for human review
+- Uncertainty handling: cite the retrieved evidence and explicitly mark unsupported claims; route consequential or weakly supported conclusions to source verification or human review. Publish a confidence score only when the measure and its calibration against representative evaluation data are documented, since an unexplained score (especially a model's self-report) is not calibrated to factual accuracy
 
 ## Model Security and Privacy
 

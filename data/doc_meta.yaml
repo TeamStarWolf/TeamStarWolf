@@ -141,6 +141,10 @@ corrections:
     date: "2026-12-02"
     pr: 478
     what: "AI/LLM page refreshed from issuer sources: NIST 800-53 control framing (support, not satisfy), AU-2 logging, RAG and confidence guidance, the dated 2026 OWASP Top 10 for LLM Applications, retired AWS/Azure exams, and NIST AI RMF / 600-1 / 800-218A status"
+  pr482-detection-eng-accuracy:
+    date: "2026-12-02"
+    pr: 482
+    what: "detection-engineering page refreshed from sources: Sigma ISO-8601 date and rule-validation guidance, AMSI as an integrated interface, ATT&CK Data Sources deprecated for Detection Strategies (v18), Sysmon Event 11/3 semantics and Security 1102 / Eventlog 104, and DetectionLab's end of maintenance"
 reviews: {}
 pages:
   ACTIVE_DIRECTORY_ATTACKS.md:
@@ -1788,8 +1792,8 @@ pages:
     level: "Beginner to advanced"
     read_when: "You are writing Sigma rules, or you are learning the log sources and event IDs detections depend on"
     start_at: "[Where to Start](#where-to-start), [Critical Windows Event IDs](#critical-windows-event-ids), [Sigma Rule Structure](#sigma-rule-structure)"
-    corrected: "pr83-revoked-ids"
-    corrected_what: "revoked T1070.001 re-keyed to T1685.005"
+    corrected: "pr482-detection-eng-accuracy"
+    corrected_what: "Sigma date and validation guidance, AMSI framing, ATT&CK Data Sources deprecated for Detection Strategies, Sysmon Event 11/3 and 1102/104 semantics, and DetectionLab's end of maintenance"
     reviewed: null
   disciplines/devsecops.md:
     audience: "Developers, DevOps engineers, and security engineers building security into CI/CD"

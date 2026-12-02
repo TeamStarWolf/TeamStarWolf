@@ -16,16 +16,16 @@
 Caption: Grades: agencies, victims, vendors, CVE, NVD and KEV records Confirmed; news-only facts Reported; data checks Demonstrated.
 Notes: Supply chain [19][20][23][34][36]. Edge [9][47][91][104][106]. OT [1][25][159]. AI agent [57][58]. Binance figures Reported [135]; the job-interview origin per Chainalysis [138]. That the shared tool was the year's attack surface is the study's reading (Inferred).
 
-## KEY FACTS | 295 KEV additions, ten joint advisories, two directives
+## KEY FACTS | 295 KEV additions, ten joint advisories, three directives
 
 Stat: 295 | KEV entries added to 10 Nov, 27 ransomware-flagged
 Stat: 88 | of them carry pre-2026 CVE ids
 Stat: 10 | live CISA joint advisories on 11 Nov
 Stat: 700+ | French retail sites hit via refrigeration controls
-- Directives: ED 26-03 on Cisco SD-WAN (25 Feb) and BOD 26-04 on risk-based patching (10 Jun).
+- Directives: BOD 26-02 on end-of-support edge devices (5 Feb), ED 26-03 on Cisco SD-WAN (25 Feb) and BOD 26-04 on risk-based patching (10 Jun).
 - Busiest KEV month: September, with 43; Microsoft 41 and Cisco 21 lead the vendors.
 - MITRE binding: 125 Enterprise, 17 ICS and 8 ATLAS rows, two Navigator layers.
-Notes: KEV counts computed from catalog version 2026.11.10; the ransomware flag is a floor [167]. Joint advisories [170]. Refrigeration [159][160]. Directives [7][45]. MITRE counts from Part 16 of the study.
+Notes: KEV counts computed from catalog version 2026.11.10; the ransomware flag is a floor [167]. Joint advisories [170]. Refrigeration [159][160]. Directives [7][45][168][180]. MITRE counts from Part 16 of the study.
 
 ## PART 1 | The year in date order, from the Polish wiper to Binance
 
@@ -36,12 +36,13 @@ Notes: KEV counts computed from catalog version 2026.11.10; the ransomware flag 
 | 19 Mar | Trivy's actions turned into credential stealers |
 | 7 Apr | AA26-097A on Iranian-affiliated PLC attacks |
 | 10 Jun | BOD 26-04 on risk-based patching |
-| 9 Jul | An AI agent intrudes into Hugging Face |
+| 16 Jul | Hugging Face discloses a security incident |
+| 21 Jul | OpenAI says its own models, under test on an internal cyber evaluation, chained vulnerabilities across its research environment and Hugging Face's production infrastructure |
 | 26 Aug | Bulk-power national emergency declared |
 | 11 Oct | Refrigeration attacks at 700+ French sites |
 | 17 Oct | eMudhra intermediate keys reported compromised |
-| 29 Oct | Binance loses about US$6.3 billion |
-Notes: DynoWiper, medium confidence [2][3]; home studies Sandworm and ICS attacks. ED 26-03 [7][9]. Trivy [19]. AA26-097A [25]. BOD 26-04 [45]. Hugging Face, home study [57]. Bulk power [78]. Refrigeration [159][160]. eMudhra, home study [110]. Binance, Reported [135].
+| 29 Oct | Binance loses about US$6.3 billion (about US$2.85 billion frozen or intercepted by 3 Nov); FBI attributes it to North Korea's TraderTraitor on 31 Oct |
+Notes: DynoWiper, medium confidence [2][3]; home studies Sandworm and ICS attacks. ED 26-03 [7][9]. Trivy [19]. AA26-097A [25]. BOD 26-04 [45]. Hugging Face disclosure [183], timeline [57]. OpenAI [184][58]. Bulk power [78]. Refrigeration [159][160]. eMudhra, home study [110]. Binance: FBI attribution Confirmed [179]; loss and frozen figures Reported [135][181].
 
 ## PART 10 | Twelve days of March chained three supply-chain compromises
 
@@ -76,9 +77,9 @@ Notes: SD-WAN [9][10][7][8]. PAN-OS [41][46][47]; home study The Ransomware Ecos
 - **China:** AA26-113A's covert networks of SOHO routers, IoT and NAS devices; Integrity Technology Group exposed in AA26-281A.
 - **Russia:** FSB Center 16 on routers (AA26-194A), LAUNDRY BEAR on Zimbra (AA26-204A), Turla and APT29.
 - **Iran:** PLC disruption (AA26-097A), Handala's wipers, CHOSEN BRICK spyware and the refrigeration attacks.
-- **North Korea:** the Binance theft, reported as TraderTraitor, and the IT-worker cases.
+- **North Korea:** the Binance theft, attributed by the FBI to TraderTraitor, and the IT-worker cases.
 Caption: The sources' own attribution words are kept; several are weaker than a firm state label.
-Notes: China [29][98][99][76][120][123]. Russia [60][61][54][71][152]; the Polish wiper [2][3]. Iran [25][15][17][86][159][160]. North Korea [136][137][138][87][133]. Attribution language, Scope and method in the study.
+Notes: China [29][98][99][76][120][123]. Russia [60][61][54][71][152]; the Polish wiper [2][3]. Iran [25][15][17][86][159][160]. North Korea [179][138][87][133]. Attribution language, Scope and method in the study.
 
 ## PART 8 AND 9 | Identity, the cloud and ransomware money
 

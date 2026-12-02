@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 110 min (25,190 words at 230 words a minute)
+About 110 min (25,196 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -794,7 +794,7 @@ The study's Enterprise techniques are saved as an ATT&CK Navigator layer, [navig
 
 - **The PAN-OS KEV date.** Unit 42 says CISA added CVE-2026-0257 to KEV on 13 May; the catalog records 29 May, due 1 June; 13 May is the advisory date (Confirmed [47][167][41]).
 - **FortiBleed's size.** CISA gives about 74,000 devices in June; the FBI and USSS cite SOCRadar's 86,644 devices in 194 countries in October (Confirmed [48][49]).
-- **Binance's figures.** The Record gave about US$6.3 billion stolen and US$3 billion frozen (30 Oct); BleepingComputer, quoting Binance's earlier post-mortem, about US$6.36 billion and The Hacker News US$6.43 billion with US$2.85 billion frozen on-chain (1 Nov); Binance's 3 November report (via BleepingComputer) about US$6.34 billion and US$2.85 billion frozen or intercepted; Chainalysis about US$6.4 billion and the FBI more than US$6 billion (Reported [135][136][137][181]; Confirmed [138][179]).
+- **Binance's figures.** The Record gave about US$6.3 billion stolen and US$3 billion frozen (30 Oct); BleepingComputer, citing Binance's earlier post-mortem, about US$6.36 billion and The Hacker News US$6.43 billion with US$2.85 billion frozen on-chain (1 Nov); Binance's 3 November report (via BleepingComputer) about US$6.34 billion and US$2.85 billion frozen or intercepted; Chainalysis about US$6.4 billion and the FBI more than US$6 billion (Reported [135][136][137][181]; Confirmed [138][179]).
 - **Handala's identity.** ATT&CK lists Handala Hack as an alias of VOID MANTICORE, assessed to work for the MOIS, and the DOJ ties Handala-branded domains to the MOIS; ESET spells the name "Hamdala" and calls it a hacktivist group, not state-aligned (Demonstrated [171]; Confirmed [17]; Reported [11]).
 - **AA26-097A and CyberAv3ngers.** The advisory recalls the 2023 CyberAv3ngers campaign as similar activity but does not attribute the 2026 activity to it, and the library's ATT&CK data carries no group object for CyberAv3ngers, so none is bound (Confirmed [25]; Demonstrated [171]).
 - **Amadeus's cause.** Cathay Pacific describes system-account credentials; The Record describes a booking-display vulnerability (Confirmed [143]; Reported [145]).
@@ -994,7 +994,7 @@ All sources were opened on 11 November 2026, except sources 179 to 184, added in
 | 181 | BleepingComputer, Binance says fake job interview led to US$6.3 billion crypto heist, 3 Nov 2026 | [www.bleepingcomputer.com](https://www.bleepingcomputer.com/news/security/binance-says-fake-job-interview-led-to-63-billion-crypto-heist/) | 2026-12-02 | Reported |
 | 182 | CISA, BOD 26-02: Mitigating Risk From End-of-Support Edge Devices, 5 Feb 2026 | [www.cisa.gov](https://www.cisa.gov/news-events/directives/bod-26-02-mitigating-risk-end-support-edge-devices) | 2026-12-02 | Confirmed |
 | 183 | Hugging Face, Security incident disclosure (July 2026), 16 Jul 2026 | [huggingface.co](https://huggingface.co/blog/security-incident-july-2026) | 2026-12-02 | Confirmed |
-| 184 | OpenAI, Hugging Face model evaluation security incident, 21 Jul 2026 | [openai.com](https://openai.com/index/hugging-face-model-evaluation-security-incident/) | 2026-12-02 | Confirmed |
+| 184 | OpenAI, OpenAI and Hugging Face partner to address security incident during model evaluation, 21 Jul 2026 | [openai.com](https://openai.com/index/hugging-face-model-evaluation-security-incident/) | 2026-12-02 | Confirmed |
 
 *© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. License: [ATT&CK Terms of Use](https://attack.mitre.org/resources/legal-and-branding/terms-of-use/). ATT&CK® and MITRE ATT&CK® are registered trademarks of The MITRE Corporation. This project is not affiliated with or endorsed by MITRE.*
 

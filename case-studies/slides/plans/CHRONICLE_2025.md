@@ -31,7 +31,7 @@ Notes: KEV counts computed from catalog version 2026.11.10; the ransomware flag 
 
 | Date | Event |
 |---|---|
-| 14 Jan | FortiOS CVE-2024-55591 exploited; KEV the same day |
+| 14 Jan | Fortinet discloses CVE-2024-55591 after exploitation. CISA adds it to KEV. |
 | 21 Feb | About US$1.5 billion stolen from Bybit |
 | 11 Mar | reviewdog compromised, then tj-actions |
 | 21 May | Lumma disrupted; AA25-141A on APT28 |
@@ -164,7 +164,7 @@ Notes: Rows from Part 15 of the study [85][72][105][78][56][25][96][98][23][69][
 ## DEFENDER VIEW | Prove the patch, govern integrations, pin the pipeline
 
 Left: What 2025 taught
-- Patch the edge on the KEV clock, then prove the patch.
+- Prioritize exploited edge flaws, verify the fix, and assume compromise.
 - Isolate the network-device management plane.
 - Treat integration tokens and client secrets as credentials.
 - Pin actions and packages; scope CI tokens to the job.

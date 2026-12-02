@@ -19,7 +19,7 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 5 min (1,149 words at 230 words a minute)
+About 5 min (1,161 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -76,7 +76,7 @@ Some events put their talks online, live or afterward:
 
 - The **Chaos Communication Congress** live-streams its talks (streaming.media.ccc.de) and publishes recordings on media.ccc.de.
 - **DEF CON** publishes recordings on its media server (media.defcon.org) and YouTube; **Black Hat** and **REcon** post recordings to their YouTube channels.
-- **RSAC** (formerly RSA Conference) publishes year-round virtual content: webcasts, seminars, and an on-demand library.
+- **RSA Conference** publishes year-round virtual content: webcasts, seminars, and an on-demand library.
 - **Wild West Hackin' Fest** offers virtual registration with streams and recordings alongside in-person attendance, and publishes many talks on its Past Talks page.
 
 Many publish slides and videos on their past-event or talk pages after the event. The [Conference Talks, Slides and Papers](research/CONFERENCE_TALKS.md) reference is the place to find archived talks across conferences.
@@ -92,8 +92,8 @@ A selection, not a ranking; many more run regionally, and a good first step for 
 | [Security BSides](https://bsides.org/) | A decentralized, community-run framework of independent local events worldwide | Year-round, by city | Varies by event | Organize or join a local BSides; present; become an approved chapter |
 | [Chaos Communication Congress](https://events.ccc.de/congress/) | The Chaos Computer Club's congress, in Hamburg, Germany | Late December | Live-streamed (streaming.media.ccc.de) and recorded on media.ccc.de | Volunteer (Angels) or interpret; tickets via the site |
 | [USENIX Security Symposium](https://www.usenix.org/conferences) | Run by the USENIX Association; an academic security-research symposium | August | Open access: papers are free once the event begins, and any video or slides posted afterward are free too | Call for papers; registration |
-| [RSAC, formerly RSA Conference](https://www.rsaconference.com/) | Run by RSA Conference LLC; a large industry conference, in San Francisco, US | Spring (late March to early May) | Year-round virtual content: webcasts, seminars, an on-demand library | Register; free membership tier; submissions |
-| [Wild West Hackin' Fest](https://wildwesthackinfest.com/) | Founded by John Strand; a community conference held in Deadwood, SD and Denver, CO, US | Fall (Deadwood) and February (Denver) | Virtual registration with streams and recordings; many talks on its Past Talks page | In-person or virtual registration; submit a talk, workshop, or village; volunteer |
+| [RSA Conference](https://www.rsaconference.com/) | Run by RSA Conference LLC; a large industry conference, in San Francisco, US | Spring (late March to early May) | Year-round virtual content: webcasts, seminars, an on-demand library | Register; free membership tier; submissions |
+| [Wild West Hackin' Fest](https://wildwesthackinfest.com/) | A subsidiary of Black Hills Information Security (BHIS); a community conference held in Deadwood, SD and Denver, CO, US | Fall (Deadwood) and February (Denver) | Virtual registration with streams and recordings; many talks on its Past Talks page | In-person or virtual registration; submit a talk, workshop, or village; volunteer |
 | [REcon](https://recon.cx/) | Run by the REcon team; reverse engineering and advanced exploitation, in Montreal, Canada | June | Videos on its YouTube and slides on its site | Registration; trainings; CFP |
 | [TROOPERS](https://troopers.de/) | Run by ERNW; an IT-security conference in Heidelberg, Germany | June | Slides and videos linked from each talk page in the yearly archives | Call for Trainings and Call for Papers; registration |
 | [Hardwear.io](https://hardwear.io/) | Run by Payatu BV and Hardwear Inc; a hardware-security conference and trainings, in the US and the Netherlands | Varies by edition (US usually May, Netherlands October or November) | Talk videos on YouTube and slides on each past-event page | Trainings, talks, a hardware CTF |
@@ -103,7 +103,7 @@ ShmooCon, an east-coast hacker convention in Washington, DC, is not in the table
 
 ## Sources
 
-Each event's own website, read 2026-11-30 and linked at its name above; where a live site could not be read that day (DEF CON, Black Hat, RSAC) it was read through an Internet Archive capture of November 2026. Recordings are on the media servers and channels named in the table. For talk archives across conferences, see [Conference Talks, Slides and Papers](research/CONFERENCE_TALKS.md); for the DEF CON villages and a wider conference list, see [Hacker Culture Hobbies](disciplines/hacker-hobbies.md).
+Each event's own website, read 2026-11-30 and linked at its name above; where a live site could not be read that day (DEF CON, Black Hat, RSA Conference) it was read through an Internet Archive capture of November 2026. Recordings are on the media servers and channels named in the table. For talk archives across conferences, see [Conference Talks, Slides and Papers](research/CONFERENCE_TALKS.md); for the DEF CON villages and a wider conference list, see [Hacker Culture Hobbies](disciplines/hacker-hobbies.md).
 
 - DEF CON: <https://defcon.org/>; recordings <https://media.defcon.org/>
 - Black Hat: <https://www.blackhat.com/>
@@ -111,8 +111,8 @@ Each event's own website, read 2026-11-30 and linked at its name above; where a 
 - Chaos Communication Congress: <https://events.ccc.de/congress/>; live streams <https://streaming.media.ccc.de/>; recordings <https://media.ccc.de/>
 - USENIX Security Symposium: <https://www.usenix.org/conferences>
 - ShmooCon (ended; the live site now returns an error): archived home page <https://web.archive.org/web/20250111011632/https://www.shmoocon.org/>
-- RSAC (formerly RSA Conference): <https://www.rsaconference.com/>
-- Wild West Hackin' Fest: <https://wildwesthackinfest.com/>
+- RSA Conference: <https://www.rsaconference.com/>
+- Wild West Hackin' Fest: <https://wildwesthackinfest.com/>; privacy policy (names it a subsidiary of Black Hills Information Security, read 2026-12-01) <https://wildwesthackinfest.com/about-us/privacy-policy/>
 - REcon: <https://recon.cx/>
 - TROOPERS: <https://troopers.de/>
 - Hardwear.io: <https://hardwear.io/>

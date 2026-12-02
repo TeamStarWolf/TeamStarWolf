@@ -17,7 +17,7 @@ Intermediate to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 35 min (7,941 words at 230 words a minute)
+About 35 min (7,945 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -587,7 +587,7 @@ run iam__enum_permissions                    # Enumerate caller permissions
 run iam__enum_users_roles_policies_groups    # Enumerate all IAM entities
 run iam__privesc_scan                        # Scan for privilege escalation paths
 run ec2__enum                               # Enumerate EC2 instances, SGs, VPCs
-run s3__enum                                # Enumerate S3 buckets + ACLs
+run s3__download_bucket                     # Enumerate accessible S3 buckets and dump files
 run iam__backdoor_users_keys                # Create backdoor access keys
 run lambda__backdoor_new_roles              # Backdoor new roles via event bridge
 run cloudtrail__download_event_history      # Download CloudTrail events
@@ -1691,11 +1691,11 @@ python cloud_enum.py -k target -l wordlist.txt -t 50  # Custom wordlist, 50 thre
 # Finds: S3 buckets, Azure blobs, Azure websites, GCP buckets, GCP Firebase, etc.
 ```
 
-S3Scanner: S3 bucket security scanner.
+S3Scanner: S3 bucket security scanner (Go rewrite, v3.x).
 ```bash
-pip install s3scanner
-s3scanner scan --bucket target-bucket-name
-s3scanner scan --bucket-file buckets.txt
+go install -v github.com/sa7mon/s3scanner@latest   # also brew/apt/docker; the pip package was the 2.x line only
+s3scanner -bucket target-bucket-name
+s3scanner -bucket-file buckets.txt
 ```
 
 GCPBucketBrute: GCP Cloud Storage bucket enumeration.
@@ -2147,12 +2147,12 @@ Azure SQL:
 
 ### 8.5 Object Storage Exposure Assessment
 
-S3Scanner:
+S3Scanner (v3.x):
 ```bash
-pip install s3scanner
-s3scanner scan --bucket target-bucket       # Check single bucket
-s3scanner scan --bucket-file buckets.txt    # Check list
-s3scanner dump --bucket target-bucket       # List contents of accessible bucket
+go install -v github.com/sa7mon/s3scanner@latest
+s3scanner -bucket target-bucket             # Check single bucket
+s3scanner -bucket-file buckets.txt          # Check list
+s3scanner -bucket target-bucket -enumerate  # Enumerate objects in an accessible bucket
 ```
 
 GCPBucketBrute:

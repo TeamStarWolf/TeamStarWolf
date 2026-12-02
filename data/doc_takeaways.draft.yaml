@@ -143,8 +143,8 @@ pages:
   VULNERABILITY_MANAGEMENT_REFERENCE.md:
     batch: 1
     items:
-      - {"text": "Remediation SLAs start from the date a finding is verified, not when it was first detected.", "from": "#_1-vm-lifecycle-amp-kpis", "quote": "SLAs start from the date the finding is verified (not first detected)."}
-      - {"text": "EPSS gives the probability, from 0 to 1, that a CVE will be exploited in the next 30 days.", "from": "#_4-prioritization-epss-kev-cvss", "quote": "EPSS provides a probability (0-1) that a CVE will be exploited in the next 30 days."}
+      - {"text": "Internal SLA targets start when a finding is verified, but regulatory and contractual deadlines run from the event each policy names.", "from": "#_1-vm-lifecycle-amp-kpis", "quote": "These internal SLA targets start from the date the finding is verified."}
+      - {"text": "EPSS estimates the probability that a CVE will show observed exploitation activity in the next 30 days; it does not measure impact or exploitability in your environment.", "from": "#_4-prioritization-epss-kev-cvss", "quote": "EPSS estimates the probability (0-1) that one of FIRST's data partners will observe exploitation activity for a CVE within the next 30 days."}
       - {"text": "Virtual patching uses WAF rules, IPS signatures, or network ACLs to block exploitation while a permanent patch is prepared.", "from": "#_9-patch-management-windows-linux-oob-virtual-patching", "quote": "Virtual patching applies compensating controls (WAF rules, IPS signatures, network ACLs)"}
       - {"text": "VEX documents travel with SBOMs to say whether a product is actually affected, which cuts alert fatigue when a vulnerable function is never called.", "from": "#overview", "quote": "component contains a vulnerable function that the product never calls."}
   AGENTIC_AI_ATTACK_REFERENCE.md:

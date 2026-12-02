@@ -223,16 +223,10 @@
       position: fixed; top: 0; bottom: 0; z-index: 10;
     }
     section.cover { position: relative; z-index: 20; }
-    .sidebar > h1 {
-      margin: 0; padding: 20px 22px 14px;
-      border-bottom: 1px solid var(--tsw-border-soft);
-      background: var(--tsw-tint);
-    }
-    .sidebar > h1 .app-name-link {
-      color: var(--tsw-heading); font-weight: 800; font-size: 1.18rem;
-      letter-spacing: -.015em; display: inline-flex; align-items: center; gap: .5rem;
-    }
-    .sidebar > h1 .app-name-link:hover { color: var(--tsw-link); }
+    /* The sidebar brand is removed: the shared platform bar above the sidebar already carries
+       the wolf insignia as its home mark (window.$docsify.name is empty), so the sidebar opens
+       straight on the search box rather than repeating the logo and name. */
+    .sidebar > h1 { display: none; }
     /* The wolf insignia: the #tsw-wolf symbol at the top of the body, filled with the
        #tsw-wolf-grad gradient from the three wolf tokens; the same path everywhere, at the
        artwork's own aspect ratio (viewBox 0 0 1181 633), never redrawn or cropped. */
@@ -2805,8 +2799,9 @@
 
   <script>
     window.$docsify = {
-      // The sidebar brand: the wolf insignia (the #tsw-wolf symbol above) beside the site name
-      name: '<svg class="tsw-mark" viewBox="0 0 1181 633" width="52" height="28" role="img" aria-label="TeamStarWolf wolf insignia"><title>TeamStarWolf wolf insignia</title><use href="#tsw-wolf"/></svg><span>TeamStarWolf</span>',
+      // The sidebar brand is intentionally empty: the shared platform bar above the sidebar
+      // already carries the wolf insignia as its home mark, so a second brand here is redundant.
+      name: '',
       nameLink: '#/',
       repo: 'https://github.com/TeamStarWolf/TeamStarWolf',
       loadSidebar: true,

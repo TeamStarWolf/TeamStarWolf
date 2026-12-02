@@ -19,7 +19,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 21 min (4,769 words at 230 words a minute)
+About 21 min (4,886 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -82,7 +82,8 @@ Begin with the fundamentals of how containers actually work (namespaces, cgroups
 - [KubeCon Security Talks (CNCF YouTube)](https://www.youtube.com/@cncf): Free recordings from every KubeCon conference covering container escape research, supply chain security, eBPF security, and Kubernetes hardening; the highest-signal free content in the discipline
 - [Falco Documentation and Labs](https://falco.org/docs/): Free getting-started labs for deploying Falco, writing detection rules, and integrating with SIEM; the best way to understand container runtime threat detection hands-on
 - [Aqua Cloud Native Academy](https://www.aquasec.com/cloud-native-academy/): Free cloud-native security learning content covering container security, Kubernetes hardening, and supply chain security; practitioner-level and consistently updated
-- [Killer.sh CKS Simulator](https://killer.sh): The official CKS exam simulator; two exam-grade environments of 17 scenarios each, matching the real exam interface; the most realistic preparation available for the Certified Kubernetes Security Specialist exam
+
+Not free, but the most realistic CKS preparation: the [Killer.sh CKS Simulator](https://killer.sh) gives two exam-grade sessions (CKS-A and CKS-B) that mirror the real exam interface. The Linux Foundation bundles two simulator attempts with a CKS exam registration and describes it as the simulator "provided by Killer.sh" (not an official Linux Foundation product); Killer Shell also sells standalone access (about $40 for two sessions).
 
 ---
 
@@ -107,7 +108,7 @@ Begin with the fundamentals of how containers actually work (namespaces, cgroups
 
 ### Image Signing & Supply Chain
 - [sigstore/cosign](https://github.com/sigstore/cosign): The Sigstore tool for signing and verifying container images and other OCI artifacts; keyless OIDC-based signing using Fulcio and Rekor; the emerging standard for container image integrity
-- [notaryproject/notation](https://github.com/notaryproject/notation): Notary v2 CLI for signing and verifying OCI artifacts; CNCF project with broad registry and toolchain support; alternative to Cosign for enterprise signing workflows
+- [notaryproject/notation](https://github.com/notaryproject/notation): the Notary Project CLI (formerly Notary v2) for signing and verifying OCI artifacts; CNCF project with broad registry and toolchain support; alternative to Cosign for enterprise signing workflows
 
 ### Networking
 - [cilium/cilium](https://github.com/cilium/cilium): eBPF-based Kubernetes networking and security; transparent encryption, network policy enforcement at the kernel level, and deep visibility into pod-to-pod traffic; the most capable open-source CNI for security-conscious deployments
@@ -154,7 +155,7 @@ Begin with the fundamentals of how containers actually work (namespaces, cgroups
 | Access Enforcement | AC-3 | Kubernetes RBAC enforces access control for API server operations; NetworkPolicy enforces network access control; OPA Gatekeeper enforces admission-time policy |
 | Malware Protection | SI-3 | Falco and Tetragon runtime detection identify malicious process execution, unexpected network connections, and file system tampering in container workloads |
 | Vulnerability Scanning | RA-5 | Trivy, Grype, and Clair scan container images for known CVEs at build time and registry push time; continuous scanning catches new CVEs in deployed images |
-| Developer Configuration Management | SA-10 | Image signing with Cosign and Notary v2, SLSA build provenance, and immutable container registries implement supply chain integrity controls |
+| Developer Configuration Management | SA-10 | Image signing with Cosign and the Notary Project, SLSA build provenance, and immutable container registries implement supply chain integrity controls |
 
 ---
 
@@ -225,7 +226,7 @@ nsenter --target 1 --mount --uts --ipc --net --pid -- /bin/bash
 
 *Why it works:* Namespace access is gated only by a capability check. Any process with the right capabilities can legally ask the kernel to switch into any namespace it can reference via a `/proc/<pid>/ns/` file descriptor. There is no membership requirement, only a capability check.
 
-*Detection:* Falco ships no stock `nsenter` rule, so detecting `nsenter` execution from container context needs a custom rule (match `proc.name = nsenter` with `container`). Tetragon can enforce a kernel-level policy blocking `setns` syscalls (the underlying call `nsenter` uses) from any container context.
+*Detection:* Falco's incubating ruleset ships the `Change thread namespace` rule, which fires on the `setns` syscall and whose description calls out `nsenter --target 1`-style container breakouts; it lives in `falco-incubating_rules.yaml`, which does not load by default, so enable it (or add a custom rule matching `proc.name = nsenter` inside a container). Tetragon can enforce a kernel-level policy blocking `setns` syscalls (the underlying call `nsenter` uses) from any container context.
 
 ---
 
@@ -422,15 +423,14 @@ ETCDCTL_API=3 etcdctl \
 # Extract all Kubernetes Secrets directly from etcd, bypassing RBAC entirely.
 # Default: base64 only, no encryption. With EncryptionConfiguration: encrypted by the
 # configured provider (aescbc, aesgcm, secretbox, or a KMS provider); if identity is
-# listed first, still unencrypted;
-# but the encryption key itself must also be secured.
+# listed first, still unencrypted. The encryption key itself must also be secured.
 ETCDCTL_API=3 etcdctl \
   --endpoints=https://<ETCD_IP>:2379 \
   --insecure-skip-tls-verify \
   get /registry/secrets --prefix | strings
 ```
 
-*Detection:* kube-bench 2.1 checks etcd requires TLS client certificate authentication. kube-bench 1.2.34 checks secrets are encrypted at rest via `EncryptionConfiguration`. Network segmentation is the primary mitigation: etcd port 2379 should be reachable only from control plane nodes.
+*Detection:* kube-bench check 2.2 verifies etcd requires client certificate authentication (`--client-cert-auth=true`), and checks 1.2.27/1.2.28 verify an encryption provider is configured (`--encryption-provider-config`); these match the table below (`cfg/cis-1.10`; see the note there on benchmark versions). Network segmentation is the primary mitigation: etcd port 2379 should be reachable only from control plane nodes.
 
 ---
 
@@ -483,8 +483,8 @@ Peirates: Kubernetes Post-Exploitation
 | Attack Technique | Falco Detection | kube-bench Check | Preventive Control |
 |---|---|---|---|
 | Privileged container launch | `Launch Privileged Container` rule (incubating) | 5.2.2: Minimize privileged containers | Gatekeeper `K8sPSPPrivilegedContainer`; Pod Security Standards restricted profile |
-| nsenter / setns from container | custom rule (no stock Falco rule) | 5.2.3: Minimize sharing the host PID namespace | Tetragon blocking `setns` syscall from container context; `hostPID: false` in pod spec |
-| Docker socket mount | Socket read detection rules | 5.2.12: Minimize HostPath volumes | Kyverno/Gatekeeper blocking `/var/run/docker.sock` in hostPath |
+| nsenter / setns from container | `Change thread namespace` rule (incubating) | 5.2.3: Minimize sharing the host PID namespace | Tetragon blocking `setns` syscall from container context; `hostPID: false` in pod spec |
+| Docker socket mount | `Launch Sensitive Mount Container` rule (sandbox) | 5.2.12: Minimize HostPath volumes | Kyverno/Gatekeeper blocking `/var/run/docker.sock` in hostPath |
 | Sensitive hostPath mount | `Read sensitive file trusted after startup` (stable) | 5.2.12: Minimize HostPath volumes | Gatekeeper `K8sPSPHostFilesystem` with explicit safe-path allowlist |
 | SA token read by unexpected process | custom rule on `/var/run/secrets/` (see the example below; no stock rule covers this path) | 5.1.6: Mount SA tokens only where necessary | `automountServiceAccountToken: false`; RBAC least privilege per workload |
 | Anonymous API server access | Audit log: `user=system:anonymous` | 1.2.1: `--anonymous-auth=false` | Network policy blocking external access to API server port 6443 |
@@ -493,7 +493,7 @@ Peirates: Kubernetes Post-Exploitation
 | Cryptomining workload (T1496) | `Detect crypto miners using the Stratum protocol` rule (sandbox) | N/A | Tetragon process execution policy; egress NetworkPolicy blocking mining pool IP ranges |
 | Container filesystem write | `Write below binary dir` rule (sandbox) | N/A | `readOnlyRootFilesystem: true` in the container securityContext |
 
-> Check numbers follow the CIS Kubernetes Benchmark v1.10 as implemented by kube-bench (`cfg/cis-1.10`). Falco rule names are the display names from the `falcosecurity/rules` project, with the ruleset file noted: only the stable rules load by default; incubating and sandbox rules must be enabled explicitly.
+> Check numbers follow the CIS Kubernetes Benchmark v1.10 as implemented by kube-bench (`cfg/cis-1.10`), which kube-bench maps to Kubernetes 1.28; clusters on 1.29 and later use a newer file (`cfg/cis-1.11`) whose numbering differs, so run kube-bench and read its own output rather than relying on a fixed number. Falco rule names are the display names from the `falcosecurity/rules` project, with the ruleset file noted: only the stable rules load by default; incubating and sandbox rules must be enabled explicitly.
 
 Example Falco Rule: Unexpected Service Account Token Read
 

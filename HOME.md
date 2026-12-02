@@ -63,6 +63,49 @@
 
 <p class="tsw-lead">Current headlines, advisories, and CVE briefs are on the <a href="https://teamstarwolf.github.io/intelligence-hub/" target="_blank" rel="noopener">Intelligence Hub</a>. The rules for reading them are in <a href="#/THREAT_INTELLIGENCE_REFERENCE?id=the-public-intelligence-hub">the threat intelligence reference</a>.</p>
 
+## Browse the whole library
+
+<p class="tsw-lead">Every section of the library, and the page each one opens. The three doors above are the quick ways in; this is the whole map.</p>
+
+<div class="tsw-sections">
+  <a class="tsw-section" href="#/case-studies/README">
+    <span class="tsw-section-t">Case studies</span>
+    <span class="tsw-section-d">Evidence-graded studies of how the threat landscape is changing, written from primary sources, each one dated, with figures and PDF downloads.</span>
+  </a>
+  <a class="tsw-section" href="#/case-studies/TIMELINE?kind=era">
+    <span class="tsw-section-t">Chronicles</span>
+    <span class="tsw-section-d">The field told by period, decade by decade and year by year, each record gathering the events and studies that defined its time.</span>
+  </a>
+  <a class="tsw-section" href="#/guides/README">
+    <span class="tsw-section-t">Guides</span>
+    <span class="tsw-section-d">Self-contained how-to procedures with prerequisites, numbered steps, and checkpoints, from CVE triage to ransomware response.</span>
+  </a>
+  <a class="tsw-section" href="#/disciplines/README">
+    <span class="tsw-section-t">Learning paths</span>
+    <span class="tsw-section-d">One path per discipline, from first principles to working practice, with the references, tools, books, and certifications to study in order.</span>
+  </a>
+  <a class="tsw-section" href="#/hubs/README">
+    <span class="tsw-section-t">Domains</span>
+    <span class="tsw-section-d">The reference documents grouped by security domain, each hub with a summary and a reading time for every page it gathers.</span>
+  </a>
+  <a class="tsw-section" href="#/INDEX">
+    <span class="tsw-section-t">References</span>
+    <span class="tsw-section-d">The A to Z index of every reference page: its terms, its tooling, and the frameworks and guidance that apply.</span>
+  </a>
+  <a class="tsw-section" href="#/explore">
+    <span class="tsw-section-t">Frameworks</span>
+    <span class="tsw-section-d">One searchable page per ATT&amp;CK, CAPEC, D3FEND, ATLAS, and F3 object, with the JSONL data and Navigator layers behind them.</span>
+  </a>
+  <a class="tsw-section" href="#/detections/README">
+    <span class="tsw-section-t">Data and tools</span>
+    <span class="tsw-section-d">Detections, coverage scores, relationship data, vendor tools, and the security platforms a program runs on, with the scripts that build them.</span>
+  </a>
+  <a class="tsw-section" href="#/community/README">
+    <span class="tsw-section-t">Community</span>
+    <span class="tsw-section-d">The culture, gear, and learning around the craft: labs and CTFs, career and certification maps, hardware and radio, books, channels, and conferences.</span>
+  </a>
+</div>
+
 ## What's inside
 
 <!-- stats:start (written by scripts/build_stats.py; do not edit) -->

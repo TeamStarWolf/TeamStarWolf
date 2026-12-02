@@ -1,6 +1,6 @@
 {
   "about": "The one menu every TeamStarWolf site shows in its top bar. Each site keeps an identical copy of the published version of this file and renders it in its own stack. Each application's dropdown mirrors that application's own top-level navigation as it stood on 2026-11-20 (the library's top-bar categories, the Hub's views, ATT&CK-Navi's workspaces, the top-level categories of the bookmarks page); change the menu here first, then in every copy. The bar starts with Home, then the four destinations, then GitHub. Home is a plain link with no menu. An entry with a \"pending\" note is agreed but its address does not work yet; a site must not ship it until the note is removed. Every item's menu is one level deep except Bookmarks, which nests two levels (category, then subsection, then links); a site whose bar does not nest shows an entry as a single link and ignores the sub-entries. Outside addresses appear only on Bookmarks leaves, each flagged \"external\". The file is plain ASCII on purpose: non-ASCII characters in an address are percent-encoded.",
-  "version": 9,
+  "version": 10,
   "home": { "label": "TeamStarWolf", "href": "https://teamstarwolf.com/", "note": "Target for a site's own brand mark where it shows one. The bar itself always carries the Home item below, so a site without a brand mark still has a way back." },
   "items": [
     { "id": "home", "label": "Home", "href": "https://teamstarwolf.com/" },
@@ -8,7 +8,7 @@
       "id": "library",
       "label": "Library",
       "href": "https://library.teamstarwolf.com/",
-      "source": { "repo": "TeamStarWolf/TeamStarWolf", "path": "_navbar.md", "commit": "d2160feb4e1abb10b8381e26d54ecbfd0b0fdccd" },
+      "source": { "repo": "TeamStarWolf/TeamStarWolf", "path": "_navbar.md", "commit": "d852d6e5adc0e7102ac01c2384d7a1c52abaac4c" },
       "menu": [
         {
           "label": "Start",
@@ -167,6 +167,28 @@
             { "label": "Tools research", "href": "https://library.teamstarwolf.com/#/tools-research/README" },
             { "label": "About the data", "href": "https://library.teamstarwolf.com/#/ABOUT_THE_DATA" },
             { "label": "Contributing", "href": "https://library.teamstarwolf.com/#/CONTRIBUTING" }
+          ]
+        },
+        {
+          "label": "Community",
+          "href": "https://library.teamstarwolf.com/#/community/README",
+          "menu": [
+            { "label": "Security Gadgets", "href": "https://library.teamstarwolf.com/#/SECURITY_GADGETS_REFERENCE" },
+            { "label": "Authorized Wireless Assessment", "href": "https://library.teamstarwolf.com/#/WIRELESS_ASSESSMENT_GUIDE" },
+            { "label": "Wireless Security", "href": "https://library.teamstarwolf.com/#/WIRELESS_SECURITY_REFERENCE" },
+            { "label": "SDR & RF Security", "href": "https://library.teamstarwolf.com/#/SDR_RF_SECURITY_REFERENCE" },
+            { "label": "Home Lab Setup", "href": "https://library.teamstarwolf.com/#/HOMELAB_SETUP" },
+            { "label": "Hands-On Labs", "href": "https://library.teamstarwolf.com/#/LABS" },
+            { "label": "CTF Methodology", "href": "https://library.teamstarwolf.com/#/CTF_METHODOLOGY" },
+            { "label": "Hacker Culture Hobbies", "href": "https://library.teamstarwolf.com/#/disciplines/hacker-hobbies" },
+            { "label": "Conferences and Community Events", "href": "https://library.teamstarwolf.com/#/CONFERENCES_AND_COMMUNITY_EVENTS" },
+            { "label": "Conference Talks", "href": "https://library.teamstarwolf.com/#/research/CONFERENCE_TALKS" },
+            { "label": "Career Paths", "href": "https://library.teamstarwolf.com/#/CAREER_PATHS" },
+            { "label": "Certifications", "href": "https://library.teamstarwolf.com/#/CERTIFICATIONS" },
+            { "label": "Books and Reading List", "href": "https://library.teamstarwolf.com/#/CYBERSECURITY_BOOK_LIST" },
+            { "label": "Books (catalogue index)", "href": "https://library.teamstarwolf.com/#/BOOKS" },
+            { "label": "YouTube Channels", "href": "https://library.teamstarwolf.com/#/YOUTUBE_CHANNELS" },
+            { "label": "All community resources", "href": "https://library.teamstarwolf.com/#/community/README" }
           ]
         }
       ]

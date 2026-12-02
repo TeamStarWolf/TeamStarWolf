@@ -19,7 +19,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 20 min (4,568 words at 230 words a minute)
+About 21 min (4,762 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -69,20 +69,20 @@ Begin with the fundamentals of how containers actually work (namespaces, cgroups
 |---|---|---|
 | Foundation | Container fundamentals (namespaces, cgroups, capabilities), image scanning basics, Dockerfile best practices, Kubernetes architecture and RBAC basics, pod security standards | Docker security documentation, kube-bench CIS benchmark runs, Trivy image scanning quickstart, CNCF Kubernetes Security Whitepaper |
 | Practitioner | Kubernetes RBAC hardening, network policies, admission controllers (OPA Gatekeeper, Kyverno), image signing with Cosign, Falco runtime detection, secrets management with Vault | KubeCon security talks (free on YouTube), NSA/CISA Kubernetes Hardening Guide, CKA certification, killer.sh CKS practice environment |
-| Advanced | eBPF-based runtime security (Tetragon), service mesh mTLS (Istio), SLSA for container builds, container escape research, multi-tenant cluster hardening, supply chain attestation | CKS certification, CNCF Security Technical Advisory Group papers, Liz Rice "Container Security" (O'Reilly), eBPF Summit talks |
+| Advanced | eBPF-based runtime security (Tetragon), service mesh mTLS (Istio), SLSA for container builds, container escape research, multi-tenant cluster hardening, supply chain attestation | CKS certification, CNCF TAG Security and Compliance papers, Liz Rice "Container Security" (O'Reilly), eBPF Summit talks |
 
 ---
 
 ## Free Training
 
-- [NSA/CISA Kubernetes Hardening Guide](https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF): The authoritative US government hardening reference for Kubernetes; covers pod security, network policies, authentication, logging, and threat detection; free and kept current; the first document to read before hardening any cluster
-- [CNCF Cloud Native Security Whitepaper](https://web.archive.org/web/20230417215914/https://github.com/cncf/tag-security/blob/main/security-whitepaper/v2/CNCF_cloud-native-security-whitepaper-May2022-v2.pdf): Comprehensive cloud-native security architecture guidance from the CNCF Security Technical Advisory Group; covers the full lifecycle from development through runtime; authoritative and vendor-neutral
+- [NSA/CISA Kubernetes Hardening Guide](https://media.defense.gov/2022/Aug/29/2003066362/-1/-1/0/CTR_KUBERNETES_HARDENING_GUIDANCE_1.2_20220829.PDF): The authoritative US government hardening reference for Kubernetes; covers pod security, network policies, authentication, logging, and threat detection; free (current edition version 1.2, August 2022); the first document to read before hardening any cluster
+- [CNCF Cloud Native Security Whitepaper](https://web.archive.org/web/20230417215914/https://github.com/cncf/tag-security/blob/main/security-whitepaper/v2/CNCF_cloud-native-security-whitepaper-May2022-v2.pdf): Comprehensive cloud-native security architecture guidance from the CNCF TAG Security and Compliance (formerly TAG Security, now archived); covers the full lifecycle from development through runtime; authoritative and vendor-neutral
 - [CIS Kubernetes Benchmark](https://www.cisecurity.org/benchmark/kubernetes): Free hardening baseline covering API server, etcd, kubelet, scheduler, and worker node configuration; the compliance standard most enterprise Kubernetes programs anchor to; run kube-bench to audit against it
 - [Kubernetes Security Documentation](https://kubernetes.io/docs/concepts/security/): Official Kubernetes security docs covering RBAC, network policies, pod security standards, secrets encryption, and admission control; required reading for the CKS exam
 - [KubeCon Security Talks (CNCF YouTube)](https://www.youtube.com/@cncf): Free recordings from every KubeCon conference covering container escape research, supply chain security, eBPF security, and Kubernetes hardening; the highest-signal free content in the discipline
 - [Falco Documentation and Labs](https://falco.org/docs/): Free getting-started labs for deploying Falco, writing detection rules, and integrating with SIEM; the best way to understand container runtime threat detection hands-on
 - [Aqua Cloud Native Academy](https://www.aquasec.com/cloud-native-academy/): Free cloud-native security learning content covering container security, Kubernetes hardening, and supply chain security; practitioner-level and consistently updated
-- [Killer.sh CKS Preview](https://killer.sh): Free preview scenarios for the CKS exam environment; the most realistic preparation available for the Certified Kubernetes Security Specialist exam
+- [Killer.sh CKS Simulator](https://killer.sh): The official CKS exam simulator; two exam-grade environments of 17 scenarios each, matching the real exam interface; the most realistic preparation available for the Certified Kubernetes Security Specialist exam
 
 ---
 
@@ -97,13 +97,13 @@ Begin with the fundamentals of how containers actually work (namespaces, cgroups
 ### Runtime Security
 - [falcosecurity/falco](https://github.com/falcosecurity/falco): The CNCF standard for container and Kubernetes runtime security; uses eBPF or kernel module to detect unexpected process execution, network connections, file access, and syscall anomalies at container and host level; the most deployed open-source runtime security tool
 - [cilium/tetragon](https://github.com/cilium/tetragon): eBPF-based security observability and enforcement from the Cilium project; syscall-level runtime security with policy enforcement and forensic-grade event capture; lower overhead than Falco for high-throughput workloads
-- [google/gvisor](https://github.com/google/gvisor): Application kernel written in Go that provides a sandboxed container runtime; intercepts container syscalls with a user-space kernel to reduce the host kernel attack surface
+- [gvisor/gvisor](https://github.com/gvisor/gvisor): Application kernel written in Go that provides a sandboxed container runtime; intercepts container syscalls with a user-space kernel to reduce the host kernel attack surface
 - [kata-containers/kata-containers](https://github.com/kata-containers/kata-containers): Lightweight virtual machines that behave like containers; hardware virtualization boundary between container workloads and the host kernel; the strongest container isolation available
 
 ### Policy Enforcement & Admission Control
 - [open-policy-agent/gatekeeper](https://github.com/open-policy-agent/gatekeeper): Kubernetes admission controller using OPA (Open Policy Agent) for policy-as-code enforcement; blocks non-compliant workloads at admission time; the most widely deployed Kubernetes policy engine
 - [kyverno/kyverno](https://github.com/kyverno/kyverno): Kubernetes-native policy engine using YAML-based policies without requiring Rego; validates, mutates, and generates resources at admission time; lower learning curve than OPA Gatekeeper
-- [kubewarden/kubewarden-controller](https://github.com/kubewarden/kubewarden-controller): WebAssembly-based Kubernetes admission controller; policies compiled to Wasm modules for performance and language flexibility
+- [kubewarden/adm-controller](https://github.com/kubewarden/adm-controller): WebAssembly-based Kubernetes admission controller; policies compiled to Wasm modules for performance and language flexibility
 
 ### Image Signing & Supply Chain
 - [sigstore/cosign](https://github.com/sigstore/cosign): The Sigstore tool for signing and verifying container images and other OCI artifacts; keyless OIDC-based signing using Fulcio and Rekor; the emerging standard for container image integrity
@@ -115,9 +115,9 @@ Begin with the fundamentals of how containers actually work (namespaces, cgroups
 - [istio/istio](https://github.com/istio/istio): The most deployed service mesh; mutual TLS for enrolled workloads, L7 traffic policy, and authorization policies; a STRICT PeerAuthentication is required to block plaintext east-west traffic, since the default PERMISSIVE mode still accepts it
 
 ### Secrets Management
-- [hashicorp/vault](https://github.com/hashicorp/vault): The standard open-source secrets management platform; dynamic secrets, PKI, Kubernetes auth integration, and encryption as a service; removes the need to store static secrets in Kubernetes Secrets objects
-- [external-secrets/external-secrets](https://github.com/external-secrets/external-secrets): Kubernetes operator that syncs secrets from external providers (AWS Secrets Manager, GCP Secret Manager, HashiCorp Vault) into Kubernetes Secrets; decouples secrets from cluster state
-- [bitnami-labs/sealed-secrets](https://github.com/bitnami-labs/sealed-secrets): Encrypts Kubernetes Secrets for safe storage in version control; the SealedSecret CRD is decrypted only by the in-cluster controller; practical GitOps-compatible secrets solution
+- [hashicorp/vault](https://github.com/hashicorp/vault): The standard secrets management platform (source-available under the Business Source License since v1.15, not open source); dynamic secrets, PKI, Kubernetes auth integration, and encryption as a service; removes the need to store static secrets in Kubernetes Secrets objects
+- [external-secrets/external-secrets](https://github.com/external-secrets/external-secrets): Kubernetes operator that syncs secrets from external providers (AWS Secrets Manager, GCP Secret Manager, HashiCorp Vault) into Kubernetes Secret objects; the source of truth stays in the external manager, though the synced copy still lives in etcd as a Secret
+- [bitnami/sealed-secrets](https://github.com/bitnami/sealed-secrets): Encrypts Kubernetes Secrets for safe storage in version control; the SealedSecret CRD is decrypted only by the in-cluster controller; practical GitOps-compatible secrets solution
 
 ### Kubernetes Security Assessment
 - [aquasecurity/kube-bench](https://github.com/aquasecurity/kube-bench): CIS Kubernetes Benchmark compliance checker; audits API server, etcd, kubelet, and scheduler configuration against CIS controls; the standard tool for Kubernetes hardening assessment
@@ -202,7 +202,7 @@ chroot /mnt /bin/bash
 
 *Why it works:* `--privileged` disables most kernel namespace enforcement and grants the full Linux capability set. Capabilities like `CAP_SYS_ADMIN`, `CAP_NET_ADMIN`, and `CAP_SYS_PTRACE` each independently enable powerful escape primitives. The privileged flag is conceptually equivalent to giving the container root on the host.
 
-*Detection:* Falco rule `container_privileged` fires when any container starts with `privileged: true`. kube-bench check 5.2.1 flags pods using privileged mode. Tetragon detects `mount` syscalls issued from container context.
+*Detection:* Falco's `Launch Privileged Container` rule (in the incubating ruleset, not loaded by default) fires when a container starts with `privileged: true`. kube-bench check 5.2.2 flags pods using privileged mode. Tetragon detects `mount` syscalls issued from container context.
 
 ---
 
@@ -225,7 +225,7 @@ nsenter --target 1 --mount --uts --ipc --net --pid -- /bin/bash
 
 *Why it works:* Namespace access is gated only by a capability check. Any process with the right capabilities can legally ask the kernel to switch into any namespace it can reference via a `/proc/<pid>/ns/` file descriptor. There is no membership requirement, only a capability check.
 
-*Detection:* Falco's `nsenter_container_escape` rule detects `nsenter` execution from container context. Tetragon can enforce a kernel-level policy blocking `setns` syscalls (the underlying call `nsenter` uses) from any container context.
+*Detection:* Falco ships no stock `nsenter` rule, so detecting `nsenter` execution from container context needs a custom rule (match `proc.name = nsenter` with `container`). Tetragon can enforce a kernel-level policy blocking `setns` syscalls (the underlying call `nsenter` uses) from any container context.
 
 ---
 
@@ -301,7 +301,7 @@ kubectl exec hostpath-escape -- \
 
 *Why it works:* The kubelet mounts the declared hostPath volume with no kernel namespace preventing the container from accessing host files at that mount point. The pod runs as root by default unless explicitly prevented, giving read/write access to any node file reachable from the container.
 
-*Detection:* OPA Gatekeeper `K8sPSPHostFilesystem` policy blocks unrestricted hostPath mounts. kube-bench 5.2.7 flags pods using hostPath volumes. Falco rule `read_sensitive_file_trusted_after_startup` catches sensitive file access from container context. The [BadPods](https://github.com/BishopFox/badpods) project provides eight pod specs for testing each dangerous permission class.
+*Detection:* OPA Gatekeeper `K8sPSPHostFilesystem` policy blocks unrestricted hostPath mounts. kube-bench 5.2.12 flags pods using HostPath volumes. Falco's `Read sensitive file trusted after startup` rule (stable ruleset) catches sensitive file access from container context. The [BadPods](https://github.com/BishopFox/badpods) project provides eight pod specs for testing each dangerous permission class.
 
 ---
 
@@ -313,12 +313,12 @@ Because containers share the host kernel, any kernel vulnerability exploitable f
 |---|---|---|---|
 | CVE-2016-5195 | Dirty COW | < 4.8.3 | Race condition in copy-on-write; SUID binary overwrite achievable from container |
 | CVE-2019-5736 | runc overwrite | runc through 1.0-rc6 | Container process overwrites the host runc binary during exec; achieves host root on next container operation |
-| CVE-2022-0847 | Dirty Pipe | 5.8 to 5.16.11 | Pipe splice flaw; overwrite arbitrary read-only file pages including SUID binaries in host kernel page cache |
+| CVE-2022-0847 | Dirty Pipe | From 5.8; fixed in 5.16.11, 5.15.25, 5.10.102 | Pipe splice flaw; overwrite arbitrary read-only file pages including SUID binaries in host kernel page cache |
 | CVE-2022-23648 | containerd path traversal | containerd < 1.4.13, 1.5.0-1.5.9, 1.6.0 | Spec parsing flaw; read arbitrary host files via specially crafted container image |
 
 *Why it works:* Kernel exploits operate below the namespace and capability model. They corrupt kernel data structures or exploit race conditions in kernel code directly. Container isolation is irrelevant once an attacker achieves kernel code execution or can overwrite kernel-mapped pages.
 
-*Detection:* The primary mitigation is keeping node OS kernels patched. gVisor and Kata Containers provide the strongest defense: kernel exploits from inside a gVisor container target the Go-implemented gVisor kernel, not the host kernel. Seccomp profiles reduce the available syscall attack surface. kube-bench 4.2.6 checks that the kubelet uses a current and secure OS image.
+*Detection:* The primary mitigation is keeping node OS kernels patched. gVisor and Kata Containers provide the strongest defense: kernel exploits from inside a gVisor container target the Go-implemented gVisor kernel, not the host kernel. Seccomp profiles reduce the available syscall attack surface. kube-bench's node checks (CIS section 4) audit kubelet hardening flags, but keeping the node OS and kernel patched is an operational control, not one of those checks.
 
 ---
 
@@ -343,7 +343,7 @@ kubectl --server https://<API_SERVER_IP>:6443 --insecure-skip-tls-verify \
   get pods,secrets,configmaps --all-namespaces
 ```
 
-*Detection:* kube-bench 1.2.1 checks `--anonymous-auth=false`. kube-bench 1.2.6 checks `--authorization-mode` includes `Node,RBAC`. Kubernetes audit logs record every API server request including source IP and user identity; anonymous requests are immediately identifiable.
+*Detection:* kube-bench 1.2.1 checks `--anonymous-auth=false`; 1.2.6 checks `--authorization-mode` is not `AlwaysAllow`, and 1.2.7 and 1.2.8 check it includes `Node` and `RBAC`. Kubernetes audit logs record every API server request including source IP and user identity; anonymous requests are immediately identifiable.
 
 ---
 
@@ -400,8 +400,8 @@ kubectl exec -n kube-system <privileged-pod-name> -- /bin/bash
 kubectl auth can-i --list
 kubectl auth can-i --list --as=system:serviceaccount:default:target-sa
 
-# rakkess generates a complete permission matrix across all API resources and verbs.
-kubectl rakkess
+# rakkess (installed as the kubectl plugin 'access-matrix') prints a full permission matrix across API resources and verbs.
+kubectl access-matrix
 ```
 
 *Detection:* KubiScan continuously scans for RBAC configurations that permit privilege escalation. Kubernetes audit logs capture all RBAC-mutating API calls. Falco detects `ClusterRoleBinding` creation events. The `rbac-tool` visualizes permission graphs to surface escalation paths.
@@ -420,7 +420,9 @@ ETCDCTL_API=3 etcdctl \
   get / --prefix --keys-only
 
 # Extract all Kubernetes Secrets directly from etcd, bypassing RBAC entirely.
-# Default: base64 only, no encryption. With EncryptionConfiguration enabled: AES-encrypted,
+# Default: base64 only, no encryption. With EncryptionConfiguration: encrypted by the
+# configured provider (aescbc, aesgcm, secretbox, or a KMS provider); if identity is
+# listed first, still unencrypted;
 # but the encryption key itself must also be secured.
 ETCDCTL_API=3 etcdctl \
   --endpoints=https://<ETCD_IP>:2379 \
@@ -480,16 +482,18 @@ Peirates: Kubernetes Post-Exploitation
 
 | Attack Technique | Falco Detection | kube-bench Check | Preventive Control |
 |---|---|---|---|
-| Privileged container launch | `container_privileged` rule | 5.2.1: Prohibit privileged containers | Gatekeeper `K8sPSPPrivilegedContainer`; Pod Security Standards restricted profile |
-| nsenter / setns from container | `nsenter_container_escape` rule | 5.2.2: Prohibit root containers | Tetragon blocking `setns` syscall from container context; `hostPID: false` in pod spec |
-| Docker socket mount | Socket read detection rules | 5.2.7: Prohibit hostPath | Kyverno/Gatekeeper blocking `/var/run/docker.sock` in hostPath |
-| Sensitive hostPath mount | `read_sensitive_file_trusted_after_startup` | 5.2.7: Prohibit/restrict hostPath | Gatekeeper `K8sPSPHostFilesystem` with explicit safe-path allowlist |
-| SA token read by unexpected process | `read_sensitive_file` rule on `/var/run/secrets/` | 5.1.6: Do not bind default SA to active roles | `automountServiceAccountToken: false`; RBAC least privilege per workload |
+| Privileged container launch | `Launch Privileged Container` rule (incubating) | 5.2.2: Minimize privileged containers | Gatekeeper `K8sPSPPrivilegedContainer`; Pod Security Standards restricted profile |
+| nsenter / setns from container | custom rule (no stock Falco rule) | 5.2.3: Minimize sharing the host PID namespace | Tetragon blocking `setns` syscall from container context; `hostPID: false` in pod spec |
+| Docker socket mount | Socket read detection rules | 5.2.12: Minimize HostPath volumes | Kyverno/Gatekeeper blocking `/var/run/docker.sock` in hostPath |
+| Sensitive hostPath mount | `Read sensitive file trusted after startup` (stable) | 5.2.12: Minimize HostPath volumes | Gatekeeper `K8sPSPHostFilesystem` with explicit safe-path allowlist |
+| SA token read by unexpected process | `Read sensitive file untrusted` on `/var/run/secrets/` (stable) | 5.1.6: Mount SA tokens only where necessary | `automountServiceAccountToken: false`; RBAC least privilege per workload |
 | Anonymous API server access | Audit log: `user=system:anonymous` | 1.2.1: `--anonymous-auth=false` | Network policy blocking external access to API server port 6443 |
-| ClusterRoleBinding escalation | Audit log: create/patch on `clusterrolebindings` | 5.1.1: Restrict cluster-admin | KubiScan continuous monitoring; Gatekeeper blocking wildcard RBAC grants |
-| etcd unauthenticated access | N/A (network layer) | 2.1: etcd TLS client auth; 1.2.34: secrets encrypted at rest | Network segmentation; etcd port 2379 control-plane-only |
-| Cryptomining workload (T1496) | `detect_crypto_miners_using_the_cpu` rule | N/A | Tetragon process execution policy; egress NetworkPolicy blocking mining pool IP ranges |
-| Container filesystem write | `write_below_binary_dir` rule | N/A | `readOnlyRootFilesystem: true` in the container securityContext |
+| ClusterRoleBinding escalation | Audit log: create/patch on `clusterrolebindings` | 5.1.1: Restrict cluster-admin to where required | KubiScan continuous monitoring; Gatekeeper blocking wildcard RBAC grants |
+| etcd unauthenticated access | N/A (network layer) | 2.2: etcd `--client-cert-auth`; 1.2.27/1.2.28: encryption-provider config | Network segmentation; etcd port 2379 control-plane-only |
+| Cryptomining workload (T1496) | `Detect crypto miners using the Stratum protocol` rule (sandbox) | N/A | Tetragon process execution policy; egress NetworkPolicy blocking mining pool IP ranges |
+| Container filesystem write | `Write below binary dir` rule (sandbox) | N/A | `readOnlyRootFilesystem: true` in the container securityContext |
+
+> Check numbers follow the CIS Kubernetes Benchmark v1.10 as implemented by kube-bench (`cfg/cis-1.10`). Falco rule names are the display names from the `falcosecurity/rules` project, with the ruleset file noted: only the stable rules load by default; incubating and sandbox rules must be enabled explicitly.
 
 Example Falco Rule: Unexpected Service Account Token Read
 
@@ -535,7 +539,7 @@ This rule needs its `expected_app_binaries` list defined and the full ruleset (i
 | [CNCF Security Whitepaper v2](https://web.archive.org/web/20230417215914/https://github.com/cncf/tag-security/blob/main/security-whitepaper/v2/CNCF_cloud-native-security-whitepaper-May2022-v2.pdf) | Free paper | Cloud-native security architecture lifecycle reference |
 | [CIS Kubernetes Benchmark](https://www.cisecurity.org/benchmark/kubernetes) | Free benchmark | Hardening baseline; run with kube-bench for CIS compliance |
 | [Container Security (Liz Rice, O'Reilly)](https://www.oreilly.com/library/view/container-security/9781492056690/) | Book | The definitive container security reference; namespaces, capabilities, seccomp, and runtime security |
-| [Kubernetes Security Best Practices (Liz Rice)](https://www.oreilly.com/library/view/kubernetes-security/9781492039075/) | Book | RBAC, network policies, admission control, and secrets management |
+| [Kubernetes Security (Liz Rice & Michael Hausenblas, O'Reilly, 2018)](https://www.oreilly.com/library/view/kubernetes-security/9781492039075/) | Book | RBAC, network policies, admission control, and secrets management |
 | [KubeCon Security Talks](https://www.youtube.com/@cncf) | Free video | Annual KubeCon talks covering container escapes, supply chain, and eBPF security |
 | [Killer.sh CKS Practice](https://killer.sh) | Lab environment | The most realistic CKS exam simulator; scenario-based Kubernetes security labs |
 | [Falco Documentation](https://falco.org/docs/) | Reference | CNCF runtime security engine; rule writing and deployment guides |
@@ -592,7 +596,7 @@ etcd Attack
 
 Kubernetes Privilege Escalation Techniques
 
-- Pod Security Policy bypass (deprecated but still seen): PSP misconfiguration allows privileged pods
+- Pod Security Policy bypass (PodSecurityPolicy was deprecated in v1.21 and removed in v1.25, replaced by Pod Security Admission): on clusters still at v1.24 or older, PSP misconfiguration allows privileged pods
 - Node compromise via DaemonSet: Create DaemonSet with `hostPID + hostNetwork + privileged`: runs on every node
 - Volume mounts: Mount host path with sensitive files (kubeconfig, cloud credentials)
 - init containers: Run privileged init container to modify host before main container starts
@@ -751,7 +755,7 @@ This constraint assumes Gatekeeper and the matching `K8sPSPPrivilegedContainer` 
   priority: WARNING
 ```
 
-The `Kubectl exec into pod` rule keys on a shell whose parent process is `runc`, so it flags the exec on the node, not the Kubernetes user that issued it; attribute the caller through the API server audit log. Both rules also assume the macros they reference are supplied by the loaded Falco ruleset.
+The `Kubectl exec into pod` rule keys on a shell whose parent process is `runc`, so it flags the exec on the node, not the Kubernetes user that issued it; attribute the caller through the API server audit log. Its `spawned_process` and `container` conditions are macros that must come from the loaded Falco ruleset.
 
 ---
 

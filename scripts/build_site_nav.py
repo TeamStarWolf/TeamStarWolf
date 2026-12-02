@@ -474,6 +474,7 @@ def with_aliases(html: str, cfg: dict) -> str:
 
 
 HOME_RE = re.compile(r"(<!-- domains:start[^>]*-->\n)(.*?)(<!-- domains:end -->)", re.S)
+SECTIONS_RE = re.compile(r"(<!-- sections:start[^>]*-->\n)(.*?)(<!-- sections:end -->)", re.S)
 
 
 def html_esc(s: str) -> str:
@@ -486,6 +487,14 @@ def hash_route(target: str) -> str:
     return "#/" + route(f)
 
 
+def hash_route_q(target: str) -> str:
+    """hash_route, but keeps the query ('/X.md?kind=era' -> '#/X?kind=era')."""
+    h = hash_route(target)
+    if "?" in target:
+        h += "?" + target.split("?", 1)[1]
+    return h
+
+
 def with_home_domains(text: str, cfg: dict) -> str:
     m = HOME_RE.search(text)
     if not m:
@@ -495,6 +504,31 @@ def with_home_domains(text: str, cfg: dict) -> str:
         links = ['<a class="tsw-domain-t" href="' + hash_route(hub_target(h)) + '">' + html_esc(h["title"]) + "</a>"]
         links += ['<a href="' + hash_route(t) + '">' + html_esc(lab) + "</a>" for lab, t in h.get("home", [])]
         rows.append('  <div class="tsw-domain">' + " ".join(links) + "</div>")
+    rows.append("</div>")
+    return text[:m.start(2)] + "\n".join(rows) + "\n" + text[m.end(2):]
+
+
+def with_home_sections(text: str, cfg: dict) -> str:
+    """The "Browse the whole library" card grid on HOME.md: one card per top-level navbar
+    section except Start, each with the blurb and the entry links held in site_nav.json beside
+    that section. Keeps the cards in step with the menu and every linked entry reachable."""
+    m = SECTIONS_RE.search(text)
+    if not m:
+        raise SystemExit(HOMEPAGE + ": no '<!-- sections:start ... -->' ... '<!-- sections:end -->' block")
+    rows = ['<div class="tsw-sections">']
+    for e in cfg["navbar"]:
+        if e["label"] == "Start":
+            continue
+        card = e.get("card")
+        if not card or not card.get("blurb"):
+            raise SystemExit(CONFIG + ": navbar section " + e["label"]
+                             + " needs a 'card' with a 'blurb' (and 'links') for the HOME map")
+        inner = ['<a class="tsw-section-t" href="' + hash_route_q(e["path"]) + '">' + html_esc(e["label"]) + "</a>",
+                 '<span class="tsw-section-d">' + html_esc(card["blurb"]) + "</span>"]
+        las = ['<a href="' + hash_route_q(t) + '">' + html_esc(lab) + "</a>" for lab, t in card.get("links", [])]
+        if las:
+            inner.append('<span class="tsw-section-links">' + " ".join(las) + "</span>")
+        rows.append('  <div class="tsw-section">' + " ".join(inner) + "</div>")
     rows.append("</div>")
     return text[:m.start(2)] + "\n".join(rows) + "\n" + text[m.end(2):]
 
@@ -1215,6 +1249,7 @@ def block_edits(cfg: dict) -> list[tuple[str, str, object]]:
     """Generated blocks inside hand-written files: (file, what, text -> text)."""
     return [(INDEX_HTML, "nav-aliases block", lambda t: with_aliases(t, cfg)),
             (INDEX_HTML, "platform band", lambda t: with_platform_band(t, load_platform_nav())),
+            (HOMEPAGE, "Browse the whole library cards", lambda t: with_home_sections(t, cfg)),
             (HOMEPAGE, "Browse by domain cards", lambda t: with_home_domains(t, cfg))]
 
 

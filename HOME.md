@@ -12,6 +12,11 @@
       each guide's own Time and Difficulty table
     - "Browse by domain" (between the domains markers): scripts/build_site_nav.py, from the
       hubs in docs/site_nav.json
+    - "Browse the whole library" (between the sections markers): scripts/build_site_nav.py,
+      one card per top-level navbar section except Start, each from the "card" (blurb and
+      entry links) kept beside that section in docs/site_nav.json's "navbar". It must track
+      the navbar: add or rename a section, or change a card, in site_nav.json, then run the
+      script. The entry links make every section's pages reachable from its card.
   CI fails when any of these blocks is stale. Edit the scripts, not the blocks.
   Link rules: raw-HTML hrefs use hash form (#/FOO, no .md); external links carry
   target="_blank" rel="noopener"; JSONL/dataset links are always github.com URLs,
@@ -67,44 +72,19 @@
 
 <p class="tsw-lead">Every section of the library, and the page each one opens. The three doors above are the quick ways in; this is the whole map.</p>
 
+<!-- sections:start (written by scripts/build_site_nav.py from docs/site_nav.json; do not edit) -->
 <div class="tsw-sections">
-  <a class="tsw-section" href="#/case-studies/README">
-    <span class="tsw-section-t">Case studies</span>
-    <span class="tsw-section-d">Evidence-graded studies of how the threat landscape is changing, written from primary sources, each one dated, with figures and PDF downloads.</span>
-  </a>
-  <a class="tsw-section" href="#/case-studies/TIMELINE?kind=era">
-    <span class="tsw-section-t">Chronicles</span>
-    <span class="tsw-section-d">The field told by period, decade by decade and year by year, each record gathering the events and studies that defined its time.</span>
-  </a>
-  <a class="tsw-section" href="#/guides/README">
-    <span class="tsw-section-t">Guides</span>
-    <span class="tsw-section-d">Self-contained how-to procedures with prerequisites, numbered steps, and checkpoints, from CVE triage to ransomware response.</span>
-  </a>
-  <a class="tsw-section" href="#/disciplines/README">
-    <span class="tsw-section-t">Learning paths</span>
-    <span class="tsw-section-d">One path per discipline, from first principles to working practice, with the references, tools, books, and certifications to study in order.</span>
-  </a>
-  <a class="tsw-section" href="#/hubs/README">
-    <span class="tsw-section-t">Domains</span>
-    <span class="tsw-section-d">The reference documents grouped by security domain, each hub with a summary and a reading time for every page it gathers.</span>
-  </a>
-  <a class="tsw-section" href="#/INDEX">
-    <span class="tsw-section-t">References</span>
-    <span class="tsw-section-d">The A to Z index of every reference page: its terms, its tooling, and the frameworks and guidance that apply.</span>
-  </a>
-  <a class="tsw-section" href="#/explore">
-    <span class="tsw-section-t">Frameworks</span>
-    <span class="tsw-section-d">One searchable page per ATT&amp;CK, CAPEC, D3FEND, ATLAS, and F3 object, with the JSONL data and Navigator layers behind them.</span>
-  </a>
-  <a class="tsw-section" href="#/detections/README">
-    <span class="tsw-section-t">Data and tools</span>
-    <span class="tsw-section-d">Detections, coverage scores, relationship data, vendor tools, and the security platforms a program runs on, with the scripts that build them.</span>
-  </a>
-  <a class="tsw-section" href="#/community/README">
-    <span class="tsw-section-t">Community</span>
-    <span class="tsw-section-d">The culture, gear, and learning around the craft: labs and CTFs, career and certification maps, hardware and radio, books, channels, and conferences.</span>
-  </a>
+  <div class="tsw-section"><a class="tsw-section-t" href="#/case-studies/">Case studies</a> <span class="tsw-section-d">Evidence-graded studies of how the threat landscape is changing, written from primary sources, each one dated, with figures and PDF downloads.</span> <span class="tsw-section-links"><a href="#/case-studies/TIMELINE">Timeline</a> <a href="#/case-studies/TIMELINE?kind=incident">Incidents</a> <a href="#/case-studies/TIMELINE?kind=vulnerability">Vulnerabilities</a> <a href="#/case-studies/TIMELINE?kind=actor">Threat actors</a></span></div>
+  <div class="tsw-section"><a class="tsw-section-t" href="#/case-studies/TIMELINE?kind=era">Chronicles</a> <span class="tsw-section-d">The field told by period, decade by decade and year by year, each record gathering the events and studies that defined its time.</span> <span class="tsw-section-links"><a href="#/case-studies/CHRONICLE_2026">2026</a> <a href="#/case-studies/CHRONICLE_2025">2025</a> <a href="#/case-studies/CHRONICLE_2024">2024</a> <a href="#/case-studies/TIMELINE?kind=era">Period records</a></span></div>
+  <div class="tsw-section"><a class="tsw-section-t" href="#/guides/">Guides</a> <span class="tsw-section-d">Self-contained how-to procedures with prerequisites, numbered steps, and checkpoints, from CVE triage to ransomware response.</span> <span class="tsw-section-links"><a href="#/guides/TRIAGE_A_CVE">Triage a CVE</a> <a href="#/guides/BUILD_YOUR_FIRST_DETECTION">Build a detection</a> <a href="#/guides/RESPOND_TO_RANSOMWARE">Respond to ransomware</a> <a href="#/guides/HARDEN_A_WINDOWS_BASELINE">Harden Windows</a></span></div>
+  <div class="tsw-section"><a class="tsw-section-t" href="#/disciplines/">Learning paths</a> <span class="tsw-section-d">One path per discipline, from first principles to working practice, with the references, tools, books, and certifications to study in order.</span> <span class="tsw-section-links"><a href="#/disciplines/detection-engineering">Detection Engineering</a> <a href="#/disciplines/threat-hunting">Threat Hunting</a> <a href="#/disciplines/offensive-security">Offensive Security</a> <a href="#/disciplines/cloud-security">Cloud Security</a></span></div>
+  <div class="tsw-section"><a class="tsw-section-t" href="#/hubs/">Domains</a> <span class="tsw-section-d">The reference documents grouped by security domain, each hub with a summary and a reading time for every page it gathers.</span> <span class="tsw-section-links"><a href="#/hubs/threat-informed-defense">Threat-informed defense</a> <a href="#/hubs/detection-and-response">Detection and response</a> <a href="#/hubs/offensive-security">Offensive security</a></span></div>
+  <div class="tsw-section"><a class="tsw-section-t" href="#/INDEX">References</a> <span class="tsw-section-d">References A to Z. Each covers one topic: its terms, its tooling, and the frameworks and guidance that apply.</span> <span class="tsw-section-links"><a href="#/VULNERABILITY_ROOT_CAUSES">Vulnerability Root Causes</a> <a href="#/CVE_REFERENCE">CVE Reference</a> <a href="#/INCIDENT_RESPONSE_REFERENCE">Incident Response</a> <a href="#/RANSOMWARE_DEFENSE_REFERENCE">Ransomware Defense</a></span></div>
+  <div class="tsw-section"><a class="tsw-section-t" href="#/explore">Frameworks</a> <span class="tsw-section-d">One searchable table of the framework objects that have a page in the library, from Enterprise ATT&amp;CK, CAPEC, D3FEND, ATLAS, and F3.</span> <span class="tsw-section-links"><a href="#/mitre/techniques/">ATT&amp;CK techniques</a> <a href="#/mitre/groups/">Threat groups</a> <a href="#/mitre/capec/">CAPEC</a> <a href="#/mitre/d3fend/">D3FEND</a></span></div>
+  <div class="tsw-section"><a class="tsw-section-t" href="#/detections/">Data and tools</a> <span class="tsw-section-d">Detections, coverage scores, relationship data, vendor tools, and security platforms, with the scripts and checks that build the data and pages.</span> <span class="tsw-section-links"><a href="#/detections/strategies/">Detection strategies</a> <a href="#/techniques/">Technique detail pages</a> <a href="#/scores/">Coverage scores</a> <a href="#/scripts/">Scripts and checks</a> <a href="#/tools/">Vendor tools</a> <a href="#/platforms/">Security platforms</a> <a href="#/tools-research/">Tools research</a></span></div>
+  <div class="tsw-section"><a class="tsw-section-t" href="#/community/">Community</a> <span class="tsw-section-d">The culture, gear, and learning around the craft: labs and CTFs, career and certification maps, hardware and radio, books, channels, and conferences.</span> <span class="tsw-section-links"><a href="#/LABS">Hands-On Labs</a> <a href="#/HOMELAB_SETUP">Home Lab Setup</a> <a href="#/CTF_METHODOLOGY">CTF Methodology</a> <a href="#/CERTIFICATIONS">Certifications</a> <a href="#/CYBERSECURITY_BOOK_LIST">Books and Reading List</a></span></div>
 </div>
+<!-- sections:end -->
 
 ## What's inside
 

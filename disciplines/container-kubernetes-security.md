@@ -19,7 +19,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 19 min (4,304 words at 230 words a minute)
+About 20 min (4,568 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -112,7 +112,7 @@ Begin with the fundamentals of how containers actually work (namespaces, cgroups
 ### Networking
 - [cilium/cilium](https://github.com/cilium/cilium): eBPF-based Kubernetes networking and security; transparent encryption, network policy enforcement at the kernel level, and deep visibility into pod-to-pod traffic; the most capable open-source CNI for security-conscious deployments
 - [projectcalico/calico](https://github.com/projectcalico/calico): The most widely deployed Kubernetes CNI for NetworkPolicy enforcement; global network policies, egress controls, and Kubernetes NetworkPolicy compatibility
-- [istio/istio](https://github.com/istio/istio): The most deployed service mesh; mutual TLS between all pods, L7 traffic policy, and authorization policies; eliminates unencrypted east-west traffic in Kubernetes clusters
+- [istio/istio](https://github.com/istio/istio): The most deployed service mesh; mutual TLS for enrolled workloads, L7 traffic policy, and authorization policies; a STRICT PeerAuthentication is required to block plaintext east-west traffic, since the default PERMISSIVE mode still accepts it
 
 ### Secrets Management
 - [hashicorp/vault](https://github.com/hashicorp/vault): The standard open-source secrets management platform; dynamic secrets, PKI, Kubernetes auth integration, and encryption as a service; removes the need to store static secrets in Kubernetes Secrets objects
@@ -121,9 +121,9 @@ Begin with the fundamentals of how containers actually work (namespaces, cgroups
 
 ### Kubernetes Security Assessment
 - [aquasecurity/kube-bench](https://github.com/aquasecurity/kube-bench): CIS Kubernetes Benchmark compliance checker; audits API server, etcd, kubelet, and scheduler configuration against CIS controls; the standard tool for Kubernetes hardening assessment
-- [aquasecurity/kube-hunter](https://github.com/aquasecurity/kube-hunter): Active Kubernetes penetration testing; discovers vulnerabilities and misconfigurations from an attacker perspective including API server exposure and RBAC weaknesses
+- [aquasecurity/kube-hunter](https://github.com/aquasecurity/kube-hunter): Active Kubernetes penetration testing; discovers vulnerabilities and misconfigurations from an attacker perspective including API server exposure and RBAC weaknesses; no longer actively developed, and Aqua now points users to Trivy for Kubernetes scanning
 - [cyberark/KubiScan](https://github.com/cyberark/KubiScan): Scans Kubernetes clusters for risky RBAC permissions and overprivileged roles; identifies which service accounts can escalate privileges or access sensitive resources
-- [Shopify/kubeaudit](https://github.com/Shopify/kubeaudit): Audits Kubernetes clusters and manifests against security best practices; checks for privileged containers, missing network policies, and insecure capabilities
+- [Shopify/kubeaudit](https://github.com/Shopify/kubeaudit): Audits Kubernetes clusters and manifests against security best practices; checks for privileged containers, missing network policies, and insecure capabilities; the repository is archived (read-only) and no longer maintained
 - [corneliusweig/rakkess](https://github.com/corneliusweig/rakkess): Displays the RBAC access matrix for Kubernetes resources; shows exactly which permissions every subject has across all API groups; essential for RBAC audit
 - [alcideio/rbac-tool](https://github.com/alcideio/rbac-tool): RBAC visualization and policy generation for Kubernetes; generates network policies and summarizes permissions across subjects and resources
 
@@ -165,7 +165,7 @@ Begin with the fundamentals of how containers actually work (namespaces, cgroups
 | Deploy Container | T1610 | Admission controllers (OPA Gatekeeper, Kyverno) enforce image allowlists, registry policies, and deployment constraints; only signed and scanned images from approved registries reach production |
 | Escape to Host | T1611 | Pod Security Standards (restricted profile), seccomp profiles, AppArmor, dropped capabilities, non-root enforcement, and gVisor/Kata sandboxing reduce container escape risk |
 | Container and Resource Discovery | T1613 | RBAC least privilege limits which service accounts can enumerate pods, services, and config maps; NetworkPolicy restricts lateral movement for recon within the cluster |
-| Container API | T1552.007 | Secrets management (Vault, External Secrets Operator) eliminates static credentials in environment variables and Kubernetes Secrets; image scanning detects hardcoded secrets in layers |
+| Container API | T1552.007 | Secrets management: Vault issues short-lived dynamic credentials, while the External Secrets Operator syncs external secrets into Kubernetes Secret objects (restrict Secret access and enable encryption at rest); image scanning detects hardcoded secrets in layers |
 | Disable or Modify Tools | T1685 | Falco and Tetragon runtime detection alert on attempts to kill monitoring agents or modify audit configurations; immutable container filesystems prevent tampering |
 | Resource Hijacking | T1496 | Runtime anomaly detection identifies cryptomining workloads via unexpected CPU spikes, network connections to mining pools, and execution of known mining binaries |
 | Modify Cloud Compute Infrastructure | T1578 | RBAC controls restrict which identities can modify cluster infrastructure; admission controllers prevent deployment of privileged workloads that could affect node configuration |
@@ -489,7 +489,7 @@ Peirates: Kubernetes Post-Exploitation
 | ClusterRoleBinding escalation | Audit log: create/patch on `clusterrolebindings` | 5.1.1: Restrict cluster-admin | KubiScan continuous monitoring; Gatekeeper blocking wildcard RBAC grants |
 | etcd unauthenticated access | N/A (network layer) | 2.1: etcd TLS client auth; 1.2.34: secrets encrypted at rest | Network segmentation; etcd port 2379 control-plane-only |
 | Cryptomining workload (T1496) | `detect_crypto_miners_using_the_cpu` rule | N/A | Tetragon process execution policy; egress NetworkPolicy blocking mining pool IP ranges |
-| Container filesystem write | `write_below_binary_dir` rule | N/A | `readOnlyRootFilesystem: true` in pod securityContext |
+| Container filesystem write | `write_below_binary_dir` rule | N/A | `readOnlyRootFilesystem: true` in the container securityContext |
 
 Example Falco Rule: Unexpected Service Account Token Read
 
@@ -513,14 +513,14 @@ Example Falco Rule: Unexpected Service Account Token Read
   tags: [container, kubernetes, credential_access, T1552.007]
 ```
 
-For high-security environments, Tetragon can enforce this as a kernel-level policy that *blocks* the read rather than only alerting on it.
+This rule needs its `expected_app_binaries` list defined and the full ruleset (including any referenced macros) loaded and validated against your Falco release. Treat an unexpected token read as a signal to investigate, and attribute the Kubernetes API identity behind any follow-on activity through the API server audit log rather than treating a single read as proof of compromise. For high-security environments, Tetragon can enforce this as a kernel-level policy that *blocks* the read rather than only alerting on it.
 
 ---
 
 ## Certifications
 
-- CKS (Certified Kubernetes Security Specialist, CNCF): The premier Kubernetes security certification; covers cluster hardening, system hardening, minimizing microservice vulnerabilities, supply chain security, monitoring, and runtime security; requires CKA as prerequisite; the most respected credential for Kubernetes security practitioners
-- CKA (Certified Kubernetes Administrator, CNCF): The required prerequisite for CKS; validates deep Kubernetes operations knowledge including networking, storage, scheduling, and troubleshooting; foundational for any Kubernetes security role
+- CKS (Certified Kubernetes Security Specialist, CNCF): The premier Kubernetes security certification; covers cluster hardening, system hardening, minimizing microservice vulnerabilities, supply chain security, monitoring, and runtime security; candidates must have passed CKA at some point (an expired CKA qualifies), and under the CNCF CARE policy effective 2026-06-18 passing or recertifying CKS also extends or reinstates CKA; the most respected credential for Kubernetes security practitioners
+- CKA (Certified Kubernetes Administrator, CNCF): The prerequisite for CKS (a prior pass, which need not still be active); validates deep Kubernetes operations knowledge including networking, storage, scheduling, and troubleshooting; foundational for any Kubernetes security role
 - CKAD (Certified Kubernetes Application Developer, CNCF): Validates container and Kubernetes application development skills; useful context for security practitioners who need to understand what developers are deploying and why
 - AWS Certified Security (Specialty): Covers EKS security including IAM roles for service accounts, ECR image scanning, and EKS cluster hardening; the relevant vendor certification for AWS-hosted Kubernetes workloads
 - OSCP (Offensive Security Certified Professional): Container escape and Kubernetes privilege escalation techniques appear in modern OSCP exam environments; offensive knowledge directly informs defensive container security controls
@@ -630,39 +630,84 @@ spec:
   - Ingress
   - Egress
 ---
-# Allow only specific communication
+# Allow backend to receive from frontend on TCP 8080 (same production namespace)
 apiVersion: networking.k8s.io/v1
 kind: NetworkPolicy
 metadata:
   name: allow-frontend-to-backend
+  namespace: production
 spec:
   podSelector:
     matchLabels:
       app: backend
+  policyTypes:
+  - Ingress
   ingress:
   - from:
     - podSelector:
         matchLabels:
           app: frontend
     ports:
-    - port: 8080
+    - protocol: TCP
+      port: 8080
+---
+# The default-deny above also blocks egress, so the frontend needs an explicit
+# egress policy to reach the backend and to resolve DNS.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: allow-frontend-egress
+  namespace: production
+spec:
+  podSelector:
+    matchLabels:
+      app: frontend
+  policyTypes:
+  - Egress
+  egress:
+  - to:
+    - podSelector:
+        matchLabels:
+          app: backend
+    ports:
+    - protocol: TCP
+      port: 8080
+  - to:                         # DNS resolution to kube-dns / CoreDNS
+    - namespaceSelector: {}
+      podSelector:
+        matchLabels:
+          k8s-app: kube-dns
+    ports:
+    - protocol: UDP
+      port: 53
+    - protocol: TCP
+      port: 53
 ```
 
 ### Secure Pod Spec Checklist
 
 ```yaml
-securityContext:
-  runAsNonRoot: true
-  runAsUser: 10001
-  runAsGroup: 10001
-  readOnlyRootFilesystem: true
-  allowPrivilegeEscalation: false
-  seccompProfile:
-    type: RuntimeDefault
-  capabilities:
-    drop:
-    - ALL
+apiVersion: v1
+kind: Pod
+spec:
+  securityContext:              # pod level: spec.securityContext
+    runAsNonRoot: true
+    runAsUser: 10001
+    runAsGroup: 10001
+    seccompProfile:
+      type: RuntimeDefault
+  containers:
+  - name: app
+    image: <your-image>
+    securityContext:            # container level: spec.containers[].securityContext
+      readOnlyRootFilesystem: true
+      allowPrivilegeEscalation: false
+      capabilities:
+        drop:
+        - ALL
 ```
+
+`readOnlyRootFilesystem`, `allowPrivilegeEscalation`, and `capabilities` are valid only in a container's `securityContext`; `runAsNonRoot`, `runAsUser`, `runAsGroup`, and `seccompProfile` can be set at pod level and inherited, or overridden per container.
 
 ### OPA Gatekeeper Policy Example
 
@@ -678,6 +723,8 @@ spec:
     - apiGroups: [""]
       kinds: ["Pod"]
 ```
+
+This constraint assumes Gatekeeper and the matching `K8sPSPPrivilegedContainer` ConstraintTemplate are already installed; the API server cannot accept the constraint kind until the template registers it. Install the template, review audit results, and confirm the intended scope before enforcing denial.
 
 ### Falco Runtime Detection Rules
 
@@ -704,6 +751,8 @@ spec:
   priority: WARNING
 ```
 
+The `Kubectl exec into pod` rule keys on a shell whose parent process is `runc`, so it flags the exec on the node, not the Kubernetes user that issued it; attribute the caller through the API server audit log. Both rules also assume the macros they reference are supplied by the loaded Falco ruleset.
+
 ---
 
 ## Container Security Tooling Reference
@@ -716,8 +765,8 @@ spec:
 | OPA Gatekeeper | Kubernetes admission policy | Yes |
 | Kyverno | Kubernetes-native policy engine | Yes |
 | kube-bench | CIS Kubernetes Benchmark assessment | Yes |
-| kube-hunter | Kubernetes penetration testing | Yes |
-| kubeaudit | Kubernetes security audit | Yes |
+| kube-hunter | Kubernetes penetration testing (no longer actively developed) | Yes |
+| kubeaudit | Kubernetes security audit (archived) | Yes |
 | Checkov | IaC scanning (K8s manifests) | Yes |
 | Snyk Container | Developer-facing container scanning | Freemium |
 | Aqua Security | Full container/K8s security platform | Commercial |

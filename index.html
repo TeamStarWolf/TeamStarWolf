@@ -52,28 +52,58 @@
        block, except the cover banners. */
     :root, :root[data-theme="dark"] {
       color-scheme: dark;
-      --tsw-bg:            #0a0a12;
-      --tsw-bg-alt:        #11111c;
-      --tsw-surface:       #11111c;
-      --tsw-surface-2:     #181827;
-      --tsw-border:        #30304a;
-      --tsw-border-soft:   #22223a;
-      --tsw-sidebar-bg:    #0a0a12;
-      --tsw-nav-bg:        rgba(10, 10, 18, .74);   /* the glass */
-      --tsw-glass:         rgba(10, 10, 18, .74);
 
-      --tsw-text:          #ecebf5;
-      --tsw-text-muted:    #c4c2d6;
-      --tsw-text-dim:      #8f8da6;
-      --tsw-heading:       #ecebf5;
-      --tsw-link:          #b794ff;   /* the accent */
+      /* --- Theme tokens: an exact copy of the reference build's token block (its
+         tokens.css, dark values, commit d72746b). The reference is the single source
+         of truth for the palette and the type scale; this copy mirrors it and must not
+         diverge. The library's own --tsw-* names below point at these tokens instead of
+         repeating hex, so the whole page draws from one palette. --- */
+      --bg:     #0a0a12;
+      --bg-2:   #11111c;
+      --bg-3:   #181827;
+      --fg:     #ecebf5;
+      --fg-2:   #c4c2d6;
+      --muted:  #8f8da6;
+      --accent: #b794ff;
+      --line:   #22223a;
+      --line-2: #30304a;
+      --stage-fg:   #ecebf5;   /* the always-dark brand stage; same in both themes */
+      --stage-link: #b794ff;
+      /* Type scale (12/13/14/16/18/22/28/36 px at the 16px root); theme-independent, so
+         defined once here. Role map: page title 36/700, section 28/700, subsection 22/600,
+         card title 18/600, reading prose 16/1.5, controls and tables 14, bar links 13/500,
+         captions and status 12. */
+      --t-12: .75rem;
+      --t-13: .8125rem;
+      --t-14: .875rem;
+      --t-16: 1rem;
+      --t-18: 1.125rem;
+      --t-22: 1.375rem;
+      --t-28: 1.75rem;
+      --t-36: 2.25rem;
+
+      --tsw-bg:            var(--bg);
+      --tsw-bg-alt:        #11111c;
+      --tsw-surface:       var(--bg-2);
+      --tsw-surface-2:     var(--bg-3);
+      --tsw-border:        var(--line-2);
+      --tsw-border-soft:   var(--line);
+      --tsw-sidebar-bg:    #0a0a12;
+      --tsw-nav-bg:        color-mix(in srgb, var(--bg) 74%, transparent);   /* the glass */
+      --tsw-glass:         color-mix(in srgb, var(--bg) 74%, transparent);
+
+      --tsw-text:          var(--fg);
+      --tsw-text-muted:    var(--fg-2);
+      --tsw-text-dim:      var(--muted);
+      --tsw-heading:       var(--fg);
+      --tsw-link:          var(--accent);
       --tsw-link-hover:    #d2a0ff;
 
       --tsw-red:           #ff6b6b;
       --tsw-red-text:      #ff6b6b;
       --tsw-green:         #7fc48f;
-      --tsw-cream:         #ecebf5;   /* the stage foreground */
-      --tsw-focus:         #b794ff;
+      --tsw-cream:         var(--stage-fg);   /* the stage foreground */
+      --tsw-focus:         var(--accent);
       --tsw-btn-bg:        #9b5cff;   /* the signal; ink text */
       --tsw-btn-bg-hover:  #a978ff;
       --tsw-btn-fg:        #0a0a12;
@@ -82,10 +112,10 @@
       --tsw-wolf-1:        #a63bff;
       --tsw-wolf-2:        #7a16e6;
 
-      --tsw-tint:          rgba(183, 148, 255, .08);
-      --tsw-tint-strong:   rgba(183, 148, 255, .14);
+      --tsw-tint:          color-mix(in srgb, var(--accent) 8%, transparent);
+      --tsw-tint-strong:   color-mix(in srgb, var(--accent) 14%, transparent);
       --tsw-row-alt:       rgba(255, 255, 255, .022);
-      --tsw-row-hover:     rgba(183, 148, 255, .07);
+      --tsw-row-hover:     color-mix(in srgb, var(--accent) 7%, transparent);
       --tsw-selection:     rgba(155, 92, 255, .30);
       --tsw-shadow:        rgba(0, 0, 0, .5);
       --tsw-glow-a:        rgba(166, 59, 255, .12);
@@ -120,27 +150,41 @@
     /* Light: the Radar light values. The wolf tokens are the same in both themes. */
     :root[data-theme="light"] {
       color-scheme: light;
-      --tsw-bg:            #f4f3fa;
-      --tsw-bg-alt:        #e9e7f3;
-      --tsw-surface:       #ffffff;
-      --tsw-surface-2:     #e9e7f3;
-      --tsw-border:        #bfbbd3;
-      --tsw-border-soft:   #d8d5e6;
-      --tsw-sidebar-bg:    #e9e7f3;
-      --tsw-nav-bg:        rgba(244, 243, 250, .8);
-      --tsw-glass:         rgba(244, 243, 250, .8);
 
-      --tsw-text:          #15131f;
-      --tsw-text-muted:    #302c3f;
-      --tsw-text-dim:      #5c5872;
-      --tsw-heading:       #15131f;
-      --tsw-link:          #5b21b6;
+      /* Theme tokens: the reference build's token block, light values (commit d72746b).
+         The scale and stage tokens are theme-independent and stay as defined in the dark
+         block above; only the palette changes here. */
+      --bg:     #f4f3fa;
+      --bg-2:   #ffffff;
+      --bg-3:   #e9e7f3;
+      --fg:     #15131f;
+      --fg-2:   #302c3f;
+      --muted:  #5c5872;
+      --accent: #5b21b6;
+      --line:   #d8d5e6;
+      --line-2: #bfbbd3;
+
+      --tsw-bg:            var(--bg);
+      --tsw-bg-alt:        #e9e7f3;
+      --tsw-surface:       var(--bg-2);
+      --tsw-surface-2:     var(--bg-3);
+      --tsw-border:        var(--line-2);
+      --tsw-border-soft:   var(--line);
+      --tsw-sidebar-bg:    #e9e7f3;
+      --tsw-nav-bg:        color-mix(in srgb, var(--bg) 80%, transparent);
+      --tsw-glass:         color-mix(in srgb, var(--bg) 80%, transparent);
+
+      --tsw-text:          var(--fg);
+      --tsw-text-muted:    var(--fg-2);
+      --tsw-text-dim:      var(--muted);
+      --tsw-heading:       var(--fg);
+      --tsw-link:          var(--accent);
       --tsw-link-hover:    #6d28d9;
 
       --tsw-red:           #c0392b;
       --tsw-red-text:      #c0392b;
       --tsw-green:         #1f783b;   /* Radar #1f7a3c, one step darker for AA on #e9e7f3 */
-      --tsw-focus:         #5b21b6;
+      --tsw-focus:         var(--accent);
       --tsw-btn-bg:        #6d28d9;
       --tsw-btn-bg-hover:  #5b21b6;
       --tsw-btn-fg:        #ffffff;
@@ -149,10 +193,10 @@
       --tsw-wolf-1:        #a63bff;
       --tsw-wolf-2:        #7a16e6;
 
-      --tsw-tint:          rgba(91, 33, 182, .06);
-      --tsw-tint-strong:   rgba(91, 33, 182, .10);
+      --tsw-tint:          color-mix(in srgb, var(--accent) 6%, transparent);
+      --tsw-tint-strong:   color-mix(in srgb, var(--accent) 10%, transparent);
       --tsw-row-alt:       rgba(21, 19, 31, .03);
-      --tsw-row-hover:     rgba(91, 33, 182, .06);
+      --tsw-row-hover:     color-mix(in srgb, var(--accent) 6%, transparent);
       --tsw-selection:     rgba(91, 33, 182, .20);
       --tsw-shadow:        rgba(21, 19, 31, .14);
       --tsw-glow-a:        rgba(166, 59, 255, .05);
@@ -238,7 +282,7 @@
 
     .sidebar ul li a {
       color: var(--tsw-text-muted);
-      font-size: .875rem; line-height: 1.45;
+      font-size: var(--t-14); line-height: 1.45;
       padding: 4px 0; border: 0;
       transition: color .13s ease, transform .13s ease;
     }
@@ -263,12 +307,12 @@
        vue.css's #364149, which is 1.80:1 on the dark sidebar. */
     .sidebar ul li { color: var(--tsw-text-dim); }
     .sidebar-nav > ul > li {
-      font-family: var(--tsw-mono); font-size: .705rem; font-weight: 600;
+      font-family: var(--tsw-mono); font-size: var(--t-12); font-weight: 600;
       text-transform: uppercase; letter-spacing: .08em;
     }
     .sidebar-nav > ul > li > a,
     .sidebar-nav > ul > li > ul {
-      font-family: var(--tsw-sans); font-size: .875rem; font-weight: 400;
+      font-family: var(--tsw-sans); font-size: var(--t-14); font-weight: 400;
       text-transform: none; letter-spacing: normal;
     }
     .sidebar hr { border-color: var(--tsw-border-soft); margin: 14px 0; }
@@ -288,14 +332,14 @@
       width: calc(100% - 32px); margin: 14px 16px 12px; box-sizing: border-box;
       padding: 9px 10px 9px 12px; border-radius: 8px; cursor: pointer;
       background: var(--tsw-surface); border: 1px solid var(--tsw-border);
-      color: var(--tsw-text-dim); font: inherit; font-size: .875rem; text-align: left;
+      color: var(--tsw-text-dim); font: inherit; font-size: var(--t-14); text-align: left;
       transition: border-color .15s;
     }
     .tsw-search-open:hover { border-color: var(--tsw-link); }
     .tsw-search-open svg { width: 16px; height: 16px; flex: none; }
     .tsw-search-open span { flex: 1; }
     .tsw-search-open kbd, .tsw-search-foot kbd, .tsw-search-close {
-      font-family: var(--tsw-mono); font-size: .72rem; line-height: 1; padding: .25em .4em;
+      font-family: var(--tsw-mono); font-size: var(--t-12); line-height: 1; padding: .25em .4em;
       border: 1px solid var(--tsw-border); border-radius: 6px; color: var(--tsw-text-muted);
       background: var(--tsw-surface);
     }
@@ -318,7 +362,7 @@
     .tsw-search-head > svg { width: 20px; height: 20px; flex: none; color: var(--tsw-text-dim); }
     .tsw-search-head input {
       flex: 1; min-width: 0; border: 0; outline: none; background: transparent;
-      color: var(--tsw-text); font: inherit; font-size: 1.05rem; padding: 6px 0;
+      color: var(--tsw-text); font: inherit; font-size: var(--t-16); padding: 6px 0;
     }
     .tsw-search-head input::placeholder { color: var(--tsw-text-dim); opacity: 1; }
     .tsw-search-head input::-webkit-search-cancel-button { display: none; }
@@ -336,7 +380,7 @@
     .tsw-search-chips button { flex: none; white-space: nowrap; }
     .tsw-search-chips:empty { display: none; }
     .tsw-search-chips button {
-      font: inherit; font-family: var(--tsw-mono); font-size: .72rem; font-weight: 500; cursor: pointer;
+      font: inherit; font-family: var(--tsw-mono); font-size: var(--t-12); font-weight: 500; cursor: pointer;
       text-transform: uppercase; letter-spacing: .05em; font-variant-numeric: tabular-nums;
       padding: 4px 9px; border-radius: 6px;
       background: var(--tsw-tint); color: var(--tsw-link); border: 1px solid var(--tsw-border-soft);
@@ -345,14 +389,14 @@
     .tsw-search-chips button[aria-pressed="true"] {
       background: var(--tsw-tint-strong); color: var(--tsw-heading); border-color: var(--tsw-focus);
     }
-    .tsw-search-status { padding: 10px 16px 0; font-size: .82rem; color: var(--tsw-text-muted); }
+    .tsw-search-status { padding: 10px 16px 0; font-size: var(--t-13); color: var(--tsw-text-muted); }
     .tsw-search-status:empty { display: none; }
     .tsw-search-status a { color: var(--tsw-link); }
     .tsw-search-results { overflow-y: auto; overscroll-behavior: contain; padding: 6px 8px 10px; flex: 1; }
     .tsw-search-results:empty { display: none; }
     .tsw-search-group { margin: 6px 0 2px; }
     .tsw-search-group-label {
-      padding: 8px 8px 4px; font-family: var(--tsw-mono); font-size: .7rem; font-weight: 600; letter-spacing: .08em;
+      padding: 8px 8px 4px; font-family: var(--tsw-mono); font-size: var(--t-12); font-weight: 600; letter-spacing: .08em;
       text-transform: uppercase; color: var(--tsw-text-dim);
     }
     .tsw-search-results a[role="option"] {
@@ -364,15 +408,15 @@
       background: var(--tsw-tint-strong); border-color: var(--tsw-border);
     }
     .tsw-search-results a[role="option"][aria-selected="true"] { border-color: var(--tsw-focus); }
-    .tsw-search-title { display: block; color: var(--tsw-link); font-weight: 650; font-size: .93rem; line-height: 1.35; }
-    .tsw-search-section { display: block; color: var(--tsw-text-dim); font-size: .76rem; margin-top: 1px; }
-    .tsw-search-excerpt { display: block; color: var(--tsw-text-muted); font-size: .82rem; line-height: 1.5; margin-top: 3px; }
+    .tsw-search-title { display: block; color: var(--tsw-link); font-weight: 650; font-size: var(--t-14); line-height: 1.35; }
+    .tsw-search-section { display: block; color: var(--tsw-text-dim); font-size: var(--t-13); margin-top: 1px; }
+    .tsw-search-excerpt { display: block; color: var(--tsw-text-muted); font-size: var(--t-13); line-height: 1.5; margin-top: 3px; }
     .tsw-search-excerpt mark {
       background: var(--tsw-tint-strong); color: var(--tsw-heading); font-weight: 650;
       border-radius: 3px; padding: 0 1px;
     }
     .tsw-search-more {
-      display: block; margin: 8px auto 2px; font: inherit; font-size: .82rem; cursor: pointer;
+      display: block; margin: 8px auto 2px; font: inherit; font-size: var(--t-13); cursor: pointer;
       padding: 6px 14px; border-radius: 8px; color: var(--tsw-link);
       background: var(--tsw-surface-2); border: 1px solid var(--tsw-border);
     }
@@ -380,7 +424,7 @@
     .tsw-search-foot {
       display: flex; flex-wrap: wrap; gap: 4px 14px; justify-content: space-between;
       padding: 9px 14px; border-top: 1px solid var(--tsw-border-soft);
-      font-size: .74rem; color: var(--tsw-text-dim);
+      font-size: var(--t-12); color: var(--tsw-text-dim);
     }
     .tsw-search-foot a { color: var(--tsw-text-dim); text-decoration: underline; }
     body.tsw-search-active { overflow: hidden; }
@@ -393,7 +437,7 @@
       .tsw-search-head { padding-top: max(12px, env(safe-area-inset-top)); }
       .tsw-search-foot .tsw-search-keys, .tsw-search-wide { display: none; }
       .tsw-search-narrow { display: inline; }
-      .tsw-search-close { font-family: var(--tsw-sans); font-size: .82rem; padding: .5em .7em; }
+      .tsw-search-close { font-family: var(--tsw-sans); font-size: var(--t-13); padding: .5em .7em; }
       .tsw-search-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: thin; padding-bottom: 6px; }
     }
 
@@ -415,7 +459,7 @@
     .app-nav li ul { background: var(--tsw-surface); border: 1px solid var(--tsw-border-soft); border-radius: 10px; box-shadow: 0 10px 28px var(--tsw-shadow); }
     .app-nav li ul li { line-height: 1.6; }
     .app-nav a {
-      color: var(--tsw-text-muted); font-size: .85rem; font-weight: 550;
+      color: var(--tsw-text-muted); font-size: var(--t-14); font-weight: 550;
       padding: 6px 2px; transition: color .13s;
     }
     .app-nav li ul a { color: var(--tsw-text-muted); }
@@ -423,7 +467,7 @@
     .app-nav a.active { color: var(--tsw-heading); border-bottom: 2px solid var(--tsw-link); }
     .app-nav li { margin: 0 10px; }
     /* dropdown parents are links to their first menu item; caret marks the menu */
-    .app-nav li:has(> ul) > a::after { content: ' \25BE'; font-size: .72em; opacity: .65; }
+    .app-nav li:has(> ul) > a::after { content: ' \25BE'; font-size: var(--t-12); opacity: .65; }
     body.close .app-nav { left: 0; }
     /* Keyboard: a dropdown opens while focus is inside it (vue.css opens it on hover only),
        or when its parent link is toggled with Space (see the keyboard plugin below). */
@@ -460,13 +504,13 @@
       position: fixed; top: 0; left: 0; right: 0; height: var(--tsw-band-h); z-index: 25;
       display: flex; align-items: stretch; box-sizing: border-box; padding: 0 12px;
       background: var(--tsw-surface); border-bottom: 1px solid var(--tsw-border-soft);
-      font-family: var(--tsw-sans); font-size: 13px;
+      font-family: var(--tsw-sans); font-size: var(--t-13);
     }
     .tsw-bar__list { display: flex; align-items: stretch; margin: 0; padding: 0; list-style: none; }
     .tsw-bar__item { position: relative; display: flex; align-items: center; }
     .tsw-bar__link {
       display: inline-flex; align-items: center; height: 100%; padding: 0 2px 0 12px;
-      font-size: 13px; font-weight: 500; line-height: 1; white-space: nowrap;
+      font-size: var(--t-13); font-weight: 500; line-height: 1; white-space: nowrap;
       color: var(--tsw-text-muted); text-decoration: none;
     }
     /* The Home item is the wolf mark (the #tsw-wolf insignia), not a text label: a >=44px
@@ -496,7 +540,7 @@
     }
     .tsw-bar__item.tsw-open > .tsw-bar__panel { display: block; }
     .tsw-bar__mlink {
-      display: block; padding: 6px 10px; border-radius: 6px; font-size: 13px; line-height: 1.3;
+      display: block; padding: 6px 10px; border-radius: 6px; font-size: var(--t-13); line-height: 1.3;
       color: var(--tsw-text-muted); text-decoration: none; white-space: normal;
     }
     .tsw-bar__mlink:hover { color: var(--tsw-link); }
@@ -547,7 +591,7 @@
     @media screen and (max-width: 760px), screen and (max-height: 560px) {
       .tsw-bar { padding: 0 6px; }
       .tsw-bar__menubtn { display: inline-flex; gap: 8px; height: 100%; padding: 0 10px;
-        font-size: 13px; font-weight: 600; color: var(--tsw-text-muted); }
+        font-size: var(--t-13); font-weight: 600; color: var(--tsw-text-muted); }
       .tsw-bar__burger { width: 16px; height: 1.5px; background: currentColor; position: relative; }
       .tsw-bar__burger::before, .tsw-bar__burger::after {
         content: ""; position: absolute; left: 0; width: 16px; height: 1.5px; background: currentColor; }
@@ -622,7 +666,7 @@
       position: fixed; top: 8px; left: 8px; z-index: 100;
       padding: .55rem 1rem; border-radius: 8px;
       background: var(--tsw-surface-2); color: var(--tsw-text); border: 1px solid var(--tsw-focus);
-      font-weight: 650; text-decoration: none;
+      font-weight: 650; font-size: var(--t-14); text-decoration: none;
       transform: translateY(-160%);
     }
     .tsw-skip:focus { transform: none; }
@@ -639,24 +683,25 @@
       max-width: 1080px;
       padding: 34px 40px 80px;
       color: var(--tsw-text);
-      font-size: 15.5px;
-      line-height: 1.72;
+      font-size: var(--t-16);
+      line-height: 1.5;
     }
     .markdown-section > *:first-child { margin-top: 0; }
 
+    /* Heading weights follow the role map: h1/h2 700, h3/h4 600. */
     .markdown-section h1, .markdown-section h2,
     .markdown-section h3, .markdown-section h4 {
-      color: var(--tsw-heading); font-weight: 750; letter-spacing: -.018em; line-height: 1.25;
+      color: var(--tsw-heading); font-weight: 700; letter-spacing: -.018em; line-height: 1.25;
     }
-    .markdown-section h1 { font-size: 2.05rem; margin: 0 0 1.1rem; }
+    .markdown-section h1 { font-size: var(--t-36); margin: 0 0 1.1rem; }
     /* Section rules: a faint violet-to-line hairline (the one gradient besides the glows and the stage) */
     .markdown-section h2 {
-      font-size: 1.5rem; margin: 2.6rem 0 1rem;
+      font-size: var(--t-28); margin: 2.6rem 0 1rem;
       padding-bottom: .45rem; border-bottom: 0;
       background: linear-gradient(90deg, color-mix(in srgb, var(--tsw-btn-bg) 70%, transparent), var(--tsw-border-soft) 36%, var(--tsw-border-soft) 64%, color-mix(in srgb, var(--tsw-btn-bg) 40%, transparent)) left bottom / 100% 1px no-repeat;
     }
-    .markdown-section h3 { font-size: 1.18rem; margin: 2rem 0 .75rem; }
-    .markdown-section h4 { font-size: 1.02rem; margin: 1.5rem 0 .6rem; color: var(--tsw-text-muted); }
+    .markdown-section h3 { font-size: var(--t-22); font-weight: 600; margin: 2rem 0 .75rem; }
+    .markdown-section h4 { font-size: var(--t-18); font-weight: 600; margin: 1.5rem 0 .6rem; color: var(--tsw-text-muted); }
     .markdown-section h2 + h3 { margin-top: 1.1rem; }
     /* docsify wraps heading text in a.anchor > span and vue.css paints that span #34495e
        (2.02:1 on the navy field). Let it take the heading's own colour instead. */
@@ -669,7 +714,23 @@
 
     .markdown-section a { color: var(--tsw-link); text-decoration: none; font-weight: 500; }
     .markdown-section a:hover { color: var(--tsw-link-hover); text-decoration: underline; text-underline-offset: 3px; }
-    .markdown-section p, .markdown-section li { color: var(--tsw-text); }
+    /* Prose links carry the reference build's underline: a 40%-accent underline that
+       becomes full accent on hover (components.css:17-18). Prose here is paragraphs, list
+       items, table cells and definition lists; the card and chrome components set their own
+       text-decoration and are unaffected. */
+    .markdown-section p a, .markdown-section li a,
+    .markdown-section td a, .markdown-section dd a {
+      text-decoration: underline;
+      text-decoration-color: color-mix(in srgb, var(--tsw-link) 40%, transparent);
+      text-underline-offset: 2px;
+    }
+    .markdown-section p a:hover, .markdown-section li a:hover,
+    .markdown-section td a:hover, .markdown-section dd a:hover {
+      text-decoration-color: var(--tsw-link);
+    }
+    /* .content prefix outranks vue.css's own ".markdown-section p { line-height: 1.6rem }"
+       so reading prose sits at the role line height, 1.5. */
+    .content .markdown-section p, .content .markdown-section li { color: var(--tsw-text); line-height: 1.5; }
     .markdown-section strong { color: var(--tsw-heading); font-weight: 680; }
     .markdown-section em { color: var(--tsw-text-muted); }
     .markdown-section hr {
@@ -677,7 +738,7 @@
       background: linear-gradient(90deg, color-mix(in srgb, var(--tsw-btn-bg) 70%, transparent), var(--tsw-border-soft) 36%, var(--tsw-border-soft) 64%, color-mix(in srgb, var(--tsw-btn-bg) 40%, transparent));
     }
     .markdown-section kbd {
-      font-family: var(--tsw-mono); font-size: .8em; padding: .05em .4em;
+      font-family: var(--tsw-mono); font-size: var(--t-14); padding: .05em .4em;
       border: 1px solid var(--tsw-border); border-bottom-width: 2px; border-radius: 6px;
       background: var(--tsw-surface); color: var(--tsw-text);
     }
@@ -696,14 +757,14 @@
     .markdown-section table {
       display: block; width: 100%; overflow-x: auto;
       border-collapse: collapse; border-spacing: 0;
-      margin: 1.4rem 0; font-size: .885rem; font-variant-numeric: tabular-nums;
+      margin: 1.4rem 0; font-size: var(--t-14); font-variant-numeric: tabular-nums;
       border: 1px solid var(--tsw-border-soft); border-radius: 10px;
     }
     .markdown-section thead { background: var(--tsw-surface-2); }
     .markdown-section th {
       background: var(--tsw-surface-2);
       color: var(--tsw-text-muted); text-align: left;
-      font-family: var(--tsw-mono); font-size: .72rem; font-weight: 600;
+      font-family: var(--tsw-mono); font-size: var(--t-12); font-weight: 600;
       letter-spacing: .08em; text-transform: uppercase;
       padding: 10px 14px; white-space: nowrap;
       border: 0; border-bottom: 1px solid var(--tsw-border);
@@ -721,27 +782,32 @@
     .markdown-section tbody tr:nth-child(even) { background: var(--tsw-row-alt); }
     .markdown-section tbody tr:hover { background: var(--tsw-row-hover); }
 
-    /* ---------- Code ---------- */
-    .markdown-section code {
+    /* ---------- Code ----------
+       Code size is the reference build's own rule and is the one size allowed off the fixed
+       scale (named on check_theme_tokens.py's allow-list): INLINE code is sized relative to
+       its surrounding text (0.9em), so code in a 14px table cell is smaller than code in 16px
+       prose; a code BLOCK takes a scale step on <pre> (--t-14) and its <code> inherits it. The
+       .content prefix outranks docsify's vue.css, which otherwise forces 0.8em everywhere. */
+    .content .markdown-section code {
       font-family: var(--tsw-mono);
       background: var(--tsw-code-bg);
       color: var(--tsw-code-fg);
       border: 1px solid var(--tsw-code-border);
       border-radius: 6px;
-      padding: .12em .42em; font-size: .855em;
+      padding: .12em .42em; font-size: 0.9em;
     }
     /* A long inline path or API route wraps instead of running off a phone screen (break-word,
        not anywhere, so table columns keep their width and the table scrolls instead). */
     .markdown-section :not(pre) > code { overflow-wrap: break-word; }
-    .markdown-section pre {
+    .content .markdown-section pre {
       background: var(--tsw-pre-bg);
       border: 1px solid var(--tsw-border-soft);
       border-radius: 10px;
-      margin: 1.3rem 0; padding: 0;
+      margin: 1.3rem 0; padding: 0; font-size: var(--t-14);
     }
-    .markdown-section pre > code {
+    .content .markdown-section pre > code {
       background: transparent; border: 0; color: var(--tsw-pre-fg);
-      font-size: .845rem; line-height: 1.65; padding: 1.05rem 1.2rem; display: block;
+      font-size: inherit; line-height: 1.65; padding: 1.05rem 1.2rem; display: block;
     }
     .markdown-section pre::after { display: none; }
     /* Literal text renders as typed: no programming ligatures in code. */
@@ -762,9 +828,11 @@
       color: var(--tsw-text-muted) !important;
       border: 1px solid var(--tsw-border) !important;
       border-radius: 0 10px 0 8px !important;
-      font-size: .74rem !important;
+      font-size: var(--t-12) !important;
     }
     .docsify-copy-code-button:hover { color: var(--tsw-link) !important; }
+    /* the plugin's "Copied"/"Error" state spans carry their own em size; keep them on 12px */
+    .docsify-copy-code-button span { font-size: inherit !important; }
 
     /* docsify-tabs */
     .markdown-section .docsify-tabs__tab { color: var(--tsw-text-muted); background: transparent; }
@@ -789,16 +857,16 @@
     :root[data-theme="light"] section.cover .tsw-art-dark { display: none; }
     :root[data-theme="light"] section.cover .tsw-art-light { display: block; }
     section.cover h1 {
-      font-size: 2.2rem; font-weight: 750; letter-spacing: -.01em;
+      font-size: var(--t-36); font-weight: 700; letter-spacing: -.01em;
       color: var(--tsw-cover-title);
       margin: 0 0 .4rem;
     }
     section.cover h1 a, section.cover h1 a span { color: inherit; }
-    section.cover blockquote p { font-size: 1.16rem; color: var(--tsw-text-muted); }
+    section.cover blockquote p { font-size: var(--t-18); color: var(--tsw-text-muted); }
     section.cover .tsw-cover-actions { margin-top: 1.6rem; }
     section.cover .tsw-cover-actions .tsw-cover-btn {
       display: inline-flex; align-items: center; gap: .2em; min-height: 44px; box-sizing: border-box;
-      border-radius: 8px; font-size: .95rem; font-weight: 650; line-height: 1.2;
+      border-radius: 8px; font-size: var(--t-14); font-weight: 650; line-height: 1.2;
       padding: .5rem 1.4rem; margin: .38rem .3rem; text-decoration: none; vertical-align: middle;
       border: 1px solid var(--tsw-border); color: var(--tsw-text); background: var(--tsw-surface);
       transition: transform .13s, box-shadow .18s, border-color .13s, background-color .13s;
@@ -814,13 +882,15 @@
     section.cover .tsw-cover-actions .tsw-cover-btn--primary:hover,
     section.cover .tsw-cover-actions .tsw-cover-btn--primary:focus-visible { background: var(--tsw-btn-bg-hover); }
     section.cover .tsw-cover-actions kbd {
-      font: inherit; font-size: .78em; line-height: 1; padding: .2em .35em;
+      font: inherit; font-size: var(--t-13); line-height: 1; padding: .2em .35em;
       border: 1px solid var(--tsw-border); border-radius: 6px; color: var(--tsw-text-muted);
     }
 
     /* ---------- Pagination ---------- */
-    .pagination-item-title { color: var(--tsw-text-muted) !important; }
-    .pagination-item-label { color: var(--tsw-link) !important; }
+    /* The docsify pagination plugin renders the prev/next titles at 25.6px and the labels at
+       12.8px; bring both onto the scale (the plugin's own CSS needs !important to beat). */
+    .pagination-item-title { color: var(--tsw-text-muted) !important; font-size: var(--t-16) !important; }
+    .pagination-item-label { color: var(--tsw-link) !important; font-size: var(--t-12) !important; }
     .docsify-pagination-container { border-top: 1px solid var(--tsw-border); }
 
     /* ---------- Misc ---------- */
@@ -834,7 +904,7 @@
       width: 40px; height: 40px; border-radius: 8px;
       display: none; align-items: center; justify-content: center;
       background: var(--tsw-surface-2); border: 1px solid var(--tsw-border);
-      color: var(--tsw-link); cursor: pointer; font-size: 17px;
+      color: var(--tsw-link); cursor: pointer; font-size: var(--t-16);
       transition: transform .13s, box-shadow .18s;
     }
     #tsw-top:hover { transform: translateY(-1px); box-shadow: 0 10px 28px var(--tsw-shadow); }
@@ -859,11 +929,11 @@
       }
       .app-nav > ul { display: block; margin: 0; padding-left: 0; }
       .app-nav li { margin: 0 6px; }
-      .app-nav a { font-size: .8rem; }
-      .markdown-section { padding: 26px 16px 64px; font-size: 15px; }
-      .markdown-section h1 { font-size: 1.7rem; }
-      .markdown-section h2 { font-size: 1.3rem; }
-      section.cover h1 { font-size: 1.9rem; }
+      .app-nav a { font-size: var(--t-13); }
+      .markdown-section { padding: 26px 16px 64px; font-size: var(--t-16); }
+      .markdown-section h1 { font-size: var(--t-28); }
+      .markdown-section h2 { font-size: var(--t-22); }
+      section.cover h1 { font-size: var(--t-28); }
       /* The cover sizes to its content on a phone (vue.css makes it a full screen, which left
          an empty band between the buttons and the page below). */
       section.cover { min-height: 0; padding: calc(var(--tsw-band-h) + var(--tsw-nav-h, 48px) + 16px) 0 24px; z-index: 2; }
@@ -883,7 +953,7 @@
       #tsw-mbar .tsw-mbar-brand {
         position: absolute; top: 0; bottom: 0; left: 52px; right: 92px;
         display: flex; align-items: center; gap: .5rem; min-width: 0;
-        color: var(--tsw-heading); font-weight: 800; font-size: 1.02rem; letter-spacing: -.015em;
+        color: var(--tsw-heading); font-weight: 800; font-size: var(--t-18); letter-spacing: -.015em;
         white-space: nowrap; overflow: hidden;
       }
       #tsw-mbar .tsw-mark { width: 45px; height: 24px; }
@@ -909,7 +979,7 @@
     @media screen and (max-width: 768px) {
       .sidebar > nav li > ul, .sidebar > nav li.tsw-shut > ul { display: none; }
       .sidebar > nav li.tsw-open > ul { display: block; }
-      .sidebar > nav li:has(> ul) > a::after { content: ' \25B8'; font-size: .72em; opacity: .65; }
+      .sidebar > nav li:has(> ul) > a::after { content: ' \25B8'; font-size: var(--t-12); opacity: .65; }
       .sidebar > nav li.tsw-open:has(> ul) > a::after { content: ' \25BE'; }
       .sidebar > nav li:has(> ul a.active) > a { color: var(--tsw-heading); font-weight: 600; }
     }
@@ -919,7 +989,7 @@
        (--tsw-nav-h, set by the navbar-height plugin below). */
     @media screen and (min-width: 769px) and (max-width: 1280px) {
       .app-nav li { margin: 0 6px; }
-      .app-nav a { font-size: .8rem; }
+      .app-nav a { font-size: var(--t-13); }
     }
     @media screen and (min-width: 769px) and (max-width: 1099px) {
       .app-nav { height: auto; min-height: 52px; line-height: 30px; padding-top: 6px; padding-bottom: 6px; }
@@ -941,7 +1011,7 @@
     .tsw-catbtn {
       display: none; align-items: center; gap: .34em; vertical-align: middle;
       background: none; border: 0; cursor: pointer; font-family: inherit;
-      font-size: .85rem; font-weight: 600; color: var(--tsw-text-muted);
+      font-size: var(--t-14); font-weight: 600; color: var(--tsw-text-muted);
       height: 52px; padding: 0 2px;
     }
     .tsw-catbtn:hover, .app-nav.tsw-cat-open .tsw-catbtn { color: var(--tsw-text); }
@@ -964,8 +1034,8 @@
       border-radius: 10px; box-shadow: 0 10px 28px var(--tsw-shadow); padding: 6px; z-index: 15;
     }
     .app-nav.tsw-cat-compact.tsw-cat-open > ul > li { display: block; margin: 0; }
-    .app-nav.tsw-cat-compact.tsw-cat-open > ul > li > a { display: block; padding: 7px 12px; border-radius: 6px; font-size: .9rem; }
-    .app-nav.tsw-cat-compact.tsw-cat-open > ul > li > a:hover { background: var(--tsw-surface-2, rgba(127,127,127,.08)); }
+    .app-nav.tsw-cat-compact.tsw-cat-open > ul > li > a { display: block; padding: 7px 12px; border-radius: 6px; font-size: var(--t-14); }
+    .app-nav.tsw-cat-compact.tsw-cat-open > ul > li > a:hover { background: var(--tsw-surface-2); }
     /* sub-menus become inline accordions: open on a pointer tap (tsw-open) or keyboard focus.
        An explicit close (tsw-shut) must win over :focus-within, or a second tap could not
        collapse the menu while the link still holds focus, and aria-expanded would disagree
@@ -1011,7 +1081,7 @@
        pages. Every selector is prefixed .markdown-section so these rules out-rank the
        generic .markdown-section link styling without touching it. */
     .markdown-section .tsw-lead { color: var(--tsw-text-muted); margin: -.3rem 0 1.1rem; max-width: 72ch; }
-    .markdown-section .tsw-more { margin: .9rem 0 0; font-size: .92rem; }
+    .markdown-section .tsw-more { margin: .9rem 0 0; font-size: var(--t-14); }
     /* HOME.md's first paragraph is for readers who open the file on github.com, which drops
        classes and so shows it; on the site the page itself is the homepage. */
     .markdown-section .tsw-gh-only { display: none; }
@@ -1026,14 +1096,14 @@
     .markdown-section .tsw-links-label { color: var(--tsw-text-muted); font-weight: 650; }
     .markdown-section .tsw-links-sep { color: var(--tsw-text-dim); margin: 0 .15rem; }
     /* Popular references strip under the doors on the homepage: a quiet, centred one-liner. */
-    .markdown-section .tsw-featured { text-align: center; margin: 0 0 1.5rem; font-size: .92rem; line-height: 1.9; color: var(--tsw-text-muted); }
+    .markdown-section .tsw-featured { text-align: center; margin: 0 0 1.5rem; font-size: var(--t-14); line-height: 1.9; color: var(--tsw-text-muted); }
     .markdown-section .tsw-featured a { white-space: nowrap; }
     .markdown-section .tsw-featured-label { color: var(--tsw-text-muted); font-weight: 650; }
 
     /* --- Buttons --- */
     .markdown-section .tsw-btn {
       display: inline-block; border-radius: 8px; padding: .55rem 1.15rem;
-      font-size: .9rem; font-weight: 650;
+      font-size: var(--t-14); font-weight: 650;
       background: var(--tsw-surface); border: 1px solid var(--tsw-border);
       color: var(--tsw-text); text-decoration: none;
       transition: border-color .13s, color .13s;
@@ -1057,12 +1127,12 @@
       transform: translateY(-1px); box-shadow: 0 10px 28px var(--tsw-shadow); text-decoration: none;
     }
     .markdown-section .tsw-door-who {
-      font-family: var(--tsw-mono); font-size: .72rem; letter-spacing: .08em;
+      font-family: var(--tsw-mono); font-size: var(--t-12); letter-spacing: .08em;
       text-transform: uppercase; color: var(--tsw-text-dim);
     }
-    .markdown-section .tsw-door-t { font-size: 1.2rem; font-weight: 750; color: var(--tsw-heading); line-height: 1.3; }
-    .markdown-section .tsw-door-d { font-size: .9rem; line-height: 1.55; color: var(--tsw-text-muted); flex: 1; }
-    .markdown-section .tsw-door-go { font-size: .88rem; font-weight: 650; color: var(--tsw-link); }
+    .markdown-section .tsw-door-t { font-size: var(--t-18); font-weight: 750; color: var(--tsw-heading); line-height: 1.3; }
+    .markdown-section .tsw-door-d { font-size: var(--t-14); line-height: 1.55; color: var(--tsw-text-muted); flex: 1; }
+    .markdown-section .tsw-door-go { font-size: var(--t-14); font-weight: 650; color: var(--tsw-link); }
     .markdown-section .tsw-door-go::after { content: " \203A"; }
 
     /* --- Section map: every top-level section of the library (from the navbar in
@@ -1078,12 +1148,12 @@
       padding: .85rem 1.05rem 1rem; transition: border-color .13s;
     }
     .markdown-section .tsw-section:hover { border-color: var(--tsw-border); }
-    .markdown-section .tsw-section-t { font-size: 1.02rem; font-weight: 750; color: var(--tsw-heading); line-height: 1.3; text-decoration: none; }
+    .markdown-section .tsw-section-t { font-size: var(--t-18); font-weight: 750; color: var(--tsw-heading); line-height: 1.3; text-decoration: none; }
     .markdown-section .tsw-section-t:hover { color: var(--tsw-link); text-decoration: none; }
     .markdown-section .tsw-section-t::after { content: " \203A"; color: var(--tsw-link); }
-    .markdown-section .tsw-section-d { font-size: .86rem; line-height: 1.5; color: var(--tsw-text-muted); }
+    .markdown-section .tsw-section-d { font-size: var(--t-14); line-height: 1.5; color: var(--tsw-text-muted); }
     .markdown-section .tsw-section-links { display: flex; flex-wrap: wrap; gap: .1rem .7rem; margin-top: .2rem; }
-    .markdown-section .tsw-section-links a { font-size: .82rem; color: var(--tsw-text-muted); line-height: 1.55; }
+    .markdown-section .tsw-section-links a { font-size: var(--t-13); color: var(--tsw-text-muted); line-height: 1.55; }
     .markdown-section .tsw-section-links a:hover { color: var(--tsw-link); }
 
     /* --- Start-here guide cards --- */
@@ -1104,10 +1174,10 @@
       border-color: var(--tsw-border); transform: translateY(-1px);
       box-shadow: 0 10px 28px var(--tsw-shadow); text-decoration: none;
     }
-    .markdown-section .tsw-guide-t { font-weight: 700; font-size: 1rem; line-height: 1.35; color: var(--tsw-heading); }
+    .markdown-section .tsw-guide-t { font-weight: 700; font-size: var(--t-18); line-height: 1.35; color: var(--tsw-heading); }
     .markdown-section .tsw-pills { display: flex; flex-wrap: wrap; gap: 6px; }
     .markdown-section .tsw-pill {
-      font-family: var(--tsw-mono); font-size: .7rem; font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
+      font-family: var(--tsw-mono); font-size: var(--t-12); font-weight: 500; letter-spacing: .08em; text-transform: uppercase;
       font-variant-numeric: tabular-nums; line-height: 1.45; padding: .1rem .5rem; border-radius: 6px;
       background: var(--tsw-surface-2); border: 1px solid var(--tsw-border-soft); color: var(--tsw-text-muted);
     }
@@ -1127,18 +1197,18 @@
       transform: translateY(-50%) rotate(45deg);
     }
     .markdown-section .tsw-node-k {
-      display: block; font-family: var(--tsw-mono); font-size: .68rem; letter-spacing: .07em;
+      display: block; font-family: var(--tsw-mono); font-size: var(--t-12); letter-spacing: .07em;
       text-transform: uppercase; color: var(--tsw-text-dim);
     }
-    .markdown-section .tsw-node a { display: block; font-weight: 700; font-size: .9rem; line-height: 1.3; margin: .15rem 0 .35rem; }
-    .markdown-section .tsw-node-d { display: block; font-size: .78rem; line-height: 1.45; color: var(--tsw-text-muted); }
+    .markdown-section .tsw-node a { display: block; font-weight: 700; font-size: var(--t-14); line-height: 1.3; margin: .15rem 0 .35rem; }
+    .markdown-section .tsw-node-d { display: block; font-size: var(--t-13); line-height: 1.45; color: var(--tsw-text-muted); }
 
     /* --- Framework chain chips --- */
     /* Chips in the Radar chip style: mono, uppercase, the colour in the text over a faint
        tint of it, never a full fill */
     .markdown-section .tsw-chip {
       display: inline-flex; align-items: center; gap: .45rem;
-      padding: .3rem .75rem; font-size: .76rem; font-family: var(--tsw-mono); font-weight: 500;
+      padding: .3rem .75rem; font-size: var(--t-13); font-family: var(--tsw-mono); font-weight: 500;
       letter-spacing: .05em; text-transform: uppercase;
       background: var(--tsw-tint); border: 1px solid var(--tsw-border); border-radius: 6px;
       color: var(--tsw-link); text-decoration: none;
@@ -1152,7 +1222,7 @@
     .markdown-section .tsw-chain .tsw-chip { position: relative; }
     .markdown-section .tsw-chain .tsw-chip:not(:last-child)::after {
       content: '\2192'; position: absolute; right: -23px; top: 50%;
-      transform: translateY(-50%); color: var(--tsw-text-dim); font-size: .9rem;
+      transform: translateY(-50%); color: var(--tsw-text-dim); font-size: var(--t-14);
     }
 
     /* --- Explore teaser --- */
@@ -1166,13 +1236,13 @@
     .markdown-section .tsw-id {
       display: inline-flex; align-items: baseline; gap: .45rem; padding: .3rem .7rem;
       border: 1px solid var(--tsw-border-soft); border-radius: 6px; background: var(--tsw-bg-alt);
-      color: var(--tsw-text); font-size: .86rem; text-decoration: none;
+      color: var(--tsw-text); font-size: var(--t-14); text-decoration: none;
     }
     .markdown-section .tsw-id:hover { border-color: var(--tsw-link); color: var(--tsw-link); text-decoration: none; }
-    .markdown-section .tsw-id code { border: 0; background: transparent; padding: 0; color: var(--tsw-green); font-size: .86em; }
-    .markdown-section .tsw-families { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: .9rem; }
+    .markdown-section .tsw-id code { border: 0; background: transparent; padding: 0; color: var(--tsw-green); font-size: var(--t-14); }
+    .markdown-section .tsw-families { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 14px; font-size: var(--t-14); }
     .markdown-section .tsw-families-label {
-      font-family: var(--tsw-mono); font-size: .72rem; letter-spacing: .08em; text-transform: uppercase;
+      font-family: var(--tsw-mono); font-size: var(--t-12); letter-spacing: .08em; text-transform: uppercase;
       color: var(--tsw-text-dim); margin-right: 4px;
     }
 
@@ -1184,10 +1254,10 @@
       padding: .8rem 1rem .9rem; transition: border-color .13s;
     }
     .markdown-section .tsw-domain:hover { border-color: var(--tsw-border); }
-    .markdown-section .tsw-domain a { font-size: .86rem; color: var(--tsw-text-muted); line-height: 1.5; }
+    .markdown-section .tsw-domain a { font-size: var(--t-14); color: var(--tsw-text-muted); line-height: 1.5; }
     .markdown-section .tsw-domain a:hover { color: var(--tsw-link); }
     .markdown-section .tsw-domain a.tsw-domain-t {
-      font-size: .98rem; font-weight: 700; color: var(--tsw-heading); margin-bottom: .25rem; line-height: 1.35;
+      font-size: var(--t-18); font-weight: 700; color: var(--tsw-heading); margin-bottom: .25rem; line-height: 1.35;
     }
     .markdown-section .tsw-domain a.tsw-domain-t:hover { color: var(--tsw-link); }
 
@@ -1195,7 +1265,7 @@
     .markdown-section .tsw-footer {
       margin-top: 3rem; padding-top: 1.5rem; border-top: 1px solid var(--tsw-border-soft);
       display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 1fr); gap: 1.2rem 2rem;
-      font-size: .88rem; color: var(--tsw-text-muted);
+      font-size: var(--t-14); color: var(--tsw-text-muted);
     }
     .markdown-section .tsw-footer p { margin: 0 0 .8rem; color: var(--tsw-text-muted); line-height: 1.6; }
     .markdown-section .tsw-footer-col { display: flex; flex-direction: column; gap: .3rem; align-items: flex-start; min-width: 0; }
@@ -1207,7 +1277,7 @@
     }
     .markdown-section .tsw-footer .tsw-btn--navi:hover { background: var(--tsw-btn-bg-hover); color: var(--tsw-btn-fg); }
     .markdown-section .tsw-footer-small {
-      grid-column: 1 / -1; font-size: .78rem !important; color: var(--tsw-text-dim) !important;
+      grid-column: 1 / -1; font-size: var(--t-12) !important; color: var(--tsw-text-dim) !important;
       border-top: 1px solid var(--tsw-border-soft); padding-top: .9rem; margin: 0 !important;
     }
 
@@ -1238,7 +1308,7 @@
        The breadcrumb trail, the "On this page" list and the section highlight in the sidebar
        (the navigation script below; trails from assets/site-nav.json, which
        scripts/build_site_nav.py writes). */
-    .markdown-section .tsw-crumbs { margin: 0 0 .8rem; font-size: .82rem; line-height: 1.5; }
+    .markdown-section .tsw-crumbs { margin: 0 0 .8rem; font-size: var(--t-13); line-height: 1.5; }
     .markdown-section .tsw-crumbs ol { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .1rem .35rem; }
     .markdown-section .tsw-crumbs li { margin: 0; color: var(--tsw-text-dim); }
     .markdown-section .tsw-crumbs li + li::before { content: '/'; margin-right: .35rem; color: var(--tsw-text-dim); }
@@ -1249,7 +1319,7 @@
     .sidebar .tsw-toc { margin: 0 0 12px 15px; padding: 0 0 10px; border-bottom: 1px solid var(--tsw-border-soft); }
     .sidebar .tsw-toc summary {
       cursor: pointer; padding: 2px 0 4px; font-family: var(--tsw-mono);
-      font-size: .705rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tsw-text-dim);
+      font-size: var(--t-12); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tsw-text-dim);
     }
     .sidebar .tsw-toc ul {
       display: block; margin: 2px 0 0; padding: 0 8px 0 2px; list-style: none;
@@ -1259,9 +1329,9 @@
     /* docsify's theme puts a floated "-" before every .app-sub-sidebar item; nothing clears
        those floats, so each entry stepped further right. The block has its own heading. */
     .sidebar .tsw-toc li::before { content: none; display: none; }
-    .sidebar .tsw-toc li a { display: block; font-size: .84rem; line-height: 1.4; padding: 3px 0; }
+    .sidebar .tsw-toc li a { display: block; font-size: var(--t-13); line-height: 1.4; padding: 3px 0; }
     /* h3 entries nested under their h2: indented and quieter. */
-    .sidebar .tsw-toc li.tsw-toc-l3 a { padding-left: 14px; font-size: .8rem; color: var(--tsw-text-muted); }
+    .sidebar .tsw-toc li.tsw-toc-l3 a { padding-left: 14px; font-size: var(--t-13); color: var(--tsw-text-muted); }
     /* The section the reader is in (set by the scroll-spy): tinted with a left marker. */
     .sidebar .tsw-toc li a.tsw-toc-on { color: var(--tsw-link); font-weight: 650; box-shadow: inset 2px 0 0 var(--tsw-link); }
     /* Pin the contents to the top of the sidebar so they stay put while the nav below scrolls;
@@ -1278,7 +1348,7 @@
     .sidebar .tsw-siblings { margin: 0 0 12px 15px; padding: 0 0 10px; border-bottom: 1px solid var(--tsw-border-soft); }
     .sidebar .tsw-siblings summary {
       cursor: pointer; padding: 2px 0 4px; font-family: var(--tsw-mono);
-      font-size: .705rem; font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tsw-text-dim);
+      font-size: var(--t-12); font-weight: 600; text-transform: uppercase; letter-spacing: .08em; color: var(--tsw-text-dim);
     }
     .sidebar .tsw-siblings ul {
       display: block; margin: 2px 0 0; padding: 0 8px 0 2px; list-style: none;
@@ -1286,9 +1356,9 @@
     }
     .sidebar .tsw-siblings li { margin: 0; float: none; clear: both; }
     .sidebar .tsw-siblings li::before { content: none; display: none; }
-    .sidebar .tsw-siblings li a { display: block; font-size: .84rem; line-height: 1.4; padding: 3px 0; }
+    .sidebar .tsw-siblings li a { display: block; font-size: var(--t-13); line-height: 1.4; padding: 3px 0; }
     .sidebar .tsw-siblings a.tsw-sib-on { color: var(--tsw-green); font-weight: 650; box-shadow: inset 2px 0 0 var(--tsw-green); padding-left: 6px; }
-    .sidebar .tsw-siblings-all { display: block; margin-top: 6px; font-size: .78rem; color: var(--tsw-link); }
+    .sidebar .tsw-siblings-all { display: block; margin-top: 6px; font-size: var(--t-13); color: var(--tsw-link); }
 
     /* ===================== Collapsible sections (long references) =====================
        Each h2 section on a long reference is folded into a <details> (built by the plugin
@@ -1318,7 +1388,7 @@
     .markdown-section .tsw-fold-bar { display: flex; justify-content: flex-end; margin: .4rem 0 .2rem; }
     .markdown-section .tsw-fold-toggle,
     .markdown-section .tsw-fold-nav button {
-      font: inherit; font-size: .84rem; font-weight: 600; cursor: pointer;
+      font: inherit; font-size: var(--t-13); font-weight: 600; cursor: pointer;
       color: var(--tsw-text-muted); background: var(--tsw-surface);
       border: 1px solid var(--tsw-border); border-radius: 8px; padding: .3rem .7rem;
       transition: border-color .13s, color .13s;
@@ -1351,7 +1421,7 @@
     .markdown-section .tsw-meta tbody tr,
     .markdown-section .tsw-meta tbody tr:nth-child(even),
     .markdown-section .tsw-meta tbody tr:hover { background: transparent; }
-    .markdown-section .tsw-meta table.tsw-meta-card { display: table; width: 100%; border: 0; font-size: .9rem; }
+    .markdown-section .tsw-meta table.tsw-meta-card { display: table; width: 100%; border: 0; font-size: var(--t-14); }
     /* Each label is a row header (th scope="row"); the value is a paragraph in its cell. */
     .markdown-section .tsw-meta table.tsw-meta-card th,
     .markdown-section .tsw-meta table.tsw-meta-card td { padding: 7px 12px 7px 0; vertical-align: top; }
@@ -1365,7 +1435,7 @@
     .markdown-section .tsw-meta > p { margin: 1rem 0 .4rem; color: var(--tsw-text); }
     .markdown-section .tsw-meta > details { margin: .1rem 0 .2rem; border-top: 1px solid var(--tsw-border-soft); }
     .markdown-section .tsw-meta > details > summary {
-      cursor: pointer; padding: .5rem 0; color: var(--tsw-link); font-weight: 600; font-size: .88rem;
+      cursor: pointer; padding: .5rem 0; color: var(--tsw-link); font-weight: 600; font-size: var(--t-14);
     }
     .markdown-section .tsw-meta > details > summary:hover { color: var(--tsw-link-hover); }
     .markdown-section .tsw-meta > details > table { margin-top: 0; }
@@ -1385,7 +1455,7 @@
       .markdown-section .tsw-meta table.tsw-meta-card tr:last-child { border-bottom: 0; }
       .markdown-section .tsw-meta table.tsw-meta-card th,
       .markdown-section .tsw-meta table.tsw-meta-card td { padding: 0; border: 0; }
-      .markdown-section .tsw-meta table.tsw-meta-card th { white-space: normal; font-size: .78rem; line-height: 1.35; margin-bottom: 1px; }
+      .markdown-section .tsw-meta table.tsw-meta-card th { white-space: normal; font-size: var(--t-13); line-height: 1.35; margin-bottom: 1px; }
       /* The "Edit this page on GitHub" line takes one short line on a phone: the "/" key
          hint is for keyboards, so the card starts higher on the first screen. */
       .markdown-section .tsw-keyhint { display: none; }
@@ -1394,7 +1464,7 @@
     .markdown-section details.tsw-fold { margin: .8rem 0 1.2rem; border: 1px solid var(--tsw-border-soft); border-radius: 10px; }
     .markdown-section details.tsw-fold:hover { border-color: var(--tsw-border); }
     .markdown-section details.tsw-fold > summary {
-      cursor: pointer; padding: .55rem .9rem; color: var(--tsw-link); font-weight: 600; font-size: .9rem;
+      cursor: pointer; padding: .55rem .9rem; color: var(--tsw-link); font-weight: 600; font-size: var(--t-14);
     }
     .markdown-section details.tsw-fold > summary:hover { color: var(--tsw-link-hover); }
     .markdown-section details.tsw-fold[open] > summary { border-bottom: 1px solid var(--tsw-border-soft); }
@@ -1408,15 +1478,15 @@
       font: inherit; color: var(--tsw-text); background: var(--tsw-surface);
       border: 1px solid var(--tsw-border); border-radius: 8px; box-sizing: border-box;
     }
-    .markdown-section .tsw-x input[type="search"] { width: 100%; padding: .6rem .8rem; font-size: .95rem; }
+    .markdown-section .tsw-x input[type="search"] { width: 100%; padding: .6rem .8rem; font-size: var(--t-16); }
     .markdown-section .tsw-x input[type="search"]::placeholder { color: var(--tsw-text-dim); opacity: 1; }
-    .markdown-section .tsw-x select { padding: .35rem .5rem; font-size: .86rem; max-width: 100%; }
+    .markdown-section .tsw-x select { padding: .35rem .5rem; font-size: var(--t-14); max-width: 100%; }
     .markdown-section .tsw-x input:focus-visible, .markdown-section .tsw-x select:focus-visible {
       outline: 2px solid var(--tsw-focus); outline-offset: 2px;
     }
     .markdown-section .tsw-x-kinds { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 .8rem; }
     .markdown-section .tsw-x-kinds button {
-      font: inherit; font-family: var(--tsw-mono); font-size: .74rem; font-weight: 500; cursor: pointer;
+      font: inherit; font-family: var(--tsw-mono); font-size: var(--t-12); font-weight: 500; cursor: pointer;
       letter-spacing: .05em; text-transform: uppercase; font-variant-numeric: tabular-nums;
       padding: .28rem .6rem; border-radius: 6px;
       border: 1px solid var(--tsw-border); background: var(--tsw-tint); color: var(--tsw-link);
@@ -1427,18 +1497,18 @@
     }
     .markdown-section .tsw-x-kinds button span { color: inherit; opacity: .85; }
     .markdown-section .tsw-x-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; margin: 0 0 .6rem; }
-    .markdown-section .tsw-x-filters label { display: flex; flex-direction: column; gap: 3px; font-size: .78rem; color: var(--tsw-text-muted); }
+    .markdown-section .tsw-x-filters label { display: flex; flex-direction: column; gap: 3px; font-size: var(--t-13); color: var(--tsw-text-muted); }
     .markdown-section .tsw-x-filters label[hidden] { display: none; }
-    .markdown-section .tsw-x-filters .tsw-x-check { flex-direction: row; align-items: center; gap: 6px; font-size: .84rem; padding-bottom: .35rem; }
+    .markdown-section .tsw-x-filters .tsw-x-check { flex-direction: row; align-items: center; gap: 6px; font-size: var(--t-13); padding-bottom: .35rem; }
     .markdown-section .tsw-x-btn {
-      font: inherit; font-size: .84rem; cursor: pointer; padding: .35rem .8rem; border-radius: 8px;
+      font: inherit; font-size: var(--t-13); cursor: pointer; padding: .35rem .8rem; border-radius: 8px;
       border: 1px solid var(--tsw-border); background: var(--tsw-surface); color: var(--tsw-link);
     }
     .markdown-section .tsw-x-btn:hover { border-color: var(--tsw-link); }
-    .markdown-section .tsw-x-status { margin: .4rem 0 .2rem; font-size: .86rem; color: var(--tsw-text-muted); font-variant-numeric: tabular-nums; }
-    .markdown-section .tsw-x table { font-size: .86rem; }
+    .markdown-section .tsw-x-status { margin: .4rem 0 .2rem; font-size: var(--t-14); color: var(--tsw-text-muted); font-variant-numeric: tabular-nums; }
+    .markdown-section .tsw-x table { font-size: var(--t-14); }
     .markdown-section .tsw-x td code { white-space: nowrap; }
-    .markdown-section .tsw-x-sub { display: block; font-size: .78rem; color: var(--tsw-text-dim); line-height: 1.45; }
+    .markdown-section .tsw-x-sub { display: block; font-size: var(--t-13); color: var(--tsw-text-dim); line-height: 1.45; }
     .markdown-section .tsw-x-flag { color: var(--tsw-red-text); }
     .markdown-section .tsw-x-more { margin-top: .4rem; }
     @media screen and (max-width: 600px) {
@@ -1452,24 +1522,24 @@
       font: inherit; color: var(--tsw-text); background: var(--tsw-surface);
       border: 1px solid var(--tsw-border); border-radius: 8px; box-sizing: border-box;
     }
-    .markdown-section .tsw-tl input[type="search"] { width: 100%; padding: .6rem .8rem; font-size: .95rem; }
+    .markdown-section .tsw-tl input[type="search"] { width: 100%; padding: .6rem .8rem; font-size: var(--t-16); }
     .markdown-section .tsw-tl input[type="search"]::placeholder { color: var(--tsw-text-dim); opacity: 1; }
-    .markdown-section .tsw-tl select { padding: .35rem .5rem; font-size: .86rem; max-width: 100%; }
+    .markdown-section .tsw-tl select { padding: .35rem .5rem; font-size: var(--t-14); max-width: 100%; }
     .markdown-section .tsw-tl input:focus-visible, .markdown-section .tsw-tl select:focus-visible,
     .markdown-section .tsw-tl button:focus-visible, .markdown-section .tsw-tl summary:focus-visible,
     .markdown-section .tsw-tl a:focus-visible {
       outline: 2px solid var(--tsw-focus); outline-offset: 2px;
     }
     .markdown-section .tsw-tl-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 10px 14px; margin: 0 0 .7rem; }
-    .markdown-section .tsw-tl-filters label { display: flex; flex-direction: column; gap: 3px; font-size: .78rem; color: var(--tsw-text-muted); }
-    .markdown-section .tsw-tl-filters .tsw-tl-check { flex-direction: row; align-items: center; gap: 6px; font-size: .84rem; padding-bottom: .35rem; }
+    .markdown-section .tsw-tl-filters label { display: flex; flex-direction: column; gap: 3px; font-size: var(--t-13); color: var(--tsw-text-muted); }
+    .markdown-section .tsw-tl-filters .tsw-tl-check { flex-direction: row; align-items: center; gap: 6px; font-size: var(--t-13); padding-bottom: .35rem; }
     .markdown-section .tsw-tl-group { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 .6rem; }
     .markdown-section .tsw-tl-group-label {
-      font-family: var(--tsw-mono); font-size: .7rem; letter-spacing: .08em; text-transform: uppercase;
+      font-family: var(--tsw-mono); font-size: var(--t-12); letter-spacing: .08em; text-transform: uppercase;
       color: var(--tsw-text-muted); margin-right: 2px;
     }
     .markdown-section .tsw-tl-group button {
-      font: inherit; font-family: var(--tsw-mono); font-size: .74rem; font-weight: 500; cursor: pointer;
+      font: inherit; font-family: var(--tsw-mono); font-size: var(--t-12); font-weight: 500; cursor: pointer;
       letter-spacing: .05em; text-transform: uppercase; font-variant-numeric: tabular-nums;
       padding: .28rem .6rem; border-radius: 6px;
       border: 1px solid var(--tsw-border); background: var(--tsw-tint); color: var(--tsw-link);
@@ -1480,13 +1550,15 @@
     }
     .markdown-section .tsw-tl-group button span { color: inherit; opacity: .85; }
     .markdown-section .tsw-tl-btn {
-      font: inherit; font-size: .84rem; cursor: pointer; padding: .35rem .8rem; border-radius: 8px;
+      font: inherit; font-size: var(--t-13); cursor: pointer; padding: .35rem .8rem; border-radius: 8px;
       border: 1px solid var(--tsw-border); background: var(--tsw-surface); color: var(--tsw-link);
     }
     .markdown-section .tsw-tl-btn:hover { border-color: var(--tsw-link); }
-    .markdown-section .tsw-tl-status { margin: .4rem 0 .2rem; font-size: .86rem; color: var(--tsw-text-muted); font-variant-numeric: tabular-nums; }
+    .markdown-section .tsw-tl-status { margin: .4rem 0 .2rem; font-size: var(--t-14); color: var(--tsw-text-muted); font-variant-numeric: tabular-nums; }
     .markdown-section .tsw-tl-year { margin: 1.3rem 0 0; }
-    .markdown-section h2.tsw-tl-yh { font-size: 1.25rem; margin: 0 0 .7rem; padding: 0; border: 0; background: none; font-variant-numeric: tabular-nums; }
+    /* The timeline's year heading is a 22px subsection, so it takes the role weight 600 (not
+       the 700 the h1/h2 group sets); tsw-tl-title below is 18/600, the card-title role. */
+    .markdown-section h2.tsw-tl-yh { font-size: var(--t-22); font-weight: 600; margin: 0 0 .7rem; padding: 0; border: 0; background: none; font-variant-numeric: tabular-nums; }
     .markdown-section ol.tsw-tl-list {
       list-style: none; margin: 0; padding: 0 0 0 20px; border-left: 2px solid var(--tsw-border-soft);
     }
@@ -1500,17 +1572,17 @@
       padding: .75rem 1rem .8rem; min-width: 0; transition: border-color .13s;
     }
     .markdown-section .tsw-tl-card:hover { border-color: var(--tsw-border); }
-    .markdown-section .tsw-tl-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: .8rem; color: var(--tsw-text-muted); font-variant-numeric: tabular-nums; }
+    .markdown-section .tsw-tl-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; font-size: var(--t-13); color: var(--tsw-text-muted); font-variant-numeric: tabular-nums; }
     .markdown-section .tsw-tl-kind {
-      font-family: var(--tsw-mono); font-size: .7rem; font-weight: 500; letter-spacing: .05em; text-transform: uppercase;
+      font-family: var(--tsw-mono); font-size: var(--t-12); font-weight: 500; letter-spacing: .05em; text-transform: uppercase;
       color: var(--tsw-heading); background: var(--tsw-tint-strong); border: 1px solid var(--tsw-border-soft);
       border-radius: 6px; padding: .08rem .45rem;
     }
-    .markdown-section h3.tsw-tl-title { font-size: 1.02rem; margin: .35rem 0 .3rem; line-height: 1.35; overflow-wrap: anywhere; }
-    .markdown-section .tsw-tl-line { margin: 0 0 .4rem; font-size: .84rem; color: var(--tsw-text-muted); overflow-wrap: anywhere; }
+    .markdown-section h3.tsw-tl-title { font-size: var(--t-18); margin: .35rem 0 .3rem; line-height: 1.35; overflow-wrap: anywhere; }
+    .markdown-section .tsw-tl-line { margin: 0 0 .4rem; font-size: var(--t-13); color: var(--tsw-text-muted); overflow-wrap: anywhere; }
     .markdown-section .tsw-tl-ids { display: flex; flex-wrap: wrap; gap: 5px; margin: 0 0 .45rem; }
     .markdown-section .tsw-tl-id {
-      display: inline-flex; align-items: baseline; gap: .35rem; font-size: .76rem; padding: .12rem .45rem;
+      display: inline-flex; align-items: baseline; gap: .35rem; font-size: var(--t-13); padding: .12rem .45rem;
       border: 1px solid var(--tsw-border-soft); border-radius: 6px; background: var(--tsw-bg-alt); color: var(--tsw-text);
       overflow-wrap: anywhere; text-decoration: none;
     }
@@ -1519,17 +1591,17 @@
     .markdown-section a.tsw-tl-id:hover { border-color: var(--tsw-link); }
     .markdown-section .tsw-tl-id code { background: none; border: 0; padding: 0; font-size: inherit; color: var(--tsw-green); }
     .markdown-section .tsw-tl-more {
-      font: inherit; font-size: .76rem; cursor: pointer; padding: .12rem .5rem; border-radius: 6px;
+      font: inherit; font-size: var(--t-13); cursor: pointer; padding: .12rem .5rem; border-radius: 6px;
       border: 1px dashed var(--tsw-border); background: var(--tsw-surface); color: var(--tsw-link);
     }
     .markdown-section .tsw-tl-strip { position: relative; height: 12px; margin: .55rem 4px .15rem; background: var(--tsw-surface-2); border-radius: 6px; }
     .markdown-section .tsw-tl-strip span {
       position: absolute; top: 2px; width: 3px; height: 8px; margin-left: -1px; border-radius: 2px; background: var(--tsw-link);
     }
-    .markdown-section .tsw-tl-axis { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 .35rem; font-size: .72rem; color: var(--tsw-text-dim); }
+    .markdown-section .tsw-tl-axis { display: flex; justify-content: space-between; gap: 8px; margin: 0 0 .35rem; font-size: var(--t-12); color: var(--tsw-text-dim); }
     .markdown-section .tsw-tl-ev { margin: .2rem 0 0; }
-    .markdown-section .tsw-tl-ev > summary { cursor: pointer; font-size: .84rem; color: var(--tsw-link); }
-    .markdown-section .tsw-tl-ev ol { margin: .45rem 0 0; padding-left: 1.1rem; font-size: .86rem; }
+    .markdown-section .tsw-tl-ev > summary { cursor: pointer; font-size: var(--t-13); color: var(--tsw-link); }
+    .markdown-section .tsw-tl-ev ol { margin: .45rem 0 0; padding-left: 1.1rem; font-size: var(--t-14); }
     .markdown-section .tsw-tl-ev li { margin: 0 0 .3rem; overflow-wrap: anywhere; }
     .markdown-section .tsw-tl-ev time { color: var(--tsw-text-muted); font-weight: 600; margin-right: .35rem; }
     @media screen and (max-width: 600px) {

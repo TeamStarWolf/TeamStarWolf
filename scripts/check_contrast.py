@@ -93,7 +93,7 @@ BLOCKS = {
     "dark": re.compile(r':root,\s*:root\[data-theme="dark"\]\s*\{(.*?)\n\s*\}', re.S),
     "light": re.compile(r':root\[data-theme="light"\]\s*\{(.*?)\n\s*\}', re.S),
 }
-DECL_RE = re.compile(r"(--tsw-[\w-]+)\s*:\s*([^;]+);")
+DECL_RE = re.compile(r"(--[\w-]+)\s*:\s*([^;]+);")   # every custom property, incl. the --fg/--bg/--accent tokens
 HEX_RE = re.compile(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b")
 RGBA_RE = re.compile(r"rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)")
 
@@ -112,12 +112,18 @@ def tokens(css: str) -> dict[str, dict[str, str]]:
 
 
 def resolve(toks: dict, name: str) -> str:
-    v = toks[name]
-    for _ in range(10):
-        m = re.fullmatch(r"var\((--tsw-[\w-]+)\)", v)
-        if not m:
-            return v
-        v = toks[m.group(1)]
+    v = toks[name].strip()
+    for _ in range(12):
+        m = re.fullmatch(r"var\((--[\w-]+)\)", v)
+        if m:
+            v = toks[m.group(1)].strip()
+            continue
+        # color-mix(in srgb, var(--token) P%, transparent) is that token at P% alpha.
+        cm = re.fullmatch(r"color-mix\(in srgb,\s*var\((--[\w-]+)\)\s+([\d.]+)%\s*,\s*transparent\)", v)
+        if cm:
+            r, g, b, _ = colours(resolve(toks, cm.group(1)))[0]
+            return f"rgba({int(round(r))}, {int(round(g))}, {int(round(b))}, {float(cm.group(2)) / 100})"
+        return v
     return v
 
 

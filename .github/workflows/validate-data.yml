@@ -257,6 +257,13 @@ jobs:
       - name: Site theme colours meet WCAG AA in both themes (index.html tokens)
         run: python scripts/check_contrast.py
 
+      # Release-1 unification rule R5: every font-size in index.html is a scale step and
+      # every component colour is a token. The self-test confirms it fails on a planted fault.
+      - name: Theme tokens enforced in index.html (font-size scale, colour tokens)
+        run: |
+          python scripts/check_theme_tokens.py --self-test
+          python scripts/check_theme_tokens.py
+
       # The sidebars, navbar, domain hubs, breadcrumbs, homepage domain cards and docsify
       # aliases are written by build_site_nav.py from docs/site_nav.json. Fails when any
       # of them is stale, when a root reference is in no hub or in two, or when a

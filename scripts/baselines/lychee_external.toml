@@ -32,6 +32,7 @@ exclude = [
 
   # Cloudflare managed challenge: non-browser clients get a 403 "Just a moment..." page (response header cf-mitigated: challenge).
   '^https://academy\.langchain\.com/?$',
+  '^https://genai\.owasp\.org/top-10-for-llm-applications-2026/?$',
   '^https://aerospace\.org/article/understanding-space-cyber-threats-sparta-matrix/?$',
   '^https://aerospace\.org/kickstage/sparta-40-makes-its-debut-def-con/?$',
   '^https://bigid\.com/?$',
@@ -155,6 +156,7 @@ exclude = [
   '^https://www\.youtube\.com/@LAWRENCESYSTEMS/?$',
   '^https://www\.youtube\.com/@MITREcorp/?$',
   '^https://www\.youtube\.com/@NullByteWHT/?$',
+  '^https://www\.youtube\.com/@SansInstitute/?$',
   '^https://www\.youtube\.com/@SecKCVids/?$',
   '^https://www\.youtube\.com/@sanssummits3560/?$',
   '^https://www\.youtube\.com/channel/UCnHpyTi7zRQ9A4U4Ldc65YQ/?$',

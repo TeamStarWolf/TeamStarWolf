@@ -126,7 +126,7 @@ Right: The advisories and the money
 - Black Basta: over 500 organizations by May 2024.
 - RansomHub: at least 210 victims since February.
 - IC3: 3,156 ransomware complaints in 2024.
-- Coveware: 25% of victims paid in Q4.
+- 25% of victims in Coveware's Q4 2024 case data paid a ransom.
 Notes: Cronos [93][16][17][94]. Khoroshev [18][19]. Evil Corp [65][96]. Endgame [40]. Magnus [72]. 911 S5 [95]. Black Basta [39]. Akira [36]. RansomHub [60]. IC3 [98]. Chainalysis (Reported [99]). Coveware (Reported [100]). Change Healthcare home study [21]. Home study for the ransomware record: The Ransomware Ecosystem.
 
 ## PART 8 | Trust failed three ways: a maintainer, a domain, an update

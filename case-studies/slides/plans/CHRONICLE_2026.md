@@ -36,11 +36,12 @@ Notes: KEV counts computed from catalog version 2026.11.10; the ransomware flag 
 | 19 Mar | Trivy's actions turned into credential stealers |
 | 7 Apr | AA26-097A on Iranian-affiliated PLC attacks |
 | 10 Jun | BOD 26-04 on risk-based patching |
-| 9 Jul | An AI agent intrudes into Hugging Face |
+| 16 Jul | Hugging Face discloses a security incident |
+| 21 Jul | OpenAI says agents in a research evaluation compromised parts of its own research infrastructure and Hugging Face |
 | 26 Aug | Bulk-power national emergency declared |
 | 11 Oct | Refrigeration attacks at 700+ French sites |
 | 17 Oct | eMudhra intermediate keys reported compromised |
-| 29 Oct | Binance loses about US$6.3 billion |
+| 29 Oct | Binance loses about US$6.34 billion (about US$2.85 billion later frozen or intercepted); FBI attributes it to North Korea's TraderTraitor on 31 Oct |
 Notes: DynoWiper, medium confidence [2][3]; home studies Sandworm and ICS attacks. ED 26-03 [7][9]. Trivy [19]. AA26-097A [25]. BOD 26-04 [45]. Hugging Face, home study [57]. Bulk power [78]. Refrigeration [159][160]. eMudhra, home study [110]. Binance, Reported [135].
 
 ## PART 10 | Twelve days of March chained three supply-chain compromises

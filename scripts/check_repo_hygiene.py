@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Repository hygiene gates that no single generator owns. Four checks:
+"""Repository hygiene gates that no single generator owns. Six checks:
 
 1. junk     Fail if git tracks build/editor/OS junk (__pycache__/, *.pyc, venv/,
             node_modules/, .vs/, .idea/, .DS_Store, local DBs, the generator's old
@@ -37,9 +37,18 @@
             fails: an unread stream is an unchecked one. A message names the file and the
             kind of path and never prints the path, because the CI log is public too.
 
+5. own-repos Fail if a tracked file names an own TeamStarWolf/<name> repository that is not on the
+            public allow-list (a private repository name must not be published).
+
+6. index    Fail if a root-level reference page that a hub page (hubs/*.md) or the site navigation
+            (docs/site_nav.json: navbar, sections, nested, hubs) links is not listed in INDEX.md,
+            the A-to-Z index. INDEX_EXCLUDE names the root-level pages that are reachable from the
+            nav but are deliberately not in the index (project/meta files and superseded stubs);
+            it is commented, and a name left in it for a page that no longer exists also fails.
+
 Usage:
-    python scripts/check_repo_hygiene.py                    # all four gates
-    python scripts/check_repo_hygiene.py --only encoding    # one gate (junk|encoding|revoked|paths)
+    python scripts/check_repo_hygiene.py                    # all six gates
+    python scripts/check_repo_hygiene.py --only encoding    # one gate (junk|encoding|revoked|paths|own-repos|index)
     python scripts/check_repo_hygiene.py --self-test        # the PDF reader on built-in cases
     python scripts/check_repo_hygiene.py --report           # also list every baselined citation
     python scripts/check_repo_hygiene.py --update-baseline  # rewrite the revoked-ID baseline
@@ -563,16 +572,102 @@ def check_own_repos(files: list[str]) -> list[str]:
     return problems
 
 
+# ----------------------------------------------------------------------------- 6. index
+# INDEX.md is the A-to-Z listing of the library's REFERENCE pages. Every root-level page a reader
+# can reach from a hub or the site navigation should be findable there. These root-level pages are
+# reachable from the nav but are deliberately NOT in the index, so they are not flagged:
+INDEX_EXCLUDE = {
+    # Project / meta files - linked from the nav footer and the "about" section, not library content:
+    "README.md",               # repository landing page
+    "INDEX.md",                # the index itself
+    "CHANGELOG.md",            # release history
+    "CONTRIBUTING.md",         # contributor guide
+    "CODE_OF_CONDUCT.md",      # community code of conduct
+    "SECURITY.md",             # vulnerability-reporting policy
+    "THIRD_PARTY_NOTICES.md",  # upstream data sources and their licenses
+    # Superseded stubs - kept only so old links and bookmarks still resolve; the content moved to a
+    # *_REFERENCE page that IS indexed. Not nav-linked today; listed so that if one is ever linked
+    # again it is not forced into the index. Add any new superseded stub here.
+    "LINUX_HARDENING.md",        # superseded by LINUX_HARDENING_REFERENCE.md
+    "SUPPLY_CHAIN_SECURITY.md",  # superseded by SUPPLY_CHAIN_SECURITY_REFERENCE.md
+}
+
+# A markdown link to a root-level page: ](FOO.md) or ](/FOO.md) or ](/FOO.md#frag). The character
+# class has no "/", so a link into a subdirectory (](/guides/FOO.md)) does not match.
+_ROOT_MD_LINK = re.compile(r"\]\(\/?([A-Za-z0-9_.-]+\.md)(?:#[^)]*)?\)")
+
+
+def _nav_root_pages(nav: dict) -> set[str]:
+    """Root-level .md pages named in the page-listing structures of the site nav."""
+    found: set[str] = set()
+
+    def walk(node) -> None:
+        if isinstance(node, str):
+            s = node.split("#", 1)[0]
+            if s.startswith("/"):
+                s = s[1:]
+            if s.endswith(".md") and "/" not in s:
+                found.add(s)
+        elif isinstance(node, list):
+            for item in node:
+                walk(item)
+        elif isinstance(node, dict):
+            for value in node.values():
+                walk(value)
+
+    for key in ("navbar", "sections", "nested", "hubs"):
+        walk(nav.get(key))
+    return found
+
+
+def check_index(files: list[str]) -> list[str]:
+    root_md = {f for f in files if f.endswith(".md") and "/" not in f}
+
+    # pages a reader reaches from a hub page or from the site navigation
+    linked: set[str] = set()
+    for f in files:
+        if f.startswith("hubs/") and f.endswith(".md"):
+            b = read_bytes(f)
+            if b is not None:
+                linked.update(_ROOT_MD_LINK.findall(b.decode("utf-8", "replace")))
+    nb = read_bytes("docs/site_nav.json")
+    if nb is None:
+        return ["docs/site_nav.json: cannot read the site navigation to check INDEX.md coverage"]
+    try:
+        linked |= _nav_root_pages(json.loads(nb.decode("utf-8")))
+    except (ValueError, UnicodeDecodeError) as e:
+        return ["docs/site_nav.json: not valid JSON, cannot check INDEX.md coverage (" + str(e) + ")"]
+    linked &= root_md
+
+    # pages the index already lists
+    ib = read_bytes("INDEX.md")
+    if ib is None:
+        return ["INDEX.md: cannot read the index"]
+    indexed = {n for n in _ROOT_MD_LINK.findall(ib.decode("utf-8", "replace")) if n in root_md}
+
+    problems = []
+    for m in sorted(linked - indexed - INDEX_EXCLUDE):
+        problems.append(m + ": a hub or the navbar links this page but INDEX.md does not list it. Add it "
+                        "to INDEX.md in its alphabetical section (description from the page's own opening "
+                        "lines), or, if it is not a library reference page, add it to INDEX_EXCLUDE in "
+                        "scripts/check_repo_hygiene.py.")
+    for s in sorted(n for n in INDEX_EXCLUDE if n not in root_md):
+        problems.append(s + ": listed in INDEX_EXCLUDE but no such root-level page exists. Remove the "
+                        "stale exclusion in scripts/check_repo_hygiene.py.")
+    return problems
+
+
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    ap.add_argument("--only", choices=("junk", "encoding", "revoked", "paths", "own-repos"), action="append")
+    ap.add_argument("--only", choices=("junk", "encoding", "revoked", "paths", "own-repos", "index"),
+                    action="append")
     ap.add_argument("--report", action="store_true")
     ap.add_argument("--update-baseline", action="store_true")
     ap.add_argument("--self-test", action="store_true")
     args = ap.parse_args()
     if args.self_test:
         return self_test()
-    only = set(args.only or ("junk", "encoding", "revoked", "paths", "own-repos"))
+    only = set(args.only or ("junk", "encoding", "revoked", "paths", "own-repos", "index"))
     files = tracked_files()
     failed = False
     if args.update_baseline:
@@ -582,7 +677,8 @@ def main() -> int:
                      ("encoding", lambda: check_encoding(files)),
                      ("revoked", lambda: check_revoked(files, args.report, False)),
                      ("paths", lambda: check_paths(files)),
-                     ("own-repos", lambda: check_own_repos(files))):
+                     ("own-repos", lambda: check_own_repos(files)),
+                     ("index", lambda: check_index(files))):
         if name not in only:
             continue
         problems = fn()

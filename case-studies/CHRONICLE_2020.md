@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 74 min (17,108 words at 230 words a minute)
+About 76 min (17,371 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -59,7 +59,7 @@ In March 2020 much of the workforce moved to remote work; AA20-133A ties the yea
 
 This study is the dated record of that year, built only from sources opened on 3 November 2026. It covers five threads: state operations named by governments and vendors, ransomware and crime, mass exploitation of vulnerabilities, supply-chain, cloud and data breaches, and the government response. SolarWinds and APT41 each have their own home study in this collection; this record gives each one paragraph and a link. Every row in the timeline carries its date, the source that supports it and an evidence grade.
 
-Evidence grade: the advisories, directives, indictments, sanctions, regulator findings and company filings are **Confirmed** from the issuing body. Facts that rest only on press coverage (the Equifax intrusion details, Maze's shutdown, the Vastaamo extortion and verdict, the Microsoft support database record count) are **Reported**. Public proof-of-concept code for Zerologon and SMBGhost is **Demonstrated**. Where this study draws its own conclusion, it says **Inferred**.
+Evidence grade: the advisories, directives, indictments, sanctions, regulator findings and company filings are **Confirmed** from the issuing body. Facts that rest only on press coverage (Maze's shutdown, the Vastaamo extortion emails, the Microsoft support database record count, and the 600 MB segment size and HTTP exfiltration in the Equifax method) are **Reported**. Public proof-of-concept code for Zerologon and SMBGhost is **Demonstrated**. Where this study draws its own conclusion, it says **Inferred**.
 
 ### Key facts at a glance
 
@@ -112,7 +112,7 @@ This study covers intrusions, campaigns and disclosures dated to 2020, plus the 
 
 Limits that a reader should know:
 
-- **Pages that refused automated access.** The US Department of Justice press releases for the GRU and APT41 cases, the NSA's own advisory PDFs (Exim, Drovorub, the 25 CVEs), the UK ICO penalty pages and Marriott's 31 March 2020 news release did not open on 3 November 2026; the Equifax charging announcement and the O'Connor (Twitter) sentencing were opened in the December 2026 revision (sources 138 and 140). Where CISA, the FBI or a company filing relays the same fact, that relay is cited and graded on what it says; otherwise the fact is Reported or left out.
+- **Pages that refused automated access.** The US Department of Justice press releases for the GRU, APT41 and 2020 Twitter charging cases, the NSA's own advisory PDFs (Exim, Drovorub, the 25 CVEs), the UK ICO penalty pages and Marriott's 31 March 2020 news release did not open on 3 November 2026; the Equifax charging announcement and the O'Connor sentencing release were opened in the December 2026 revision (sources 138 and 140). Where CISA, the FBI or a company filing relays the same fact, that relay is cited and graded on what it says; otherwise the fact is Reported or left out.
 - **Vendor counts are vendor counts.** Red Canary's technique ranking is one vendor's customer telemetry [134]; Microsoft's and Gmail's figures describe their own platforms [6][47].
 - **Attribution is reported as the source gives it.** A vendor's "possible" link stays possible here (ESET on Lazarus and In(ter)ception [33]; Kaspersky on MosaicRegressor [19]).
 - **Home studies.** SolarWinds and APT41 are summarized in a paragraph each; their home studies carry the full record.
@@ -136,7 +136,7 @@ One row per event or report. The date is the event date where the source gives o
 | 2020-01-22 | Microsoft discloses the support database misconfiguration | Data breach | Confirmed | [118] |
 | 2020-01-28 | Grand jury (N.D. Georgia) indicts four PLA 54th Research Institute members for the 2017 Equifax intrusion | Government | Confirmed | [13] |
 | 2020-02 | North Korea's BeagleBoyz resume bank targeting (FASTCash 2.0) | State | Confirmed | [29] |
-| 2020-02-10 | The Equifax indictment is announced; press accounts give the intrusion method | Government | Reported | [14] |
+| 2020-02-10 | The Equifax indictment is announced; the DOJ release gives the intrusion method | Government | Confirmed | [138] |
 | 2020-02-15 | Attacker IPs using credentials stolen through Pulse Secure before patching seen as recently as this date | Exploitation | Confirmed | [89] |
 | 2020-02-20 | SUNBURST injected into Orion builds | Supply chain | Confirmed | [103] |
 | 2020-03 | Compromises in the SolarWinds campaign begin by at least this month | Supply chain | Confirmed | [40] |
@@ -162,7 +162,7 @@ One row per event or report. The date is the event date where the source gives o
 | 2020-06-23 and 2020-06-25 | NCC Group and Symantec publish WastedLocker: Evil Corp attribution and at least 31 US targets | Ransomware | Confirmed | [52][53] |
 | 2020-06-29 | Palo Alto discloses PAN-OS CVE-2020-2021 (SAML authentication bypass, CVSS 10.0) | Exploitation | Confirmed | [96] |
 | 2020-06-30 | F5 patches BIG-IP CVE-2020-5902; exploitation within days | Exploitation | Confirmed | [94] |
-| 2020-07 | The EU sanctions GRU Unit 74455 over NotPetya (as the UK statement relays it) | Government | Reported | [3] |
+| 2020-07-30 | Council Decision (CFSP) 2020/1127 sanctions GRU Unit 74455 (GTsST) over NotPetya and the 2015-2016 Ukraine grid attacks | Government | Confirmed | [139] |
 | 2020-07 | Emotet resurges after dormancy since February | Crime | Confirmed | [65] |
 | 2020-07-04 to 2020-07-06 | Open-source reports of CVE-2020-5902 PoC and exploitation (4 Jul); CISA sees broad scanning from 6 Jul | Exploitation | Confirmed | [94] |
 | 2020-07-08 | ATT&CK v7: the first non-beta Enterprise release with sub-techniques | Framework | Confirmed | [132] |
@@ -231,7 +231,7 @@ One row per event or report. The date is the event date where the source gives o
 
 ### Russia
 
-**The GRU indictment and the Olympics.** On 15 October 2020 a federal grand jury in the Western District of Pennsylvania indicted six officers of GRU Unit 74455 (Andrienko, Detistov, Frolov, Kovalev, Ochichenko and Pliskin) for attacks on Ukrainian infrastructure, a French campaign, Georgia, NotPetya victims, the 2018 Winter Olympics and investigations into nerve-agent attacks. The charges include hacking conspiracy, wire fraud, damaging protected computers and aggravated identity theft (Confirmed [1]). At the 19 October announcement the FBI Deputy Director said NotPetya caused more than USD 2 million in damage to a Pennsylvania hospital and Olympic Destroyer took the official 2018 Winter Olympics website offline; the Pittsburgh, Atlanta and Oklahoma City field offices worked the case (Confirmed [2]). The UK said the same day, for the first time, that the GRU's GTsST unit 74455 attacked the PyeongChang Games with Olympic Destroyer while posing as North Korean and Chinese hackers, and had reconnoitred Tokyo 2020 organisers, logistics services and sponsors before the Games were postponed. It also tied the unit to BlackEnergy, Industroyer, NotPetya, BadRabbit and VPNFilter (Confirmed [3]). On 30 July 2020 the Council of the European Union, in Decision (CFSP) 2020/1127, listed the GRU's Main Centre for Special Technologies (GTsST, field post 74455) under its cyber sanctions regime, naming the NotPetya attacks of June 2017 and the attacks on Ukraine's power grid in the winters of 2015 and 2016 (Confirmed [139]). ATT&CK's [Sandworm Team (G0034)](/mitre/groups/G0034.md) page lists the operations in the indictment and the Exim exploitation, with no campaign object for 2019 or 2020 (Confirmed [126]).
+**The GRU indictment and the Olympics.** On 15 October 2020 a federal grand jury in the Western District of Pennsylvania indicted six officers of GRU Unit 74455 (Andrienko, Detistov, Frolov, Kovalev, Ochichenko and Pliskin) for attacks on Ukrainian infrastructure, a French campaign, Georgia, NotPetya victims, the 2018 Winter Olympics and investigations into nerve-agent attacks. The charges include hacking conspiracy, wire fraud, damaging protected computers and aggravated identity theft (Confirmed [1]). At the 19 October announcement the FBI Deputy Director said NotPetya caused more than USD 2 million in damage to a Pennsylvania hospital and Olympic Destroyer took the official 2018 Winter Olympics website offline; the Pittsburgh, Atlanta and Oklahoma City field offices worked the case (Confirmed [2]). The UK said the same day, for the first time, that the GRU's GTsST unit 74455 attacked the PyeongChang Games with Olympic Destroyer while posing as North Korean and Chinese hackers, and had reconnoitred Tokyo 2020 organisers, logistics services and sponsors before the Games were postponed. It also tied the unit to BlackEnergy, Industroyer, NotPetya, BadRabbit and VPNFilter (Confirmed [3]). On 30 July 2020 the Council of the European Union, in Decision (CFSP) 2020/1127, listed the GRU's Main Centre for Special Technologies (GTsST, field post 74455) under its cyber sanctions regime, naming the NotPetya attacks of June 2017 and the attacks on Ukraine's power grid in the winters of 2015 and 2016 (Confirmed [139]); the UK's 19 October statement had relayed the same EU sanction (Confirmed [3]). ATT&CK's [Sandworm Team (G0034)](/mitre/groups/G0034.md) page lists the operations in the indictment and the Exim exploitation, with no campaign object for 2019 or 2020 (Confirmed [126]).
 
 **Sandworm and Exim.** In May the NSA warned, in an advisory CISA relayed, that Sandworm had exploited unpatched Exim mail servers through CVE-2019-10149 since at least August 2019, two months after the patch shipped (Confirmed [124]).
 
@@ -251,7 +251,7 @@ One row per event or report. The date is the event date where the source gives o
 
 ### China
 
-**Equifax.** On 28 January 2020 a grand jury in the Northern District of Georgia indicted Wang Qian, Xu Ke, Liu Lei and Wu Zhiyong, members of the PLA 54th Research Institute, for the 2017 Equifax intrusion (13 May to 30 July 2017). The data taken includes names, birth dates and Social Security numbers of about 145 million Americans, driver's licence numbers for at least 10 million, and personal information of nearly a million UK and Canadian citizens (Confirmed [13]). The DOJ announcement of 10 February says the defendants exploited a vulnerability in the Apache Struts Web Framework used by Equifax's online dispute portal, then used that access for reconnaissance and to obtain login credentials to navigate the network (Confirmed [138]); a press account adds about 9,000 database queries, archives split into 600 MB segments, exfiltration over HTTP through about 34 servers in 20 countries, and deleted logs (Reported [14]). The Senate HSGAC investigation identified the missed Struts update as CVE-2017-5638, but that report was not opened here, so the specific CVE link is Inferred. ATT&CK has no group object for the 54th Research Institute in the library data, so it is left unmapped.
+**Equifax.** On 28 January 2020 a grand jury in the Northern District of Georgia indicted Wang Qian, Xu Ke, Liu Lei and Wu Zhiyong, members of the PLA 54th Research Institute, for the 2017 Equifax intrusion (13 May to 30 July 2017). The data taken includes names, birth dates and Social Security numbers of about 145 million Americans, driver's licence numbers for at least 10 million, and personal information of nearly a million UK and Canadian citizens (Confirmed [13]). The DOJ announcement of 10 February says the defendants exploited a vulnerability in the Apache Struts Web Framework used by Equifax's online dispute portal, then used that access for reconnaissance and to obtain login credentials to navigate the network; it adds that they ran about 9,000 queries, stored results in temporary files that they compressed and divided, routed traffic through about 34 servers in nearly 20 countries, and deleted compressed files and wiped log files daily (Confirmed [138]). A press account adds that the archives were split into 600 MB segments and exfiltrated over HTTP (Reported [14]). A 2019 staff report of the Senate Permanent Subcommittee on Investigations, part of the Homeland Security and Governmental Affairs Committee, identifies that Apache Struts vulnerability as CVE-2017-5638 (Confirmed [147]). The FBI's wanted notice dates the grand-jury indictment to 28 January 2020, while the 10 February release says the jury returned it "last week" (Confirmed [148][138]). ATT&CK has no group object for the 54th Research Institute in the library data, so it is left unmapped.
 
 **COVID-19 research and MSS-affiliated actors.** On 13 May the FBI and CISA warned COVID-19 research organizations of likely targeting and network compromise by the PRC (Confirmed [15]). AA20-258A (14 September) said Chinese MSS-affiliated actors use public information and off-the-shelf exploits against US government agencies, naming Pulse Secure CVE-2019-11510, Citrix CVE-2019-19781, Exchange CVE-2020-0688 (used to collect email) and F5 CVE-2020-5902, with Cobalt Strike, China Chopper and Mimikatz (Confirmed [16]). The advisory also prints PRE-ATT&CK ids that no longer exist in ATT&CK v20.0; Part 8 leaves them out. On 20 October the NSA published 25 CVEs exploited or scanned for by Chinese state-sponsored actors, relayed by CISA; the NSA PDF did not open, so the list is not reproduced here (Confirmed for the advisory's existence [127]).
 
@@ -325,11 +325,11 @@ Garmin disclosed that a cyber attack encrypted some of its systems on 23 July 20
 
 ### Blackbaud
 
-The FTC found the Blackbaud attacker went undetected for three months, moved across hosted environments through existing vulnerabilities, used local administrator accounts and created new ones. MFA was not adequately implemented, passwords were weak or identical, and Blackbaud paid 24 Bitcoin (about USD 250,000) without ever verifying the data was deleted (Confirmed [56]). The SEC found that Blackbaud's 16 July 2020 announcement said bank data and Social Security numbers were not accessed while staff soon knew otherwise, that its August 2020 10-Q called the risk hypothetical, and that more than 13,000 customers were affected; it imposed a USD 3 million penalty on 9 March 2023 (Confirmed [57]). A multistate coalition of 50 attorneys general secured a USD 49.5 million settlement on 5 October 2023 (Confirmed [145]); California, which did not join that coalition, reached a separate USD 6.75 million settlement on 13 June 2024 (Confirmed [146]). The FTC finalized its order in May 2024, requiring deletion of unneeded data, a security program, a retention schedule and notice of future breaches (Confirmed [58]).
+The FTC found the Blackbaud attacker went undetected for three months, moved across hosted environments through existing vulnerabilities, used local administrator accounts and created new ones. MFA was not adequately implemented, passwords were weak or identical, and Blackbaud paid 24 Bitcoin (about USD 250,000) without ever verifying the data was deleted (Confirmed [56]). The SEC found that Blackbaud's 16 July 2020 announcement said bank data and Social Security numbers were not accessed while staff soon knew otherwise, that its August 2020 10-Q called the risk hypothetical, and that more than 13,000 customers were affected; it imposed a USD 3 million penalty on 9 March 2023 (Confirmed [57]). A multistate coalition of 50 attorneys general secured a USD 49.5 million settlement on 5 October 2023 (Confirmed [145]); California, which is not among the attorneys general listed in that coalition, reached a separate USD 6.75 million settlement on 13 June 2024 (Confirmed [146]; California's absence is inferred from the coalition list in [145]). The FTC finalized its order in May 2024, requiring deletion of unneeded data, a security program, a retention schedule and notice of future breaches (Confirmed [58]).
 
 ### Vastaamo
 
-Patients of the Finnish psychotherapy provider Vastaamo received individual emails in October 2020 demanding 200 euros in Bitcoin within 24 hours, or 500 euros within 48 hours, under threat of publishing their therapy records; police advised them not to pay (Reported [59]). Finnish public broadcaster coverage of the verdict says the database was stolen in autumn 2018 with about 33,000 victims, that the attacker demanded 370,000 euros from Vastaamo and published records on Tor when it refused, and that on 30 April 2024 the Western Uusimaa District Court convicted Aleksanteri Kivimaki on all counts, including almost 9,600 aggravated invasions of privacy and more than 21,300 attempted aggravated extortions, with a sentence of 6 years and 3 months (Reported [60]). On 26 February 2026 the Helsinki Court of Appeal upheld the convictions and raised the sentence to 6 years and 11 months, and on 13 July 2026 Finland's Supreme Court did not grant leave to appeal, leaving the appellate judgment in force (Confirmed [141][142]). The separate civil compensation proceedings, which the district court split from the criminal case, remain pending and outside this sentence summary (Confirmed [141]).
+Patients of the Finnish psychotherapy provider Vastaamo received individual emails in October 2020 demanding 200 euros in Bitcoin within 24 hours, or 500 euros within 48 hours, under threat of publishing their therapy records; police advised them not to pay (Reported [59]). Finnish public broadcaster coverage of the verdict says the database was stolen in autumn 2018 with about 33,000 victims, that the attacker demanded 370,000 euros from Vastaamo and published records on Tor when it refused, and that on 30 April 2024 the Western Uusimaa District Court convicted Aleksanteri Kivimaki on all counts, including almost 9,600 aggravated invasions of privacy and more than 21,300 attempted aggravated extortions, with a sentence of 6 years and 3 months (Reported [60]). On 26 February 2026 the Helsinki Court of Appeal upheld the convictions and raised the sentence to 6 years and 11 months, and on 13 July 2026 Finland's Supreme Court did not grant leave to appeal, leaving the appellate judgment in force (Confirmed [141][142]). The separate civil compensation proceedings, which the district court split from the criminal case, remained pending in the district court as of February 2026 and are outside this sentence summary (Confirmed [141]).
 
 ### Universal Health Services
 
@@ -465,7 +465,7 @@ CISA's AR21-013A (13 January 2021) described several successful attacks on cloud
 | 2019-12-05 | US Treasury, DOJ | Sanctions, charges, reward | Evil Corp; Yakubets and Turashev | [51] |
 | 2020-01-14 | CISA | ED 20-02 | January Patch Tuesday | [70] |
 | 2020-01-28 | Grand jury, N.D. Georgia | Indictment | Four PLA 54th Research Institute members (Equifax) | [13] |
-| 2020-07 | EU | Sanctions | GRU Unit 74455 over NotPetya (as the UK relays it) | [3] |
+| 2020-07-30 | EU | Sanctions | GRU Unit 74455 (GTsST) over NotPetya, Council Decision (CFSP) 2020/1127 | [139] |
 | 2020-07-16 | CISA | ED 20-03 | SIGRed | [72] |
 | 2020-08-06 | OCC | USD 80 million penalty | Capital One cloud risk management | [120] |
 | 2020-08-11 | DOJ (FBI poster) | Indictment in public record | APT41 members and Chengdu 404 | [18] |
@@ -488,10 +488,15 @@ CISA's AR21-013A (13 January 2021) described several successful attacks on cloud
 | 2021-05-12 | The White House | EO 14028 | Software supply chain, CSRB, zero trust, EDR, logging | [136] |
 | 2021-07-21 | US Secret Service, Spanish police | Arrest | Joseph O'Connor (Twitter hack) | [64] |
 | 2023-03-09 | SEC | USD 3 million penalty | Blackbaud disclosures | [57] |
-| 2024-04-30 | Western Uusimaa District Court (as reported) | Conviction | Vastaamo extortion | [60] |
+| 2023-06-23 | US court (SDNY, Judge Rakoff) | Sentence | Joseph O'Connor, five years (Twitter hack) | [140] |
+| 2023-10-05 | 50-state AG coalition | Settlement | Blackbaud, USD 49.5 million | [145] |
+| 2024-04-30 | Western Uusimaa District Court | Conviction | Vastaamo extortion (Kivimaki), 6 y 3 m | [60][141] |
 | 2024-05 | FTC | Final order | Blackbaud | [58] |
+| 2024-06-13 | California Attorney General | Settlement | Blackbaud, USD 6.75 million | [146] |
 | 2024-10-09 | FTC | Proposed order (finalized 20 Dec 2024) | Marriott and Starwood | [115][144] |
 | 2024-10-22 | SEC | Penalties | Unisys, Avaya, Check Point, Mimecast | [113] |
+| 2026-02-26 | Helsinki Court of Appeal | Sentence raised | Vastaamo, to 6 y 11 m | [141] |
+| 2026-07-13 | Supreme Court of Finland | Leave to appeal denied | Vastaamo | [142] |
 
 ## Part 7: the defender view
 
@@ -531,7 +536,7 @@ Left out on purpose: the PRE-ATT&CK ids printed in AA20-258A, which no longer ex
 | [`T1078`](/mitre/techniques/T1078.md) | Valid Accounts | stealth, persistence, privilege-escalation, initial-access | Listed | AA20-107A, AA20-283A and AA20-352A; Twitter employee credentials (15 Jul 2020); Marriott franchise employee logins (disclosed 31 Mar 2020) | [89][9][40][63][114] |
 | [`T1133`](/mitre/techniques/T1133.md) | External Remote Services | persistence, initial-access | Listed | AA20-107A, AA20-283A and AA20-352A; Maze access through Citrix and RDP support accounts; single-factor VPN in the October hospital wave | [89][9][40][49][69] |
 | [`T1189`](/mitre/techniques/T1189.md) | Drive-by Compromise | initial-access | Listed | AA20-296A (22 Oct 2020); Kimsuky watering holes (AA20-301A); SocGholish fake updates on compromised news sites (Jun 2020) | [8][31][52][53] |
-| [`T1190`](/mitre/techniques/T1190.md) | Exploit Public-Facing Application | initial-access | Listed | AA20-258A, AA20-259A, AA20-283A and AA20-296A; APT29 vaccine targeting (16 Jul 2020); Iranian election-site SQL injection and traversal (Sep to Oct 2020); APT41 global campaign (Jan to Mar 2020); Equifax entry (Reported) | [16][25][9][8][5][26][87][14] |
+| [`T1190`](/mitre/techniques/T1190.md) | Exploit Public-Facing Application | initial-access | Listed | AA20-258A, AA20-259A, AA20-283A and AA20-296A; APT29 vaccine targeting (16 Jul 2020); Iranian election-site SQL injection and traversal (Sep to Oct 2020); APT41 global campaign (Jan to Mar 2020); Equifax entry (Confirmed) | [16][25][9][8][5][26][87][138] |
 | [`T1195.001`](/mitre/techniques/T1195-001.md) | Compromise Software Dependencies and Development Tools | initial-access | Listed | AA20-352A (17 Dec 2020) | [40] |
 | [`T1195.002`](/mitre/techniques/T1195-002.md) | Compromise Software Supply Chain | initial-access | Listed | AA20-352A; tainted Orion updates released Mar to Jun 2020; SignSight trojanized VGCA installers (17 Dec 2020); WIZVERA VeraPort (16 Nov 2020) | [40][104][20][34] |
 | [`T1199`](/mitre/techniques/T1199.md) | Trusted Relationship | initial-access | Listed | FASTCash 2.0 (AA20-239A, 26 Aug 2020); reseller Azure account abuse reported to CrowdStrike (15 Dec 2020); listed on C0024 | [29][107][129] |
@@ -603,13 +608,13 @@ Left out on purpose: the PRE-ATT&CK ids printed in AA20-258A, which no longer ex
 | [`T1563.002`](/mitre/techniques/T1563-002.md) | RDP Hijacking | lateral-movement | Described | Maze use of tscon | [49] |
 | [`T1114`](/mitre/techniques/T1114.md) | Email Collection | collection | Listed | AA20-258A (Exchange CVE-2020-0688 used to collect email) | [16] |
 | [`T1114.003`](/mitre/techniques/T1114-003.md) | Email Forwarding Rule | collection | Listed | AR21-013A; AA20-301A | [121][31] |
-| [`T1560`](/mitre/techniques/T1560.md) | Archive Collected Data | collection | Reported | Equifax data archived and split before exfiltration (press account of the indictment) | [14] |
+| [`T1560`](/mitre/techniques/T1560.md) | Archive Collected Data | collection | Confirmed | Equifax data compressed and divided before exfiltration (DOJ release) | [138] |
 | [`T1560.001`](/mitre/techniques/T1560-001.md) | Archive via Utility | collection | Listed | AA20-259A (7-Zip); Maze (7-Zip) | [25][49] |
 | [`T1071.001`](/mitre/techniques/T1071-001.md) | Web Protocols | command-and-control | Listed | AA20-352A | [40] |
 | [`T1071.004`](/mitre/techniques/T1071-004.md) | DNS | command-and-control | Listed | AA20-352A; SUNBURST DNS C2 via avsvmcloud[.]com subdomains; Anchor_DNS tunnelling (AA20-302A) | [40][37][68] |
 | [`T1090`](/mitre/techniques/T1090.md) | Proxy | command-and-control | Listed | AA20-107A | [89] |
 | [`T1090.002`](/mitre/techniques/T1090-002.md) | External Proxy | command-and-control | Listed | AA20-258A | [16] |
-| [`T1090.003`](/mitre/techniques/T1090-003.md) | Multi-hop Proxy | command-and-control | Listed | AA20-258A; Strontium through Tor and more than 1,000 rotating IPs; Equifax traffic through about 34 servers (Reported) | [16][6][14] |
+| [`T1090.003`](/mitre/techniques/T1090-003.md) | Multi-hop Proxy | command-and-control | Listed | AA20-258A; Strontium through Tor and more than 1,000 rotating IPs; Equifax traffic through about 34 servers in nearly 20 countries (Confirmed) | [16][6][138] |
 | [`T1105`](/mitre/techniques/T1105.md) | Ingress Tool Transfer | command-and-control | Listed | AA20-352A; AA20-259A; Red Canary's eighth most prevalent technique of 2020 | [40][25][134] |
 | [`T1132.001`](/mitre/techniques/T1132-001.md) | Standard Encoding | command-and-control | Listed | AA20-352A | [40] |
 | [`T1219`](/mitre/techniques/T1219.md) | Remote Access Tools | command-and-control | Listed | AA20-301A | [31] |
@@ -676,7 +681,7 @@ Software (every page exists under `/mitre/software/`):
 | Id | Software | The 2020 tie | Sources |
 |---|---|---|---|
 | [S0365](/mitre/software/S0365.md) | Olympic Destroyer | October 2020 attribution and indictment | [3][1] |
-| [S0368](/mitre/software/S0368.md) | NotPetya | October 2020 indictment; EU sanctions | [1][2][3] |
+| [S0368](/mitre/software/S0368.md) | NotPetya | October 2020 indictment; EU sanctions | [1][2][3][139] |
 | [S0089](/mitre/software/S0089.md), [S0604](/mitre/software/S0604.md), [S0606](/mitre/software/S0606.md), [S1010](/mitre/software/S1010.md) | BlackEnergy, Industroyer, Bad Rabbit, VPNFilter | Tied to Unit 74455 by the UK | [3] |
 | [S0502](/mitre/software/S0502.md) | Drovorub | NSA and FBI, 13 Aug 2020 | [4][46] |
 | [S0514](/mitre/software/S0514.md), [S0515](/mitre/software/S0515.md) | WellMess, WellMail | APT29 vaccine targeting | [5][130] |
@@ -760,7 +765,7 @@ The library data has no D3FEND mapping for T1606.002 SAML Tokens, T1553.002 Code
 The study's techniques are saved as two ATT&CK Navigator layers pinned to ATT&CK v20: the Enterprise layer [navigator/library-layers/chronicle-2020.json](https://github.com/TeamStarWolf/TeamStarWolf/blob/main/navigator/library-layers/chronicle-2020.json) and the ICS layer [navigator/case-studies/chronicle-2020-ics.json](https://github.com/TeamStarWolf/TeamStarWolf/blob/main/navigator/case-studies/chronicle-2020-ics.json), both listed on [the Navigator layers page](/navigator/index.md). The Enterprise layer scores each technique by its Basis: 100 where the source prints the id, 75 where the source describes the behavior, 50 where only a press account supports it, and 40 for an Inferred mapping. Every entry's comment names the source numbers in the Sources table below.
 ## Cross-cutting themes
 
-**The perimeter moved to the VPN, and everyone found it.** Russian (APT29, Berserk Bear), Chinese (MSS-affiliated actors, APT41) and Iranian (Pioneer Kitten) state actors and ransomware crews all used the same short list of gateway flaws within months of one another (Confirmed [5][8][16][87][25][89]). The shared list is the year's most useful fact for a defender: one patch queue served against every actor.
+**The perimeter moved to the VPN, and everyone found it.** Russian (APT29, Berserk Bear), Chinese (MSS-affiliated actors, APT41) and Iranian (Pioneer Kitten) state actors and ransomware crews drew on an overlapping set of gateway flaws, Citrix CVE-2019-19781 and Pulse Secure CVE-2019-11510 among them, within months of one another, rather than an identical list (Confirmed [5][8][16][87][25][89]). The overlap is the year's most useful fact for a defender: one patch queue served against every actor.
 
 **Credentials were the real prize.** The Pulse Secure reuse, Strontium's spraying, Twitter's phone pretexting, Blackbaud's admin accounts, Marriott's franchise logins and the SAML forgery at the end of the year all show attackers turning access into identity (Confirmed [89][6][63][56][114][105]).
 
@@ -792,11 +797,12 @@ This section is the study's reading of the record (Inferred).
 - **Microsoft's record count.** Microsoft gave no count; the nearly 250 million figure is the researcher's publisher's (Reported [118][119]).
 - **SignSight's window.** ESET found the trojanized installers in early December 2020 but believed they were no longer served by the end of August 2020 [20].
 - **The library's own SolarWinds entry.** NOTABLE_INCIDENTS.md lists the NSA among confirmed SolarWinds victims, which no source opened for this study supports; the library also has no entries for Marriott 2020, easyJet, Twitter, Blackbaud, the Capital One OCC penalty, the Microsoft support database or Mimecast [123].
-- **Equifax method.** The intrusion details come from press coverage of the indictment; the DOJ release did not open, and the Struts CVE link is Inferred [14].
+- **Marriott's guest count.** Marriott's Q1 2020 10-Q and the FTC give about 5.2 million affected guests, while its Q2 2020 10-Q puts the figure at about 5.5 million (Confirmed [114][115][143]).
+- **Blackbaud's deletion evidence.** The New York attorney general's release says Blackbaud was provided evidence that the stolen data was deleted, while the FTC says Blackbaud never verified deletion (Confirmed [145][56]).
 
 ## Sources
 
-All sources were opened on 3 November 2026, except sources 138 to 146, added in the December 2026 revision and opened on 2 December 2026. Grade is the source's evidence grade as used in this study.
+All sources were opened on 3 November 2026, except sources 138 to 148, added in the December 2026 revision and opened on 2 December 2026. Grade is the source's evidence grade as used in this study.
 
 | # | Source | URL | Opened | Grade |
 |---|---|---|---|---|
@@ -946,6 +952,8 @@ All sources were opened on 3 November 2026, except sources 138 to 146, added in 
 | 144 | FTC, Finalizes Order with Marriott and Starwood, 20 Dec 2024 | `https://www.ftc.gov/news-events/news/press-releases/2024/12/ftc-finalizes-order-marriott-starwood-requiring-them-implement-robust-data-security-program-address` | 2026-12-02 | Confirmed |
 | 145 | New York Attorney General, AG James and multistate coalition secure $49.5 million from Blackbaud, 5 Oct 2023 | https://ag.ny.gov/press-release/2023/attorney-general-james-and-multistate-coalition-secure-495-million-cloud-company | 2026-12-02 | Confirmed |
 | 146 | California Attorney General, AG Bonta secures $6.75 million settlement against Blackbaud, 13 Jun 2024 | https://oag.ca.gov/news/press-releases/attorney-general-bonta-secures-675-million-settlement-against-blackbaud-over | 2026-12-02 | Confirmed |
+| 147 | US Senate Permanent Subcommittee on Investigations (HSGAC), staff report "How Equifax Neglected Cybersecurity and Suffered a Devastating Data Breach", 2019 | [hsgac.senate.gov](https://www.hsgac.senate.gov/wp-content/uploads/imo/media/doc/FINAL%20Equifax%20Report.pdf) | 2026-12-02 | Confirmed |
+| 148 | FBI, Wanted: Chinese PLA members, 54th Research Institute (Equifax intrusion) | [fbi.gov](https://www.fbi.gov/wanted/cyber/chinese-pla-members-54th-research-institute) | 2026-12-02 | Confirmed |
 
 *© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. License: [ATT&CK Terms of Use](https://attack.mitre.org/resources/legal-and-branding/terms-of-use/). ATT&CK® and MITRE ATT&CK® are registered trademarks of The MITRE Corporation. This project is not affiliated with or endorsed by MITRE.*
 

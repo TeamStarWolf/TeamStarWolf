@@ -2942,8 +2942,11 @@
         // "Edit on GitHub" + keyboard shortcut hint on every page
         function (hook, vm) {
           hook.beforeEach(function (html) {
-            var url = 'https://github.com/TeamStarWolf/TeamStarWolf/blob/main/' + vm.route.file;
-            return '<div class="tsw-edit"><a href="' + url + '" target="_blank" rel="noopener">Edit this page on GitHub</a></div>\n\n' + html;
+            // encodeURI neutralises <, >, " and spaces in the route path; the escape of &
+            // and " keeps the value safe as an href attribute (no markup can break out).
+            var url = 'https://github.com/TeamStarWolf/TeamStarWolf/blob/main/' + encodeURI(vm.route.file);
+            var href = url.replace(/&/g, '&amp;').replace(/"/g, '&quot;');
+            return '<div class="tsw-edit"><a href="' + href + '" target="_blank" rel="noopener">Edit this page on GitHub</a></div>\n\n' + html;
           });
         },
         // The search box at the top of the sidebar: a button that opens the search overlay

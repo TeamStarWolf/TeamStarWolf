@@ -80,6 +80,10 @@ corrections:
     date: "2026-10-01"
     pr: 63
     what: "regulatory dates and requirements updated"
+  pr475-grc-accuracy:
+    date: "2026-12-02"
+    pr: 475
+    what: "frameworks, standards and certification facts refreshed from primary sources"
   pr68-page-added:
     date: "2026-09-29"
     pr: 68
@@ -1810,8 +1814,8 @@ pages:
     level: "Beginner to advanced"
     read_when: "You are picking which frameworks and standards to learn first for governance, risk and compliance work, and the certifications that go with them"
     start_at: "[Where to Start](#where-to-start), [Frameworks & Standards Reference](#frameworks-amp-standards-reference), [Free Training](#free-training)"
-    corrected: "pr63-regulatory-updates"
-    corrected_what: "CMMC Level 1 count updated in one row"
+    corrected: "pr475-grc-accuracy"
+    corrected_what: "PCI v4.0.1 and its 64 new requirements, CMMC/GDPR/SOC 2/FedRAMP framing, SP 800-53 control counts, COBIT 7, CIS v8.1, ROSI formula"
     reviewed: null
   disciplines/hacker-hobbies.md:
     audience: "Curious people exploring hacker culture: lock picking, radio, hardware, and conference villages"

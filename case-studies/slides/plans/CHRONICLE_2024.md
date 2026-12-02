@@ -76,7 +76,7 @@ Notes: Rows [144][3][20][133][33][134][109][110][70][135][112]. Six of the seven
 - **Volt Typhoon:** pre-positioning on IT networks to move to OT, with footholds of at least five years (AA24-038A).
 - **The telecom campaign:** call records, the communications of a limited number of people, and law enforcement request data.
 - **APT31 and APT40:** UK and US actions on 25 March; AA24-190A on 8 July.
-- **A 260,000-device botnet** run by Integrity Technology Group, consistent with Flax Typhoon per the FBI.
+- **A botnet run by Integrity Technology Group** (over 260,000 devices per the June advisory snapshot; over 200,000 at the DOJ's September disruption), consistent with Flax Typhoon per the FBI.
 - **Velvet Ant and UNC3886** persisted on load balancers and hypervisors.
 Caption: The 2024 statements do not use the name Salt Typhoon; the G1045 binding is the study's reading (Inferred).
 Notes: Volt Typhoon, high confidence [13]. Telecom [75][76][77]; Salt Typhoon binding Inferred [83]. APT31 [27][28]. APT40 [49]. Botnet [82][62]; Lumen's counts Reported [120]. Velvet Ant [85]. UNC3886 [86]. Sichuan Silence [79].
@@ -126,7 +126,7 @@ Right: The advisories and the money
 - Black Basta: over 500 organizations by May 2024.
 - RansomHub: at least 210 victims since February.
 - IC3: 3,156 ransomware complaints in 2024.
-- Coveware: 25% of victims paid in Q4.
+- 25% of victims in Coveware's Q4 2024 case data paid a ransom.
 Notes: Cronos [93][16][17][94]. Khoroshev [18][19]. Evil Corp [65][96]. Endgame [40]. Magnus [72]. 911 S5 [95]. Black Basta [39]. Akira [36]. RansomHub [60]. IC3 [98]. Chainalysis (Reported [99]). Coveware (Reported [100]). Change Healthcare home study [21]. Home study for the ransomware record: The Ransomware Ecosystem.
 
 ## PART 8 | Trust failed three ways: a maintainer, a domain, an update

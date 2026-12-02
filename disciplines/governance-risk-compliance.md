@@ -17,7 +17,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 7 min (1,668 words at 230 words a minute)
+About 8 min (1,867 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -37,7 +37,7 @@ You are picking which frameworks and standards to learn first for governance, ri
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-10-01, CMMC Level 1 count updated in one row ([#63](https://github.com/TeamStarWolf/TeamStarWolf/pull/63))
+2026-12-02, PCI v4.0.1 and its 64 new requirements, CMMC/GDPR/SOC 2/FedRAMP framing, SP 800-53 control counts, COBIT 7, CIS v8.1, ROSI formula ([#475](https://github.com/TeamStarWolf/TeamStarWolf/pull/475))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
@@ -65,7 +65,7 @@ GRC is framework-heavy but fundamentally about communication and process. Start 
 
 1. Read the [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework): free, authoritative, and widely adopted
 2. Work through [NIST SP 800-53 Rev 5](https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final) to understand what security controls actually look like at depth
-3. Practice with the CISA Cyber Resilience Review (CRR) self-assessment
+3. Practice with CISA's [Cross-Sector Cybersecurity Performance Goals (CPG 2.0)](https://www.cisa.gov/cross-sector-cybersecurity-performance-goals); CISA's older Cyber Resilience Review (CRR) service page now redirects there
 4. Explore OpenRMF to see how control frameworks are operationalized in practice
 5. Use the [CTID Mappings Explorer](https://center-for-threat-informed-defense.github.io/mappings-explorer/) to map NIST 800-53 controls to ATT&CK techniques; this connects compliance to threat reality
 
@@ -127,12 +127,12 @@ GRC is framework-heavy but fundamentally about communication and process. Start 
 | NIST SP 800-53 Rev 5 (current release 5.2.0, Aug 2025) | Federal and enterprise security controls catalog | [csrc.nist.gov](https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final) |
 | NIST RMF | Risk Management Framework: categorize through monitor | [csrc.nist.gov/projects/risk-management](https://csrc.nist.gov/projects/risk-management) |
 | ISO/IEC 27001:2022 | ISMS certification standard: global | [iso.org/standard/27001](https://www.iso.org/standard/27001) |
-| SOC 2 (AICPA) | Trust Service Criteria for SaaS and cloud | [aicpa.org](https://web.archive.org/web/20230129192448/https://www.aicpa.org/interestareas/frc/assuranceadvisoryservices/sorhome.html/) |
-| CIS Controls v8 | Prioritized security controls mapped to common attack patterns | [cisecurity.org](https://www.cisecurity.org/controls) |
-| COBIT 2019 | IT governance and management framework | [isaca.org/resources/cobit](https://www.isaca.org/resources/cobit) |
-| PCI DSS v4.0 | Payment card data security requirements | [pcisecuritystandards.org](https://www.pcisecuritystandards.org) |
+| SOC 2 (AICPA) | CPA examination report against the Trust Services Criteria, for SaaS and cloud | [aicpa-cima.com](https://www.aicpa-cima.com/resources/landing/system-and-organization-controls-soc-suite-of-services) |
+| CIS Controls v8.1 | Prioritized security controls mapped to common attack patterns | [cisecurity.org](https://www.cisecurity.org/controls) |
+| COBIT 7 | IT governance and management framework (ISACA's latest; succeeds COBIT 2019) | [isaca.org/resources/cobit](https://www.isaca.org/resources/cobit) |
+| PCI DSS v4.0.1 | Payment card data security requirements | [pcisecuritystandards.org](https://www.pcisecuritystandards.org) |
 | HIPAA Security Rule | Healthcare data security requirements | [hhs.gov](https://www.hhs.gov/hipaa/for-professionals/security/index.html) |
-| FedRAMP | Cloud security authorization for U.S. federal agencies | [fedramp.gov](https://www.fedramp.gov) |
+| FedRAMP | Cloud security authorization (FedRAMP now calls the outcome a "Certification") for U.S. federal use | [fedramp.gov](https://www.fedramp.gov) |
 
 ---
 
@@ -192,7 +192,7 @@ GRC is framework-heavy but fundamentally about communication and process. Start 
 - [NIST Cybersecurity Framework 2.0](https://www.nist.gov/cyberframework)
 - [NIST SP 800-53 Rev 5: Full Control Catalog](https://csrc.nist.gov/publications/detail/sp/800-53/rev-5/final)
 - [CTID Mappings Explorer: NIST 800-53 -> ATT&CK](https://ctid.mitre.org/mappings/external/nist/)
-- [CIS Controls v8](https://www.cisecurity.org/controls/cis-controls-list)
+- [CIS Controls v8.1](https://www.cisecurity.org/controls/cis-controls-list)
 - [FAIR Institute: Quantitative Risk Analysis](https://www.fairinstitute.org)
 - [OSCAL: Machine-Readable Compliance Data](https://pages.nist.gov/OSCAL/)
 - [FedRAMP Authorization Process](https://web.archive.org/web/20250118064134/https://www.fedramp.gov/program-basics/)
@@ -204,13 +204,13 @@ GRC is framework-heavy but fundamentally about communication and process. Start 
 | Framework | Type | Certifiable? | Who Needs It | Key Controls |
 |---|---|---|---|---|
 | NIST CSF 2.0 | Voluntary | No (but widely assessed) | US organizations, critical infrastructure | 6 functions: Govern, Identify, Protect, Detect, Respond, Recover |
-| NIST SP 800-53 R5 (release 5.2.0, Aug 2025) | Federal standard | Yes (FedRAMP, FISMA) | Federal agencies and contractors | 20 control families, 1,000+ controls |
-| ISO 27001:2022 | International standard | Yes (third-party audit) | Global organizations seeking trust/compliance | 93 controls in Annex A, 4 new for cloud/DevSecOps |
-| SOC 2 Type II | AICPA audit | Yes (CPA firm) | SaaS, cloud providers | 5 Trust Services Criteria (Security mandatory + Privacy/Availability/Confidentiality/Processing Integrity) |
-| PCI DSS v4.0 | Payment standard | Yes (QSA) | Any entity storing/processing card data | 12 requirements, 64 objectives |
-| CMMC 2.0 | US DoD standard | Yes (C3PAO for L2/L3) | Defense contractors (DIB) | L1:15 requirements (FAR 52.204-21; formerly 17), L2:110 (NIST 800-171), L3:+24 (NIST 800-172) |
+| NIST SP 800-53 R5 (release 5.2.0, Aug 2025) | Control catalog (baselines in 800-53B, assessment in 800-53A) | Not certified on its own; the control catalog behind FedRAMP Rev5 Certification and agency FISMA authorizations | Federal agencies and contractors | 20 control families; 300 base controls and 714 enhancements (release 5.2.0) |
+| ISO 27001:2022 | International standard | Yes (third-party audit) | Global organizations seeking trust/compliance | 93 controls in Annex A across 4 themes (Organizational, People, Physical, Technological), 11 new in the 2022 edition |
+| SOC 2 Type II | AICPA examination | No certification: a CPA attestation report | SaaS, cloud providers | 5 Trust Services Criteria (Security mandatory + Privacy/Availability/Confidentiality/Processing Integrity) |
+| PCI DSS v4.0.1 | Payment standard | Validated, not certified: a Report on Compliance (QSA, or ISA where allowed) or an SAQ, as the acquirer or payment brand requires | Any entity storing/processing card data | 12 core requirements; v4.0 added 64 new requirements, 51 of them future-dated to 31 March 2025 and now in effect |
+| CMMC 2.0 | US DoD standard | L1 self-assessment and affirmation (no certificate); L2 self-assessment or C3PAO certification assessment, as the solicitation specifies; L3 DCMA DIBCAC certification assessment after a Final Level 2 (C3PAO) status | Defense contractors (DIB) | L1:15 requirements (FAR 52.204-21; NIST mapped these to 17 in SP 800-171 Rev. 2, the count older CMMC material used), L2:110 (NIST 800-171), L3:+24 (NIST 800-172) |
 | HIPAA Security Rule | US law | No certification, but auditable | Healthcare covered entities and BAs | Administrative, Physical, Technical safeguards |
-| GDPR | EU law | No certification, but fines | Any org processing EU residents' data | Data minimization, consent, DSAR, 72hr breach notification |
+| GDPR | EU law | Voluntary certification (Art 42); fines under Art 83 | Orgs established in the EU, or offering goods/services to or monitoring people in the EU (Art 3) | Data minimization, consent, DSAR; controller notifies the supervisory authority without undue delay, where feasible within 72h, unless the breach is unlikely to risk individuals' rights; processors notify the controller without undue delay (Art 33) |
 
 #### Risk Management Process
 
@@ -237,7 +237,7 @@ Quantitative Risk (FAIR Model)
 - LEF (Loss Event Frequency) = TEF (Threat Event Frequency) × Vulnerability
 - LM (Loss Magnitude) = Primary Loss + Secondary Loss
 - ALE = Annual Loss Expectancy = LEF × LM
-- ROSI = (Reduced risk exposure × Asset value) - Control cost
+- ROSI (Return on Security Investment) = (reduction in annual expected loss - annual control cost) / annual control cost, expressed as a percentage
 
 #### Compliance Program Operations
 
@@ -252,7 +252,7 @@ Third-Party Risk Management (TPRM)
 - Tier 2 (important) -> questionnaire + SOC 2 review
 - Tier 3 (low risk) -> self-attestation
 - Assessment platforms: ProcessUnity, BitSight, SecurityScorecard (passive monitoring), CyberGRX
-- Contract requirements: Security addendum with right-to-audit, breach notification SLA (72hr), data handling requirements, subprocessor approval
+- Contract requirements: Security addendum with right-to-audit, breach notification SLA (e.g. 72hr, set to support your own notification obligations), data handling requirements, subprocessor approval
 
 #### Policy Framework
 

@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 51 min (11,823 words at 230 words a minute)
+About 52 min (11,891 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -113,7 +113,7 @@ Evidence grade: the vulnerabilities, fixes, mitigations, directives and governme
 
 This study covers the ProxyLogon chain and its exploitation from the first observed use in January 2021 through the July 2021 attributions and the 2025 and 2026 court record, together with the follow-on Exchange chains of 2021 (ProxyShell, ProxyToken, ProxyOracle) that came from the same research and the same attack surface. The SolarWinds intrusions are a separate event: Microsoft states the HAFNIUM Exchange activity is in no way connected to them (Confirmed [2]), and the APT29 use of an older Exchange Control Panel bug (CVE-2020-0688) belongs in the [SolarWinds and SUNBURST study](/case-studies/SOLARWINDS_SUNBURST.md). APT41 and the Winnti cluster get one paragraph here; their home is the [APT41 public record study](/case-studies/APT41_PUBLIC_RECORD.md).
 
-Every source was opened on 3 November 2026. Facts come from the organization that first published them, linked to the exact page. Figures are given as the source states them, with a note when the figure is a floor, an estimate, or a third party's count. Each claim carries a grade:
+Every source was opened on 3 November 2026, except source 81, opened on 2 December 2026. Facts come from the organization that first published them, linked to the exact page. Figures are given as the source states them, with a note when the figure is a floor, an estimate, or a third party's count. Each claim carries a grade:
 
 | Grade | Meaning |
 |---|---|
@@ -405,7 +405,7 @@ Microsoft's responder guidance says the updates do not evict an adversary alread
 
 ### What the government required
 
-ED 21-02 (3 March 2021) required federal agencies to triage, patch and report by 5 March, with forensic triage or disconnection; compromised servers stayed off the domain until rebuilt (Confirmed [51]). Supplemental Direction V1 (31 March) required the April updates by 16 April; V2 (13 April) required MSERT and Test-ProxyLogon scans and hardening by 28 June: updates within 48 hours, supported versions only, no Exchange account in Domain Admins, and 180 days of logs (Confirmed [51]). ED 21-02 was closed on 8 January 2026 and its actions moved under BOD 22-01 (Confirmed [51]).
+ED 21-02 (3 March 2021) required federal agencies to triage, patch and report by 5 March, with forensic triage or disconnection; compromised servers stayed off the domain until rebuilt (Confirmed [51]). Supplemental Direction V1 (31 March) required the April updates by 16 April; V2 (13 April) required MSERT and Test-ProxyLogon scans and hardening by 28 June: updates within 48 hours, supported versions only, no Exchange account in Domain Admins, and 180 days of logs (Confirmed [51]). ED 21-02 was closed on 8 January 2026 and its actions moved under BOD 22-01 (Confirmed [51]); BOD 22-01 was itself revoked on 10 June 2026 by BOD 26-04, "Prioritizing Security Updates Based on Risk" (Confirmed [81]).
 
 ### Catalogs lag events
 
@@ -606,7 +606,7 @@ The study's techniques are saved as an ATT&CK Navigator layer, [navigator/librar
 
 ## Sources
 
-All sources were opened on 3 November 2026. "Primary" means the organization that published the fact; grades apply to the source as used here. The URL for source 69 is printed as text rather than a link because the EEAS site answers automated link checkers with HTTP 403; copy it into a browser to read it.
+All sources were opened on 3 November 2026, except source 81, added in the December 2026 revision and opened on 2 December 2026. "Primary" means the organization that published the fact; grades apply to the source as used here. The URL for source 69 is printed as text rather than a link because the EEAS site answers automated link checkers with HTTP 403; copy it into a browser to read it.
 
 | # | Source | URL | Opened | Grade |
 |---|---|---|---|---|
@@ -690,6 +690,7 @@ All sources were opened on 3 November 2026. "Primary" means the organization tha
 | 78 | MITRE ATT&CK v20, T1190 Exploit Public-Facing Application (C0024 row) | [attack.mitre.org/techniques/T1190/](https://attack.mitre.org/techniques/T1190/) | 2026-11-03 | Confirmed |
 | 79 | MITRE ATT&CK v20, T1087.003 Email Account | [attack.mitre.org/techniques/T1087/003/](https://attack.mitre.org/techniques/T1087/003/) | 2026-11-03 | Confirmed |
 | 80 | TeamStarWolf library data: `data/attack/` (technique profiles, campaigns, software, superseded_by, technique_to_d3fend, d3fend_countermeasures), `data/weaknesses/`, the `mitre/` tree and `mitre/groups/G0125.md` | [github.com/TeamStarWolf/TeamStarWolf/tree/main/data/attack](https://github.com/TeamStarWolf/TeamStarWolf/tree/main/data/attack) | 2026-11-03 | Confirmed |
+| 81 | CISA, BOD 26-04 Prioritizing Security Updates Based on Risk (issued 10 Jun 2026; supersedes and revokes BOD 22-01 and BOD 19-02) | [cisa.gov](https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk) | 2026-12-02 | Confirmed |
 
 *© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. License: [ATT&CK Terms of Use](https://attack.mitre.org/resources/legal-and-branding/terms-of-use/). ATT&CK® and MITRE ATT&CK® are registered trademarks of The MITRE Corporation. This project is not affiliated with or endorsed by MITRE.*
 

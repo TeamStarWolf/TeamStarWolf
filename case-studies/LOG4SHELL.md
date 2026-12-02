@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 58 min (13,439 words at 230 words a minute)
+About 59 min (13,509 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -108,7 +108,7 @@ Evidence grade: the vulnerability, the fix history, the exploitation by named ac
 
 ## Scope and method
 
-This study covers CVE-2021-44228 and its four follow-on CVEs, from the 2013 feature request through the long tail measured in 2025 and 2026. It draws on the Apache Log4j project's announcements, changelog, issue tracker and security pages; the CVE, NVD, KEV and EPSS records; CISA advisories and directives and the Cyber Safety Review Board report; primary vendor research from Microsoft, Mandiant, CrowdStrike, Check Point, Cisco Talos, Cloudflare, Bitdefender, 360 Netlab, Google, JFrog, Sonatype, Veracode and others; national CERT guidance from Switzerland and the Netherlands; open detection content; and the live MITRE ATT&CK, CWE and D3FEND records and the library's own data files. Every source was opened on 3 November 2026. Quotations are kept to a few words.
+This study covers CVE-2021-44228 and its four follow-on CVEs, from the 2013 feature request through the long tail measured in 2025 and 2026. It draws on the Apache Log4j project's announcements, changelog, issue tracker and security pages; the CVE, NVD, KEV and EPSS records; CISA advisories and directives and the Cyber Safety Review Board report; primary vendor research from Microsoft, Mandiant, CrowdStrike, Check Point, Cisco Talos, Cloudflare, Bitdefender, 360 Netlab, Google, JFrog, Sonatype, Veracode and others; national CERT guidance from Switzerland and the Netherlands; open detection content; and the live MITRE ATT&CK, CWE and D3FEND records and the library's own data files. Every source was opened on 3 November 2026, except source 90, opened on 2 December 2026. Quotations are kept to a few words.
 
 | Grade | Meaning |
 |---|---|
@@ -336,7 +336,7 @@ These methods form a ladder of resilience to repackaging: file name, then embedd
 
 ### What the government asked for
 
-CISA's guidance urged high-fidelity file system scanning, checking its vendor database for SaaS and cloud gaps, verification with both the CISA scanner and the CERT/CC scanner, and patching over mitigation, because tracking mitigation status asset by asset adds administrative overhead (Confirmed [45]). Emergency Directive 22-02, issued 17 December 2021, required federal civilian agencies by 5 pm EST on 23 December to enumerate solution stacks accepting data input from the internet, check them against CISA's repository, and update, mitigate or remove affected assets; for affected stacks agencies had to "assume compromise" and hunt, with outbound LDAP and RMI traffic as the example; reports were due 28 December, and CISA was to report to the DHS Secretary and the OMB Director by 15 February 2022 (Confirmed [43]). CISA closed the directive on 8 April 2022 and moved its actions into BOD 22-01, which still requires full remediation wherever updates exist (Confirmed [43]).
+CISA's guidance urged high-fidelity file system scanning, checking its vendor database for SaaS and cloud gaps, verification with both the CISA scanner and the CERT/CC scanner, and patching over mitigation, because tracking mitigation status asset by asset adds administrative overhead (Confirmed [45]). Emergency Directive 22-02, issued 17 December 2021, required federal civilian agencies by 5 pm EST on 23 December to enumerate solution stacks accepting data input from the internet, check them against CISA's repository, and update, mitigate or remove affected assets; for affected stacks agencies had to "assume compromise" and hunt, with outbound LDAP and RMI traffic as the example; reports were due 28 December, and CISA was to report to the DHS Secretary and the OMB Director by 15 February 2022 (Confirmed [43]). CISA closed the directive on 8 April 2022 and moved its actions into BOD 22-01, which while in force required agencies to fully remediate Log4j (Confirmed [43]); BOD 22-01 was itself revoked on 10 June 2026 by BOD 26-04, "Prioritizing Security Updates Based on Risk" (Confirmed [90]).
 
 ### The response cost, and what the CSRB recommended
 
@@ -577,7 +577,7 @@ The study's techniques are saved as an ATT&CK Navigator layer, [navigator/librar
 
 ## Sources
 
-All sources were opened on 3 November 2026. "Primary" means the organization that published the fact; grades apply to the source as used here.
+All sources were opened on 3 November 2026, except source 90, added in the December 2026 revision and opened on 2 December 2026. "Primary" means the organization that published the fact; grades apply to the source as used here.
 
 | # | Source | URL | Opened | Grade |
 |---|---|---|---|---|
@@ -670,6 +670,7 @@ All sources were opened on 3 November 2026. "Primary" means the organization tha
 | 87 | MITRE CWE, CWE-917 | [cwe.mitre.org/data/definitions/917.html](https://cwe.mitre.org/data/definitions/917.html) | 2026-11-03 | Confirmed |
 | 88 | MITRE D3FEND API, technique records (Outbound Traffic Filtering and the other countermeasures named in Part 6) | [d3fend.mitre.org/api/technique/d3f:OutboundTrafficFiltering.json](https://d3fend.mitre.org/api/technique/d3f:OutboundTrafficFiltering.json) | 2026-11-03 | Confirmed |
 | 89 | TeamStarWolf library data: `data/weaknesses/cwe.jsonl`, `data/weaknesses/capec.jsonl`, `data/attack/technique_to_d3fend.jsonl`, `data/attack/d3fend_countermeasures.jsonl`, `data/attack/superseded_by.jsonl`, the `mitre/` tree and `CVE_REFERENCE.md` | [github.com/TeamStarWolf/TeamStarWolf/tree/main/data](https://github.com/TeamStarWolf/TeamStarWolf/tree/main/data) | 2026-11-03 | Confirmed |
+| 90 | CISA, BOD 26-04 Prioritizing Security Updates Based on Risk (issued 10 Jun 2026; supersedes and revokes BOD 22-01 and BOD 19-02) | [cisa.gov](https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk) | 2026-12-02 | Confirmed |
 
 *© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. License: [ATT&CK Terms of Use](https://attack.mitre.org/resources/legal-and-branding/terms-of-use/). ATT&CK® and MITRE ATT&CK® are registered trademarks of The MITRE Corporation. This project is not affiliated with or endorsed by MITRE.*
 

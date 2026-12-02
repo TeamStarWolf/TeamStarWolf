@@ -1,0 +1,134 @@
+#!/usr/bin/env python3
+"""Theme-token enforcement for the library's stylesheet (index.html's <style>).
+
+Release-1 theme-and-bar unification, rule R5: fail when the stylesheet declares a
+`font-size` that is not a scale step, or a colour that is not a token. Without it the
+page drifts off the shared theme again (the 46 hand-rolled sizes this check replaced
+are what un-enforced drift looks like).
+
+This is the LIBRARY'S OWN copy of the enforcement check. The reference build owns the
+canonical implementation that the four sites are meant to share; when that script lands,
+this one is replaced by a copy of it. Until then the library enforces the same two rules
+here, beside the repo's other checks.
+
+Rules
+  font-size: every declared value must be `var(--t-NN)` (a scale step) or `inherit`, OR a
+             named variable on SIZE_ALLOW (dense data cells, with a reason). The scale and
+             the role map live in index.html's token block.
+  colour:    no raw colour literal (hex, rgb(), hsl()) in a component rule. Literals are
+             allowed only inside the `:root` token-definition blocks (where the palette is
+             defined) and on COLOUR_ALLOW (data-visualisation colours), and shadow/gradient
+             values are not scanned (they are not text/surface colours).
+
+Usage:
+    python scripts/check_theme_tokens.py              # exit 1 on any violation
+    python scripts/check_theme_tokens.py --self-test  # confirm it fails on a planted fault
+"""
+from __future__ import annotations
+import os, re, sys
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+TARGET = os.path.join(ROOT, "index.html")
+
+# Dense-data-cell sizes allowed off the scale, each a named var with a one-line reason.
+# Empty for the library: every size maps onto the scale.
+SIZE_ALLOW: dict[str, str] = {}
+
+# Data-visualisation colour literals allowed in component rules (heatmap ramps, severity
+# and grade colours). Empty for the library: its data colours are theme tokens.
+COLOUR_ALLOW: set[str] = set()
+
+COMMENT = re.compile(r"/\*.*?\*/", re.S)
+STYLE = re.compile(r"<style[^>]*>(.*?)</style>", re.S | re.I)
+HEX = re.compile(r"#[0-9a-fA-F]{3,8}\b")
+COLOUR_FUNC = re.compile(r"\b(?:rgb|rgba|hsl|hsla)\s*\(", re.I)
+# A pure token block: its whole selector list is :root / :root[...] with no combinator.
+ROOT_SEL = re.compile(r"^\s*:root(?:\[[^\]]*\])?\s*(?:,\s*:root(?:\[[^\]]*\])?\s*)*$")
+# Properties whose value is a colour we police (not shadows or gradients).
+COLOUR_PROP = re.compile(
+    r"(?<![\w-])(color|background-color|background|border(?:-(?:top|right|bottom|left))?-color|"
+    r"border(?:-(?:top|right|bottom|left))?|outline(?:-color)?|fill|stroke|"
+    r"text-decoration-color|caret-color|column-rule-color)\s*:\s*([^;]+)", re.I)
+
+
+def read_style(text: str) -> str:
+    m = STYLE.search(text)
+    if not m:
+        raise SystemExit(TARGET + ": no <style> block found")
+    return COMMENT.sub(" ", m.group(1))
+
+
+def iter_rules(css: str):
+    """Yield (selector, body) for each rule, descending into @media/@supports once."""
+    i, n = 0, len(css)
+    while i < n:
+        brace = css.find("{", i)
+        if brace == -1:
+            break
+        sel = css[i:brace].strip().split("}")[-1].strip()
+        depth, j = 1, brace + 1
+        while j < n and depth:
+            if css[j] == "{":
+                depth += 1
+            elif css[j] == "}":
+                depth -= 1
+            j += 1
+        body = css[brace + 1:j - 1]
+        if sel.startswith("@"):
+            yield from iter_rules(body)
+        else:
+            yield sel, body
+        i = j
+
+
+def check(text: str) -> list[str]:
+    css = read_style(text)
+    problems: list[str] = []
+    # font-size: global, every declaration must be a scale step or inherit/allow-listed.
+    for m in re.finditer(r"font-size\s*:\s*([^;}]+)", css):
+        val = m.group(1).strip()
+        if val.startswith("var(--t-") or val == "inherit" or val in SIZE_ALLOW:
+            continue
+        if val.startswith("var(") and val[4:].split(")")[0] in SIZE_ALLOW:
+            continue
+        problems.append(f"font-size off the scale: '{val}' (use a var(--t-NN) step)")
+    # colour: only in component rules (not the :root token blocks), colour properties only.
+    for sel, body in iter_rules(css):
+        if ROOT_SEL.match(sel):
+            continue
+        for pm in COLOUR_PROP.finditer(body):
+            prop, val = pm.group(1), pm.group(2)
+            for lit in HEX.findall(val):
+                if lit.lower() not in COLOUR_ALLOW:
+                    problems.append(f"colour literal '{lit}' in {prop} on '{sel.strip()[:60]}' (use a token)")
+            if COLOUR_FUNC.search(val) and not COLOUR_ALLOW:
+                problems.append(f"colour function literal in {prop} on '{sel.strip()[:60]}' (use a token)")
+    return problems
+
+
+def main() -> int:
+    text = open(TARGET, encoding="utf-8").read()
+    if "--self-test" in sys.argv:
+        planted = text.replace("</style>", "  .tsw-planted { font-size: 15px; color: #abcdef; }\n</style>", 1)
+        probs = check(planted)
+        sizes = [p for p in probs if p.startswith("font-size")]
+        colours = [p for p in probs if p.startswith("colour")]
+        if sizes and colours:
+            print("self-test OK: the check fails on a planted off-scale size and colour literal")
+            return 0
+        print("self-test FAILED: planted fault not caught")
+        for p in probs:
+            print("  -", p)
+        return 1
+    problems = check(text)
+    if problems:
+        print("FAIL: theme-token violations in index.html (rule R5):")
+        for p in problems:
+            print("  -", p)
+        return 1
+    print("OK: every font-size is a scale step and every component colour is a token")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

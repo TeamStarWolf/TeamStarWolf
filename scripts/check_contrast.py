@@ -93,7 +93,7 @@ BLOCKS = {
     "dark": re.compile(r':root,\s*:root\[data-theme="dark"\]\s*\{(.*?)\n\s*\}', re.S),
     "light": re.compile(r':root\[data-theme="light"\]\s*\{(.*?)\n\s*\}', re.S),
 }
-DECL_RE = re.compile(r"(--tsw-[\w-]+)\s*:\s*([^;]+);")
+DECL_RE = re.compile(r"(--[\w-]+)\s*:\s*([^;]+);")   # every custom property, incl. the --fg/--bg/--accent tokens
 HEX_RE = re.compile(r"#[0-9a-fA-F]{6}\b|#[0-9a-fA-F]{3}\b")
 RGBA_RE = re.compile(r"rgba?\(\s*([\d.]+)\s*,\s*([\d.]+)\s*,\s*([\d.]+)\s*(?:,\s*([\d.]+)\s*)?\)")
 
@@ -114,7 +114,7 @@ def tokens(css: str) -> dict[str, dict[str, str]]:
 def resolve(toks: dict, name: str) -> str:
     v = toks[name]
     for _ in range(10):
-        m = re.fullmatch(r"var\((--tsw-[\w-]+)\)", v)
+        m = re.fullmatch(r"var\((--[\w-]+)\)", v)
         if not m:
             return v
         v = toks[m.group(1)]

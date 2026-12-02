@@ -39,7 +39,7 @@ You are weighing whether to attack or defend AI systems, you are mapping LLM thr
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-09-29, note added on the 2026 OWASP Top 10 for LLM Applications ([#62](https://github.com/TeamStarWolf/TeamStarWolf/pull/62))
+2026-12-02, control framing (support vs satisfy), AU-2 logging, RAG and confidence guidance, the dated 2026 OWASP Top 10, retired AWS/Azure exams, and NIST AI RMF / 600-1 / 800-218A status ([#478](https://github.com/TeamStarWolf/TeamStarWolf/pull/478))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

@@ -33,7 +33,7 @@ Part of the [domain hubs](/hubs/README.md). 42 reference documents in this domai
 
 | Reference | What it covers | Reading time |
 |---|---|---|
-| [Vulnerability Root Causes](/VULNERABILITY_ROOT_CAUSES.md) | Most vulnerabilities are not unique. | 10 min |
+| [Vulnerability Root Causes](/VULNERABILITY_ROOT_CAUSES.md) | The root-cause layer of the library: the recurring weakness classes beneath findings, grounded in the MITRE CWE pillars, sitting below attack vectors and above what a scan reports, each linked to its deep reference and control | 10 min |
 | [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md) | CVSS v3.1/v4.0 scoring, EPSS prioritization, CISA KEV, scanning tools, patch management, and program KPIs | 14 min |
 | [Vulnerability Prioritization Reference](/VULNERABILITY_PRIORITIZATION_REFERENCE.md) | SSVC decision models (CERT/CC trees, CISA Track/Track*/Attend/Act), KEV semantics and BOD 26-04 timelines, EPSS probability vs percentile, Vulnrichment, CSAF/VEX/OpenVEX, CTID KEV->ATT&CK mappings, SLA policy design | 23 min |
 | [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md) | How enterprise scanners (Tenable, Qualys, Rapid7, Wiz, Defender VM, CrowdStrike, Snyk, Invicti, Nessus) are deployed, their finding and severity taxonomies, a cross-scanner catalog of finding types, and where findings land in ServiceNow Vulnerability Response | 8 min |

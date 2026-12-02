@@ -84,14 +84,20 @@ def iter_rules(css: str):
 def check(text: str) -> list[str]:
     css = read_style(text)
     problems: list[str] = []
-    # font-size: global, every declaration must be a scale step or inherit/allow-listed.
+    # The scale steps are whatever --t-NN tokens the stylesheet actually defines, so the
+    # check follows the scale. A font-size must reference one of THESE (not just any --t-*
+    # name): var(--t-99) or a mistyped var(--t-15) is off the scale and fails.
+    scale = set(re.findall(r"(--t-\d+)\s*:", css))
+    allowed = scale | set(SIZE_ALLOW)
     for m in re.finditer(r"font-size\s*:\s*([^;}]+)", css):
         val = m.group(1).strip()
-        if val.startswith("var(--t-") or val == "inherit" or val in SIZE_ALLOW:
+        core = re.sub(r"\s*!important\s*$", "", val).strip()
+        if core == "inherit":
             continue
-        if val.startswith("var(") and val[4:].split(")")[0] in SIZE_ALLOW:
+        ref = re.fullmatch(r"var\(\s*(--[\w-]+)\s*(?:,[^)]*)?\)", core)
+        if ref and ref.group(1) in allowed:
             continue
-        problems.append(f"font-size off the scale: '{val}' (use a var(--t-NN) step)")
+        problems.append(f"font-size off the scale: '{val}' (use a defined var(--t-NN) step)")
     # colour: only in component rules (not the :root token blocks), colour properties only.
     for sel, body in iter_rules(css):
         if ROOT_SEL.match(sel):
@@ -109,12 +115,16 @@ def check(text: str) -> list[str]:
 def main() -> int:
     text = open(TARGET, encoding="utf-8").read()
     if "--self-test" in sys.argv:
-        planted = text.replace("</style>", "  .tsw-planted { font-size: 15px; color: #abcdef; }\n</style>", 1)
+        planted = text.replace(
+            "</style>",
+            "  .tsw-planted { font-size: 15px; color: #abcdef; }\n"
+            "  .tsw-planted2 { font-size: var(--t-99); }\n</style>", 1)
         probs = check(planted)
         sizes = [p for p in probs if p.startswith("font-size")]
         colours = [p for p in probs if p.startswith("colour")]
-        if sizes and colours:
-            print("self-test OK: the check fails on a planted off-scale size and colour literal")
+        undefined = [p for p in sizes if "--t-99" in p]
+        if sizes and colours and undefined:
+            print("self-test OK: fails on a planted off-scale size, an undefined scale var, and a colour literal")
             return 0
         print("self-test FAILED: planted fault not caught")
         for p in probs:

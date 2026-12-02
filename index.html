@@ -89,8 +89,8 @@
       --tsw-border:        var(--line-2);
       --tsw-border-soft:   var(--line);
       --tsw-sidebar-bg:    #0a0a12;
-      --tsw-nav-bg:        rgba(10, 10, 18, .74);   /* the glass */
-      --tsw-glass:         rgba(10, 10, 18, .74);
+      --tsw-nav-bg:        color-mix(in srgb, var(--bg) 74%, transparent);   /* the glass */
+      --tsw-glass:         color-mix(in srgb, var(--bg) 74%, transparent);
 
       --tsw-text:          var(--fg);
       --tsw-text-muted:    var(--fg-2);
@@ -112,10 +112,10 @@
       --tsw-wolf-1:        #a63bff;
       --tsw-wolf-2:        #7a16e6;
 
-      --tsw-tint:          rgba(183, 148, 255, .08);
-      --tsw-tint-strong:   rgba(183, 148, 255, .14);
+      --tsw-tint:          color-mix(in srgb, var(--accent) 8%, transparent);
+      --tsw-tint-strong:   color-mix(in srgb, var(--accent) 14%, transparent);
       --tsw-row-alt:       rgba(255, 255, 255, .022);
-      --tsw-row-hover:     rgba(183, 148, 255, .07);
+      --tsw-row-hover:     color-mix(in srgb, var(--accent) 7%, transparent);
       --tsw-selection:     rgba(155, 92, 255, .30);
       --tsw-shadow:        rgba(0, 0, 0, .5);
       --tsw-glow-a:        rgba(166, 59, 255, .12);
@@ -171,8 +171,8 @@
       --tsw-border:        var(--line-2);
       --tsw-border-soft:   var(--line);
       --tsw-sidebar-bg:    #e9e7f3;
-      --tsw-nav-bg:        rgba(244, 243, 250, .8);
-      --tsw-glass:         rgba(244, 243, 250, .8);
+      --tsw-nav-bg:        color-mix(in srgb, var(--bg) 80%, transparent);
+      --tsw-glass:         color-mix(in srgb, var(--bg) 80%, transparent);
 
       --tsw-text:          var(--fg);
       --tsw-text-muted:    var(--fg-2);
@@ -193,10 +193,10 @@
       --tsw-wolf-1:        #a63bff;
       --tsw-wolf-2:        #7a16e6;
 
-      --tsw-tint:          rgba(91, 33, 182, .06);
-      --tsw-tint-strong:   rgba(91, 33, 182, .10);
+      --tsw-tint:          color-mix(in srgb, var(--accent) 6%, transparent);
+      --tsw-tint-strong:   color-mix(in srgb, var(--accent) 10%, transparent);
       --tsw-row-alt:       rgba(21, 19, 31, .03);
-      --tsw-row-hover:     rgba(91, 33, 182, .06);
+      --tsw-row-hover:     color-mix(in srgb, var(--accent) 6%, transparent);
       --tsw-selection:     rgba(91, 33, 182, .20);
       --tsw-shadow:        rgba(21, 19, 31, .14);
       --tsw-glow-a:        rgba(166, 59, 255, .05);
@@ -666,7 +666,7 @@
       position: fixed; top: 8px; left: 8px; z-index: 100;
       padding: .55rem 1rem; border-radius: 8px;
       background: var(--tsw-surface-2); color: var(--tsw-text); border: 1px solid var(--tsw-focus);
-      font-weight: 650; text-decoration: none;
+      font-weight: 650; font-size: var(--t-14); text-decoration: none;
       transform: translateY(-160%);
     }
     .tsw-skip:focus { transform: none; }
@@ -782,27 +782,32 @@
     .markdown-section tbody tr:nth-child(even) { background: var(--tsw-row-alt); }
     .markdown-section tbody tr:hover { background: var(--tsw-row-hover); }
 
-    /* ---------- Code ---------- */
-    .markdown-section code {
+    /* ---------- Code ----------
+       Code size is the reference build's own rule and is the one size allowed off the fixed
+       scale (named on check_theme_tokens.py's allow-list): INLINE code is sized relative to
+       its surrounding text (0.9em), so code in a 14px table cell is smaller than code in 16px
+       prose; a code BLOCK takes a scale step on <pre> (--t-14) and its <code> inherits it. The
+       .content prefix outranks docsify's vue.css, which otherwise forces 0.8em everywhere. */
+    .content .markdown-section code {
       font-family: var(--tsw-mono);
       background: var(--tsw-code-bg);
       color: var(--tsw-code-fg);
       border: 1px solid var(--tsw-code-border);
       border-radius: 6px;
-      padding: .12em .42em; font-size: var(--t-13);
+      padding: .12em .42em; font-size: 0.9em;
     }
     /* A long inline path or API route wraps instead of running off a phone screen (break-word,
        not anywhere, so table columns keep their width and the table scrolls instead). */
     .markdown-section :not(pre) > code { overflow-wrap: break-word; }
-    .markdown-section pre {
+    .content .markdown-section pre {
       background: var(--tsw-pre-bg);
       border: 1px solid var(--tsw-border-soft);
       border-radius: 10px;
-      margin: 1.3rem 0; padding: 0;
+      margin: 1.3rem 0; padding: 0; font-size: var(--t-14);
     }
-    .markdown-section pre > code {
+    .content .markdown-section pre > code {
       background: transparent; border: 0; color: var(--tsw-pre-fg);
-      font-size: var(--t-14); line-height: 1.65; padding: 1.05rem 1.2rem; display: block;
+      font-size: inherit; line-height: 1.65; padding: 1.05rem 1.2rem; display: block;
     }
     .markdown-section pre::after { display: none; }
     /* Literal text renders as typed: no programming ligatures in code. */
@@ -826,6 +831,8 @@
       font-size: var(--t-12) !important;
     }
     .docsify-copy-code-button:hover { color: var(--tsw-link) !important; }
+    /* the plugin's "Copied"/"Error" state spans carry their own em size; keep them on 12px */
+    .docsify-copy-code-button span { font-size: inherit !important; }
 
     /* docsify-tabs */
     .markdown-section .docsify-tabs__tab { color: var(--tsw-text-muted); background: transparent; }
@@ -880,8 +887,10 @@
     }
 
     /* ---------- Pagination ---------- */
-    .pagination-item-title { color: var(--tsw-text-muted) !important; }
-    .pagination-item-label { color: var(--tsw-link) !important; }
+    /* The docsify pagination plugin renders the prev/next titles at 25.6px and the labels at
+       12.8px; bring both onto the scale (the plugin's own CSS needs !important to beat). */
+    .pagination-item-title { color: var(--tsw-text-muted) !important; font-size: var(--t-16) !important; }
+    .pagination-item-label { color: var(--tsw-link) !important; font-size: var(--t-12) !important; }
     .docsify-pagination-container { border-top: 1px solid var(--tsw-border); }
 
     /* ---------- Misc ---------- */
@@ -1547,7 +1556,9 @@
     .markdown-section .tsw-tl-btn:hover { border-color: var(--tsw-link); }
     .markdown-section .tsw-tl-status { margin: .4rem 0 .2rem; font-size: var(--t-14); color: var(--tsw-text-muted); font-variant-numeric: tabular-nums; }
     .markdown-section .tsw-tl-year { margin: 1.3rem 0 0; }
-    .markdown-section h2.tsw-tl-yh { font-size: var(--t-22); margin: 0 0 .7rem; padding: 0; border: 0; background: none; font-variant-numeric: tabular-nums; }
+    /* The timeline's year heading is a 22px subsection, so it takes the role weight 600 (not
+       the 700 the h1/h2 group sets); tsw-tl-title below is 18/600, the card-title role. */
+    .markdown-section h2.tsw-tl-yh { font-size: var(--t-22); font-weight: 600; margin: 0 0 .7rem; padding: 0; border: 0; background: none; font-variant-numeric: tabular-nums; }
     .markdown-section ol.tsw-tl-list {
       list-style: none; margin: 0; padding: 0 0 0 20px; border-left: 2px solid var(--tsw-border-soft);
     }

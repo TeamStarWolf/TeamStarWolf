@@ -112,12 +112,18 @@ def tokens(css: str) -> dict[str, dict[str, str]]:
 
 
 def resolve(toks: dict, name: str) -> str:
-    v = toks[name]
-    for _ in range(10):
+    v = toks[name].strip()
+    for _ in range(12):
         m = re.fullmatch(r"var\((--[\w-]+)\)", v)
-        if not m:
-            return v
-        v = toks[m.group(1)]
+        if m:
+            v = toks[m.group(1)].strip()
+            continue
+        # color-mix(in srgb, var(--token) P%, transparent) is that token at P% alpha.
+        cm = re.fullmatch(r"color-mix\(in srgb,\s*var\((--[\w-]+)\)\s+([\d.]+)%\s*,\s*transparent\)", v)
+        if cm:
+            r, g, b, _ = colours(resolve(toks, cm.group(1)))[0]
+            return f"rgba({int(round(r))}, {int(round(g))}, {int(round(b))}, {float(cm.group(2)) / 100})"
+        return v
     return v
 
 

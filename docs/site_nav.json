@@ -31,7 +31,9 @@
       ["Index", "/INDEX.md"],
       ["Explore", "/explore.md"]
     ]},
-    {"label": "Case studies", "path": "/case-studies/README.md", "children": [
+    {"label": "Case studies", "path": "/case-studies/README.md",
+      "card": {"blurb": "Evidence-graded studies of how the threat landscape is changing, written from primary sources, each one dated, with figures and PDF downloads.", "links": [["Timeline", "/case-studies/TIMELINE.md"], ["Incidents", "/case-studies/TIMELINE.md?kind=incident"], ["Vulnerabilities", "/case-studies/TIMELINE.md?kind=vulnerability"], ["Threat actors", "/case-studies/TIMELINE.md?kind=actor"]]},
+      "children": [
       ["All case studies", "/case-studies/README.md"],
       ["Timeline", "/case-studies/TIMELINE.md"],
       ["Incidents", "/case-studies/TIMELINE.md?kind=incident"],
@@ -41,7 +43,9 @@
       ["Period records", "/case-studies/TIMELINE.md?kind=era"],
       ["Attack surfaces", "/case-studies/TIMELINE.md?kind=reference"]
     ]},
-    {"label": "Chronicles", "path": "/case-studies/TIMELINE.md?kind=era", "children": [
+    {"label": "Chronicles", "path": "/case-studies/TIMELINE.md?kind=era",
+      "card": {"blurb": "The field told by period, decade by decade and year by year, each record gathering the events and studies that defined its time.", "links": [["2026", "/case-studies/CHRONICLE_2026.md"], ["2025", "/case-studies/CHRONICLE_2025.md"], ["2024", "/case-studies/CHRONICLE_2024.md"], ["Period records", "/case-studies/TIMELINE.md?kind=era"]]},
+      "children": [
       ["All chronicles", "/case-studies/TIMELINE.md?kind=era"],
       ["1990s", "/case-studies/TIMELINE.md?kind=era&from=1990&to=1999"],
       ["2000s", "/case-studies/TIMELINE.md?kind=era&from=2000&to=2009"],
@@ -55,7 +59,9 @@
       ["2025", "/case-studies/CHRONICLE_2025.md"],
       ["2026", "/case-studies/CHRONICLE_2026.md"]
     ]},
-    {"label": "Guides", "path": "/guides/README.md", "children": [
+    {"label": "Guides", "path": "/guides/README.md",
+      "card": {"blurb": "Self-contained how-to procedures with prerequisites, numbered steps, and checkpoints, from CVE triage to ransomware response.", "links": [["Triage a CVE", "/guides/TRIAGE_A_CVE.md"], ["Build a detection", "/guides/BUILD_YOUR_FIRST_DETECTION.md"], ["Respond to ransomware", "/guides/RESPOND_TO_RANSOMWARE.md"], ["Harden Windows", "/guides/HARDEN_A_WINDOWS_BASELINE.md"]]},
+      "children": [
       ["Triage a New CVE in 30 Minutes", "/guides/TRIAGE_A_CVE.md"],
       ["Start a Vulnerability Management Program", "/guides/START_A_VULN_MGMT_PROGRAM.md"],
       ["Run an ATT&CK Coverage Gap Assessment", "/guides/RUN_A_COVERAGE_GAP_ASSESSMENT.md"],
@@ -79,7 +85,9 @@
       ["Build a Detection Home Lab", "/guides/BUILD_A_DETECTION_HOMELAB.md"],
       ["All guides", "/guides/README.md"]
     ]},
-    {"label": "Learning paths", "path": "/disciplines/README.md", "children": [
+    {"label": "Learning paths", "path": "/disciplines/README.md",
+      "card": {"blurb": "One path per discipline, from first principles to working practice, with the references, tools, books, and certifications to study in order.", "links": [["Detection Engineering", "/disciplines/detection-engineering.md"], ["Threat Hunting", "/disciplines/threat-hunting.md"], ["Offensive Security", "/disciplines/offensive-security.md"], ["Cloud Security", "/disciplines/cloud-security.md"]]},
+      "children": [
       ["Detection Engineering", "/disciplines/detection-engineering.md"],
       ["Threat Hunting", "/disciplines/threat-hunting.md"],
       ["Offensive Security", "/disciplines/offensive-security.md"],
@@ -92,10 +100,14 @@
       ["AI/ML Security", "/disciplines/ai-ml-security.md"],
       ["All learning paths", "/disciplines/README.md"]
     ]},
-    {"label": "Domains", "path": "/hubs/README.md", "hubs": true, "children": [
+    {"label": "Domains", "path": "/hubs/README.md", "hubs": true,
+      "card": {"blurb": "The reference documents grouped by security domain, each hub with a summary and a reading time for every page it gathers.", "links": [["Threat-informed defense", "/hubs/threat-informed-defense.md"], ["Detection and response", "/hubs/detection-and-response.md"], ["Offensive security", "/hubs/offensive-security.md"]]},
+      "children": [
       ["All domains", "/hubs/README.md"]
     ]},
-    {"label": "References", "path": "/INDEX.md", "children": [
+    {"label": "References", "path": "/INDEX.md",
+      "card": {"blurb": "References A to Z. Each covers one topic: its terms, its tooling, and the frameworks and guidance that apply.", "links": [["Vulnerability Root Causes", "/VULNERABILITY_ROOT_CAUSES.md"], ["CVE Reference", "/CVE_REFERENCE.md"], ["Incident Response", "/INCIDENT_RESPONSE_REFERENCE.md"], ["Ransomware Defense", "/RANSOMWARE_DEFENSE_REFERENCE.md"]]},
+      "children": [
       ["Vulnerability Root Causes", "/VULNERABILITY_ROOT_CAUSES.md"],
       ["Secure Coding", "/SECURE_CODING_REFERENCE.md"],
       ["Vulnerability Management", "/VULNERABILITY_MANAGEMENT_REFERENCE.md"],
@@ -111,7 +123,9 @@
       ["Cloud Security", "/CLOUD_SECURITY_REFERENCE.md"],
       ["All references (A to Z)", "/INDEX.md"]
     ]},
-    {"label": "Frameworks", "path": "/explore.md", "children": [
+    {"label": "Frameworks", "path": "/explore.md",
+      "card": {"blurb": "One searchable table of the framework objects that have a page in the library, from Enterprise ATT&CK, CAPEC, D3FEND, ATLAS, and F3.", "links": [["ATT&CK techniques", "/mitre/techniques/README.md"], ["Threat groups", "/mitre/groups/README.md"], ["CAPEC", "/mitre/capec/README.md"], ["D3FEND", "/mitre/d3fend/README.md"]]},
+      "children": [
       ["Explore all objects", "/explore.md"],
       ["ATT&CK techniques", "/mitre/techniques/README.md"],
       ["ATT&CK tactics", "/mitre/tactics/README.md"],
@@ -126,7 +140,9 @@
       ["Crosswalk", "/mitre/crosswalk.md"],
       ["Navigator layers", "/navigator/"]
     ]},
-    {"label": "Data and tools", "path": "/detections/README.md", "children": [
+    {"label": "Data and tools", "path": "/detections/README.md",
+      "card": {"blurb": "Detections, coverage scores, relationship data, vendor tools, and security platforms, with the scripts and checks that build the data and pages.", "links": [["Detection strategies", "/detections/strategies/README.md"], ["Technique detail pages", "/techniques/README.md"], ["Coverage scores", "/scores/README.md"], ["Scripts and checks", "/scripts/README.md"], ["Vendor tools", "/tools/README.md"], ["Security platforms", "/platforms/README.md"], ["Tools research", "/tools-research/README.md"]]},
+      "children": [
       ["Detections", "/detections/README.md"],
       ["Detection strategies", "/detections/strategies/README.md"],
       ["Technique detail pages", "/techniques/README.md"],
@@ -140,7 +156,9 @@
       ["About the data", "/ABOUT_THE_DATA.md"],
       ["Contributing", "/CONTRIBUTING.md"]
     ]},
-    {"label": "Community", "path": "/community/README.md", "children": [
+    {"label": "Community", "path": "/community/README.md",
+      "card": {"blurb": "The culture, gear, and learning around the craft: labs and CTFs, career and certification maps, hardware and radio, books, channels, and conferences.", "links": [["Hands-On Labs", "/LABS.md"], ["Home Lab Setup", "/HOMELAB_SETUP.md"], ["CTF Methodology", "/CTF_METHODOLOGY.md"], ["Certifications", "/CERTIFICATIONS.md"], ["Books and Reading List", "/CYBERSECURITY_BOOK_LIST.md"]]},
+      "children": [
       ["Security Gadgets", "/SECURITY_GADGETS_REFERENCE.md"],
       ["Authorized Wireless Assessment", "/WIRELESS_ASSESSMENT_GUIDE.md"],
       ["Wireless Security", "/WIRELESS_SECURITY_REFERENCE.md"],

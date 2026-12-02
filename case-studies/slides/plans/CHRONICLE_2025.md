@@ -31,7 +31,7 @@ Notes: KEV counts computed from catalog version 2026.11.10; the ransomware flag 
 
 | Date | Event |
 |---|---|
-| 14 Jan | FortiOS CVE-2024-55591 exploited; KEV the same day |
+| 14 Jan | Fortinet discloses CVE-2024-55591 after exploitation. CISA adds it to KEV. |
 | 21 Feb | About US$1.5 billion stolen from Bybit |
 | 11 Mar | reviewdog compromised, then tj-actions |
 | 21 May | Lumma disrupted; AA25-141A on APT28 |

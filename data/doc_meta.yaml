@@ -141,6 +141,10 @@ corrections:
     date: "2026-12-02"
     pr: 478
     what: "AI/LLM page refreshed from issuer sources: NIST 800-53 control framing (support, not satisfy), AU-2 logging, RAG and confidence guidance, the dated 2026 OWASP Top 10 for LLM Applications, retired AWS/Azure exams, and NIST AI RMF / 600-1 / 800-218A status"
+  pr479-ai-ml-accuracy:
+    date: "2026-12-02"
+    pr: 479
+    what: "AI/ML page refreshed from issuer sources: EU AI Act phased dates, Article 5 biometric authorisation and Article 6(1) high-risk scope; differential privacy as a privacy control and partial poisoning mitigation; SA-11/SA-15/RA-3/AU-6 and red-teaming under CA-8(2); ATLAS 2026.11 ids and names; ISC2/CISSP outline, retired AWS exam and the ISACA AAISM / CompTIA SecAI+ note; book authors (Wild Patterns, Varshney, Papernot); ModelScan formats; and vendor/tool status (Protect AI, Lakera, CalypsoAI, Robust Intelligence, ART, Counterfit, Audit-AI, garak)"
 reviews: {}
 pages:
   ACTIVE_DIRECTORY_ATTACKS.md:
@@ -1726,6 +1730,8 @@ pages:
     level: "Beginner to advanced"
     read_when: "You are learning the security risks at each phase of the ML lifecycle, from training data to deployment, and the controls and governance that address them"
     start_at: "[Where to Start](#where-to-start), [ML Lifecycle Attack Surface](#ml-lifecycle-attack-surface), [MLOps Security](#mlops-security)"
+    corrected: "pr479-ai-ml-accuracy"
+    corrected_what: "EU AI Act phased dates and biometric-ID exceptions, CISSP domains and the retired AWS ML exam, ModelScan formats, SA-11 framing, differential-privacy framing, and the NVIDIA-maintained garak links"
     reviewed: null
   disciplines/application-security.md:
     audience: "Developers and security practitioners moving into application security"

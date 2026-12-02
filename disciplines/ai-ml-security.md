@@ -34,9 +34,14 @@ You are learning the security risks at each phase of the ML lifecycle, from trai
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-02, EU AI Act phased dates and biometric-ID exceptions, CISSP domains and the retired AWS ML exam, ModelScan formats, SA-11 framing, differential-privacy framing, and the NVIDIA-maintained garak links ([#479](https://github.com/TeamStarWolf/TeamStarWolf/pull/479))
+
+</td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
 
 No review recorded yet

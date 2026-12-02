@@ -76,7 +76,7 @@ Notes: Rows [144][3][20][133][33][134][109][110][70][135][112]. Six of the seven
 - **Volt Typhoon:** pre-positioning on IT networks to move to OT, with footholds of at least five years (AA24-038A).
 - **The telecom campaign:** call records, the communications of a limited number of people, and law enforcement request data.
 - **APT31 and APT40:** UK and US actions on 25 March; AA24-190A on 8 July.
-- **A 260,000-device botnet** run by Integrity Technology Group, consistent with Flax Typhoon per the FBI.
+- **A botnet run by Integrity Technology Group** (over 260,000 devices per the June advisory snapshot; over 200,000 at the DOJ's September disruption), consistent with Flax Typhoon per the FBI.
 - **Velvet Ant and UNC3886** persisted on load balancers and hypervisors.
 Caption: The 2024 statements do not use the name Salt Typhoon; the G1045 binding is the study's reading (Inferred).
 Notes: Volt Typhoon, high confidence [13]. Telecom [75][76][77]; Salt Typhoon binding Inferred [83]. APT31 [27][28]. APT40 [49]. Botnet [82][62]; Lumen's counts Reported [120]. Velvet Ant [85]. UNC3886 [86]. Sichuan Silence [79].

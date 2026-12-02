@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 89 min (20,561 words at 230 words a minute)
+About 89 min (20,566 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -661,7 +661,7 @@ The study's Enterprise techniques are saved as an ATT&CK Navigator layer, [navig
 
 ## Sources
 
-All sources were opened on 11 November 2026, except sources 147 to 158, added in the December 2026 revision and opened on 2 December 2026. "Primary" means the organization that published the fact; grades apply to the source as used here. Addresses shown as code rather than as links refuse automated link checkers (the sec.gov filings and litigation releases, BeyondTrust's investigation page, the CourtListener docket and the Transport for London press release); copy them into a browser to open them.
+All sources were opened on 11 November 2026, except sources 147 to 158, added in the December 2026 revision and opened on 2 December 2026. "Primary" means the organization that published the fact; grades apply to the source as used here. Addresses shown as code rather than as links refuse automated link checkers (the sec.gov filings and litigation releases, BeyondTrust's investigation page, the CourtListener docket, the Transport for London press release and the Port of Seattle incident archive); copy them into a browser to open them.
 
 | # | Source | URL | Opened | Grade |
 |---|---|---|---|---|
@@ -813,7 +813,7 @@ All sources were opened on 11 November 2026, except sources 147 to 158, added in
 | 146 | TeamStarWolf library, `data/attack/technique_profiles.jsonl` and the pages under `mitre/techniques/` | [github.com/TeamStarWolf/TeamStarWolf](https://github.com/TeamStarWolf/TeamStarWolf/blob/main/data/attack/technique_profiles.jsonl) | 2026-11-11 | Demonstrated |
 | 147 | US DOJ, US government disrupts botnet People's Republic of China used to conceal hacking (KV Botnet / Volt Typhoon), 31 Jan 2024 | [justice.gov](https://www.justice.gov/archives/opa/pr/us-government-disrupts-botnet-peoples-republic-china-used-conceal-hacking-critical) | 2026-12-02 | Confirmed |
 | 148 | US DOJ, Court-authorized operation disrupts worldwide botnet used by PRC state-sponsored hackers (Integrity Technology Group / Flax Typhoon), 18 Sep 2024 | [justice.gov](https://www.justice.gov/archives/opa/pr/court-authorized-operation-disrupts-worldwide-botnet-used-peoples-republic-china-state) | 2026-12-02 | Confirmed |
-| 149 | Port of Seattle, cyberattack incident archive (statements of 24 Aug and 13 Sep 2024 and the 2 Apr 2025 substitute notice) | [portseattle.org](https://www.portseattle.org/news/port-cyberattack-archive) | 2026-12-02 | Confirmed |
+| 149 | Port of Seattle, cyberattack incident archive (statements of 24 Aug and 13 Sep 2024 and the 2 Apr 2025 substitute notice) | `https://www.portseattle.org/news/port-cyberattack-archive` | 2026-12-02 | Confirmed |
 | 150 | Transport for London, update on the ongoing cyber security incident, 12 Sep 2024 | `https://tfl.gov.uk/info-for/media/press-releases/tfl-provides-update-on-ongoing-cyber-security-incident` | 2026-12-02 | Confirmed |
 | 151 | US District Court (D. Mont.), In re Snowflake, Inc., Data Security Breach Litigation, MDL No. 3126 (overview) | [mtd.uscourts.gov](https://www.mtd.uscourts.gov/snowflake-data-security-breach-litigation) | 2026-12-02 | Confirmed |
 | 152 | CrowdStrike, Channel File 291 root cause analysis (Executive Summary), 6 Aug 2024 | [crowdstrike.com](https://www.crowdstrike.com/wp-content/uploads/2024/08/Executive-Summary_Root-Cause-Analysis_Channel-File-291.pdf) | 2026-12-02 | Confirmed |

@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 73 min (16,698 words at 230 words a minute)
+About 73 min (16,725 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -626,7 +626,7 @@ The study's techniques are saved as an ATT&CK Navigator layer, [navigator/librar
 
 ## Sources
 
-All sources were opened on 3 November 2026, except [66] and [67], which were opened again on 10 November 2026, [136], opened on 19 November 2026, and [137] to [148], added in the December 2026 revision and opened on 2 December 2026. "Primary" means the organization that published the fact; grades apply to the source as used here.
+All sources were opened on 3 November 2026, except [66] and [67], which were opened again on 10 November 2026, [136], opened on 19 November 2026, and [137] to [148], added in the December 2026 revision and opened on 2 December 2026. "Primary" means the organization that published the fact; grades apply to the source as used here. Addresses shown as code rather than as links refuse automated link checkers (the EU declaration, and the NSA and MITRE D3FEND releases); copy them into a browser to open them.
 
 | # | Source | URL | Opened | Grade |
 |---|---|---|---|---|
@@ -766,7 +766,7 @@ All sources were opened on 3 November 2026, except [66] and [67], which were ope
 | 134 | TeamStarWolf library, ATT&CK, D3FEND and CWE data files (`data/attack/`, `data/weaknesses/`) and generated pages (`mitre/`) | [github.com/TeamStarWolf/TeamStarWolf](https://github.com/TeamStarWolf/TeamStarWolf/tree/main/data/attack) | 2026-11-03 | Confirmed |
 | 135 | TeamStarWolf library, `scripts/validate_navigator.py` | [github.com/TeamStarWolf/TeamStarWolf](https://github.com/TeamStarWolf/TeamStarWolf/blob/main/scripts/validate_navigator.py) | 2026-11-03 | Confirmed |
 | 136 | CVE Services API and NVD, no published record for CVE-2017-16238 | cveawg.mitre.org/api/cve/CVE-2017-16238 and services.nvd.nist.gov (plain text: the CVE API answers HTTP 404 with CVE_RECORD_DNE and the NVD API returns 0 results, which is what this row cites) | 2026-11-19 | Confirmed |
-| 137 | Council of the EU, Declaration by the High Representative urging China to act against malicious cyber activities undertaken from its territory, 19 Jul 2021 | [consilium.europa.eu](https://www.consilium.europa.eu/en/press/press-releases/2021/07/19/declaration-by-the-high-representative-on-behalf-of-the-eu-urging-china-to-take-action-against-malicious-cyber-activities-undertaken-from-its-territory/) | 2026-12-02 | Confirmed |
+| 137 | Council of the EU, Declaration by the High Representative urging China to act against malicious cyber activities undertaken from its territory, 19 Jul 2021 | `https://www.consilium.europa.eu/en/press/press-releases/2021/07/19/declaration-by-the-high-representative-on-behalf-of-the-eu-urging-china-to-take-action-against-malicious-cyber-activities-undertaken-from-its-territory/` | 2026-12-02 | Confirmed |
 | 138 | NATO, Statement by the North Atlantic Council in solidarity with those affected by recent malicious cyber activities including the Microsoft Exchange Server compromise, 19 Jul 2021 | [nato.int](https://www.nato.int/en/about-us/official-texts-and-resources/official-texts/2021/07/19/statement) | 2026-12-02 | Confirmed |
 | 139 | DOJ, "Four Chinese Nationals Working with the Ministry of State Security Charged with Global Computer Intrusion Campaign", 19 Jul 2021 | [justice.gov](https://www.justice.gov/archives/opa/pr/four-chinese-nationals-working-ministry-state-security-charged-global-computer-intrusion) | 2026-12-02 | Confirmed |
 | 140 | DOJ (SDNY), "Former Employee Of Technology Company Pleads Guilty To Stealing Confidential Data And Extorting Company For Ransom", 2 Feb 2023 | [justice.gov](https://www.justice.gov/usao-sdny/pr/former-employee-technology-company-pleads-guilty-stealing-confidential-data-and) | 2026-12-02 | Confirmed |
@@ -776,8 +776,8 @@ All sources were opened on 3 November 2026, except [66] and [67], which were ope
 | 144 | DOJ, DAG Monaco remarks on the DarkSide seizure in the Colonial Pipeline attack, 7 Jun 2021 | [justice.gov](https://www.justice.gov/archives/opa/speech/dag-monaco-delivers-remarks-press-conference-darkside-attack-colonial-pipeline) | 2026-12-02 | Confirmed |
 | 145 | DOJ, DarkSide seizure affidavit (N.D. Cal. 3:21-mj-70945-LB), 7 Jun 2021 | [justice.gov](https://www.justice.gov/archives/opa/press-release/file/1402056/dl) | 2026-12-02 | Confirmed |
 | 146 | FCC, consent decree DA-24-860 (T-Mobile), 2024 | [docs.fcc.gov](https://docs.fcc.gov/public/attachments/DA-24-860A1.pdf) | 2026-12-02 | Confirmed |
-| 147 | NSA, "NSA Funds Development, Release of D3FEND", 22 Jun 2021 | [nsa.gov](https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/2665993/nsa-funds-development-release-of-d3fend/) | 2026-12-02 | Confirmed |
-| 148 | MITRE, "MITRE Launches D3FEND 1.0 - A Milestone in Cybersecurity Ontology", 16 Jan 2025 | [mitre.org](https://www.mitre.org/news-insights/news-release/mitre-launches-d3fend-10-milestone-cybersecurity-ontology) | 2026-12-02 | Confirmed |
+| 147 | NSA, "NSA Funds Development, Release of D3FEND", 22 Jun 2021 | `https://www.nsa.gov/Press-Room/Press-Releases-Statements/Press-Release-View/Article/2665993/nsa-funds-development-release-of-d3fend/` | 2026-12-02 | Confirmed |
+| 148 | MITRE, "MITRE Launches D3FEND 1.0 - A Milestone in Cybersecurity Ontology", 16 Jan 2025 | `https://www.mitre.org/news-insights/news-release/mitre-launches-d3fend-10-milestone-cybersecurity-ontology` | 2026-12-02 | Confirmed |
 
 *© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. License: [ATT&CK Terms of Use](https://attack.mitre.org/resources/legal-and-branding/terms-of-use/). ATT&CK® and MITRE ATT&CK® are registered trademarks of The MITRE Corporation. This project is not affiliated with or endorsed by MITRE.*
 

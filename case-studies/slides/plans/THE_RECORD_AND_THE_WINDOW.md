@@ -122,7 +122,7 @@ Notes: Sector studies [9.1][9.2]. Common conditions [9.17]. Healthcare [9.3][9.4
 - SEC Item 1.05 filings are dated by decisions, not intrusions.
 - CIRCIA is not yet in force; NIS 2 (an entity's awareness) and the CRA (a manufacturer's awareness of active exploitation) each run 24- and 72-hour clocks to different receivers, with longer follow-up reports.
 - Measure exposure-hours: dark, no-fix and fix-available.
-- Worked example: 83 percent compliance over 378 hours of open root chain.
+- Worked example: 86 percent compliance over 378 hours of open root chain.
 Caption: The worked example uses an invented fleet on the real Ivanti and Check Point dates.
 Notes: Directives [10.3][10.5]. SEC [10.7][10.12]. CIRCIA, NIS 2, CRA [10.14][10.15][10.16]. Exposure-hours [11.5]. Worked example [11.6][11.8].
 

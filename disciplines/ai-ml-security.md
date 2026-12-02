@@ -19,7 +19,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 12 min (2,720 words at 230 words a minute)
+About 12 min (2,744 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -39,7 +39,7 @@ You are learning the security risks at each phase of the ML lifecycle, from trai
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-12-02, EU AI Act phased dates and biometric-ID exceptions, CISSP domains and the retired AWS ML exam, ModelScan formats, SA-11 framing, differential-privacy framing, and the NVIDIA-maintained garak links ([#479](https://github.com/TeamStarWolf/TeamStarWolf/pull/479))
+2026-12-02, EU AI Act dates, Article 5 biometric authorisation and Article 6(1) scope; differential privacy as a privacy control and partial poisoning mitigation; SP 800-53 rows and red-teaming under CA-8(2); ATLAS 2026.11 ids and names; CISSP outline, the retired AWS ML exam and the ISACA AAISM / CompTIA SecAI+ note; book authors; ModelScan formats; and vendor/tool status (Protect AI, Lakera, CalypsoAI, Robust Intelligence, ART, Counterfit, Audit-AI, garak) ([#479](https://github.com/TeamStarWolf/TeamStarWolf/pull/479))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
@@ -67,7 +67,7 @@ No review recorded yet
 |----------|-----|----------------|
 | MITRE ATLAS | https://atlas.mitre.org | Adversarial ML tactics, techniques, case studies: the AI security equivalent of ATT&CK |
 | NIST AI RMF | https://www.nist.gov/itl/ai-risk-management-framework | Govern, Map, Measure, Manage functions for AI risk; free playbook and framework (1.0 is being revised under the White House AI Action Plan) |
-| Google Responsible AI Practices | https://ai.google/principles/ | Fairness, interpretability, and security in ML system design |
+| Google AI Principles | https://ai.google/principles/ | Google's AI principles and responsible-AI approach, including fairness, interpretability, and security in ML system design |
 | Microsoft Responsible AI Resources | https://www.microsoft.com/en-us/ai/responsible-ai | Azure AI security architecture and responsible AI tooling |
 | Adversarial Robustness Toolbox Tutorials | https://github.com/Trusted-AI/adversarial-robustness-toolbox/tree/main/notebooks | Hands-on Jupyter notebooks for ART attacks and defenses |
 | garak Documentation | https://docs.garak.ai/ | LLM vulnerability scanner (maintained by NVIDIA): probing models for harmful outputs, prompt injection, and leakage |
@@ -79,7 +79,7 @@ No review recorded yet
 |------|-------------|-------|
 | Adversarial Robustness Toolbox (ART) | IBM-created, now a Linux Foundation AI & Data project; Python library for adversarial attacks and defenses across ML frameworks (TensorFlow, PyTorch, Keras, scikit-learn) | https://github.com/Trusted-AI/adversarial-robustness-toolbox |
 | Foolbox | Fast and flexible adversarial attack library with a broad set of attack methods; works with PyTorch, TensorFlow, and JAX | https://github.com/bethgelab/foolbox |
-| CleverHans | Reference implementation of adversarial example attacks and defenses; originally from Google Brain and OpenAI | https://github.com/cleverhans-lab/cleverhans |
+| CleverHans | Reference implementation of adversarial example attacks and defenses; created by Ian Goodfellow and Nicolas Papernot (Google Brain), per the project's repository | https://github.com/cleverhans-lab/cleverhans |
 | TextAttack | Adversarial attacks, data augmentation, and adversarial training for NLP models | https://github.com/QData/TextAttack |
 | garak | LLM vulnerability scanner (maintained by NVIDIA): probes language models for prompt injection, data leakage, hallucination, harmful outputs, and jailbreak susceptibility | https://github.com/NVIDIA/garak |
 | ModelScan | Scans ML model files (Pickle and its variants, H5/Keras, TensorFlow SavedModel; no ONNX) for unsafe serialization payloads and supply-chain attacks. Serialization scanning does not certify a model is free of behavioral backdoors | https://github.com/protectai/modelscan |
@@ -160,12 +160,12 @@ See [Adversarial AI Attacks](/disciplines/adversarial-ai-attacks.md) and [AI LLM
 
 | Certification | Issuer | Level | Notes |
 |--------------|--------|-------|-------|
-| CISSP | ISC2 | Advanced | A broad security credential across eight domains, the first being Security and Risk Management. The exam outline in force (effective 15 April 2024) mentions AI only in examples; the revised outline that interweaves AI-specific tasks across the domains takes effect 15 April 2027 |
+| CISSP | ISC2 | Advanced | A broad security credential; ISC2's current outline covers eight domains and interweaves AI-specific security tasks across them (for example AI ethics in Domain 1, defending adversarial attacks and prompt injection in Domain 3, and ML/AI-based tools in Domain 7). A revised outline takes effect 15 April 2027 |
 | Google Professional ML Engineer | Google | Intermediate | ML pipeline design, model deployment, and MLOps: foundational for ML security understanding |
 | AWS Certified Machine Learning Engineer - Associate | AWS | Associate | Building, deploying and operationalizing ML workloads on AWS (SageMaker, ML pipelines), including access control and data security; AWS's current associate-level ML engineering certification (AWS also offers other AI and ML certifications; the earlier AWS Certified Machine Learning - Specialty exam was retired, last exam day 31 March 2026) |
 | Stanford Online AI Professional Program | Stanford Online | Intermediate | Broad AI/ML foundations with modules on AI ethics and responsible deployment |
 | CDMP (Certified Data Management Professional) | DAMA | Intermediate | Data governance and quality: foundational for training data security |
-| CompTIA AI Essentials (a self-paced course, not a certification exam) | CompTIA | Entry | Entry-level AI concepts including basic security and ethical considerations |
+| CompTIA AI Essentials (a 2-3 hour beginner-friendly course with a competency assessment, not a certification exam) | CompTIA | Entry | Entry-level AI concepts including basic security and ethical considerations |
 
 *Note: Dedicated AI-security certifications have since appeared, including ISACA's Advanced in AI Security Management (AAISM) and CompTIA SecAI+ (launched February 2026). Many practitioners still combine a security credential (CISSP, OSCP) with ML engineering credentials and MITRE ATLAS expertise.*
 
@@ -181,7 +181,7 @@ See [Adversarial AI Attacks](/disciplines/adversarial-ai-attacks.md) and [AI LLM
 | Adversarial Robustness Toolbox Notebooks | Jupyter | Hands-on implementation of 40+ attack and defense methods |
 | *The Malicious Use of Artificial Intelligence*: Brundage et al. | Paper | Comprehensive survey of AI security threats; free PDF |
 | HiddenLayer ML Threat Intelligence Blog | Blog | Practical ML security research including model scanning and supply chain attacks |
-| OWASP Top 10 for Machine Learning | Draft project | Emerging OWASP project (draft) covering the top ML security risks |
+| OWASP Machine Learning Security Top Ten | Draft project | Emerging OWASP project (draft) covering the top ML security risks |
 | *Stealing Machine Learning Models via Prediction APIs*: Tramèr et al. | Paper | Foundational model extraction attack paper |
 
 ## MLOps Security

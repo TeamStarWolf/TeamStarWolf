@@ -1731,7 +1731,7 @@ pages:
     read_when: "You are learning the security risks at each phase of the ML lifecycle, from training data to deployment, and the controls and governance that address them"
     start_at: "[Where to Start](#where-to-start), [ML Lifecycle Attack Surface](#ml-lifecycle-attack-surface), [MLOps Security](#mlops-security)"
     corrected: "pr479-ai-ml-accuracy"
-    corrected_what: "EU AI Act phased dates and biometric-ID exceptions, CISSP domains and the retired AWS ML exam, ModelScan formats, SA-11 framing, differential-privacy framing, and the NVIDIA-maintained garak links"
+    corrected_what: "EU AI Act dates, Article 5 biometric authorisation and Article 6(1) scope; differential privacy as a privacy control and partial poisoning mitigation; SP 800-53 rows and red-teaming under CA-8(2); ATLAS 2026.11 ids and names; CISSP outline, the retired AWS ML exam and the ISACA AAISM / CompTIA SecAI+ note; book authors; ModelScan formats; and vendor/tool status (Protect AI, Lakera, CalypsoAI, Robust Intelligence, ART, Counterfit, Audit-AI, garak)"
     reviewed: null
   disciplines/application-security.md:
     audience: "Developers and security practitioners moving into application security"

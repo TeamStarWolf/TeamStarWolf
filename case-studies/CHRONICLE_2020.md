@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 76 min (17,371 words at 230 words a minute)
+About 76 min (17,441 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -59,7 +59,7 @@ In March 2020 much of the workforce moved to remote work; AA20-133A ties the yea
 
 This study is the dated record of that year, built only from sources opened on 3 November 2026. It covers five threads: state operations named by governments and vendors, ransomware and crime, mass exploitation of vulnerabilities, supply-chain, cloud and data breaches, and the government response. SolarWinds and APT41 each have their own home study in this collection; this record gives each one paragraph and a link. Every row in the timeline carries its date, the source that supports it and an evidence grade.
 
-Evidence grade: the advisories, directives, indictments, sanctions, regulator findings and company filings are **Confirmed** from the issuing body. Facts that rest only on press coverage (Maze's shutdown, the Vastaamo extortion emails, the Microsoft support database record count, and the 600 MB segment size and HTTP exfiltration in the Equifax method) are **Reported**. Public proof-of-concept code for Zerologon and SMBGhost is **Demonstrated**. Where this study draws its own conclusion, it says **Inferred**.
+Evidence grade: the advisories, directives, indictments, sanctions, regulator findings and company filings are **Confirmed** from the issuing body. Facts that rest only on press coverage (Maze's shutdown, the Vastaamo extortion emails and the broadcaster's figures for the case (the victim count, the ransom demand and the charge counts), the Microsoft support database record count, and the 600 MB segment size and HTTP exfiltration in the Equifax method) are **Reported**. Public proof-of-concept code for Zerologon and SMBGhost is **Demonstrated**. Where this study draws its own conclusion, it says **Inferred**.
 
 ### Key facts at a glance
 
@@ -251,7 +251,7 @@ One row per event or report. The date is the event date where the source gives o
 
 ### China
 
-**Equifax.** On 28 January 2020 a grand jury in the Northern District of Georgia indicted Wang Qian, Xu Ke, Liu Lei and Wu Zhiyong, members of the PLA 54th Research Institute, for the 2017 Equifax intrusion (13 May to 30 July 2017). The data taken includes names, birth dates and Social Security numbers of about 145 million Americans, driver's licence numbers for at least 10 million, and personal information of nearly a million UK and Canadian citizens (Confirmed [13]). The DOJ announcement of 10 February says the defendants exploited a vulnerability in the Apache Struts Web Framework used by Equifax's online dispute portal, then used that access for reconnaissance and to obtain login credentials to navigate the network; it adds that they ran about 9,000 queries, stored results in temporary files that they compressed and divided, routed traffic through about 34 servers in nearly 20 countries, and deleted compressed files and wiped log files daily (Confirmed [138]). A press account adds that the archives were split into 600 MB segments and exfiltrated over HTTP (Reported [14]). A 2019 staff report of the Senate Permanent Subcommittee on Investigations, part of the Homeland Security and Governmental Affairs Committee, identifies that Apache Struts vulnerability as CVE-2017-5638 (Confirmed [147]). The FBI's wanted notice dates the grand-jury indictment to 28 January 2020, while the 10 February release says the jury returned it "last week" (Confirmed [148][138]). ATT&CK has no group object for the 54th Research Institute in the library data, so it is left unmapped.
+**Equifax.** On 28 January 2020 a grand jury in the Northern District of Georgia indicted Wang Qian, Xu Ke, Liu Lei and Wu Zhiyong, members of the PLA 54th Research Institute, for the 2017 Equifax intrusion (13 May to 30 July 2017). The data taken includes names, birth dates and Social Security numbers of about 145 million Americans, driver's licence numbers for at least 10 million, and personal information of nearly a million UK and Canadian citizens (Confirmed [13]). The DOJ announcement of 10 February says the defendants exploited a vulnerability in the Apache Struts Web Framework used by Equifax's online dispute portal, then used that access for reconnaissance and to obtain login credentials to navigate the network; it adds that they ran about 9,000 queries, stored results in temporary files that they compressed and divided, routed traffic through about 34 servers in nearly 20 countries, and deleted compressed files and wiped log files daily (Confirmed [138]). A press account adds that the archives were split into 600 MB segments and exfiltrated over HTTP (Reported [14]). A 2019 staff report of the Senate Permanent Subcommittee on Investigations, part of the Homeland Security and Governmental Affairs Committee, identifies that Apache Struts vulnerability as CVE-2017-5638 (Confirmed [147]). The FBI's wanted notice dates the grand-jury indictment to 28 January 2020, while the 10 February release says the jury returned it "last week" (Confirmed [13][138]). ATT&CK has no group object for the 54th Research Institute in the library data, so it is left unmapped.
 
 **COVID-19 research and MSS-affiliated actors.** On 13 May the FBI and CISA warned COVID-19 research organizations of likely targeting and network compromise by the PRC (Confirmed [15]). AA20-258A (14 September) said Chinese MSS-affiliated actors use public information and off-the-shelf exploits against US government agencies, naming Pulse Secure CVE-2019-11510, Citrix CVE-2019-19781, Exchange CVE-2020-0688 (used to collect email) and F5 CVE-2020-5902, with Cobalt Strike, China Chopper and Mimikatz (Confirmed [16]). The advisory also prints PRE-ATT&CK ids that no longer exist in ATT&CK v20.0; Part 8 leaves them out. On 20 October the NSA published 25 CVEs exploited or scanned for by Chinese state-sponsored actors, relayed by CISA; the NSA PDF did not open, so the list is not reproduced here (Confirmed for the advisory's existence [127]).
 
@@ -427,7 +427,7 @@ AA21-209A (28 July 2021; CISA, ACSC, NCSC and FBI) lists the top CVEs routinely 
 | CVE-2020-14882, CVE-2020-14750 | Oracle WebLogic | not cited | 2021-11-03 | Unknown | [45] |
 | CVE-2019-10149 | Exim | CWE-78 | 2022-01-10 | Unknown | [45] |
 | CVE-2019-9670 | Zimbra | CWE-611 | 2022-01-10 | Unknown | [45] |
-| CVE-2017-5638 | Apache Struts (Equifax link Inferred) | CWE-755 | 2021-11-03 | Known | [45] |
+| CVE-2017-5638 | Apache Struts (Equifax link Confirmed [147]) | CWE-755 | 2021-11-03 | Known | [45] |
 | CVE-2020-11896 | Treck TCP/IP (Ripple20) | not cited | not in KEV | not applicable | [45] |
 
 ## Part 5: supply chain, cloud and data breaches
@@ -489,7 +489,7 @@ CISA's AR21-013A (13 January 2021) described several successful attacks on cloud
 | 2021-07-21 | US Secret Service, Spanish police | Arrest | Joseph O'Connor (Twitter hack) | [64] |
 | 2023-03-09 | SEC | USD 3 million penalty | Blackbaud disclosures | [57] |
 | 2023-06-23 | US court (SDNY, Judge Rakoff) | Sentence | Joseph O'Connor, five years (Twitter hack) | [140] |
-| 2023-10-05 | 50-state AG coalition | Settlement | Blackbaud, USD 49.5 million | [145] |
+| 2023-10-05 | 50 attorneys general | Settlement | Blackbaud, USD 49.5 million | [145] |
 | 2024-04-30 | Western Uusimaa District Court | Conviction | Vastaamo extortion (Kivimaki), 6 y 3 m | [60][141] |
 | 2024-05 | FTC | Final order | Blackbaud | [58] |
 | 2024-06-13 | California Attorney General | Settlement | Blackbaud, USD 6.75 million | [146] |
@@ -732,7 +732,7 @@ The CWE ids are those NVD lists for each CVE, except CVE-2020-0796, whose CWE-11
 | CWE-295 | Improper certificate validation | CVE-2020-0601 | [CAPEC-459](/mitre/capec/CAPEC-459.md), [CAPEC-475](/mitre/capec/CAPEC-475.md) |
 | CWE-119 | Memory buffer bounds | CVE-2020-0796 | [CAPEC-100](/mitre/capec/CAPEC-100.md) Overflow Buffers |
 | CWE-287, CWE-706, CWE-20 | Improper authentication; incorrectly resolved name or reference; improper input validation | CVE-2020-0688, CVE-2020-15505, CVE-2020-1350 | broad classes; no single pattern chosen |
-| CWE-755 | Improper handling of exceptional conditions | CVE-2017-5638 (Equifax link Inferred) | none in library data |
+| CWE-755 | Improper handling of exceptional conditions | CVE-2017-5638 (Equifax link Confirmed [147]) | none in library data |
 | NVD-CWE-noinfo | none | CVE-2020-1472 | none |
 
 ATT&CK itself relates CAPEC entries to several techniques in the Enterprise table, among them [CAPEC-565](/mitre/capec/CAPEC-565.md) for Password Spraying and [CAPEC-650](/mitre/capec/CAPEC-650.md) for Web Shell, as the library's technique profiles record them [102]. SUNBURST has no CVE: it was inserted code from a build-system compromise (Confirmed [104]).
@@ -797,12 +797,13 @@ This section is the study's reading of the record (Inferred).
 - **Microsoft's record count.** Microsoft gave no count; the nearly 250 million figure is the researcher's publisher's (Reported [118][119]).
 - **SignSight's window.** ESET found the trojanized installers in early December 2020 but believed they were no longer served by the end of August 2020 [20].
 - **The library's own SolarWinds entry.** NOTABLE_INCIDENTS.md lists the NSA among confirmed SolarWinds victims, which no source opened for this study supports; the library also has no entries for Marriott 2020, easyJet, Twitter, Blackbaud, the Capital One OCC penalty, the Microsoft support database or Mimecast [123].
+- **Equifax indictment date and method.** The FBI's wanted notice dates the grand-jury indictment to 28 January 2020, while the DOJ's 10 February release says the jury returned it "last week"; of the intrusion method, only the 600 MB segment size and the HTTP exfiltration remain from press coverage, the rest being in the DOJ release (Confirmed [13][138]; Reported [14] for the two press-only details).
 - **Marriott's guest count.** Marriott's Q1 2020 10-Q and the FTC give about 5.2 million affected guests, while its Q2 2020 10-Q puts the figure at about 5.5 million (Confirmed [114][115][143]).
 - **Blackbaud's deletion evidence.** The New York attorney general's release says Blackbaud was provided evidence that the stolen data was deleted, while the FTC says Blackbaud never verified deletion (Confirmed [145][56]).
 
 ## Sources
 
-All sources were opened on 3 November 2026, except sources 138 to 148, added in the December 2026 revision and opened on 2 December 2026. Grade is the source's evidence grade as used in this study.
+All sources were opened on 3 November 2026, except sources 138 to 147, added in the December 2026 revision and opened on 2 December 2026. Grade is the source's evidence grade as used in this study.
 
 | # | Source | URL | Opened | Grade |
 |---|---|---|---|---|
@@ -953,7 +954,6 @@ All sources were opened on 3 November 2026, except sources 138 to 148, added in 
 | 145 | New York Attorney General, AG James and multistate coalition secure $49.5 million from Blackbaud, 5 Oct 2023 | https://ag.ny.gov/press-release/2023/attorney-general-james-and-multistate-coalition-secure-495-million-cloud-company | 2026-12-02 | Confirmed |
 | 146 | California Attorney General, AG Bonta secures $6.75 million settlement against Blackbaud, 13 Jun 2024 | https://oag.ca.gov/news/press-releases/attorney-general-bonta-secures-675-million-settlement-against-blackbaud-over | 2026-12-02 | Confirmed |
 | 147 | US Senate Permanent Subcommittee on Investigations (HSGAC), staff report "How Equifax Neglected Cybersecurity and Suffered a Devastating Data Breach", 2019 | [hsgac.senate.gov](https://www.hsgac.senate.gov/wp-content/uploads/imo/media/doc/FINAL%20Equifax%20Report.pdf) | 2026-12-02 | Confirmed |
-| 148 | FBI, Wanted: Chinese PLA members, 54th Research Institute (Equifax intrusion) | [fbi.gov](https://www.fbi.gov/wanted/cyber/chinese-pla-members-54th-research-institute) | 2026-12-02 | Confirmed |
 
 *© 2026 The MITRE Corporation. This work is reproduced and distributed with the permission of The MITRE Corporation. License: [ATT&CK Terms of Use](https://attack.mitre.org/resources/legal-and-branding/terms-of-use/). ATT&CK® and MITRE ATT&CK® are registered trademarks of The MITRE Corporation. This project is not affiliated with or endorsed by MITRE.*
 

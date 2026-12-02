@@ -19,7 +19,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 19 min (4,284 words at 230 words a minute)
+About 19 min (4,304 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -165,7 +165,7 @@ Begin with the fundamentals of how containers actually work (namespaces, cgroups
 | Deploy Container | T1610 | Admission controllers (OPA Gatekeeper, Kyverno) enforce image allowlists, registry policies, and deployment constraints; only signed and scanned images from approved registries reach production |
 | Escape to Host | T1611 | Pod Security Standards (restricted profile), seccomp profiles, AppArmor, dropped capabilities, non-root enforcement, and gVisor/Kata sandboxing reduce container escape risk |
 | Container and Resource Discovery | T1613 | RBAC least privilege limits which service accounts can enumerate pods, services, and config maps; NetworkPolicy restricts lateral movement for recon within the cluster |
-| Credentials in Container | T1552.007 | Secrets management (Vault, External Secrets Operator) eliminates static credentials in environment variables and Kubernetes Secrets; image scanning detects hardcoded secrets in layers |
+| Container API | T1552.007 | Secrets management (Vault, External Secrets Operator) eliminates static credentials in environment variables and Kubernetes Secrets; image scanning detects hardcoded secrets in layers |
 | Disable or Modify Tools | T1685 | Falco and Tetragon runtime detection alert on attempts to kill monitoring agents or modify audit configurations; immutable container filesystems prevent tampering |
 | Resource Hijacking | T1496 | Runtime anomaly detection identifies cryptomining workloads via unexpected CPU spikes, network connections to mining pools, and execution of known mining binaries |
 | Modify Cloud Compute Infrastructure | T1578 | RBAC controls restrict which identities can modify cluster infrastructure; admission controllers prevent deployment of privileged workloads that could affect node configuration |
@@ -301,7 +301,7 @@ kubectl exec hostpath-escape -- \
 
 *Why it works:* The kubelet mounts the declared hostPath volume with no kernel namespace preventing the container from accessing host files at that mount point. The pod runs as root by default unless explicitly prevented, giving read/write access to any node file reachable from the container.
 
-*Detection:* OPA Gatekeeper `K8sPSPHostFilesystem` policy blocks unrestricted hostPath mounts. kube-bench 5.2.7 flags pods using hostPath volumes. Falco rule `read_sensitive_file_trusted_after_startup` catches sensitive file access from container context. The [BadPods](https://github.com/BishopFox/badpods) project provides nine pod specs for testing each dangerous permission class.
+*Detection:* OPA Gatekeeper `K8sPSPHostFilesystem` policy blocks unrestricted hostPath mounts. kube-bench 5.2.7 flags pods using hostPath volumes. Falco rule `read_sensitive_file_trusted_after_startup` catches sensitive file access from container context. The [BadPods](https://github.com/BishopFox/badpods) project provides eight pod specs for testing each dangerous permission class.
 
 ---
 
@@ -309,12 +309,12 @@ Kernel Exploit Container Escapes
 
 Because containers share the host kernel, any kernel vulnerability exploitable from an unprivileged user namespace can break container isolation completely. Historical examples with high real-world impact:
 
-| CVE | Name | Kernel Range | Mechanism |
+| CVE | Name | Affected Version(s) | Mechanism |
 |---|---|---|---|
 | CVE-2016-5195 | Dirty COW | < 4.8.3 | Race condition in copy-on-write; SUID binary overwrite achievable from container |
-| CVE-2019-5736 | runc overwrite | runc < 1.0-rc6 | Container process overwrites the host runc binary during exec; achieves host root on next container operation |
-| CVE-2022-0847 | Dirty Pipe | 5.8: 5.16.11 | Pipe splice flaw; overwrite arbitrary read-only file pages including SUID binaries in host kernel page cache |
-| CVE-2022-23648 | containerd path traversal | containerd < 1.4.13 | Spec parsing flaw; read arbitrary host files via specially crafted container image |
+| CVE-2019-5736 | runc overwrite | runc through 1.0-rc6 | Container process overwrites the host runc binary during exec; achieves host root on next container operation |
+| CVE-2022-0847 | Dirty Pipe | 5.8 to 5.16.11 | Pipe splice flaw; overwrite arbitrary read-only file pages including SUID binaries in host kernel page cache |
+| CVE-2022-23648 | containerd path traversal | containerd < 1.4.13, 1.5.0-1.5.9, 1.6.0 | Spec parsing flaw; read arbitrary host files via specially crafted container image |
 
 *Why it works:* Kernel exploits operate below the namespace and capability model. They corrupt kernel data structures or exploit race conditions in kernel code directly. Container isolation is irrelevant once an attacker achieves kernel code execution or can overwrite kernel-mapped pages.
 
@@ -410,7 +410,7 @@ kubectl rakkess
 
 etcd Access: Direct Credential Extraction
 
-etcd is the key-value store backing all Kubernetes cluster state. An attacker with direct etcd network access bypasses RBAC entirely: the authorization layer applies only to the API server, not to direct etcd access. Before Kubernetes 1.13, Secrets were stored as base64-encoded plaintext.
+etcd is the key-value store backing all Kubernetes cluster state. An attacker with direct etcd network access bypasses RBAC entirely: the authorization layer applies only to the API server, not to direct etcd access. By default, the API server stores Secrets in etcd base64-encoded and unencrypted; encryption at rest is opt-in and must be enabled explicitly through an EncryptionConfiguration.
 
 ```bash
 # If etcd lacks mutual TLS client authentication, dump the entire cluster state.
@@ -420,7 +420,7 @@ ETCDCTL_API=3 etcdctl \
   get / --prefix --keys-only
 
 # Extract all Kubernetes Secrets directly from etcd, bypassing RBAC entirely.
-# Pre-1.13: base64 only. Post-1.13 with EncryptionConfiguration: AES-encrypted,
+# Default: base64 only, no encryption. With EncryptionConfiguration enabled: AES-encrypted,
 # but the encryption key itself must also be secured.
 ETCDCTL_API=3 etcdctl \
   --endpoints=https://<ETCD_IP>:2379 \
@@ -438,7 +438,7 @@ ETCDCTL_API=3 etcdctl \
 |---|---|---|
 | [kube-hunter](https://github.com/aquasecurity/kube-hunter) | Kubernetes attack surface discovery | Scans from inside or outside a cluster for exposed API servers, anonymous access, open ports, and RBAC weaknesses; generates a prioritized finding report |
 | [CDK (Container DucK)](https://github.com/cdk-team/CDK) | Container exploitation toolkit | Post-exploitation from inside containers; auto-detects escape paths, Docker socket, SA token, cloud metadata SSRF, and deploys reverse shells |
-| [BadPods](https://github.com/BishopFox/badpods) | Reference pod specs for dangerous permissions | Nine pod manifests each testing one dangerous permission class (hostPID, hostNetwork, hostPath /, privileged, etc.); validates admission controller coverage |
+| [BadPods](https://github.com/BishopFox/badpods) | Reference pod specs for dangerous permissions | Eight pod manifests each testing one dangerous permission class (hostPID, hostNetwork, hostPath /, privileged, etc.); validates admission controller coverage |
 | [Peirates](https://github.com/inguardians/peirates) | Kubernetes post-exploitation | SA token harvesting, RBAC enumeration, secret extraction, pod deployment for node escape; Kubernetes-specific post-exploitation framework |
 | [KubiScan](https://github.com/cyberark/KubiScan) | RBAC risk scanning | Identifies risky roles, overprivileged role bindings, and SA escalation paths without requiring active exploitation |
 | [etcdctl](https://github.com/etcd-io/etcd) | etcd direct interaction | Dump cluster state when etcd is accessible; verify encryption-at-rest configuration as a defender |

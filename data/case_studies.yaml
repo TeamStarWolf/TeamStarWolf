@@ -2705,6 +2705,23 @@ studies:
       - {"date": "2025-05-01", "label": "GitHub adds a hidden-Unicode warning on github.com following the Rules File research"}
       - {"date": "2025-06-11", "label": "Microsoft publishes CVE-2025-32711, the EchoLeak information-disclosure flaw in Microsoft 365 Copilot, with an official fix"}
       - {"date": "2025-08-26", "label": "Rehberger notes OpenAI has addressed the ChatGPT url_safe exfiltration path"}
+  case-studies/KEV_ADDITIONS_2026_11_27.md:
+    kind: "vulnerability"
+    title: "CISA KEV Additions of 27 November 2026: Two GeoServer Chain Flaws and the Second Drupal Installer Flaw"
+    start: "2026-11"
+    end: "2026-11"
+    sectors: ["technology", "government", "cross-sector"]
+    cves: ["CVE-2026-120705", "CVE-2026-129243", "CVE-2026-136716"]
+    actors: []
+    tags: ["CISA KEV", "GeoServer", "Drupal", "WFS", "XML injection", "authorization bypass", "installer", "site takeover"]
+    pdf: "KEV_Additions_2026_11_27_Case_Study.pdf"
+    events:
+      - {"date": "2026-10-19", "label": "GeoServer announces the 3.0.2, 2.28.6 and 2.27.7 releases that fix the chain"}
+      - {"date": "2026-11-18", "label": "Drupal publishes SA-CORE-2026-017 for the core installer flaw CVE-2026-132165"}
+      - {"date": "2026-11-23", "label": "GeoServer publishes the advisories for the five-step chain, fixed in the October releases 3.0.2, 2.28.6 and 2.27.7"}
+      - {"date": "2026-11-25", "label": "Drupal publishes SA-CORE-2026-019 for CVE-2026-136716 and states it is being exploited; SecurityWeek reports watchTowr probes of the two GeoServer flaws"}
+      - {"date": "2026-11-27", "label": "CISA adds CVE-2026-120705, CVE-2026-129243 and CVE-2026-136716 to KEV with a due date of 30 November"}
+      - {"date": "2026-11-30", "label": "The CVE records for the two GeoServer flaws are published"}
   case-studies/CLOUD_MANAGED_SERVICE_FLAWS.md:
     kind: "vulnerability"
     title: "When You Cannot Patch the Cloud: Cross-Tenant and Token Flaws in Azure Cosmos DB, Azure PostgreSQL, AWS AppSync and Google Cloud Platform"

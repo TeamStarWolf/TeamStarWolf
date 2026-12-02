@@ -19,7 +19,7 @@ Beginner to intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 79 min (18,240 words at 230 words a minute)
+About 79 min (18,244 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -669,7 +669,7 @@ This section is the study's reading of the record (Inferred).
 
 ## Sources
 
-Every external source was opened on 12 November 2026, except the seven NVD records in rows 128 to 134, opened on 13 November 2026, and sources 135 to 150, added in the December 2026 revision and opened on 2 December 2026; the library data checks were run on 12 and 13 November 2026, as the Opened column shows. Each is checked as of the date in its row. Grade is the source's evidence grade as used in this study. Addresses shown as code rather than as links refuse automated link checkers (the twelve NVD API queries, the two sec.gov addresses of the Yahoo and Verizon filings, Adobe's sec.gov 10-Q and the NAAG Adobe settlement PDF); copy them into a browser to open them.
+Every external source was opened on 12 November 2026, except the seven NVD records in rows 128 to 134, opened on 13 November 2026, and sources 135 to 150, added in the December 2026 revision and opened on 2 December 2026; the library data checks were run on 12 and 13 November 2026, as the Opened column shows. Each is checked as of the date in its row. Grade is the source's evidence grade as used in this study. Addresses shown as code rather than as links refuse automated link checkers (the twelve NVD API queries, the two sec.gov addresses of the Yahoo and Verizon filings, Adobe's sec.gov 10-Q, the NAAG Adobe settlement PDF and the ISO catalogue record); copy them into a browser to open them.
 
 | # | Source | URL | Opened | Grade |
 |---|---|---|---|---|
@@ -809,7 +809,7 @@ Every external source was opened on 12 November 2026, except the seven NVD recor
 | 134 | NVD, CVE-2013-4786 (API record) | `https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=CVE-2013-4786` | 2026-11-13 | Confirmed |
 | 135 | Microsoft Security Bulletin MS13-090, Cumulative Security Update of ActiveX Kill Bits (CVE-2013-3918), 12 Nov 2013 | https://learn.microsoft.com/en-us/security-updates/securitybulletins/2013/ms13-090 | 2026-12-02 | Confirmed |
 | 136 | Microsoft Security Advisory 2915720, Changes in Windows Authenticode Signature Verification (opt-in; shipped with MS13-098), 10 Dec 2013 | https://learn.microsoft.com/en-us/security-updates/securityadvisories/2014/2915720 | 2026-12-02 | Confirmed |
-| 137 | ISO, ISO/IEC 27001:2013 catalogue record (Publication date 2013-10; revised by ISO/IEC 27001:2022) | https://www.iso.org/contents/data/standard/05/45/54534.html | 2026-12-02 | Confirmed |
+| 137 | ISO, ISO/IEC 27001:2013 catalogue record (Publication date 2013-10; revised by ISO/IEC 27001:2022) | `https://www.iso.org/contents/data/standard/05/45/54534.html` | 2026-12-02 | Confirmed |
 | 138 | IETF, RFC 9325, Recommendations for Secure Use of Transport Layer Security (TLS) and Datagram Transport Layer Security (DTLS) | https://www.rfc-editor.org/rfc/rfc9325 | 2026-12-02 | Confirmed |
 | 139 | IETF, RFC 7465, Prohibiting RC4 Cipher Suites | https://www.rfc-editor.org/rfc/rfc7465 | 2026-12-02 | Confirmed |
 | 140 | US Department of Justice, SDNY, Ross Ulbricht Sentenced in Manhattan Federal Court to Life in Prison, 29 May 2015 | https://www.justice.gov/usao-sdny/pr/ross-ulbricht-aka-dread-pirate-roberts-sentenced-manhattan-federal-court-life-prison | 2026-12-02 | Confirmed |

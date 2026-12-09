@@ -130,8 +130,8 @@ Notes: Part 7. Liberty Reserve [22][66]. Citadel [23]. Silk Road [67]. CryptoLoc
 | Jun | RFC 6962, Certificate Transparency | Confirmed |
 | 19 Jun | Microsoft's bounty programs | Confirmed |
 | 24 Jun | UN expert report A/68/98 | Confirmed |
-| Oct | ISO/IEC 27002:2013 | Confirmed |
-Notes: Part 9. EC3 [100]. EO [96][7]. SP 800-53 [98]. RFC 6962 [115]. Bounties [116]. UN [102]. ISO [110].
+| Oct | ISO/IEC 27001 and 27002:2013 | Confirmed |
+Notes: Part 9. EC3 [100]. EO [96][7]. SP 800-53 [98]. RFC 6962 [115]. Bounties [116]. UN [102]. ISO [110][137].
 
 ## CROSS-CUTTING THEMES | What the year's record shows
 
@@ -165,7 +165,7 @@ Left: What 2013 taught
 - Close open resolvers.
 - Use indicators quickly.
 Right: What still applies
-- Backups out of reach.
+- Backups out of reach, restores tested.
 - Fence vendor access.
 - Hide management ports.
 - Keep logs to classify.

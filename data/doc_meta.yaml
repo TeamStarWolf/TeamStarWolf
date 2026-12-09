@@ -144,7 +144,7 @@ corrections:
   pr481-cloud-sec-accuracy:
     date: "2026-12-02"
     pr: 481
-    what: "cloud reference refreshed from provider docs: current CIS Foundations versions (AWS v7.1.0 / Azure v7.0.0 / GCP v5.0.1), Azure Policy effect evaluation order, Key Vault integrated CAs, PRT 90-day validity, GuardDuty finding names, GCP Policy Denied source and requireSslPolicy, CSPM tooling (Prowler, Steampipe-to-Powerpipe, Cartography, archived terrascan), current AWS/GCP cert codes and the retired AZ-500, and the FedRAMP post-modernization authorization model"
+    what: "cloud reference refreshed from provider docs and rechecked 2026-12-09: current CIS Foundations versions (AWS v7.1.0 / Azure v7.0.0 / GCP v5.0.1), Azure Policy effect order, Key Vault integrated CAs, PRT 90-day validity, GuardDuty finding names, GCP Policy Denied source and requireSslPolicy; CSPM tooling (Prowler, Steampipe-to-Powerpipe with corrected example queries, Cartography, archived terrascan); SC-500 (replacing the retired AZ-500) with its stated experience, corrected SCS-C03 experience, and CCSP/CCSK/Cloud+/SANS course details; Microsoft and Google renames (Entra hybrid join, Conditional Access App Control, Microsoft cloud security benchmark, Microsoft Entra Connect, basic roles, Chrome Enterprise Premium, DevOps security, Defender for DNS as a legacy plan); retirements (Automation Run As 2023, Data Pipeline for existing customers, Container Registry gcr.io to Artifact Registry); corrected tool syntax (CloudGoat pipx, configure-aws-credentials v6, azure/login v3, OIDC thumbprint as a CA fallback, DLP inspection via the API, recommender mark-claimed --etag); and the FedRAMP 20x / legacy Rev5 authorization model"
 reviews: {}
 pages:
   ACTIVE_DIRECTORY_ATTACKS.md:
@@ -446,7 +446,7 @@ pages:
     learning_path:
       - "disciplines/cloud-security.md"
     corrected: "pr481-cloud-sec-accuracy"
-    corrected_what: "AWS security-group / NACL defaults, CloudTrail event-history retention, GCP VPC Service Controls scope, GCP Data Access and Policy Denied audit-log defaults, and AZ-500 retired in favour of SC-500"
+    corrected_what: "AWS security-group / NACL defaults, CloudTrail event-history retention, GCP VPC Service Controls scope, GCP Data Access and Policy Denied audit-log defaults, SC-500 (replacing the retired AZ-500) and other current cert codes, provider service renames and retirements, corrected CSPM/tool syntax, and the FedRAMP 20x / Rev5 authorization model"
     reviewed: null
   CONFERENCES_AND_COMMUNITY_EVENTS.md:
     audience: "Anyone looking to attend, speak at, volunteer for, or follow security conferences"

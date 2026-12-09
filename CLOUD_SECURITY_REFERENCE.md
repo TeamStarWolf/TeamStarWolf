@@ -17,7 +17,7 @@ Intermediate to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 35 min (7,945 words at 230 words a minute)
+About 35 min (8,082 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -47,7 +47,7 @@ You need to look up an AWS/Azure/GCP security control or its configuration, you 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-12-02, AWS security-group / NACL defaults, CloudTrail event-history retention, GCP VPC Service Controls scope, GCP Data Access and Policy Denied audit-log defaults, and AZ-500 retired in favour of SC-500 ([#481](https://github.com/TeamStarWolf/TeamStarWolf/pull/481))
+2026-12-02, AWS security-group / NACL defaults, CloudTrail event-history retention, GCP VPC Service Controls scope, GCP Data Access and Policy Denied audit-log defaults, SC-500 (replacing the retired AZ-500) and other current cert codes, provider service renames and retirements, corrected CSPM/tool syntax, and the FedRAMP 20x / Rev5 authorization model ([#481](https://github.com/TeamStarWolf/TeamStarWolf/pull/481))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
@@ -442,7 +442,7 @@ curl http://169.254.169.254/latest/meta-data/iam/security-credentials/AdminRole 
 curl -X POST https://attacker.com/creds -d @/tmp/creds'
 ```
 
-Other PassRole vectors: CloudFormation (cfn:CreateStack), Glue (glue:CreateJob), SageMaker (sagemaker:CreateTrainingJob), CodeBuild (codebuild:CreateProject), ECS (ecs:RegisterTaskDefinition + ecs:RunTask), Data Pipeline (datapipeline:CreatePipeline)
+Other PassRole vectors: CloudFormation (cfn:CreateStack), Glue (glue:CreateJob), SageMaker (sagemaker:CreateTrainingJob), CodeBuild (codebuild:CreateProject), ECS (ecs:RegisterTaskDefinition + ecs:RunTask), Data Pipeline (datapipeline:CreatePipeline, existing customers only)
 
 #### Additional Escalation Paths
 
@@ -450,7 +450,7 @@ Other PassRole vectors: CloudFormation (cfn:CreateStack), Glue (glue:CreateJob),
 sts:AssumeRole → assume any role listed in trust policy
 iam:UpdateAssumeRolePolicy → modify trust policy to add self as principal
 iam:CreateRole + iam:AttachRolePolicy → create new admin role, assume it
-codestar:CreateProject → creates roles with elevated permissions
+codestar:CreateProject → creates roles with elevated permissions  (historical: AWS CodeStar appears retired; end-of-life date unverified, last checked 2026-12-09)
 ```
 
 ---
@@ -659,7 +659,7 @@ Conditions:
 Grant Controls:
 - Require MFA
 - Require device to be marked as compliant (Intune)
-- Require hybrid Azure AD joined device
+- Require Microsoft Entra hybrid joined device
 - Require approved client app
 - Require app protection policy
 - Require password change (for risky users)
@@ -668,7 +668,7 @@ Grant Controls:
 Session Controls:
 - Sign-in frequency (re-authentication interval)
 - Persistent browser session (disable "Stay signed in")
-- Cloud app security: real-time monitoring
+- Conditional Access App Control (real-time session monitoring)
 - Disable resilience defaults
 
 Common CA policy patterns:
@@ -787,9 +787,9 @@ Workload Protections (Defender Plans):
 | Defender for App Service | Web app threats, dangling DNS detection |
 | Defender for Key Vault | Unusual access patterns, suspicious operations |
 | Defender for Resource Manager | ARM layer attacks, Azure management API anomalies |
-| Defender for DNS | DNS-based attacks, suspicious DNS queries |
+| Defender for DNS (legacy) | DNS-based attacks; for new subscriptions these alerts come with Defender for Servers Plan 2 |
 | Defender for APIs | API discovery, threat detection, posture |
-| Defender for DevOps | Code scanning, IaC scanning, secret scanning in pipelines |
+| DevOps security (formerly Defender for DevOps) | Code, IaC and secret-scanning findings across connected repos |
 
 JIT VM Access (Defender for Servers P2):
 - Locks down management ports (RDP 3389, SSH 22, WinRM 5985/5986) with NSG deny rules
@@ -842,7 +842,7 @@ Effects (in evaluation order):
 | DenyAction | Block specific resource actions (e.g., delete); evaluated last in the pre-provider sequence |
 | DeployIfNotExists | Deploy related resource if not present (e.g., deploy diagnostic settings); evaluated after the Resource Provider returns success |
 
-Initiative: Collection of policies assigned together (e.g., Azure Security Benchmark initiative).
+Initiative: Collection of policies assigned together (e.g., the Microsoft cloud security benchmark initiative, formerly Azure Security Benchmark).
 
 ---
 
@@ -864,7 +864,7 @@ Certificate management: Auto-renewal with integrated CAs (DigiCert and GlobalSig
 
 ---
 
-### 3.7 Managed Identities & Azure AD Connect
+### 3.7 Managed Identities & Microsoft Entra Connect (formerly Azure AD Connect)
 
 System-assigned Managed Identity: Tied to resource lifecycle. Created/deleted with the resource. Cannot be shared.
 
@@ -884,7 +884,7 @@ credential = ManagedIdentityCredential()
 client = SecretClient(vault_url="https://myvault.vault.azure.net/", credential=credential)
 ```
 
-Azure AD Connect security:
+Microsoft Entra Connect security:
 - Runs on-premises, syncs AD to Entra ID
 - Password Hash Sync (PHS): Hash of hash synced to cloud: attacker with AD Connect access can extract NTLM hashes or perform DCSync equivalent
 - Pass-through Authentication (PTA): Auth agent on-prem processes auth: compromise of PTA agent = ability to authenticate as any user
@@ -1101,7 +1101,7 @@ Import-Module PowerZure.ps1
 Get-AzureTargets                 # List high-value targets (VMs, SPs, etc.)
 Get-AzureADUsers                 # List all AAD users
 Get-AzureRoleAssignments         # List all role assignments
-Get-AzureRunAsAccounts           # Find Automation RunAs accounts (legacy, deprecated)
+Get-AzureRunAsAccounts           # Find Automation RunAs accounts (retired 30 September 2023)
 Get-AzureKeyVaultContent         # Read Key Vault secrets/keys
 Get-AzureStorageContent          # List storage account contents
 # Code execution
@@ -1182,11 +1182,11 @@ Security Command Center, Cloud Armor, VPC Service Controls, VM Manager, Binary A
 
 | Type | Description | Example |
 |---|---|---|
-| Primitive roles | Legacy, coarse-grained (project-level) | roles/viewer, roles/editor, roles/owner |
+| Basic roles (formerly primitive roles) | Legacy, coarse-grained (project-level) | roles/viewer, roles/editor, roles/owner |
 | Predefined roles | Service-specific curated roles | roles/storage.objectViewer, roles/bigquery.dataEditor |
 | Custom roles | User-defined granular roles | Organization or project scope |
 
-Primitive roles should not be used in production; they grant broad permissions across all services.
+Basic roles (formerly called primitive roles) should not be used in production; they grant broad permissions across all services.
 
 #### IAM Policy Binding Structure
 
@@ -1320,9 +1320,9 @@ Dry-run mode: Test perimeter changes without enforcement; it generates audit log
 
 ---
 
-### 5.4 BeyondCorp Enterprise & Cloud Armor
+### 5.4 Chrome Enterprise Premium (formerly BeyondCorp Enterprise) & Cloud Armor
 
-BeyondCorp Enterprise: Google's Zero Trust access solution for enterprise applications.
+Chrome Enterprise Premium (formerly BeyondCorp Enterprise): Google's Zero Trust access solution for enterprise applications.
 - Context-aware access based on user identity + device posture
 - Integration with Chrome browser for endpoint verification
 - Certificate-based access for non-HTTP applications
@@ -1438,7 +1438,7 @@ Binary Authorization (GKE):
 ```yaml
 # Binary Authorization policy
 admissionWhitelistPatterns:
-- namePattern: "gcr.io/google_containers/*"
+- namePattern: "us-docker.pkg.dev/my-project/system-images/*"   # Artifact Registry (Container Registry gcr.io shut down 18 Mar 2025)
 defaultAdmissionRule:
   evaluationMode: REQUIRE_ATTESTATION
   enforcementMode: ENFORCED_BLOCK_AND_AUDIT_LOG
@@ -1569,7 +1569,7 @@ pip install -r requirements.txt
 python cloudmapper.py collect --account ACCOUNT_NAME
 
 # Generate network graph
-python cloudmapper.py prepare --account ACCOUNT_NAME
+python cloudmapper.py prepare --account ACCOUNT_NAME   # Note: the prepare/webserver visualization is no longer maintained
 python cloudmapper.py webserver          # Opens http://localhost:8000
 
 # Generate report
@@ -1606,9 +1606,9 @@ steampipe service start
 steampipe query
 
 # Example queries
-steampipe query "select name, public_access_block_enabled from aws_s3_bucket where public_access_block_enabled = false"
-steampipe query "select name, admin_enabled from azure_key_vault where admin_enabled = true"
-steampipe query "select name, member from gcp_project_iam_binding where role = 'roles/owner' and member like 'allUsers%'"
+steampipe query "select name, block_public_acls, block_public_policy from aws_s3_bucket where not block_public_acls or not block_public_policy"   # steampipe-plugin-aws v1.38.1
+steampipe query "select name, soft_delete_enabled from azure_key_vault where not soft_delete_enabled"   # steampipe-plugin-azure v1.19.1
+steampipe query "select p->>'role' as role, entity from gcp_iam_policy, jsonb_array_elements(bindings) as p, jsonb_array_elements_text(p->'members') as entity where entity = 'allUsers' and split_part(p->>'role','/',2) = 'owner'"   # steampipe-plugin-gcp v1.15.0
 
 # Benchmarks moved to Powerpipe in Steampipe v1.0.0 (Oct 2024); the `steampipe check` command was removed.
 # With Steampipe running as the data source (steampipe service start) and the AWS Compliance mod installed:
@@ -1660,7 +1660,7 @@ Intentionally vulnerable environments for security training.
 
 CloudGoat (Rhino Security Labs, AWS):
 ```bash
-pip install cloudgoat
+pipx install cloudgoat
 cloudgoat config profile default
 cloudgoat create vulnerable_cognito    # Deploys vulnerable scenario
 cloudgoat list                          # List available scenarios
@@ -1828,7 +1828,7 @@ permissions:
   contents: read
 
 steps:
-  - uses: aws-actions/configure-aws-credentials@v4
+  - uses: aws-actions/configure-aws-credentials@v6
     with:
       role-to-assume: arn:aws:iam::123456789012:role/GitHubActionsRole
       aws-region: us-east-1
@@ -1840,7 +1840,7 @@ steps:
 aws iam create-open-id-connect-provider \
   --url https://token.actions.githubusercontent.com \
   --client-id-list sts.amazonaws.com \
-  --thumbprint-list 6938fd4d98bab03faadb97b34396831e3780aea1
+  --thumbprint-list 6938fd4d98bab03faadb97b34396831e3780aea1  # fallback only: AWS verifies the IdP via its trusted root CAs and uses this thumbprint only if the IdP certificate is not signed by one of them
 
 # Trust policy for the role
 {
@@ -1858,7 +1858,7 @@ GCP OIDC/WIF: (See Section 5.1)
 
 Azure OIDC:
 ```yaml
-- uses: azure/login@v2
+- uses: azure/login@v3
   with:
     client-id: ${{ secrets.AZURE_CLIENT_ID }}
     tenant-id: ${{ secrets.AZURE_TENANT_ID }}
@@ -1992,7 +1992,7 @@ gcloud recommender recommendations list \
   --project=my-project
 
 # Apply a recommendation
-gcloud recommender recommendations mark-claimed RECOMMENDATION_ID \
+gcloud recommender recommendations mark-claimed RECOMMENDATION_ID --etag=ETAG \
   --project=my-project --location=global \
   --recommender=google.iam.policy.Recommender
 ```
@@ -2099,10 +2099,10 @@ GCP DLP API (Sensitive Data Protection):
 - Actions: inspect (find), de-identify (redact/mask/tokenize/encrypt), risk analysis (statistical properties)
 
 ```bash
-gcloud dlp jobs create content-inspect \
-  --location us-central1 \
-  --inspect-config '{"infoTypes":[{"name":"EMAIL_ADDRESS"},{"name":"CREDIT_CARD_NUMBER"}]}' \
-  --storage-config '{"cloudStorageOptions":{"fileSet":{"url":"gs://my-bucket/**"}}}'
+# gcloud has no 'dlp jobs create' subcommand (only 'gcloud alpha dlp' with cancel/delete/describe/list).
+# Start an inspection job with the DLP API method projects.locations.dlpJobs.create (or the Cloud console):
+#   POST .../v2/projects/PROJECT/locations/us-central1/dlpJobs  with inspectConfig.infoTypes EMAIL_ADDRESS and CREDIT_CARD_NUMBER
+#   and storageConfig.cloudStorageOptions.fileSet.url gs://my-bucket/**
 ```
 
 Microsoft Purview (formerly AIP):
@@ -2499,14 +2499,14 @@ Cosign (sigstore) for image signing:
 # Generate key pair
 cosign generate-key-pair
 
-# Sign image
-cosign sign --key cosign.key gcr.io/my-project/my-image:tag
+# Sign image (use Artifact Registry paths; Container Registry gcr.io shut down 18 Mar 2025)
+cosign sign --key cosign.key us-docker.pkg.dev/my-project/my-repo/my-image:tag
 
 # Verify signature
-cosign verify --key cosign.pub gcr.io/my-project/my-image:tag
+cosign verify --key cosign.pub us-docker.pkg.dev/my-project/my-repo/my-image:tag
 
 # Keyless signing (GitHub Actions: uses OIDC)
-cosign sign --identity-token=$(cat /tmp/oidc-token) gcr.io/my-project/my-image:tag
+cosign sign --identity-token=$(cat /tmp/oidc-token) us-docker.pkg.dev/my-project/my-repo/my-image:tag
 ```
 
 ---
@@ -2569,11 +2569,11 @@ trivy k8s --report summary cluster        # Live Kubernetes cluster
 #### FedRAMP (Federal Risk and Authorization Management Program)
 
 Authorization process (ATO, Authority to Operate):
-1. Initiation: Select impact level (Low/Moderate/High) and authorization path -- the Program path (directly from FedRAMP) or the legacy Agency path (Rev5 only). The former JAB Provisional-ATO path was retired in the 2024-2026 modernization (OMB M-24-15); authorized offerings are now labelled "FedRAMP Certified"
+1. Initiation: Select impact level (Low/Moderate/High) and an authorization path. FedRAMP's current options are a 20x certification (Classes A, B and C are available; Class D is due by August 2027) and the legacy Rev5 path, which needs an agency sponsor and closes to new certifications on 11 June 2027. The former JAB Provisional-ATO ended in the 2024 modernization (OMB M-24-15); agency and FedRAMP program authorizations replaced it
 2. Documentation: System Security Plan (SSP): 300+ controls based on NIST SP 800-53
 3. Assessment: 3PAO (Third-Party Assessment Organization) performs independent security assessment
 4. Authorization: Authorizing Official (AO) reviews Package (SSP + SAR + POA&M) and grants ATO
-5. ConMon (Continuous Monitoring): Monthly vulnerability scans, annual assessments, incident reporting within 1 hour (High) / 1 day (Moderate/Low)
+5. ConMon (Continuous Monitoring): Monthly vulnerability scans, annual assessments, and prompt incident reporting to FedRAMP (the required window depends on the incident's severity rating, not a flat High/Moderate/Low split; confirm the current figures in FedRAMP's incident-communication rules -- not independently reverified here, last checked 2026-12-09)
 
 Key requirements: FIPS 140-2 validated encryption, MFA for privileged users, PIV/CAC for federal users (High), FedRAMP-authorized third-party services only, US-only data residency.
 
@@ -2637,19 +2637,19 @@ Customer-owned always: Data classification, identity management, application sec
 
 | Certification | Issuer | Focus | Prerequisites |
 |---|---|---|---|
-| AWS Certified Security: Specialty (SCS-C03) | AWS | AWS security services, incident response, logging, infrastructure security, data protection, identity | No formal prerequisite; AWS recommends 3-5 years of security experience and 2+ years securing AWS |
+| AWS Certified Security: Specialty (SCS-C03) | AWS | AWS security services, incident response, logging, infrastructure security, data protection, identity | No formal prerequisite; AWS's exam guide recommends the equivalent of 3-5 years of experience securing cloud solutions |
 | Google Professional Cloud Security Engineer (PCSE) | Google | GCP IAM, VPC security, compliance, data protection, logging | None required; Google recommends 3+ years industry experience including 1+ year on Google Cloud |
-| Microsoft Azure security certification (successor to AZ-500) | Microsoft | Entra ID, Microsoft Defender for Cloud, network and data security | AZ-500 (Azure Security Engineer Associate) was retired 31 Aug 2026; check Microsoft Learn's security credential catalog for the current successor exam and its prerequisites |
-| CCSP (Certified Cloud Security Professional) | (ISC)² | Vendor-neutral cloud security architecture, design, operations, legal compliance | 5 years IT exp. including 3 in infosec + 1 in cloud |
-| CCSK (Certificate of Cloud Security Knowledge) | CSA | CSA Guidance, ENISA cloud computing, CCM | No prerequisites (exam only) |
+| Microsoft Certified: Cloud and AI Security Engineer Associate (exam SC-500) | Microsoft | Entra ID, Microsoft Defender for Cloud, network and data security, securing AI solutions | No prerequisite certification; Microsoft expects practical Azure and hybrid administration experience, strong Entra ID knowledge, and Microsoft 365 administration familiarity. SC-500 replaced AZ-500 (Azure Security Engineer Associate), retired 31 Aug 2026 |
+| CCSP (Certified Cloud Security Professional) | (ISC)² | Vendor-neutral cloud security architecture, design, operations, legal compliance | 5 years cumulative full-time IT experience: 3 in cybersecurity and 1 in one or more of the six CCSP domains |
+| CCSK v5 (Certificate of Cloud Security Knowledge) | CSA | CSA Security Guidance (12 domains), Cloud Controls Matrix | No prerequisites (exam only) |
 | AWS Certified Solutions Architect: Professional (SAP-C03) | AWS | Broad AWS architecture; valuable for security context | No formal prerequisite; AWS recommends 2+ years of AWS design experience |
-| CompTIA Cloud+ | CompTIA | Vendor-neutral cloud infrastructure and security | CompTIA Network+ recommended |
+| CompTIA Cloud+ (CV0-004) | CompTIA | Vendor-neutral cloud infrastructure and security | 2-3 years as a systems administrator or cloud engineer recommended |
 
 Study resources:
 - AWS: re:Invent security talks (YouTube), AWS Security Blog, AWS workshops (workshops.aws)
 - Azure: Microsoft Learn, SC-100/SC-200/SC-300 content
 - GCP: Google Cloud Skills Boost, Security Engineer learning path
-- General: SANS FOR509 (Cloud Forensics), SEC510 (Cloud Security Controls)
+- General: SANS FOR509 (Enterprise Cloud Forensics and Incident Response), SEC510 (Cloud Security Engineering and Controls)
 
 ---
 

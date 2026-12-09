@@ -19,7 +19,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 13 min (2,949 words at 230 words a minute)
+About 13 min (2,973 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -112,7 +112,7 @@ These are the highest-value Windows Security and System event IDs for detection 
 | 4625 | Security | Failed logon | Brute-force and password spray detection; threshold-based alerting on repeated failures |
 | 4688 | Security | Process creation (with command line if audited) | Process execution monitoring; key source for LOLBAS detection, malicious scripts, and lateral movement tools |
 | 4697 | Security | Service installed in the system | Persistence via malicious service; high-fidelity alert when combined with allowlisting |
-| 7045 | System | Service Control Manager: "A service was installed in the system" | Service-creation event in the System log; covers cases where the Security log is cleared |
+| 7045 | System | New Service Installed (Microsoft Defender for Identity; observed message "A service was installed in the system") | Service-creation event in the System log; covers cases where the Security log is cleared |
 | 4698 | Security | Scheduled task created | Persistence via scheduled tasks; alert on tasks creating processes from temp directories or running encoded commands |
 | 4702 | Security | Scheduled task modified | Existing task hijacked for persistence; compare task content against known-good baseline |
 | 4720 | Security | User account created | New account creation; critical to alert in real time to catch attacker-created persistence accounts |
@@ -212,7 +212,7 @@ Detection programs must explicitly cover adversary evasion, not just the initial
 - [BHIS SOC Core Skills Webcasts](https://www.blackhillsinfosec.com/blog/webcasts/): Hundreds of free hours covering detection methodology, SIEM tuning, log analysis, and SOC workflow
 - [SANS Threat Hunting and Detection Summit Talks](https://www.youtube.com/@SansInstitute): Annual summit recordings covering detection-as-code, behavioral analytics, and advanced detection programs
 - [TryHackMe SOC Level 1 and Level 2 Paths](https://tryhackme.com): Structured browser-based learning covering Windows Event Logs, Splunk, Snort, Zeek, and detection fundamentals
-- [Hack The Box Academy SOC Analyst Path](https://academy.hackthebox.com): Free Student tier covering Windows/Linux log analysis, SIEM fundamentals, IDS/IPS, and network traffic analysis
+- [Hack The Box Academy SOC Analyst Path](https://academy.hackthebox.com): Windows/Linux log analysis, SIEM fundamentals, IDS/IPS, and network traffic analysis; HTB Academy offers free Tier 0 modules and a discounted Student subscription for users with a verified academic email (access confirmed 2026-12-09)
 - [Sigma Documentation and Community](https://github.com/SigmaHQ/sigma): Free rule format documentation, conversion tools, and the community rule repository
 - [Splunk Security Essentials App](https://splunkbase.splunk.com/app/3435): Free Splunk app with out-of-the-box security detections mapped to ATT&CK, with detailed explanations
 - [Elastic Security Labs](https://www.elastic.co/security-labs): Free detection research, EQL rule examples, and malware analysis from Elastic's security team

@@ -71,6 +71,7 @@ New tactic in ATT&CK v19 (TA0112): split out from the former Defense Evasion; se
 Hand-written pages in this library that link to this page or to this object's entry on the MITRE site:
 
 - [ATT&CK Technique Atlas](/ATTACK_TECHNIQUE_ATLAS.md)
+- [Incident Response](/disciplines/incident-response.md)
 
 <!-- library-refs:end -->
 

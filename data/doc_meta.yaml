@@ -99,6 +99,10 @@ corrections:
     pr: 88
     attack: "v19.2"
     what: "revoked ATT&CK IDs re-keyed to their current IDs"
+  pr486-ir-closeread:
+    date: "2026-12-09"
+    pr: 486
+    what: "incident-response page rechecked against issuer sources"
   pr98-text-fix:
     date: "2026-10-12"
     pr: 98
@@ -1870,8 +1874,8 @@ pages:
     level: "Beginner to advanced"
     read_when: "You are handling an incident and need the IR lifecycle, containment options and quick triage commands for Windows and Linux"
     start_at: "[Where to Start](#where-to-start), [IR Framework and Lifecycle](#ir-framework-and-lifecycle), [Windows Rapid Triage Commands](#windows-rapid-triage-commands)"
-    corrected: "pr88-revoked-ids"
-    corrected_what: "revoked T1070.001 re-keyed to T1685.005"
+    corrected: "pr486-ir-closeread"
+    corrected_what: "whole-page close read: NIST SP 800-53 Rev 5 control text (IR-1/2/6/7/8), the CMMC and FedRAMP framing, the ATT&CK tactic rows, the CISA playbooks, the SP 800-61r3 life cycle, tool and certification currency, and the Windows and Linux triage commands checked against issuer sources"
     reviewed: null
   disciplines/iot-security.md:
     audience: "Practitioners learning to test and secure connected and embedded devices"

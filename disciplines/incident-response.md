@@ -19,7 +19,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 15 min (3,396 words at 230 words a minute)
+About 17 min (3,882 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -39,7 +39,7 @@ You are handling an incident and need the IR lifecycle, containment options and 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-10-12, revoked T1070.001 re-keyed to T1685.005 ([#88](https://github.com/TeamStarWolf/TeamStarWolf/pull/88), ATT&CK v19.2)
+2026-12-09, whole-page close read: NIST SP 800-53 Rev 5 control text (IR-1/2/6/7/8), the CMMC and FedRAMP framing, the ATT&CK tactic rows, the CISA playbooks, the SP 800-61r3 life cycle, tool and certification currency, and the Windows and Linux triage commands checked against issuer sources ([#486](https://github.com/TeamStarWolf/TeamStarWolf/pull/486))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
@@ -67,20 +67,20 @@ Incident response demands operating system internals knowledge before the forens
 
 | Stage | Focus | Where to Begin |
 |---|---|---|
-| Foundation | OS internals (Windows/Linux), Windows Event Log analysis, memory concepts, incident handling methodology, chain of custody | SANS IR Summit talks (YouTube), BHIS IR webcasts, TryHackMe SOC and DFIR paths, The DFIR Report blog |
-| Practitioner | Memory acquisition and analysis (Volatility 3), disk imaging (FTK Imager), timeline analysis (Plaso/Timesketch), network forensics, log correlation | Volatility Foundation docs, SANS FOR508 previews, 13Cubed YouTube, HTB Academy DFIR path |
+| Foundation | OS internals (Windows/Linux), Windows Event Log analysis, memory concepts, incident handling methodology, chain of custody | SANS DFIR Summit talks (YouTube), BHIS IR webcasts, TryHackMe SOC and DFIR paths, The DFIR Report blog |
+| Practitioner | Memory acquisition and analysis (Volatility 3), disk imaging (FTK Imager), timeline analysis (Plaso/Timesketch), network forensics, log correlation | Volatility Foundation docs, SANS FOR508 previews, 13Cubed YouTube, HTB Academy DFIR and SOC modules |
 | Advanced | Cloud IR (AWS/Azure/GCP), threat hunting during incidents, SOAR playbook development, malware triage during IR, deception integration | SANS FOR572/FOR608/FOR509, CISA IR guides, cloud provider IR documentation, Velociraptor docs |
 
 ---
 
 ## Free Training
 
-- [SANS Incident Response Summit Talks](https://www.youtube.com/@SansInstitute): Annual summit recordings covering advanced IR methodology, cloud forensics, threat hunting during incidents, and major breach case studies; free YouTube archive is essential viewing
+- [SANS DFIR Summit Talks](https://www.youtube.com/@SANSForensics): Annual DFIR Summit recordings covering advanced IR methodology, cloud forensics, threat hunting during incidents, and major breach case studies; free YouTube archive is essential viewing
 - [Black Hills Information Security IR Webcasts](https://www.blackhillsinfosec.com/blog/webcasts/): Free webcasts covering IR methodology, memory forensics, threat hunting, and detection during active incidents from working practitioners
-- [Hack The Box Academy DFIR Path](https://academy.hackthebox.com): Free Student tier covering Windows and Linux forensics, memory analysis, and network forensics with hands-on labs
+- [Hack The Box Academy](https://academy.hackthebox.com): Windows and Linux forensics, memory analysis, and network forensics modules with hands-on labs; HTB Academy offers free Tier 0 modules and a discounted Student subscription for users with a verified academic email (per its FAQ, 9 December 2026)
 - [Blue Team Labs Online](https://blueteamlabs.online): Free investigation challenges covering log analysis, memory forensics, network pcap analysis, and realistic threat hunting scenarios
 - [Volatility Foundation Documentation](https://volatilityfoundation.org): Free documentation and community resources for the leading open-source memory forensics framework; plugin reference and training materials
-- CISA Incident Response Resources: Free federal guidance including the CISA Incident Response Playbook, ransomware guides, and cloud forensics guidance for critical infrastructure operators
+- [CISA Incident Response Resources](https://www.cisa.gov/topics/cyber-threats-and-response/incident-response): CISA's incident response hub, with how to report an incident, CISA's IR services and training, and the National Cyber Incident Response Plan; see also CISA's [#StopRansomware Guide](https://www.cisa.gov/stopransomware/ransomware-guide) for ransomware prevention and response
 - [13Cubed YouTube Channel](https://www.youtube.com/@13Cubed): Exceptional free Windows forensics content covering artifact analysis, Volatility plugin walkthroughs, and incident investigation methodology; among the best free DFIR content available
 - [TryHackMe DFIR Path](https://tryhackme.com): Browser-based incident response and forensics labs with guided paths covering Windows forensics, memory analysis, and network investigation
 - [The DFIR Report](https://thedfirreport.com): Real-world IR case studies with detailed TTP timelines published from actual intrusions; the best source for understanding what ransomware and APT intrusions look like from first access through impact
@@ -91,24 +91,24 @@ Incident response demands operating system internals knowledge before the forens
 ## Tools & Repositories
 
 ### Live Forensics & Triage
-- [tclahr/uac](https://github.com/tclahr/uac): Unix-like Artifacts Collector; shell script for live forensic artifact collection from Linux, macOS, AIX, and Solaris without installing tools on the target system; essential for cloud VM triage where you cannot install agents
+- [tclahr/uac](https://github.com/tclahr/uac): Unix-like Artifacts Collector; a shell script that collects live forensic artifacts from a wide range of Unix-like systems (AIX, ESXi, FreeBSD, Linux, macOS, NetBSD, NetScaler, OpenBSD and Solaris) without installing tools on the target; essential for cloud VM triage where you cannot install agents
 - [Velocidex/velociraptor](https://github.com/Velocidex/velociraptor): The modern enterprise IR platform; agent-based remote forensics at scale using the VQL query language; collect live artifacts from thousands of endpoints simultaneously; rapidly displacing older enterprise IR tooling
-- [google/grr](https://github.com/google/grr): Google's Rapid Response remote live forensics framework; agent-based remote acquisition and analysis at enterprise scale
-- [CrowdStrike/Forensics](https://github.com/CrowdStrike/Forensics): CrowdStrike open-source forensics scripts and utilities for Windows artifact collection and IR triage
+- [google/grr](https://github.com/google/grr): GRR Rapid Response; remote live forensics for incident response; agent-based remote acquisition and analysis at enterprise scale
+- [CrowdStrike/Forensics](https://github.com/CrowdStrike/Forensics): Scripts and code referenced in CrowdStrike blog posts; last updated 2019 and archived (read-only) by the owner in January 2023, kept as a reference for the techniques in those posts
 
 ### Memory Forensics
 - [volatilityfoundation/volatility3](https://github.com/volatilityfoundation/volatility3): The current production memory forensics framework; Python 3, symbol-based analysis, support for Windows, Linux, and macOS; the standard for offline memory dump analysis
-- [volatilityfoundation/volatility](https://github.com/volatilityfoundation/volatility): Volatility 2; still relevant for older Windows systems and an established plugin ecosystem; understand both versions for production IR work
+- [volatilityfoundation/volatility](https://github.com/volatilityfoundation/volatility): Volatility 2; archived (its README points to Volatility 3 for modern investigations), kept for older Windows images and its established plugin ecosystem; be familiar with both for legacy IR work
 - [ufrisk/MemProcFS](https://github.com/ufrisk/MemProcFS): Memory Process File System; mounts a memory dump as a browsable virtual file system; reduces the barrier to exploring memory artifacts without requiring Volatility command fluency
 
 ### Disk & File System Forensics
 - [sleuthkit/sleuthkit](https://github.com/sleuthkit/sleuthkit): The foundational open-source digital forensics toolkit; file system analysis, deleted file recovery, and timeline generation; the engine underlying Autopsy
 - [sleuthkit/autopsy](https://github.com/sleuthkit/autopsy): GUI digital forensics platform built on The Sleuth Kit; the most accessible open-source forensic investigation platform for disk analysis and case management
-- [EricZimmerman](https://github.com/EricZimmerman): Eric Zimmerman's complete Windows forensic tool suite: KAPE for artifact collection, MFTECmd for MFT parsing, JLECmd for jump list analysis, ShellBagsExplorer, AppCompatCacheParser, and 20+ more; the gold-standard Windows IR toolkit
+- [EricZimmerman](https://github.com/EricZimmerman): Eric Zimmerman's Windows forensic tool suite: MFTECmd for MFT parsing, JLECmd for jump list analysis, ShellBagsExplorer, AppCompatCacheParser, and 20+ more; the gold-standard Windows IR toolkit. KAPE (Kroll Artifact Parser/Extractor, a Kroll tool by Zimmerman) ships from kape.zip, with its targets and modules in EricZimmerman/KapeFiles
 
 ### Timeline Analysis
 - [log2timeline/plaso](https://github.com/log2timeline/plaso): Plaso super-timeline generator; aggregates hundreds of artifact types into a unified chronological timeline for event reconstruction; essential for complex multi-source incident timelines
-- [google/timesketch](https://github.com/google/timesketch): Collaborative timeline analysis platform built on Elasticsearch; the visualization layer that makes Plaso timelines usable during active investigations
+- [google/timesketch](https://github.com/google/timesketch): Collaborative timeline analysis platform built on OpenSearch; the visualization layer that makes Plaso timelines usable during active investigations
 
 ### Network Forensics
 - [wireshark/wireshark](https://github.com/wireshark/wireshark): The universal packet analysis tool; essential for C2 traffic identification, lateral movement evidence, and data exfiltration reconstruction during network forensics
@@ -130,32 +130,32 @@ Incident response demands operating system internals knowledge before the forens
 
 | Platform | Role |
 |---|---|
-| CrowdStrike Falcon | Market-leading EDR with fastest response capability; Falcon Forensics for endpoint triage, Falcon OverWatch for 24/7 managed threat hunting, Falcon Complete for fully managed detection and response; the most commonly encountered platform in enterprise IR engagements |
+| CrowdStrike Falcon | Leading EDR with rapid response capability; Falcon Forensics for endpoint triage, Falcon OverWatch for 24/7 managed threat hunting, Falcon Complete for fully managed detection and response; widely used in enterprise IR engagements |
 | SentinelOne Singularity | EDR and XDR with autonomous response; Storyline reconstructs full attack chains; strong for rapid containment with minimal analyst intervention; Remote Shell for live response |
-| Palo Alto Cortex XSOAR | The dominant enterprise SOAR platform; playbook automation, case management, and 700+ integration packs; the standard workflow automation platform in mature SOC environments |
-| Splunk SOAR (formerly Phantom) | SOAR tightly integrated with Splunk SIEM; powerful for organizations already in the Splunk ecosystem; extensive community playbook library |
+| Palo Alto Cortex XSOAR | Enterprise SOAR platform; playbook automation, case management, and 900+ prebuilt integration and automation packs (Palo Alto Networks, as of December 2026); widely used in mature SOC environments |
+| Splunk SOAR (formerly Phantom) | SOAR now offered as a native capability within Splunk Enterprise Security; powerful for organizations already in the Splunk ecosystem; extensive community playbook library |
 | Microsoft Defender XDR | Integrated XDR across endpoint, identity, email, and cloud; incident correlation across all Microsoft signal sources; strong ROI for Microsoft-heavy environments |
 | Mandiant Managed Defense | Google-owned MDR service; the gold standard for organizations needing expert IR support without building in-house capability; extensive incident forensics and threat hunting |
 | Velociraptor (open-source, enterprise-ready) | The fastest-growing open-source IR platform; enterprise-grade remote forensics without licensing costs; increasingly the preferred alternative for sophisticated teams |
 | IBM QRadar SOAR | Mature SOAR platform from IBM; strong in regulated industries with existing QRadar SIEM investments |
-| Cado Security | Cloud-native IR platform purpose-built for cloud forensics across AWS, Azure, and GCP; fills the gap left by traditional forensic tools in cloud environments |
+| Cado Security (now part of Darktrace) | Cloud-native forensics and IR across AWS, Azure, and GCP; fills the gap left by traditional forensic tools in cloud environments. Darktrace announced the acquisition of Cado Security on 9 January 2025 and later referred to it as done ("Darktrace's acquisition of Cado Security earlier this year," 25 September 2025); cadosecurity.com now redirects to Darktrace's forensic investigation page |
 
 ---
 
 ## NIST 800-53 Control Alignment
 
-NIST SP 800-53 governs IR program structure in U.S. federal environments and sets the baseline for FedRAMP, FISMA, and CMMC compliance. The IR-related controls define the minimum capabilities an organization must demonstrate: a documented IR capability, trained personnel, tested plans, and a process for incorporating lessons learned. This is the governance framework IR practitioners must understand when operating in or selling to regulated sectors.
+NIST SP 800-53 defines the security and privacy control catalog for U.S. federal systems, with the control baselines set in its companion SP 800-53B; its Rev 5 baselines are the control set behind FISMA and the FedRAMP Rev 5 path. CMMC does not use SP 800-53 directly: its requirements come from FAR 52.204-21 (15 requirements) at Level 1, NIST SP 800-171 Rev 2 (110 requirements) at Level 2, and 24 selected requirements of NIST SP 800-172 (February 2021) at Level 3, under the CMMC Program rule at 32 CFR Part 170. The IR-related controls define the minimum capabilities an organization must demonstrate: a documented IR capability, trained personnel, tested plans, and a process for incorporating lessons learned. This is the governance framework IR practitioners must understand when operating in or selling to regulated sectors.
 
 | Control ID | Control Name | How Incident Response Addresses It |
 |---|---|---|
-| [IR-1](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-1) | Incident Response Policy and Procedures | The IR policy and plan document satisfies IR-1; establishes the organizational commitment to IR capability and the procedures for executing it |
-| [IR-2](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-2) | Incident Response Training | IR team training programs, tabletop exercises, and practitioner certification satisfy IR-2; training must be role-based and include simulated exercises |
+| [IR-1](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-1) | Policy and Procedures | The IR policy and plan document satisfies IR-1; establishes the organizational commitment to IR capability and the procedures for executing it |
+| [IR-2](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-2) | Incident Response Training | IR team training programs, tabletop exercises, and practitioner certification satisfy IR-2; the base control requires training consistent with assigned roles and responsibilities, and simulated events are enhancement IR-2(1) |
 | [IR-3](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-3) | Incident Response Testing | Tabletop exercises, red team exercises, and simulated incident drills satisfy IR-3; the requirement to actually test, not just document, the IR plan |
 | [IR-4](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-4) | Incident Handling | The core IR control: requires an incident handling capability covering preparation, detection, analysis, containment, eradication, and recovery; maps directly to the NIST SP 800-61 incident lifecycle |
 | [IR-5](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-5) | Incident Monitoring | SIEM, EDR, and continuous monitoring programs satisfy IR-5; requires tracking and documenting incidents throughout their lifecycle |
-| [IR-6](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-6) | Incident Reporting | Requires reporting incidents to organizational authorities and US-CERT/CISA within defined timeframes; incident ticket systems and escalation procedures satisfy this control |
-| [IR-7](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-7) | Incident Response Assistance | SOAR platforms, IR retainers (Mandiant, CrowdStrike), and CISA coordination satisfy IR-7; requires external IR assistance resources |
-| [IR-8](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-8) | Incident Response Plan | The documented IR plan including scope, roles, communication procedures, and escalation paths satisfies IR-8; must be reviewed and updated annually |
+| [IR-6](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-6) | Incident Reporting | Report suspected incidents to the organization's incident response capability within an organization-defined time period, and report incident information to organization-defined authorities; fixed external destinations such as CISA come from statutory, contractual or overlay requirements, not the base control. Incident ticket systems and escalation procedures support it |
+| [IR-7](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-7) | Incident Response Assistance | An incident response support resource, integral to the organization's IR capability, that offers advice and assistance to users for handling and reporting incidents; NIST's examples are help desks, assistance groups, automated ticketing systems to open and track incident tickets (which a SOAR or case-management platform can provide, the page's own reading), and access to forensics services. The base control does not require it to be external; external IR retainers (for example Mandiant or CrowdStrike) and CISA coordination map to enhancement IR-7(2), Coordination with External Providers |
+| [IR-8](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-8) | Incident Response Plan | The documented IR plan including scope, roles, communication procedures, and escalation paths satisfies IR-8; it is reviewed and approved at an organization-defined frequency (an overlay such as FedRAMP may set it) and updated to address system or organizational changes and lessons from testing |
 | [AU-6](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=AU-6) | Audit Record Review, Analysis, and Reporting | Log analysis and SIEM correlation during IR satisfy AU-6; requires reviewing audit logs for indicators of attack and inappropriate activity |
 | [SI-4](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=SI-4) | System Monitoring | EDR, NDR, and SIEM monitoring tools that generate IR alerts satisfy SI-4; the detection capability that triggers the IR process |
 
@@ -165,11 +165,12 @@ NIST SP 800-53 governs IR program structure in U.S. federal environments and set
 
 Incident response is most effective when analysts can map observed behaviors to ATT&CK techniques in real time. This mapping allows responders to predict attacker next steps, identify what evidence to collect, and understand the full scope of an intrusion rather than chasing individual IOCs. MITRE ATT&CK was largely designed by practitioners who build these mental models during investigations.
 
-| Technique | ID | How Incident Response Addresses It |
+| Tactic | ID | How Incident Response Addresses It |
 |---|---|---|
-| Initial Access (all sub-techniques) | [TA0001](https://attack.mitre.org/tactics/TA0001/) | First-response forensics determines how attackers entered: email logs for phishing, web server logs for T1190, VPN logs for valid accounts; correctly identifying initial access prevents reinfection after remediation |
+| Initial Access | [TA0001](https://attack.mitre.org/tactics/TA0001/) | First-response forensics determines how attackers entered: email logs for phishing, web server logs for T1190, VPN logs for valid accounts; correctly identifying initial access prevents reinfection after remediation |
 | Persistence | [TA0003](https://attack.mitre.org/tactics/TA0003/) | IR analysts hunt for persistence mechanisms (scheduled tasks, registry run keys, WMI subscriptions, cron jobs, startup items) to ensure complete eradication; missing a persistence mechanism means the attacker returns after remediation |
-| Stealth | [TA0005](https://attack.mitre.org/tactics/TA0005/) | Memory forensics and process analysis detect evasion techniques like process injection (T1055), timestomping (T1070.006), and log clearing (T1685.005); understanding evasion techniques determines what evidence is trustworthy |
+| Stealth | [TA0005](https://attack.mitre.org/tactics/TA0005/) | Memory forensics and process analysis detect evasion techniques like process injection (T1055) and timestomping (T1070.006); understanding evasion techniques determines what evidence is trustworthy |
+| Defense Impairment | [TA0112](https://attack.mitre.org/tactics/TA0112/) | Log clearing (T1685.005, Clear Windows Event Logs) and other tampering with security telemetry break the evidence trail; spotting it tells responders which logs can still be trusted and where to fall back to other sources |
 | Credential Access | [TA0006](https://attack.mitre.org/tactics/TA0006/) | Credential dumping artifacts (LSASS memory dumps, SAM database access, DCSync events) are key IR evidence; scope of credential compromise determines password reset requirements across the environment |
 | Lateral Movement | [TA0008](https://attack.mitre.org/tactics/TA0008/) | Network forensics (Zeek logs, Windows Security Event 4624/4625, SMB logs) maps attacker movement between systems; critical for scoping the incident and identifying all affected hosts |
 | Collection | [TA0009](https://attack.mitre.org/tactics/TA0009/) | File access logs, cloud storage API logs, and DLP telemetry identify data staging and collection before exfiltration; determines what data was compromised for breach notification decisions |
@@ -194,10 +195,10 @@ Incident response is most effective when analysts can map observed behaviors to 
 
 | Type | Resource | Notes |
 |---|---|---|
-| Standard | [NIST SP 800-61r3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf) | Current federal IR guidance (April 2025): *Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile*, which reframes IR around the CSF 2.0 Functions (Govern, Identify, Protect, Detect, Respond, Recover) rather than a fixed lifecycle |
-| Standard | [NIST SP 800-61r2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf) | Superseded by r3 (2012 *Computer Security Incident Handling Guide*); still a useful reference for the four-phase lifecycle (Preparation, Detection & Analysis, Containment/Eradication/Recovery, Post-Incident Activity); free and authoritative |
+| Standard | [NIST SP 800-61r3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf) | Current federal IR guidance (April 2025): *Incident Response Recommendations and Considerations for Cybersecurity Risk Management: A CSF 2.0 Community Profile*, which replaces the Rev 2 lifecycle with a new incident response life cycle model built on the CSF 2.0 Functions (Govern, Identify, Protect, Detect, Respond, Recover) |
+| Standard | [NIST SP 800-61r2](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf) | Withdrawn on 3 April 2025 and superseded by r3; the 2012 *Computer Security Incident Handling Guide*, kept as a historical reference for the four-phase lifecycle (Preparation, Detection & Analysis, Containment/Eradication/Recovery, Post-Incident Activity) |
 | Framework | [MITRE ATT&CK](https://attack.mitre.org) | Adversary behavior taxonomy; mapping observed TTPs to ATT&CK during an investigation produces structured threat intelligence and reveals attacker intent |
-| Playbooks | [CISA IR Playbooks](https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks) | Federal IR playbooks for ransomware, data exfiltration, and vulnerability exploitation; adaptable templates for non-government organizations |
+| Playbooks | [CISA IR Playbooks](https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks) | CISA's two federal (FCEB) playbooks, one for incident response and one for vulnerability response, developed under Executive Order 14028; adaptable templates for non-government organizations |
 | Tool | [Velociraptor Documentation](https://docs.velociraptor.app) | The most capable free IR platform; covers deployment, VQL artifact queries, and remote forensic collection at enterprise scale |
 | Tool | [Eric Zimmerman Tools](https://ericzimmerman.github.io) | The complete collection of Windows forensic tools with documentation; required bookmark for every Windows DFIR analyst |
 | Tool | [Volatility 3 Documentation](https://volatility3.readthedocs.io) | Complete plugin reference and analysis methodology for the industry-standard memory forensics framework |
@@ -214,8 +215,8 @@ Incident response is most effective when analysts can map observed behaviors to 
 - GCFE (GIAC Certified Forensic Examiner): Windows and browser forensics; digital evidence acquisition and analysis methodology; strong entry-level DFIR credential for practitioners starting in host forensics
 - GCFA (GIAC Certified Forensic Analyst): Advanced incident investigation, memory forensics, and threat hunting; one of the most respected DFIR credentials available; pairs with SANS FOR508
 - GCIH (GIAC Certified Incident Handler): Incident handling methodology, detection, and response; the broadest IR certification covering the full incident lifecycle
-- eCIR (eLearnSecurity Certified Incident Responder: INE Security, formerly eLearnSecurity). Practical hands-on IR certification assessed via simulated incident investigation; strong entry-level credential from INE Security
-- BTL1 (Blue Team Labs Level 1: Security Blue Team). Practical SOC and IR certification covering six domain areas; lab-based assessment; strong validation for analysts entering IR roles
+- eCIR (Certified Incident Responder, INE Security; formerly eLearnSecurity). Practical hands-on IR certification whose exam immerses the candidate in a simulated corporate breach in a lab environment; strong entry-level credential from INE Security
+- BTL1 (Blue Team Level 1: Centri, formerly Security Blue Team; securityblue.team now redirects to centri.org). Practical junior SOC and IR certification whose six content sections are Security Fundamentals, Phishing Analysis, Threat Intelligence, Digital Forensics, Security Information and Event Monitoring, and Incident Response, followed by exam preparation; lab-based practical exam; strong validation for analysts entering IR roles
 
 ---
 
@@ -223,7 +224,7 @@ Incident response is most effective when analysts can map observed behaviors to 
 
 - [13Cubed](https://www.youtube.com/@13Cubed): The best free Windows forensics and DFIR content on YouTube; deeply technical artifact analysis, Volatility walkthroughs, and investigation methodology
 - [Black Hills Information Security](https://www.youtube.com/@BlackHillsInformationSecurity): IR methodology, threat hunting, and active defense; hundreds of free hours covering the full incident response lifecycle
-- [SANS DFIR](https://www.youtube.com/@SansInstitute): Summit recordings, FOR508/FOR572 previews, and forensics methodology from SANS DFIR course instructors
+- [SANS DFIR](https://www.youtube.com/@SANSForensics): Summit recordings, FOR508/FOR572 previews, and forensics methodology from SANS DFIR course instructors
 - [CrowdStrike](https://www.youtube.com/@CrowdStrike): IR case studies, threat intelligence briefings, and Adversary Universe breakdowns showing real intrusion timelines
 - [CISA](https://www.youtube.com/@cisagov): Federal IR guidance, breach analysis publications, and critical infrastructure incident response advisories
 
@@ -246,9 +247,9 @@ Incident response is most effective when analysts can map observed behaviors to 
 
 - [ATT&CK-Navi](https://teamstarwolf.github.io/ATTACK-Navi/): During active incidents, pivot from observed indicators and behaviors to ATT&CK techniques, identify the probable tactic sequence, and map detection gaps to close before the next incident
 - [The DFIR Report](https://thedfirreport.com): Real-world IR case studies with full TTP timelines; the most valuable free resource for understanding actual intrusion patterns
-- [NIST SP 800-61r3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf): Current federal IR guidance (April 2025), reframing incident response around the CSF 2.0 Functions; supersedes SP 800-61r2 (2012, still a useful four-phase lifecycle reference: <https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf>)
+- [NIST SP 800-61r3](https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r3.pdf): Current federal IR guidance (April 2025), replacing the Rev 2 lifecycle with a life cycle model built on the CSF 2.0 Functions; supersedes SP 800-61r2 (2012, withdrawn 3 April 2025, kept as a historical four-phase reference: <https://nvlpubs.nist.gov/nistpubs/SpecialPublications/NIST.SP.800-61r2.pdf>)
 - [SANS DFIR Posters](https://www.sans.org/posters/?focus-area=digital-forensics): Free reference posters covering Windows artifact locations, memory forensics workflow, and evidence collection procedures
-- [CISA IR Playbooks](https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks): Federal IR playbooks for ransomware, data exfiltration, and vulnerability exploitation; adaptable for non-government organizations
+- [CISA IR Playbooks](https://www.cisa.gov/resources-tools/resources/federal-government-cybersecurity-incident-and-vulnerability-response-playbooks): CISA's two federal playbooks, one for incident response and one for vulnerability response (Executive Order 14028); adaptable for non-government organizations
 - [Eric Zimmerman Tools](https://ericzimmerman.github.io): The complete collection of Windows forensic tools; required bookmark for every Windows DFIR analyst
 - [Velociraptor Documentation](https://docs.velociraptor.app): The most capable free IR platform; documentation covers deployment, VQL queries, and IR artifact collection at scale
 
@@ -260,9 +261,9 @@ Incident response is most effective when analysts can map observed behaviors to 
 
 ### NIST SP 800-61 Rev 2 Lifecycle
 
-> NIST SP 800-61 Rev 3 (April 2025) supersedes Rev 2 and reframes incident response around the CSF 2.0 Functions (Govern, Identify, Protect, Detect, Respond, Recover) rather than a fixed lifecycle. The Rev 2 four-phase model below is retained as a widely used mental model.
+> NIST SP 800-61 Rev 3 (April 2025) supersedes Rev 2 and replaces its lifecycle with a new incident response life cycle model built on the CSF 2.0 Functions (Govern, Identify, Protect, Detect, Respond, Recover). The Rev 2 four-phase model below is retained as a widely used mental model.
 
-Preparation -> Detection & Analysis -> Containment -> Eradication -> Recovery -> Post-Incident Activity
+Preparation -> Detection & Analysis -> Containment, Eradication & Recovery -> Post-Incident Activity
 
 ### PICERL Model (alternative widely used)
 
@@ -294,7 +295,7 @@ Preparation -> Identification -> Containment -> Eradication -> Recovery -> Lesso
 ### Short-term containment (preserve evidence)
 
 - Network isolation: Block source/destination at firewall, VLAN segregation
-- Account action: Disable compromised accounts (do NOT change password yet: preserve for attribution)
+- Account action: contain the affected identity promptly: block sign-in and revoke active sessions and tokens where supported, then reset or rotate compromised credentials per the platform and IR plan; record each action with its timestamp, and preserve sign-in, administrative and endpoint evidence in parallel rather than leaving an active credential in place for attribution
 - Do NOT immediately wipe endpoint: forensic evidence
 - Enable verbose logging on affected systems immediately
 
@@ -314,7 +315,9 @@ Preparation -> Identification -> Containment -> Eradication -> Recovery -> Lesso
 ```powershell
 # Suspicious processes
 Get-Process | Select-Object Name, Id, Path, Company | Sort-Object Id
-Get-WmiObject Win32_Process | Select Name, ProcessId, ParentProcessId, CommandLine
+# Get-WmiObject is a WMI v1 cmdlet removed from PowerShell 7; the CimCmdlets module (WMI v2) performs the same function (Get-WmiObject still exists in Windows PowerShell 5.1)
+# A blank CommandLine usually means the process is protected or the session lacks rights to read it (run elevated); on its own it is not a sign of tampering
+Get-CimInstance Win32_Process | Select-Object Name, ProcessId, ParentProcessId, CommandLine
 
 # Network connections
 netstat -anob
@@ -351,7 +354,7 @@ systemctl list-units --type=service --state=running
 
 # Recently modified files
 find /tmp /var/tmp /dev/shm -type f -newer /bin/bash 2>/dev/null
-find / -mtime -1 -type f 2>/dev/null | grep -v proc | grep -v sys
+find / \( -path /proc -o -path /sys \) -prune -o -type f -mtime -1 -print 2>/dev/null
 
 # Loaded kernel modules
 lsmod

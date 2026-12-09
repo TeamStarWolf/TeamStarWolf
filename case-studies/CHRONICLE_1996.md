@@ -19,7 +19,7 @@ Beginner to intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 71 min (16,396 words at 230 words a minute)
+About 71 min (16,409 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -88,7 +88,7 @@ Evidence grade: CERT/CC texts, GAO reports, Justice Department releases, congres
 | Cryptography | 40-bit export SSL session broken at a claimed cost of $584 (Jan); Kerberos 4 session keys breakable in minutes (Feb); fault attacks on smart cards (Sep) and DES (Oct); SSL 3.0 (18 Nov) (Reported [48][59]; Confirmed [1][86]; Demonstrated [61]) |
 | Law and orders | Telecommunications Act with the Communications Decency Act (8 Feb); Clinger-Cohen (10 Feb); EO 13010 (15 Jul); HIPAA (21 Aug); Economic Espionage Act and National Information Infrastructure Protection Act (11 Oct); EO 13026 on encryption export (15 Nov) (Confirmed [27][28][18][25][20][31]) |
 | State record | No opened primary attributes a 1996 intrusion to a state (Inferred); Moonlight Maze is dated from 1996 by later research and its tie to any ATT&CK group is unproven (Reported [40][41]) |
-| This study's MITRE binding | 19 ATT&CK Enterprise technique rows, every one a later mapping; no ICS row; no group, software or campaign object; thirteen CWE and eleven CAPEC entries; D3FEND pairings from the library's data; one Navigator layer (Part 11) |
+| This study's MITRE binding | 20 ATT&CK Enterprise technique rows, every one a later mapping; no ICS row; no group, software or campaign object; thirteen CWE and eleven CAPEC entries; D3FEND pairings from the library's data; one Navigator layer (Part 11) |
 
 ### Key findings
 
@@ -481,6 +481,7 @@ The Basis column says how strong each tie is, as in the [2016 chronicle](/case-s
 | [`T1548.001`](/mitre/techniques/T1548-001.md) | Setuid and Setgid | privilege-escalation | Inferred | Abuse of setuid programs: fm_fls (14 Aug), WorkMan (28 Oct) | [1] |
 | [`T1078`](/mitre/techniques/T1078.md) | Valid Accounts | stealth, persistence, privilege-escalation, initial-access | Described | Stolen Harvard FAS accounts used against Navy, NASA and Los Alamos systems (complaint 29 Mar); BerkshireNet intruder masquerading as the administrator, 27 Feb | [4][5][50] |
 | [`T1040`](/mitre/techniques/T1040.md) | Network Sniffing | credential-access, discovery | Described | The Harvard intruder's password-intercepting programs; sniffers in 7.5 percent of CERT's Q1 1996 closed incidents (with spoofing and infrastructure attacks); Rome Laboratory sniffers (1994, reported 22 May and 5 Jun) | [4][16][7][14] |
+| [`T1584.004`](/mitre/techniques/T1584-004.md) | Server | resource-development | Inferred | The compromised Harvard FAS host used to stage intrusions into Navy, NASA and Los Alamos systems (complaint 29 Mar) | [4][5] |
 | [`T1189`](/mitre/techniques/T1189.md) | Drive-by Compromise | initial-access | Described | CA-96.07: a booby-trapped page compromises visitors through the bytecode verifier, 29 Mar (no exploitation reported); the Princeton demonstration, 18 Feb | [1][49] |
 | [`T1203`](/mitre/techniques/T1203.md) | Exploitation for Client Execution | execution | Described | CA-96.07: a malicious applet can do anything the user can, 29 Mar | [1] |
 | [`T1137.001`](/mitre/techniques/T1137-001.md) | Office Template Macros | persistence | Inferred | Concept, Wazzu and Laroux among the year's prevalent macro viruses (their template mechanism is not described in the sources opened) | [69][72] |
@@ -490,7 +491,7 @@ The Basis column says how strong each tie is, as in the [2016 chronicle](/case-s
 | [`T1561.001`](/mitre/techniques/T1561-001.md) | Disk Content Wipe | impact | Reported | Hare.7610 set to overwrite hard drives on 22 Aug and 22 Sep | [69] |
 | [`T1485`](/mitre/techniques/T1485.md) | Data Destruction | impact | Described | Omega Engineering time bomb, charged to 30 Jul, deletes the design and production programs (31 Jul per the Third Circuit); BerkshireNet data erased, 27 Feb | [38][101][50] |
 
-Left out on purpose: the 40-bit SSL break and the smart card and DES fault attacks, which are cryptanalysis rather than adversary behavior ATT&CK models; the Kerberos 4 session-key weakness, for which T1110 Brute Force (credential guessing) is too loose a fit; the DNS data corruption of CA-96.02 and CA-96.04, for which the library's only DNS cache poisoning link is T1584.002 DNS Server, a resource-development technique that does not describe corrupting a victim's resolver (Inferred [96]); the BerkshireNet shutdown, whose source does not say how it was done; the Netcom bounce loop, a mail-list abuse no technique describes well; Boza, which VB says was not in the wild; and T1090.003 Multi-hop Proxy, left out because the record describes the Harvard host as a staging point for intrusions, not proxying of command-and-control traffic; the closest current technique is T1584.004 Server (resource development), which this study does not bind (Inferred).
+Left out on purpose: the 40-bit SSL break and the smart card and DES fault attacks, which are cryptanalysis rather than adversary behavior ATT&CK models; the Kerberos 4 session-key weakness, for which T1110 Brute Force (credential guessing) is too loose a fit; the DNS data corruption of CA-96.02 and CA-96.04, for which the library's only DNS cache poisoning link is T1584.002 DNS Server, a resource-development technique that does not describe corrupting a victim's resolver (Inferred [96]); the BerkshireNet shutdown, whose source does not say how it was done; the Netcom bounce loop, a mail-list abuse no technique describes well; Boza, which VB says was not in the wild; and T1090.003 Multi-hop Proxy, left out because the record describes staging and the intruder hopping between hosts, not the relaying of command-and-control traffic the technique describes (Inferred).
 
 ### ATT&CK for ICS techniques
 
@@ -540,11 +541,11 @@ Pairings come from `data/attack/technique_to_d3fend.jsonl` unless the row says t
 | T1561.001 Disk Content Wipe | [Disk Partitioning](/mitre/d3fend/disk-partitioning.md) (library pairing) | No 1996 counterpart in the record |
 | T1491.002 External Defacement | [Decoy Network Resource](/mitre/d3fend/decoy-network-resource.md), [Network Resource Access Mediation](/mitre/d3fend/network-resource-access-mediation.md) (library pairings) | DTIC's precautionary shutdown of 80 servers [79] |
 
-The library's data has no D3FEND pairing for T1499.001, T1499.004, T1485, T1059.004 or T1059.005, and none is invented here beyond the concept matches labelled above (Demonstrated [97]).
+The library's data has no D3FEND pairing for T1499.001, T1499.004, T1485, T1059.004, T1059.005 or T1584.004, and none is invented here beyond the concept matches labelled above (Demonstrated [97]).
 
 ### Navigator layer
 
-The study's techniques are saved as one ATT&CK Navigator layer pinned to ATT&CK v20, [navigator/library-layers/chronicle-1996.json](https://github.com/TeamStarWolf/TeamStarWolf/blob/main/navigator/library-layers/chronicle-1996.json) (saved beside the other hand-authored layers [99]), listing the 19 techniques in the Enterprise table under each tactic they carry in v20.0, and listed on [the Navigator layers page](/navigator/index.md). Scores show the basis, not severity, in the house scale set by the 2016 chronicle: 70 where a primary source describes the behavior and this study assigns the id, 50 where only a Reported source supports it, and 40 for an Inferred mapping; no entry scores 100, because no 1996 source prints an id. Each entry's comment names the source numbers in the Sources table below. No ICS layer is needed.
+The study's techniques are saved as one ATT&CK Navigator layer pinned to ATT&CK v20, [navigator/library-layers/chronicle-1996.json](https://github.com/TeamStarWolf/TeamStarWolf/blob/main/navigator/library-layers/chronicle-1996.json) (saved beside the other hand-authored layers [99]), listing the 20 techniques in the Enterprise table under each tactic they carry in v20.0, and listed on [the Navigator layers page](/navigator/index.md). Scores show the basis, not severity, in the house scale set by the 2016 chronicle: 70 where a primary source describes the behavior and this study assigns the id, 50 where only a Reported source supports it, and 40 for an Inferred mapping; no entry scores 100, because no 1996 source prints an id. Each entry's comment names the source numbers in the Sources table below. No ICS layer is needed.
 
 ## Cross-cutting themes
 

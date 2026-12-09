@@ -116,7 +116,7 @@ Notes: Boza [66][67], Hare [69], Laroux [69][70], Wazzu [71][60], all Reported. 
 Caption: No opened record attributes a 1996 intrusion to a state; Moonlight Maze is dated to 1996 only by later research.
 Notes: Export SSL [48]. Pub. L. 104-104 [27]. EO 13010 [17][18]. HIPAA [25][26]. Pub. L. 104-294 [20][23]. SSL 3.0 [86]. Bernstein [33][34]. DCI [12]. Moonlight Maze [40], Reported.
 
-## MITRE MAPPINGS | 19 Enterprise techniques, every one a later mapping
+## MITRE MAPPINGS | 20 Enterprise techniques, every one a later mapping
 
 | Id | Technique | 1996 use |
 |---|---|---|

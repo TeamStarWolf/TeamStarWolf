@@ -160,6 +160,12 @@
       "tactic": "impact",
       "score": 70,
       "comment": "Omega Engineering time bomb deletes manufacturing programs, 30 Jul; BerkshireNet data erased, 27 Feb (basis: Described; a later mapping, since no 1996 source prints an ATT&CK id). Sources [38][50] refer to the Sources table of case-studies/CHRONICLE_1996.md."
+    },
+    {
+      "techniqueID": "T1584.004",
+      "tactic": "resource-development",
+      "score": 40,
+      "comment": "The compromised Harvard FAS host used to stage intrusions into Navy, NASA and Los Alamos systems (complaint 29 Mar) (basis: Inferred; a later mapping, since no 1996 source prints an ATT&CK id). Sources [4][5] refer to the Sources table of case-studies/CHRONICLE_1996.md."
     }
   ],
   "gradient": {
@@ -192,11 +198,11 @@
     },
     {
       "name": "techniques_scored",
-      "value": "19"
+      "value": "20"
     },
     {
       "name": "technique_tactic_entries",
-      "value": "24"
+      "value": "25"
     },
     {
       "name": "score_meaning",

@@ -145,6 +145,10 @@ corrections:
     date: "2026-12-02"
     pr: 481
     what: "cloud reference refreshed from provider docs and rechecked 2026-12-09: current CIS Foundations versions (AWS v7.1.0 / Azure v7.0.0 / GCP v5.0.1), Azure Policy effect order, Key Vault integrated CAs, PRT 90-day validity, GuardDuty finding names, GCP Policy Denied source and requireSslPolicy; CSPM tooling (Prowler, Steampipe-to-Powerpipe with corrected example queries, Cartography, archived terrascan); SC-500 (replacing the retired AZ-500) with its stated experience, corrected SCS-C03 experience, and CCSP/CCSK/Cloud+/SANS course details; Microsoft and Google renames (Entra hybrid join, Conditional Access App Control, Microsoft cloud security benchmark, Microsoft Entra Connect, basic roles, Chrome Enterprise Premium, DevOps security, Defender for DNS as a legacy plan); retirements (Automation Run As 2023, Data Pipeline for existing customers, Container Registry gcr.io to Artifact Registry); corrected tool syntax (CloudGoat pipx, configure-aws-credentials v6, azure/login v3, OIDC thumbprint as a CA fallback, DLP inspection via the API, recommender mark-claimed --etag); and the FedRAMP 20x / legacy Rev5 authorization model"
+  pr479-ai-ml-accuracy:
+    date: "2026-12-02"
+    pr: 479
+    what: "AI/ML page refreshed from issuer sources: EU AI Act phased dates, Article 5 biometric authorisation and Article 6(1) high-risk scope; differential privacy as a privacy control and partial poisoning mitigation; SA-11/SA-15/RA-3/AU-6 and red-teaming under CA-8(2); ATLAS 2026.11 ids and names; ISC2/CISSP outline, retired AWS exam and the ISACA AAISM / CompTIA SecAI+ note; book authors (Wild Patterns, Varshney, Papernot); ModelScan formats; and vendor/tool status (Protect AI, Lakera, CalypsoAI, Robust Intelligence, ART, Counterfit, Audit-AI, garak)"
 reviews: {}
 pages:
   ACTIVE_DIRECTORY_ATTACKS.md:
@@ -1730,6 +1734,8 @@ pages:
     level: "Beginner to advanced"
     read_when: "You are learning the security risks at each phase of the ML lifecycle, from training data to deployment, and the controls and governance that address them"
     start_at: "[Where to Start](#where-to-start), [ML Lifecycle Attack Surface](#ml-lifecycle-attack-surface), [MLOps Security](#mlops-security)"
+    corrected: "pr479-ai-ml-accuracy"
+    corrected_what: "EU AI Act dates, Article 5 biometric authorisation and Article 6(1) scope; differential privacy as a privacy control and partial poisoning mitigation; SP 800-53 rows and red-teaming under CA-8(2); ATLAS 2026.11 ids and names; CISSP outline, the retired AWS ML exam and the ISACA AAISM / CompTIA SecAI+ note; book authors; ModelScan formats; and vendor/tool status (Protect AI, Lakera, CalypsoAI, Robust Intelligence, ART, Counterfit, Audit-AI, garak)"
     reviewed: null
   disciplines/application-security.md:
     audience: "Developers and security practitioners moving into application security"

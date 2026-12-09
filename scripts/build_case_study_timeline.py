@@ -20,7 +20,11 @@ The build fails, naming the entry and the field, when:
       one listed above it (compared at the coarser of the two precisions, as are a core
       period and its period)
     - an entry has more than MAX_EVENTS events, or an event label is empty or too long
-    - a CVE is not shaped CVE-YYYY-NNNN, or is not named in the study
+    - a CVE in cves is not shaped CVE-YYYY-NNNN or is not named in the study, a CVE named in
+      the study is in neither cves nor cves_ruled_out, or an id is in both lists (only ids
+      written in full are read: a shortened "-0099" suffix or a range such as "5902 through
+      5908" is not), or a cves_ruled_out entry is not {"id", "why"}, names an id not in the
+      study, or has an empty why
     - an actor is not a group in data/attack/group_profiles.jsonl with a page in mitre/groups/,
       or is not named in the study
     - a pdf or pptx names no file in case-studies/pdf/ or case-studies/slides/, or an export
@@ -78,7 +82,7 @@ KINDS = [
 KIND_KEYS = [k[0] for k in KINDS]
 KIND_LABEL = {k[0]: k[1] for k in KINDS}
 FIELDS = {"kind", "title", "start", "end", "core_start", "core_end", "sectors", "cves",
-          "actors", "tags", "pdf", "pptx", "events"}
+          "cves_ruled_out", "actors", "tags", "pdf", "pptx", "events"}
 REQUIRED = {"kind", "title", "start", "end", "sectors", "cves", "actors", "tags", "events"}
 DATE_RE = re.compile(r"^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$")
 CVE_RE = re.compile(r"^CVE-\d{4}-\d{4,}$")
@@ -265,6 +269,27 @@ def validate(data: dict, files: list[str], texts: dict[str, str], groups: dict[s
             for s in e["sectors"]:
                 if s not in sectors:
                     problems.append(where + "sector '" + s + "' is not in the sectors list at the top of the file")
+        ruled = e.get("cves_ruled_out", [])
+        ruled_set = set()
+        if not isinstance(ruled, list):
+            problems.append(where + "cves_ruled_out must be a list")
+            ruled = []
+        for i, rr in enumerate(ruled, 1):
+            at = where + "cves_ruled_out " + str(i) + ": "
+            if not isinstance(rr, dict) or set(rr) != {"id", "why"}:
+                problems.append(at + "write it as {\"id\": ..., \"why\": ...}")
+                continue
+            rid = rr["id"]
+            if not is_text(rid) or not CVE_RE.match(rid):
+                problems.append(at + "'" + str(rid) + "' is not a CVE id (CVE-YYYY-NNNN)")
+            elif rid not in text:
+                problems.append(at + rid + " is ruled out but not named in the study")
+            if is_text(rid):
+                if rid in ruled_set:
+                    problems.append(at + rid + " is listed twice in cves_ruled_out")
+                ruled_set.add(rid)
+            if not is_text(rr["why"]) or not rr["why"] or "\n" in rr["why"]:
+                problems.append(at + "why must be one line of text")
         if str_list(e["cves"]):
             listed = set(e["cves"])
             for c in e["cves"]:
@@ -272,9 +297,11 @@ def validate(data: dict, files: list[str], texts: dict[str, str], groups: dict[s
                     problems.append(where + "'" + c + "' is not a CVE id (CVE-YYYY-NNNN)")
                 elif c not in text:
                     problems.append(where + c + " is not named in the study")
+                if c in ruled_set:
+                    problems.append(where + c + " is in both cves and cves_ruled_out")
             for c in dict.fromkeys(CVE_FIND.findall(text)):
-                if c not in listed:
-                    problems.append(where + c + " is named in the study but missing from cves")
+                if c not in listed and c not in ruled_set:
+                    problems.append(where + c + " is named in the study but in neither cves nor cves_ruled_out")
         if str_list(e["actors"]):
             for g in e["actors"]:
                 if not GROUP_RE.match(g) or g not in groups:
@@ -492,10 +519,21 @@ def self_test() -> int:
     expect("cve shape", any("not a CVE id" in p for p in problems(entry(cves=["CVE-24-1"]))))
     expect("cve not named", any("not named" in p for p in problems(entry(cves=["CVE-2024-0002"]))))
     named_two = {"case-studies/A.md": "# A Study\n\nCVE-2024-0001, CVE-2024-0002 and G0016 are named.\n"}
-    expect("cve named not listed", any("missing from cves" in p
-                                       for p in validate(entry(), files, named_two, groups)))
+    expect("cve named in neither list", any("in neither cves nor cves_ruled_out" in p
+                                            for p in validate(entry(), files, named_two, groups)))
     expect("cve both directions clean",
            validate(entry(cves=["CVE-2024-0001", "CVE-2024-0002"]), files, named_two, groups) == [])
+    expect("ruled out resolves reverse",
+           validate(entry(cves=["CVE-2024-0001"],
+                          cves_ruled_out=[{"id": "CVE-2024-0002", "why": "a source's typo"}]),
+                    files, named_two, groups) == [])
+    expect("ruled out not named", any("ruled out but not named" in p
+           for p in problems(entry(cves_ruled_out=[{"id": "CVE-2024-9999", "why": "x"}]))))
+    expect("cve in both lists", any("in both cves and cves_ruled_out" in p
+           for p in problems(entry(cves=["CVE-2024-0001"],
+                                   cves_ruled_out=[{"id": "CVE-2024-0001", "why": "x"}]))))
+    expect("ruled out shape", any("cves_ruled_out 1: write it as" in p
+           for p in problems(entry(cves_ruled_out=[{"id": "CVE-2024-0001"}]))))
     expect("unknown group", any("not a group" in p for p in problems(entry(actors=["G9999"]))))
     expect("group without a page", any("has no page" in p for p in problems(entry(), files[:-1])))
     expect("missing pdf", any("not a file" in p for p in problems(entry(pdf="B.pdf"))))

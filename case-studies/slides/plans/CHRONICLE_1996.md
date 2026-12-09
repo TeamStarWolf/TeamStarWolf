@@ -73,7 +73,7 @@ Notes: CA-96.06 and CA-96.11 [1], CVE-1999-0067 [85]. Dean's post [49]. CA-96.05
 - **GAO, 22 May:** 38,000 DISA test attacks, 65 percent successful, about 4 percent detected.
 - **Reported incidents:** 53 in 1992, rising to 559 in 1995.
 - **Harvard:** an intruder from Buenos Aires staged into Navy, NASA and Los Alamos systems.
-- **The wiretap:** a court order was needed because the host showed no monitoring banner.
+- **The wiretap:** the Justice Department said a court order was needed because the host showed no monitoring banner.
 - **Senate:** three hearings; the DCI feared a coordinated attack on infrastructure.
 Caption: Rome Laboratory, a 1994 intrusion, was retold in the 1996 hearings; no state is named.
 Notes: Part 3. GAO/AIMD-96-84 [7][8][9][10]. Justice Department [4][5]. PSI hearings [11][14][15]. DCI testimony [12]. Rome Laboratory [7][14].

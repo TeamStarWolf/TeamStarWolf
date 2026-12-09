@@ -108,12 +108,6 @@
       "comment": "The Harvard intruder's password-intercepting programs; sniffers in 7.5 percent of CERT's Q1 1996 closed incidents (with spoofing and infrastructure attacks); Rome Laboratory sniffers (1994, reported 22 May and 5 Jun) (basis: Described; a later mapping, since no 1996 source prints an ATT&CK id). Sources [4][16][7][14] refer to the Sources table of case-studies/CHRONICLE_1996.md."
     },
     {
-      "techniqueID": "T1090.003",
-      "tactic": "command-and-control",
-      "score": 40,
-      "comment": "The Harvard host used as a staging point into other networks (a weak tie: the record describes staging, not a proxy chain) (basis: Inferred; a later mapping, since no 1996 source prints an ATT&CK id). Sources [4][5] refer to the Sources table of case-studies/CHRONICLE_1996.md."
-    },
-    {
       "techniqueID": "T1189",
       "tactic": "initial-access",
       "score": 70,
@@ -165,7 +159,13 @@
       "techniqueID": "T1485",
       "tactic": "impact",
       "score": 70,
-      "comment": "Omega Engineering time bomb deletes manufacturing programs, 30 Jul; BerkshireNet data erased, 27 Feb (basis: Described; a later mapping, since no 1996 source prints an ATT&CK id). Sources [38][50] refer to the Sources table of case-studies/CHRONICLE_1996.md."
+      "comment": "Omega Engineering time bomb, charged to 30 Jul, deletes the design and production programs (31 Jul per the Third Circuit); BerkshireNet data erased, 27 Feb (basis: Described; a later mapping, since no 1996 source prints an ATT&CK id). Sources [38][101][50] refer to the Sources table of case-studies/CHRONICLE_1996.md."
+    },
+    {
+      "techniqueID": "T1584.004",
+      "tactic": "resource-development",
+      "score": 40,
+      "comment": "The compromised Harvard FAS host used to stage intrusions into Navy, NASA and Los Alamos systems (complaint 29 Mar) (basis: Inferred; a later mapping, since no 1996 source prints an ATT&CK id). Sources [4][5] refer to the Sources table of case-studies/CHRONICLE_1996.md."
     }
   ],
   "gradient": {

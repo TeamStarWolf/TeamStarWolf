@@ -2274,13 +2274,13 @@ On GitHub, or without JavaScript, the timeline does not load; this list holds th
 
 ### 1996 <!-- {docsify-ignore} -->
 
-- [The Year 1996 in Intrusions: A Dated Record](/case-studies/CHRONICLE_1996.md). Period record, January to December 1996. Sectors: cross-sector, defense, government, technology, telecommunications, manufacturing, education, healthcare. CVEs: CVE-1999-0022, CVE-1999-0043, CVE-1999-0067, CVE-1999-0103, CVE-1999-0116, CVE-1999-0128 and 7 more. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/Chronicle_1996_Case_Study.pdf), [Slides (PowerPoint)](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/slides/Chronicle_1996_Case_Study.pptx).
+- [The Year 1996 in Intrusions: A Dated Record](/case-studies/CHRONICLE_1996.md). Period record, January to December 1996. Sectors: cross-sector, defense, government, technology, telecommunications, manufacturing, education, healthcare. CVEs: CVE-1999-0019, CVE-1999-0022, CVE-1999-0023, CVE-1999-0043, CVE-1999-0067, CVE-1999-0078 and 24 more. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/Chronicle_1996_Case_Study.pdf), [Slides (PowerPoint)](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/slides/Chronicle_1996_Case_Study.pptx).
   - 8 February 1996: CA-96.01: UDP packet storms between chargen and echo, typically with IP spoofing
   - 20 March 1996: CA-96.06: the phf example CGI program in NCSA httpd and Apache is actively exploited
   - 29 March 1996: Justice Department charges the Harvard intruder after the first court-ordered wiretap on a computer network
   - 22 May 1996: GAO/AIMD-96-84: as many as 250,000 attacks on Defense systems in 1995, about 4 percent of test attacks detected
   - 15 July 1996: Executive Order 13010 creates the President's Commission on Critical Infrastructure Protection
-  - 30 July 1996: Omega Engineering: an insider's time bomb deletes the company's manufacturing programs
+  - 30 July 1996: Omega Engineering: an insider's time bomb, charged to 30 July, deletes the company's design and production programs (31 July per the Third Circuit)
   - 16 August 1996: Justice Department web site altered and shut down (16 or 17 August)
   - 19 September 1996: CA-96.21: TCP SYN flooding and IP spoofing, with no complete solution yet
   - 11 October 1996: Pub. L. 104-294: the Economic Espionage Act and the National Information Infrastructure Protection Act

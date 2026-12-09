@@ -73,7 +73,7 @@ Notes: CA-96.06 and CA-96.11 [1], CVE-1999-0067 [85]. Dean's post [49]. CA-96.05
 - **GAO, 22 May:** 38,000 DISA test attacks, 65 percent successful, about 4 percent detected.
 - **Reported incidents:** 53 in 1992, rising to 559 in 1995.
 - **Harvard:** an intruder from Buenos Aires staged into Navy, NASA and Los Alamos systems.
-- **The wiretap:** a court order was needed because the host showed no monitoring banner.
+- **The wiretap:** the Justice Department said a court order was needed because the host showed no monitoring banner.
 - **Senate:** three hearings; the DCI feared a coordinated attack on infrastructure.
 Caption: Rome Laboratory, a 1994 intrusion, was retold in the 1996 hearings; no state is named.
 Notes: Part 3. GAO/AIMD-96-84 [7][8][9][10]. Justice Department [4][5]. PSI hearings [11][14][15]. DCI testimony [12]. Rome Laboratory [7][14].
@@ -109,7 +109,7 @@ Notes: Boza [66][67], Hare [69], Laroux [69][70], Wazzu [71][60], all Reported. 
 | 10 Jan | Export-grade SSL session broken | Reported |
 | 8 Feb | Telecommunications Act and CDA | Confirmed |
 | 15 Jul | EO 13010 names cyber threats | Confirmed |
-| 21 Aug | HIPAA security standards | Confirmed |
+| 21 Aug | HIPAA directs security standards | Confirmed |
 | 11 Oct | Economic espionage and 1030 | Confirmed |
 | 18 Nov | SSL 3.0, later the TLS basis | Confirmed |
 | 6 Dec | Bernstein: ITAR provisions invalid | Confirmed |
@@ -139,7 +139,7 @@ Left: What 1996 taught
 - Do not trust names.
 Right: What still applies
 - Patch local root fast.
-- Treat crashes as attacks.
+- Crashes can be attacks.
 - Detect, report, count.
 - Watch insiders at exit.
 Notes: Top recommendations and Part 10. CA-96.21, CA-96.01, CA-96.06, CA-96.11, CA-96.02, CA-96.04, CA-96.26 [1]. GAO [8]. Omega [38]. Harvard banner [5].

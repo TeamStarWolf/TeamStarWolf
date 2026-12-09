@@ -567,7 +567,7 @@ studies:
     start: "1996-01"
     end: "1996-12"
     sectors: ["cross-sector", "defense", "government", "technology", "telecommunications", "manufacturing", "education", "healthcare"]
-    cves: ["CVE-1999-0022", "CVE-1999-0043", "CVE-1999-0067", "CVE-1999-0103", "CVE-1999-0116", "CVE-1999-0128", "CVE-1999-0141", "CVE-1999-0142", "CVE-1999-0143", "CVE-1999-0335", "CVE-1999-0509", "CVE-1999-1309", "CVE-1999-1383"]
+    cves: ["CVE-1999-0019", "CVE-1999-0022", "CVE-1999-0023", "CVE-1999-0043", "CVE-1999-0067", "CVE-1999-0078", "CVE-1999-0103", "CVE-1999-0116", "CVE-1999-0127", "CVE-1999-0128", "CVE-1999-0129", "CVE-1999-0130", "CVE-1999-0131", "CVE-1999-0132", "CVE-1999-0133", "CVE-1999-0134", "CVE-1999-0135", "CVE-1999-0136", "CVE-1999-0137", "CVE-1999-0138", "CVE-1999-0141", "CVE-1999-0142", "CVE-1999-0143", "CVE-1999-0234", "CVE-1999-0277", "CVE-1999-0335", "CVE-1999-0509", "CVE-1999-0522", "CVE-1999-1309", "CVE-1999-1383"]
     actors: []
     tags: ["SYN flooding", "phf", "CGI", "Java applets", "Harvard intruder", "GAO/AIMD-96-84", "web defacements", "Omega Engineering", "Laroux", "macro viruses", "Smashing the Stack", "EO 13010"]
     pdf: "Chronicle_1996_Case_Study.pdf"
@@ -578,7 +578,7 @@ studies:
       - {"date": "1996-03-29", "label": "Justice Department charges the Harvard intruder after the first court-ordered wiretap on a computer network"}
       - {"date": "1996-05-22", "label": "GAO/AIMD-96-84: as many as 250,000 attacks on Defense systems in 1995, about 4 percent of test attacks detected"}
       - {"date": "1996-07-15", "label": "Executive Order 13010 creates the President's Commission on Critical Infrastructure Protection"}
-      - {"date": "1996-07-30", "label": "Omega Engineering: an insider's time bomb deletes the company's manufacturing programs"}
+      - {"date": "1996-07-30", "label": "Omega Engineering: an insider's time bomb, charged to 30 July, deletes the company's design and production programs (31 July per the Third Circuit)"}
       - {"date": "1996-08-16", "label": "Justice Department web site altered and shut down (16 or 17 August)"}
       - {"date": "1996-09-19", "label": "CA-96.21: TCP SYN flooding and IP spoofing, with no complete solution yet"}
       - {"date": "1996-10-11", "label": "Pub. L. 104-294: the Economic Espionage Act and the National Information Infrastructure Protection Act"}

@@ -567,7 +567,7 @@ studies:
     start: "1996-01"
     end: "1996-12"
     sectors: ["cross-sector", "defense", "government", "technology", "telecommunications", "manufacturing", "education", "healthcare"]
-    cves: ["CVE-1999-0022", "CVE-1999-0043", "CVE-1999-0067", "CVE-1999-0103", "CVE-1999-0116", "CVE-1999-0128", "CVE-1999-0141", "CVE-1999-0142", "CVE-1999-0143", "CVE-1999-0335", "CVE-1999-0509", "CVE-1999-1309", "CVE-1999-1383"]
+    cves: ["CVE-1999-0019", "CVE-1999-0022", "CVE-1999-0023", "CVE-1999-0043", "CVE-1999-0067", "CVE-1999-0078", "CVE-1999-0103", "CVE-1999-0116", "CVE-1999-0127", "CVE-1999-0128", "CVE-1999-0129", "CVE-1999-0130", "CVE-1999-0131", "CVE-1999-0132", "CVE-1999-0133", "CVE-1999-0134", "CVE-1999-0135", "CVE-1999-0136", "CVE-1999-0137", "CVE-1999-0138", "CVE-1999-0141", "CVE-1999-0142", "CVE-1999-0143", "CVE-1999-0234", "CVE-1999-0277", "CVE-1999-0335", "CVE-1999-0509", "CVE-1999-0522", "CVE-1999-1309", "CVE-1999-1383"]
     actors: []
     tags: ["SYN flooding", "phf", "CGI", "Java applets", "Harvard intruder", "GAO/AIMD-96-84", "web defacements", "Omega Engineering", "Laroux", "macro viruses", "Smashing the Stack", "EO 13010"]
     pdf: "Chronicle_1996_Case_Study.pdf"

@@ -2274,7 +2274,7 @@ On GitHub, or without JavaScript, the timeline does not load; this list holds th
 
 ### 1996 <!-- {docsify-ignore} -->
 
-- [The Year 1996 in Intrusions: A Dated Record](/case-studies/CHRONICLE_1996.md). Period record, January to December 1996. Sectors: cross-sector, defense, government, technology, telecommunications, manufacturing, education, healthcare. CVEs: CVE-1999-0022, CVE-1999-0043, CVE-1999-0067, CVE-1999-0103, CVE-1999-0116, CVE-1999-0128 and 7 more. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/Chronicle_1996_Case_Study.pdf), [Slides (PowerPoint)](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/slides/Chronicle_1996_Case_Study.pptx).
+- [The Year 1996 in Intrusions: A Dated Record](/case-studies/CHRONICLE_1996.md). Period record, January to December 1996. Sectors: cross-sector, defense, government, technology, telecommunications, manufacturing, education, healthcare. CVEs: CVE-1999-0019, CVE-1999-0022, CVE-1999-0023, CVE-1999-0043, CVE-1999-0067, CVE-1999-0078 and 24 more. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/Chronicle_1996_Case_Study.pdf), [Slides (PowerPoint)](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/slides/Chronicle_1996_Case_Study.pptx).
   - 8 February 1996: CA-96.01: UDP packet storms between chargen and echo, typically with IP spoofing
   - 20 March 1996: CA-96.06: the phf example CGI program in NCSA httpd and Apache is actively exploited
   - 29 March 1996: Justice Department charges the Harvard intruder after the first court-ordered wiretap on a computer network

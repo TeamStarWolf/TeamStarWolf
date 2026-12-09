@@ -17,7 +17,7 @@ Intermediate to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 35 min (8,082 words at 230 words a minute)
+About 35 min (8,122 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -450,7 +450,7 @@ Other PassRole vectors: CloudFormation (cfn:CreateStack), Glue (glue:CreateJob),
 sts:AssumeRole → assume any role listed in trust policy
 iam:UpdateAssumeRolePolicy → modify trust policy to add self as principal
 iam:CreateRole + iam:AttachRolePolicy → create new admin role, assume it
-codestar:CreateProject → creates roles with elevated permissions  (historical: AWS CodeStar appears retired; end-of-life date unverified, last checked 2026-12-09)
+codestar:CreateProject → creates roles with elevated permissions  (historical: AWS discontinued support for creating and viewing AWS CodeStar projects on 31 July 2024, per AWS's CodeStar page; existing resources were unaffected)
 ```
 
 ---
@@ -1182,11 +1182,11 @@ Security Command Center, Cloud Armor, VPC Service Controls, VM Manager, Binary A
 
 | Type | Description | Example |
 |---|---|---|
-| Basic roles (formerly primitive roles) | Legacy, coarse-grained (project-level) | roles/viewer, roles/editor, roles/owner |
+| Legacy basic roles (originally primitive roles) | Coarse-grained, project-level; superseded by the current basic roles Admin (roles/admin), Writer (roles/writer), Reader (roles/reader) | roles/owner, roles/editor, roles/viewer |
 | Predefined roles | Service-specific curated roles | roles/storage.objectViewer, roles/bigquery.dataEditor |
 | Custom roles | User-defined granular roles | Organization or project scope |
 
-Basic roles (formerly called primitive roles) should not be used in production; they grant broad permissions across all services.
+Legacy basic roles (Owner, Editor, Viewer; originally called primitive roles) should not be used in production; they grant broad permissions across all services.
 
 #### IAM Policy Binding Structure
 
@@ -2140,7 +2140,7 @@ Azure SQL:
 - TDE (Transparent Data Encryption): Encrypts database files at rest (enabled by default)
 - Always Encrypted: Column-level encryption: keys never leave client; SQL Server never sees plaintext
 - Dynamic Data Masking: Obfuscates sensitive data for non-privileged users (partial/full masking)
-- Azure AD authentication: MFA-capable, no passwords in connection strings
+- Microsoft Entra authentication (formerly Azure AD authentication): MFA-capable, no passwords in connection strings
 - Ledger tables: Immutable, append-only tables with cryptographic verification
 
 ---
@@ -2573,7 +2573,7 @@ Authorization process (ATO, Authority to Operate):
 2. Documentation: System Security Plan (SSP): 300+ controls based on NIST SP 800-53
 3. Assessment: 3PAO (Third-Party Assessment Organization) performs independent security assessment
 4. Authorization: Authorizing Official (AO) reviews Package (SSP + SAR + POA&M) and grants ATO
-5. ConMon (Continuous Monitoring): Monthly vulnerability scans, annual assessments, and prompt incident reporting to FedRAMP (the required window depends on the incident's severity rating, not a flat High/Moderate/Low split; confirm the current figures in FedRAMP's incident-communication rules -- not independently reverified here, last checked 2026-12-09)
+5. ConMon (Continuous Monitoring): Monthly vulnerability scans, annual assessments, and prompt incident reporting to FedRAMP (the initial-report window depends on both the system's Certification class and the incident's PAIN rating, ranging from 0.25 hours for Class D at PAIN-3 to PAIN-5 up to 1 business day for the lowest PAIN ratings at Classes A, B and C; see FedRAMP's incident evaluation and communication rules, CR26.v33)
 
 Key requirements: FIPS 140-2 validated encryption, MFA for privileged users, PIV/CAC for federal users (High), FedRAMP-authorized third-party services only, US-only data residency.
 
@@ -2641,7 +2641,7 @@ Customer-owned always: Data classification, identity management, application sec
 | Google Professional Cloud Security Engineer (PCSE) | Google | GCP IAM, VPC security, compliance, data protection, logging | None required; Google recommends 3+ years industry experience including 1+ year on Google Cloud |
 | Microsoft Certified: Cloud and AI Security Engineer Associate (exam SC-500) | Microsoft | Entra ID, Microsoft Defender for Cloud, network and data security, securing AI solutions | No prerequisite certification; Microsoft expects practical Azure and hybrid administration experience, strong Entra ID knowledge, and Microsoft 365 administration familiarity. SC-500 replaced AZ-500 (Azure Security Engineer Associate), retired 31 Aug 2026 |
 | CCSP (Certified Cloud Security Professional) | (ISC)² | Vendor-neutral cloud security architecture, design, operations, legal compliance | 5 years cumulative full-time IT experience: 3 in cybersecurity and 1 in one or more of the six CCSP domains |
-| CCSK v5 (Certificate of Cloud Security Knowledge) | CSA | CSA Security Guidance (12 domains), Cloud Controls Matrix | No prerequisites (exam only) |
+| CCSK v5 (Certificate of Cloud Security Knowledge) | CSA | CSA Security Guidance v5 (12 domains) | No prerequisites (exam only) |
 | AWS Certified Solutions Architect: Professional (SAP-C03) | AWS | Broad AWS architecture; valuable for security context | No formal prerequisite; AWS recommends 2+ years of AWS design experience |
 | CompTIA Cloud+ (CV0-004) | CompTIA | Vendor-neutral cloud infrastructure and security | 2-3 years as a systems administrator or cloud engineer recommended |
 

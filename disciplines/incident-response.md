@@ -19,7 +19,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 15 min (3,396 words at 230 words a minute)
+About 16 min (3,569 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -77,7 +77,7 @@ Incident response demands operating system internals knowledge before the forens
 
 - [SANS Incident Response Summit Talks](https://www.youtube.com/@SansInstitute): Annual summit recordings covering advanced IR methodology, cloud forensics, threat hunting during incidents, and major breach case studies; free YouTube archive is essential viewing
 - [Black Hills Information Security IR Webcasts](https://www.blackhillsinfosec.com/blog/webcasts/): Free webcasts covering IR methodology, memory forensics, threat hunting, and detection during active incidents from working practitioners
-- [Hack The Box Academy DFIR Path](https://academy.hackthebox.com): Free Student tier covering Windows and Linux forensics, memory analysis, and network forensics with hands-on labs
+- [Hack The Box Academy DFIR Path](https://academy.hackthebox.com): Windows and Linux forensics, memory analysis, and network forensics with hands-on labs; HTB Academy offers free Tier 0 modules and a discounted Student subscription for users with a verified academic email (access confirmed 2026-12-09)
 - [Blue Team Labs Online](https://blueteamlabs.online): Free investigation challenges covering log analysis, memory forensics, network pcap analysis, and realistic threat hunting scenarios
 - [Volatility Foundation Documentation](https://volatilityfoundation.org): Free documentation and community resources for the leading open-source memory forensics framework; plugin reference and training materials
 - CISA Incident Response Resources: Free federal guidance including the CISA Incident Response Playbook, ransomware guides, and cloud forensics guidance for critical infrastructure operators
@@ -144,7 +144,7 @@ Incident response demands operating system internals knowledge before the forens
 
 ## NIST 800-53 Control Alignment
 
-NIST SP 800-53 governs IR program structure in U.S. federal environments and sets the baseline for FedRAMP, FISMA, and CMMC compliance. The IR-related controls define the minimum capabilities an organization must demonstrate: a documented IR capability, trained personnel, tested plans, and a process for incorporating lessons learned. This is the governance framework IR practitioners must understand when operating in or selling to regulated sectors.
+NIST SP 800-53 defines the security and privacy control catalog for U.S. federal systems, with the control baselines set in its companion SP 800-53B; it is the control set behind FISMA and FedRAMP. CMMC does not use SP 800-53 directly: its requirements come from FAR 52.204-21 at Level 1, NIST SP 800-171 at Level 2, and NIST SP 800-172 at Level 3, under the CMMC Program rule at 32 CFR Part 170. The IR-related controls define the minimum capabilities an organization must demonstrate: a documented IR capability, trained personnel, tested plans, and a process for incorporating lessons learned. This is the governance framework IR practitioners must understand when operating in or selling to regulated sectors.
 
 | Control ID | Control Name | How Incident Response Addresses It |
 |---|---|---|
@@ -153,8 +153,8 @@ NIST SP 800-53 governs IR program structure in U.S. federal environments and set
 | [IR-3](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-3) | Incident Response Testing | Tabletop exercises, red team exercises, and simulated incident drills satisfy IR-3; the requirement to actually test, not just document, the IR plan |
 | [IR-4](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-4) | Incident Handling | The core IR control: requires an incident handling capability covering preparation, detection, analysis, containment, eradication, and recovery; maps directly to the NIST SP 800-61 incident lifecycle |
 | [IR-5](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-5) | Incident Monitoring | SIEM, EDR, and continuous monitoring programs satisfy IR-5; requires tracking and documenting incidents throughout their lifecycle |
-| [IR-6](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-6) | Incident Reporting | Requires reporting incidents to organizational authorities and US-CERT/CISA within defined timeframes; incident ticket systems and escalation procedures satisfy this control |
-| [IR-7](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-7) | Incident Response Assistance | SOAR platforms, IR retainers (Mandiant, CrowdStrike), and CISA coordination satisfy IR-7; requires external IR assistance resources |
+| [IR-6](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-6) | Incident Reporting | Report suspected incidents to the organization's incident response capability within an organization-defined time period, and report incident information to organization-defined authorities; fixed external destinations such as CISA come from statutory, contractual or overlay requirements, not the base control. Incident ticket systems and escalation procedures support it |
+| [IR-7](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-7) | Incident Response Assistance | An incident response support resource, integral to the organization's IR capability, that offers advice and assistance to users (a help desk, IR team, forensics service or SOAR platform); the base control does not require it to be external, external providers appear only in enhancement IR-7(2) |
 | [IR-8](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=IR-8) | Incident Response Plan | The documented IR plan including scope, roles, communication procedures, and escalation paths satisfies IR-8; must be reviewed and updated annually |
 | [AU-6](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=AU-6) | Audit Record Review, Analysis, and Reporting | Log analysis and SIEM correlation during IR satisfy AU-6; requires reviewing audit logs for indicators of attack and inappropriate activity |
 | [SI-4](https://csrc.nist.gov/projects/cprt/catalog#/cprt/framework/version/SP_800_53_5_1_0/home?element=SI-4) | System Monitoring | EDR, NDR, and SIEM monitoring tools that generate IR alerts satisfy SI-4; the detection capability that triggers the IR process |
@@ -215,7 +215,7 @@ Incident response is most effective when analysts can map observed behaviors to 
 - GCFA (GIAC Certified Forensic Analyst): Advanced incident investigation, memory forensics, and threat hunting; one of the most respected DFIR credentials available; pairs with SANS FOR508
 - GCIH (GIAC Certified Incident Handler): Incident handling methodology, detection, and response; the broadest IR certification covering the full incident lifecycle
 - eCIR (eLearnSecurity Certified Incident Responder: INE Security, formerly eLearnSecurity). Practical hands-on IR certification assessed via simulated incident investigation; strong entry-level credential from INE Security
-- BTL1 (Blue Team Labs Level 1: Security Blue Team). Practical SOC and IR certification covering six domain areas; lab-based assessment; strong validation for analysts entering IR roles
+- BTL1 (Blue Team Level 1: Centri; securityblue.team now redirects to centri.org, Security Team Training Ltd). Practical junior SOC and IR certification covering phishing analysis, digital forensics, threat intelligence, SIEM and incident response; lab-based practical exam; strong validation for analysts entering IR roles
 
 ---
 
@@ -294,7 +294,7 @@ Preparation -> Identification -> Containment -> Eradication -> Recovery -> Lesso
 ### Short-term containment (preserve evidence)
 
 - Network isolation: Block source/destination at firewall, VLAN segregation
-- Account action: Disable compromised accounts (do NOT change password yet: preserve for attribution)
+- Account action: contain the affected identity promptly: block sign-in and revoke active sessions and tokens where supported, then reset or rotate compromised credentials per the platform and IR plan; preserve sign-in, administrative and endpoint evidence in parallel rather than leaving an active credential in place for attribution
 - Do NOT immediately wipe endpoint: forensic evidence
 - Enable verbose logging on affected systems immediately
 
@@ -314,7 +314,7 @@ Preparation -> Identification -> Containment -> Eradication -> Recovery -> Lesso
 ```powershell
 # Suspicious processes
 Get-Process | Select-Object Name, Id, Path, Company | Sort-Object Id
-Get-WmiObject Win32_Process | Select Name, ProcessId, ParentProcessId, CommandLine
+Get-CimInstance Win32_Process | Select-Object Name, ProcessId, ParentProcessId, CommandLine   # Get-WmiObject was removed in PowerShell 7; Get-CimInstance is the supported replacement
 
 # Network connections
 netstat -anob

@@ -109,14 +109,14 @@ Notes: Boza [66][67], Hare [69], Laroux [69][70], Wazzu [71][60], all Reported. 
 | 10 Jan | Export-grade SSL session broken | Reported |
 | 8 Feb | Telecommunications Act and CDA | Confirmed |
 | 15 Jul | EO 13010 names cyber threats | Confirmed |
-| 21 Aug | HIPAA security standards | Confirmed |
+| 21 Aug | HIPAA directs security standards | Confirmed |
 | 11 Oct | Economic espionage and 1030 | Confirmed |
 | 18 Nov | SSL 3.0, later the TLS basis | Confirmed |
 | 6 Dec | Bernstein: ITAR provisions invalid | Confirmed |
 Caption: No opened record attributes a 1996 intrusion to a state; Moonlight Maze is dated to 1996 only by later research.
 Notes: Export SSL [48]. Pub. L. 104-104 [27]. EO 13010 [17][18]. HIPAA [25][26]. Pub. L. 104-294 [20][23]. SSL 3.0 [86]. Bernstein [33][34]. DCI [12]. Moonlight Maze [40], Reported.
 
-## MITRE MAPPINGS | 20 Enterprise techniques, every one a later mapping
+## MITRE MAPPINGS | 19 Enterprise techniques, every one a later mapping
 
 | Id | Technique | 1996 use |
 |---|---|---|
@@ -139,7 +139,7 @@ Left: What 1996 taught
 - Do not trust names.
 Right: What still applies
 - Patch local root fast.
-- Treat crashes as attacks.
+- Crashes can be attacks.
 - Detect, report, count.
 - Watch insiders at exit.
 Notes: Top recommendations and Part 10. CA-96.21, CA-96.01, CA-96.06, CA-96.11, CA-96.02, CA-96.04, CA-96.26 [1]. GAO [8]. Omega [38]. Harvard banner [5].

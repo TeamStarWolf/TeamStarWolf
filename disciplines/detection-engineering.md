@@ -19,7 +19,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 12 min (2,808 words at 230 words a minute)
+About 13 min (2,949 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -39,7 +39,7 @@ You are writing Sigma rules, or you are learning the log sources and event IDs d
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-12-02, Sigma date and validation guidance, AMSI framing, ATT&CK Data Sources deprecated for Detection Strategies, Sysmon Event 11/3 and 1102/104 semantics, and DetectionLab's end of maintenance ([#482](https://github.com/TeamStarWolf/TeamStarWolf/pull/482))
+2026-12-02, T1070.001 revoked and re-keyed to T1685.005 in ATT&CK v19.0 (28 April 2026); Sigma date, rule-validation and credential-access tag guidance; AMSI framing; ATT&CK Data Sources deprecated for Detection Strategies (v18); Sysmon Event 3/11/22 and Security 1102 / System-log 104 semantics; corrected ATT&CK technique names and tactics; NIST Rev 5 control titles (AU-2 Event Logging, SI-4 System Monitoring); repo and tool updates (apache/caldera, Azure/Azure-Sentinel, signature-base, sysmon-config, YARA-X); current cert names (SANS SEC555, Elastic Certified SIEM Analyst, BTL1 via Centri); and DetectionLab's end of maintenance ([#482](https://github.com/TeamStarWolf/TeamStarWolf/pull/482))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
@@ -69,7 +69,7 @@ Learn your log sources before you learn detection logic. Understanding what Wind
 |---|---|---|
 | Foundation | Windows Event IDs (4624/4625, 4688, 4697/7045, 4698/4702, 4720, 1102), Sysmon Event IDs (1, 3, 7, 8, 10, 11, 22), Sigma rule structure, SIEM basics, ATT&CK technique-to-log-source mapping | BHIS SOC Core Skills webcasts (free), TryHackMe SOC paths, 13Cubed Windows forensics YouTube |
 | Practitioner | Detection content pipelines, Sigma rule authoring and validation, Atomic Red Team testing, MITRE D3FEND, coverage heatmaps, false positive tuning, Pyramid of Pain | SigmaHQ documentation, Atomic Red Team project, Splunk Security Essentials (free), HTB Academy SOC path |
-| Advanced | Detection-as-code CI/CD pipelines, behavioral detection beyond indicators, UEBA, threat hunting integration, attacker evasion detection (AMSI bypass, LOLBAS, timestomping), Palantir ADS framework | Palantir ADS framework, MITRE CTID publications, Elastic detection-rules repository, SANS FOR555 |
+| Advanced | Detection-as-code CI/CD pipelines, behavioral detection beyond indicators, UEBA, threat hunting integration, attacker evasion detection (AMSI bypass, LOLBAS, timestomping), Palantir ADS framework | Palantir ADS framework, MITRE CTID publications, Elastic detection-rules repository, SANS SEC555 (Detection Engineering and SIEM Analytics) |
 
 ---
 
@@ -81,7 +81,7 @@ Detection engineering is a continuous cycle, not a one-time configuration effort
 1. Requirement       → Threat model, red team finding, or TI report identifies a coverage gap
 2. Data Source       → Identify what logs are needed (Sysmon, Windows Event Log, EDR telemetry, network flows)
 3. Rule Authoring    → Write Sigma YAML (or native SIEM query); peer review
-4. Testing           → Validate with Atomic Red Team test; confirm true positive fires, false negatives absent
+4. Testing           → Validate with Atomic Red Team and recorded telemetry; confirm the true positive fires, then test expected-negative and exclusion cases (one positive fixture cannot show false negatives are absent); document known gaps
 5. Deployment        → Push to production SIEM/EDR via content pipeline (CI/CD preferred)
 6. Tuning            → Suppress known false positive patterns; adjust thresholds
 7. Deprecation       → Retire detections for retired technologies, superseded TTPs, or consistently FP-heavy rules
@@ -112,15 +112,15 @@ These are the highest-value Windows Security and System event IDs for detection 
 | 4625 | Security | Failed logon | Brute-force and password spray detection; threshold-based alerting on repeated failures |
 | 4688 | Security | Process creation (with command line if audited) | Process execution monitoring; key source for LOLBAS detection, malicious scripts, and lateral movement tools |
 | 4697 | Security | Service installed in the system | Persistence via malicious service; high-fidelity alert when combined with allowlisting |
-| 7045 | System | New service installed | Equivalent service creation event in System log; covers cases where Security log is cleared |
+| 7045 | System | Service Control Manager: "A service was installed in the system" | Service-creation event in the System log; covers cases where the Security log is cleared |
 | 4698 | Security | Scheduled task created | Persistence via scheduled tasks; alert on tasks creating processes from temp directories or running encoded commands |
 | 4702 | Security | Scheduled task modified | Existing task hijacked for persistence; compare task content against known-good baseline |
 | 4720 | Security | User account created | New account creation; critical to alert in real time to catch attacker-created persistence accounts |
 | 4732 | Security | Member added to a security-enabled local group | Privilege escalation via group membership; alert on additions to Administrators, Remote Desktop Users |
-| 4776 | Security | NTLM authentication attempt | Pass-the-hash and NTLM relay detection when Kerberos should be in use; correlate with lateral movement |
-| 1102 | Security | Audit log was cleared | High-priority alert; investigate promptly, since clearing can be legitimate maintenance or an attacker covering tracks: confirm before inferring intent |
+| 4776 | Security | NTLM credential validation (logged on the computer authoritative for the account; the DC for domain accounts) | Pass-the-hash and NTLM relay detection when Kerberos should be in use; correlate with lateral movement |
+| 1102 | Security | Audit log was cleared | High-priority alert; Microsoft notes you typically should not see this event, so legitimate clearing is rare; investigate why the log was cleared and confirm the actor and reason before inferring intent |
 
-Enabling Process Creation Logging: Event ID 4688 with command-line logging requires enabling "Audit Process Creation" in Advanced Audit Policy and setting the `ProcessCreationIncludeCmdLine_Enabled` registry key. Without command-line, 4688 is significantly less useful.
+Enabling Process Creation Logging: Event ID 4688 with command-line logging requires enabling "Audit Process Creation" in Advanced Audit Policy and turning on the "Include command line in process creation events" policy (Administrative Templates > System > Audit Process Creation). Without command-line, 4688 is significantly less useful.
 
 ---
 
@@ -131,12 +131,12 @@ Sysmon (System Monitor) provides dramatically richer telemetry than native Windo
 | Event ID | Name | Description | Detection Value |
 |---|---|---|---|
 | 1 | Process Create | Full process creation with parent, command line, hashes, and user | Richest process execution source; enables parent-child chain analysis |
-| 3 | Network Connection | TCP/UDP network connections linked to a process (inbound and outbound when enabled), with destination and ports | C2 beaconing detection, lateral movement via network, LOLBAS network activity |
+| 3 | Network Connection | TCP/UDP connections on the machine, each linked to a process, with source and destination addresses and ports; disabled by default | C2 beaconing detection, lateral movement via network, LOLBAS network activity |
 | 7 | Image Load | DLL loaded into a process with hash and signature status | Detect DLL hijacking, unsigned DLL loading, and in-memory module execution |
 | 8 | CreateRemoteThread | Remote thread creation into another process | Process injection detection; highly anomalous when source/target processes mismatch |
 | 10 | ProcessAccess | Process opening a handle to another process | Credential dumping (LSASS access), process hollowing; alert on unexpected access to lsass.exe |
-| 11 | FileCreate | File created or overwritten (not a general file-hash event; use Event 15 FileCreateStreamHash or separate hashing for file hashes) | Dropper detection, payload staging, suspicious file writes to temp directories |
-| 22 | DNSQuery | DNS query with process and result | C2 domain detection, DNS tunneling, fast-flux identification; correlate with Threat Intelligence |
+| 11 | FileCreate | File created or overwritten; the event carries no file hash (hashes come from Events 1, 6 and 7, from Event 15 only when a named stream such as Zone.Identifier is created, or from separate collection) | Dropper detection, payload staging, suspicious file writes to temp directories |
+| 22 | DNSEvent (DNS query) | DNS query by a process, successful or failed (Windows 8.1 and later) | C2 domain detection, DNS tunneling, fast-flux identification; correlate with Threat Intelligence |
 | 13 | RegistryEvent (Value Set) | Registry value written | Persistence via registry Run keys, COM hijacking, service configuration changes |
 | 25 | ProcessTampering | Process hollowing or herpaderping detected | Direct detection of advanced evasion techniques attempting to hide process identity |
 
@@ -156,7 +156,7 @@ references:
 author: Detection Engineering Team
 date: 2024-01-15
 tags:
-    - attack.credential_access
+    - attack.credential-access
     - attack.t1003.001
 logsource:
     category: process_access
@@ -188,7 +188,7 @@ Key YAML fields:
 - `falsepositives`: documented expected FP sources for tuning guidance
 - `level`: informational / low / medium / high / critical; drives SIEM alert priority
 
-Validating a rule: use the ISO 8601 `date` format (`YYYY-MM-DD`; Sigma 2.0 dropped the slash form). Validate against the current Sigma schema, convert it with the target backend and its field mapping, and test representative positive, expected-negative and exclusion cases on benign or recorded telemetry: one passing positive fixture does not establish the absence of false negatives. Keep each exception specific to the approved activity and document known gaps. The `filter_legit` block above, which excludes any process under `\Windows\System32\` or `\Windows\SysWOW64\`, is broad enough to drop legitimate LSASS-access telemetry; narrow it to the specific signed security-tool images you mean to allow.
+Validating a rule: use the ISO 8601 `date` format (`YYYY-MM-DD`; Sigma 2.0 dropped the slash form). Validate against the current Sigma schema, convert it with the target backend and its field mapping, and test representative positive, expected-negative and exclusion cases on benign or recorded telemetry: one passing positive fixture does not establish the absence of false negatives. Keep each exception specific to the approved activity and document known gaps. The `filter_legit` block above, which excludes any process under `\Windows\System32\` or `\Windows\SysWOW64\`, also hides credential dumping run from built-in binaries, since ATT&CK T1003.001 shows `rundll32.exe` loading `comsvcs.dll` MiniDump from System32; narrow it to the specific signed security-tool images you mean to allow.
 
 ---
 
@@ -199,9 +199,9 @@ Detection programs must explicitly cover adversary evasion, not just the initial
 | Evasion Technique | How It Works | Detection Approach |
 |---|---|---|
 | Timestomping | Modifying file timestamps to blend with legitimate files or pre-date the incident | Sysmon Event 2 (file creation time changed); compare filesystem timestamps with MFT timestamps |
-| Parent Process Spoofing | Using `CreateProcess` with `PROCESS_CREATION` flags to set a fake parent process: e.g., making malware appear as a child of explorer.exe | Detect mismatches between the process tree and expected parent-child relationships |
+| Parent Process Spoofing (ATT&CK Parent PID Spoofing, T1134.004) | Calling the CreateProcess API with the parameter that sets the parent process ID, e.g. making malware appear as a child of explorer.exe | Detect mismatches between the process tree and expected parent-child relationships |
 | AMSI Bypass | Patching the AmsiScanBuffer function in memory to return "clean" for all content; defeats script-based malware detection | AMSI is an interface integrated into host apps such as PowerShell (not a separate process), so a generic Sysmon ProcessAccess event does not identify an AMSI module change: correlate security-product tamper alerts, process and memory telemetry, and PowerShell ScriptBlock logging where enabled |
-| Log Clearing | Deleting event logs (wevtutil cl, Clear-EventLog) to remove forensic evidence | Security Event 1102 (audit log cleared) and Eventlog 104, which records which channel was cleared for non-Security logs; near-real-time SIEM forwarding to preserve logs before clearing |
+| Log Clearing | Deleting event logs (wevtutil cl, Clear-EventLog) to remove forensic evidence | Security Event 1102 (audit log cleared) and System log Event 104 (Microsoft-Windows-Eventlog provider), which records that another event log was cleared; near-real-time SIEM forwarding to preserve logs before clearing |
 | LOLBAS | Using legitimate binaries (certutil, mshta, regsvr32, wscript, bitsadmin) for malicious purposes to blend with legitimate activity | Process execution rules for known LOLBAS binaries with suspicious command-line patterns; network connections from non-network binaries |
 | Process Injection | Injecting malicious code into legitimate processes (e.g., svchost.exe, explorer.exe) to hide execution and evade process-based detection | Sysmon Event 8 (CreateRemoteThread), Event 10 (ProcessAccess to injection targets); behavioral detection of unexpected modules |
 
@@ -214,7 +214,7 @@ Detection programs must explicitly cover adversary evasion, not just the initial
 - [TryHackMe SOC Level 1 and Level 2 Paths](https://tryhackme.com): Structured browser-based learning covering Windows Event Logs, Splunk, Snort, Zeek, and detection fundamentals
 - [Hack The Box Academy SOC Analyst Path](https://academy.hackthebox.com): Free Student tier covering Windows/Linux log analysis, SIEM fundamentals, IDS/IPS, and network traffic analysis
 - [Sigma Documentation and Community](https://github.com/SigmaHQ/sigma): Free rule format documentation, conversion tools, and the community rule repository
-- [Splunk Security Essentials App](https://splunkbase.splunk.com/app/3435): Free Splunk app containing 200+ detections mapped to ATT&CK with detailed explanations
+- [Splunk Security Essentials App](https://splunkbase.splunk.com/app/3435): Free Splunk app with out-of-the-box security detections mapped to ATT&CK, with detailed explanations
 - [Elastic Security Labs](https://www.elastic.co/security-labs): Free detection research, EQL rule examples, and malware analysis from Elastic's security team
 - [LetsDefend](https://letsdefend.io): Free SOC simulator for practicing alert triage, threat analysis, and detection validation
 - [Blue Team Labs Online](https://blueteamlabs.online): Free detection and forensics challenges covering log analysis and SIEM investigation
@@ -231,17 +231,17 @@ Detection programs must explicitly cover adversary evasion, not just the initial
 - [splunk/security_content](https://github.com/splunk/security_content): Splunk Threat Research Team detection content with ATT&CK mappings and data source requirements
 
 ### Sysmon & Endpoint Telemetry
-- [SwiftOnSecurity/sysmon-config](https://github.com/SwiftOnSecurity/sysmon-config): Most widely deployed Sysmon configuration; carefully tuned for maximum visibility with controlled noise
+- [SwiftOnSecurity/sysmon-config](https://github.com/SwiftOnSecurity/sysmon-config): Widely forked, heavily commented Sysmon configuration template; last updated on master in October 2021, so check it against the current Sysmon schema and events
 - [olafhartong/sysmon-modular](https://github.com/olafhartong/sysmon-modular): Modular Sysmon configuration framework for selective event collection and easier maintenance
-- [Neo23x0/signature-base](https://github.com/Neo23x0/signature-base): Florian Roth's YARA and Sigma rule base; thousands of production-quality detection rules
+- [Neo23x0/signature-base](https://github.com/Neo23x0/signature-base): Florian Roth's YARA signature and IOC database (used by LOKI and THOR Lite); thousands of production-quality YARA rules
 
 ### Adversary Emulation & Validation
 - [redcanaryco/atomic-red-team](https://github.com/redcanaryco/atomic-red-team): Library of focused test cases mapped to ATT&CK techniques; the standard for validating detection coverage
-- [mitre/caldera](https://github.com/mitre/caldera): MITRE's automated adversary emulation platform; runs ATT&CK-mapped operations for continuous detection validation
+- [apache/caldera](https://github.com/apache/caldera): Apache Caldera (Incubating), the automated adversary emulation platform originally developed at MITRE; runs ATT&CK-mapped operations for continuous detection validation
 - [center-for-threat-informed-defense/summiting-the-pyramid](https://github.com/center-for-threat-informed-defense/summiting-the-pyramid): Framework for building detections robust against adversary evasion; detect behavior rather than brittle indicators
 
 ### SIEM-Specific Content
-- [microsoft/Microsoft-Sentinel-Content](https://github.com/Azure/Azure-Sentinel): Microsoft Sentinel Content Hub rules, workbooks, and playbooks; the community contribution point for Sentinel detections
+- [Azure/Azure-Sentinel](https://github.com/Azure/Azure-Sentinel): Microsoft Sentinel Content Hub rules, workbooks, and playbooks; the community contribution point for Sentinel detections
 - [Splunk Security Content](https://github.com/splunk/security_content): See above; 1000+ SPL detections with ATT&CK mappings and data model documentation
 
 ---
@@ -251,7 +251,7 @@ Detection programs must explicitly cover adversary evasion, not just the initial
 | Platform | Strength |
 |---|---|
 | Splunk Enterprise Security | Most widely deployed enterprise SIEM; Risk-Based Alerting (RBA), Splunk Security Essentials content library, powerful SPL |
-| Microsoft Sentinel | Cloud-native SIEM; KQL analytics, tight M365 Defender integration, Sentinel Content Hub with community rules |
+| Microsoft Sentinel | Cloud-native SIEM; KQL analytics, tight Microsoft Defender XDR integration, Sentinel Content Hub with community rules |
 | Elastic Security | Open-source core with enterprise tiers; EQL temporal sequence matching, built-in ATT&CK alignment |
 | CrowdStrike Falcon | Market-leading EDR; behavioral engine, OverWatch managed hunting, Fusion SOAR for automated response |
 | SentinelOne Singularity | EDR and XDR with autonomous response and Storyline attack chain reconstruction |
@@ -265,11 +265,11 @@ Detection programs must explicitly cover adversary evasion, not just the initial
 
 | Control | ID | Detection Engineering Relevance |
 |---|---|---|
-| Audit Events | AU-2 | Define the event types to be logged: Security Event IDs, Sysmon, EDR telemetry; the data source foundation for all detection |
+| Event Logging | AU-2 | Define the event types to be logged: Security Event IDs, Sysmon, EDR telemetry; the data source foundation for all detection |
 | Audit Record Generation | AU-12 | Ensure logging is enabled at endpoints, servers, and network devices; detection fails completely when logs are absent |
 | Audit Record Review, Analysis, and Reporting | AU-6 | The SIEM detection program implements this control; automated analysis of audit records to identify anomalous activity |
 | Security Alerts, Advisories, and Directives | SI-5 | Threat intelligence feeds integrated into SIEM/detection content to operationalize external adversary indicators |
-| Information System Monitoring | SI-4 | Continuous monitoring via SIEM, EDR, and NDR; intrusion detection systems; the architectural control detection engineering implements |
+| System Monitoring | SI-4 | Continuous monitoring via SIEM, EDR, and NDR; intrusion detection systems; the architectural control detection engineering implements |
 | Software, Firmware, and Information Integrity | SI-7 | File integrity monitoring (FIM) for critical system files; detect unauthorized modification of binaries, configurations, and scripts |
 | Incident Handling | IR-4 | Detection engineering produces the alerts that initiate incident response; playbook integration between detection rules and IR procedures |
 | Penetration Testing | CA-8 | Red team and adversary emulation outputs (Atomic Red Team tests, purple team findings) drive detection coverage improvements |
@@ -284,12 +284,12 @@ Detection engineering directly implements coverage against specific ATT&CK techn
 |---|---|---|---|
 | OS Credential Dumping: LSASS Memory | T1003.001 | Alert on processes accessing lsass.exe with dump-capable access rights | Sysmon Event 10 (ProcessAccess), Windows Event 4656 |
 | Process Injection | T1055 | Alert on CreateRemoteThread to non-self targets; unusual module loads into system processes | Sysmon Events 8, 10; EDR behavioral |
-| Scheduled Task/Job Creation | T1053.005 | Alert on task creation with executable/script paths in temp directories or using encoded commands | Windows Event 4698, 4702; Sysmon Event 1 (schtasks.exe) |
+| Scheduled Task/Job: Scheduled Task | T1053.005 | Alert on task creation with executable/script paths in temp directories or using encoded commands | Windows Event 4698, 4702; Sysmon Event 1 (schtasks.exe) |
 | Command and Scripting Interpreter: PowerShell | T1059.001 | Monitor PowerShell script block logging (Event 4104); alert on encoded commands, AMSI bypass patterns | Windows Event 4104, Sysmon Event 1 |
-| Boot or Logon Autostart: Registry Run Keys | T1547.001 | Monitor registry writes to Run/RunOnce keys and service configuration keys | Sysmon Event 13 (RegistryEvent), Windows Event 4657 |
-| Disable or Modify Tools: Clear Windows Event Logs | T1685.005 | Alert immediately on a Security log clear (1102) or an Eventlog 104 clear event (which names the cleared channel for other logs) | Windows Security 1102, Eventlog 104 |
-| Living Off The Land Binaries (LOLBAS) | T1218 | Detect LOLBAS execution (certutil, mshta, regsvr32) with network connections or encoding flags | Sysmon Events 1, 3; Windows Event 4688 |
-| Lateral Movement: Pass the Hash | T1550.002 | Detect Type 3 (network) logons with NTLM authentication where Kerberos is expected | Windows Event 4624 (logon type 3), 4776 |
+| Boot or Logon Autostart Execution: Registry Run Keys / Startup Folder | T1547.001 | Monitor registry writes to Run/RunOnce keys and service configuration keys | Sysmon Event 13 (RegistryEvent), Windows Event 4657 |
+| Disable or Modify Tools: Clear Windows Event Logs | T1685.005 | Alert immediately on a Security log clear (1102) or a System log Event 104 (another event log was cleared) | Windows Security 1102, System log 104 (Microsoft-Windows-Eventlog) |
+| System Binary Proxy Execution (LOLBAS: certutil, mshta, regsvr32) | T1218 | Detect proxy-execution binaries with network connections or encoding flags | Sysmon Events 1, 3; Windows Event 4688 |
+| Use Alternate Authentication Material: Pass the Hash (Lateral Movement tactic) | T1550.002 | Detect Type 3 (network) logons with NTLM authentication where Kerberos is expected | Windows Event 4624 (logon type 3), 4776 |
 
 ---
 
@@ -298,9 +298,9 @@ Detection engineering directly implements coverage against specific ATT&CK techn
 - GCIA (GIAC Certified Intrusion Analyst): Covers network traffic analysis, IDS/IPS signature development, and protocol analysis; strong foundation for detection engineers focused on network-layer telemetry
 - GCIH (GIAC Certified Incident Handler): Core certification covering incident detection, analysis, and response; validates the full detection-to-response workflow
 - GCED (GIAC Certified Enterprise Defender): Enterprise defense including network security monitoring, SIEM tuning, and endpoint detection; most directly aligned to detection engineering roles
-- BTL1 (Blue Team Labs Level 1: Security Blue Team). Hands-on SOC analyst certification covering log analysis, SIEM investigation, and digital forensics; strong practical validation for entry-level detection roles
+- BTL1 (Blue Team Level 1; offered by Centri, formerly Security Blue Team). Hands-on SOC analyst certification covering log analysis, SIEM investigation, and digital forensics; strong practical validation for entry-level detection roles
 - Splunk Core Certified User / Power User: SPL proficiency; valuable for detection engineers operating primarily in Splunk environments
-- Elastic Certified Analyst: EQL proficiency and Elastic Security platform expertise; the corresponding credential for Elastic-focused detection engineers
+- Elastic Certified SIEM Analyst: Elastic Security and SIEM proficiency; the corresponding credential for Elastic-focused detection engineers
 - Microsoft SC-200 (Security Operations Analyst): Microsoft Sentinel-focused certification covering detection rule authoring, threat hunting, and SOAR playbook development
 - CySA+ (CompTIA Cybersecurity Analyst): Vendor-neutral credential covering threat detection, analysis, and response; widely recognized as an entry-to-mid-level credential
 
@@ -323,7 +323,7 @@ Detection engineering directly implements coverage against specific ATT&CK techn
 | [DetectionLab](https://github.com/clong/DetectionLab) | Free lab | Pre-built, instrumented AD lab (Sysmon, Splunk, osquery, Velociraptor) for developing and testing detections safely; the upstream project stopped active maintenance on 1 January 2023, so verify any current fork and its dependencies before use |
 | [EVTX-ATTACK-SAMPLES](https://github.com/sbousseaden/EVTX-ATTACK-SAMPLES) | Free datasets | Curated EVTX event-log samples mapped to ATT&CK techniques; validate detection logic against real attack telemetry |
 | [Wazuh](https://wazuh.com/) | Free platform | Open-source SIEM/XDR with rule-based detection, log analysis, and built-in MITRE ATT&CK mapping |
-| [YARA](https://virustotal.github.io/yara/) | Free tool | Pattern-matching engine for classifying files and memory; the standard for signature-based malware and artifact detection |
+| [YARA](https://virustotal.github.io/yara/) | Free tool | Pattern-matching engine for classifying files and memory; the original YARA is in maintenance mode and VirusTotal points new work to its successor YARA-X |
 
 ---
 

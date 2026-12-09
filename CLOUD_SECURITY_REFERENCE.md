@@ -587,7 +587,7 @@ run iam__enum_permissions                    # Enumerate caller permissions
 run iam__enum_users_roles_policies_groups    # Enumerate all IAM entities
 run iam__privesc_scan                        # Scan for privilege escalation paths
 run ec2__enum                               # Enumerate EC2 instances, SGs, VPCs
-run s3__download_bucket                     # Enumerate accessible S3 buckets and dump files
+run s3__enum                                # Enumerate S3 buckets + ACLs (Pacu has no s3__enum module as of v1.7.0 / commit 7dd34aa)
 run iam__backdoor_users_keys                # Create backdoor access keys
 run lambda__backdoor_new_roles              # Backdoor new roles via event bridge
 run cloudtrail__download_event_history      # Download CloudTrail events

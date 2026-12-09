@@ -456,7 +456,7 @@ CDK automates detection of which escape techniques are viable in the current con
 ./cdk evaluate
 
 # CDK can also automate exploitation of discovered paths:
-./cdk run docker-sock-exploit    # Docker socket escape if socket is present
+./cdk run docker-sock-pwn        # Docker socket escape if socket is present
 ./cdk run mount-cgroup           # cgroup release_agent escape
 ```
 

@@ -2280,7 +2280,7 @@ On GitHub, or without JavaScript, the timeline does not load; this list holds th
   - 29 March 1996: Justice Department charges the Harvard intruder after the first court-ordered wiretap on a computer network
   - 22 May 1996: GAO/AIMD-96-84: as many as 250,000 attacks on Defense systems in 1995, about 4 percent of test attacks detected
   - 15 July 1996: Executive Order 13010 creates the President's Commission on Critical Infrastructure Protection
-  - 30 July 1996: Omega Engineering: an insider's time bomb deletes the company's manufacturing programs
+  - 30 July 1996: Omega Engineering: an insider's time bomb, charged to 30 July, deletes the company's design and production programs (31 July per the Third Circuit)
   - 16 August 1996: Justice Department web site altered and shut down (16 or 17 August)
   - 19 September 1996: CA-96.21: TCP SYN flooding and IP spoofing, with no complete solution yet
   - 11 October 1996: Pub. L. 104-294: the Economic Espionage Act and the National Information Infrastructure Protection Act

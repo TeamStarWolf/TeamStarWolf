@@ -159,7 +159,7 @@
       "techniqueID": "T1485",
       "tactic": "impact",
       "score": 70,
-      "comment": "Omega Engineering time bomb deletes manufacturing programs, 30 Jul; BerkshireNet data erased, 27 Feb (basis: Described; a later mapping, since no 1996 source prints an ATT&CK id). Sources [38][50] refer to the Sources table of case-studies/CHRONICLE_1996.md."
+      "comment": "Omega Engineering time bomb, charged to 30 Jul, deletes the design and production programs (31 Jul per the Third Circuit); BerkshireNet data erased, 27 Feb (basis: Described; a later mapping, since no 1996 source prints an ATT&CK id). Sources [38][101][50] refer to the Sources table of case-studies/CHRONICLE_1996.md."
     },
     {
       "techniqueID": "T1584.004",

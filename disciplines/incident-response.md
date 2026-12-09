@@ -39,7 +39,7 @@ You are handling an incident and need the IR lifecycle, containment options and 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-10-12, revoked T1070.001 re-keyed to T1685.005 ([#88](https://github.com/TeamStarWolf/TeamStarWolf/pull/88), ATT&CK v19.2)
+2026-12-09, SP 800-53/CMMC baseline claim, IR-6 and IR-7 control text, identity containment, the PowerShell 7 triage command, and HTB and BTL1 certification currency corrected against issuer sources ([#486](https://github.com/TeamStarWolf/TeamStarWolf/pull/486))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

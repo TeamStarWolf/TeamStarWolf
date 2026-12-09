@@ -99,6 +99,10 @@ corrections:
     pr: 88
     attack: "v19.2"
     what: "revoked ATT&CK IDs re-keyed to their current IDs"
+  pr486-ir-closeread:
+    date: "2026-12-09"
+    pr: 486
+    what: "incident-response page rechecked against issuer sources"
   pr98-text-fix:
     date: "2026-10-12"
     pr: 98
@@ -1870,8 +1874,8 @@ pages:
     level: "Beginner to advanced"
     read_when: "You are handling an incident and need the IR lifecycle, containment options and quick triage commands for Windows and Linux"
     start_at: "[Where to Start](#where-to-start), [IR Framework and Lifecycle](#ir-framework-and-lifecycle), [Windows Rapid Triage Commands](#windows-rapid-triage-commands)"
-    corrected: "pr88-revoked-ids"
-    corrected_what: "revoked T1070.001 re-keyed to T1685.005"
+    corrected: "pr486-ir-closeread"
+    corrected_what: "SP 800-53/CMMC baseline claim, IR-6 and IR-7 control text, identity containment, the PowerShell 7 triage command, and HTB and BTL1 certification currency corrected against issuer sources"
     reviewed: null
   disciplines/iot-security.md:
     audience: "Practitioners learning to test and secure connected and embedded devices"

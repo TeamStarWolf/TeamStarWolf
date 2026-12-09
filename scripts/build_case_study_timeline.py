@@ -82,6 +82,7 @@ FIELDS = {"kind", "title", "start", "end", "core_start", "core_end", "sectors", 
 REQUIRED = {"kind", "title", "start", "end", "sectors", "cves", "actors", "tags", "events"}
 DATE_RE = re.compile(r"^(\d{4})(?:-(\d{2})(?:-(\d{2}))?)?$")
 CVE_RE = re.compile(r"^CVE-\d{4}-\d{4,}$")
+CVE_FIND = re.compile(r"CVE-\d{4}-\d{4,}")
 GROUP_RE = re.compile(r"^G\d{4}$")
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August",
           "September", "October", "November", "December"]
@@ -265,11 +266,15 @@ def validate(data: dict, files: list[str], texts: dict[str, str], groups: dict[s
                 if s not in sectors:
                     problems.append(where + "sector '" + s + "' is not in the sectors list at the top of the file")
         if str_list(e["cves"]):
+            listed = set(e["cves"])
             for c in e["cves"]:
                 if not CVE_RE.match(c):
                     problems.append(where + "'" + c + "' is not a CVE id (CVE-YYYY-NNNN)")
                 elif c not in text:
                     problems.append(where + c + " is not named in the study")
+            for c in dict.fromkeys(CVE_FIND.findall(text)):
+                if c not in listed:
+                    problems.append(where + c + " is named in the study but missing from cves")
         if str_list(e["actors"]):
             for g in e["actors"]:
                 if not GROUP_RE.match(g) or g not in groups:
@@ -486,6 +491,11 @@ def self_test() -> int:
     expect("bad sector", any("sector 'water'" in p for p in problems(entry(sectors=["water"]))))
     expect("cve shape", any("not a CVE id" in p for p in problems(entry(cves=["CVE-24-1"]))))
     expect("cve not named", any("not named" in p for p in problems(entry(cves=["CVE-2024-0002"]))))
+    named_two = {"case-studies/A.md": "# A Study\n\nCVE-2024-0001, CVE-2024-0002 and G0016 are named.\n"}
+    expect("cve named not listed", any("missing from cves" in p
+                                       for p in validate(entry(), files, named_two, groups)))
+    expect("cve both directions clean",
+           validate(entry(cves=["CVE-2024-0001", "CVE-2024-0002"]), files, named_two, groups) == [])
     expect("unknown group", any("not a group" in p for p in problems(entry(actors=["G9999"]))))
     expect("group without a page", any("has no page" in p for p in problems(entry(), files[:-1])))
     expect("missing pdf", any("not a file" in p for p in problems(entry(pdf="B.pdf"))))

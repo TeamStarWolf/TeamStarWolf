@@ -603,7 +603,7 @@ All sources were opened on 12 November 2026, except sources 101 to 110, opened o
 | 2 | CMU SEI, "1996 CERT Advisories" (landing page) | https://www.sei.cmu.edu/library/1996-cert-advisories/ | 2026-11-12 | Confirmed |
 | 3 | CMU SEI, CERT Coordination Center 1996 annual report summary | https://www.sei.cmu.edu/library/cert-coordination-center-1996-annual-report-summary/ | 2026-11-12 | Confirmed |
 | 4 | US Department of Justice, release #146, 29 March 1996 (Ardita complaint) | https://www.justice.gov/opa/pr/1996/March96/146.txt | 2026-11-12 | Confirmed |
-| 5 | US Department of Justice, release #146, 29 March 1996 (FAS mirror) | https://irp.fas.org/news/1996/146.htm | 2026-11-12 | Confirmed |
+| 5 | US Department of Justice, release 96-146, 29 March 1996 (FAS mirror) | https://irp.fas.org/news/1996/146.htm | 2026-11-12 | Confirmed |
 | 6 | US Department of Justice, Ardita plea release, May 1998 (FAS mirror) | https://irp.fas.org/news/1998/05/arditasnt.htm | 2026-11-12 | Reported |
 | 7 | GAO/AIMD-96-84, Computer Attacks at Department of Defense Pose Increasing Risks (govinfo HTML) | https://www.govinfo.gov/content/pkg/GAOREPORTS-AIMD-96-84/html/GAOREPORTS-AIMD-96-84.htm | 2026-11-12 | Confirmed |
 | 8 | GAO/AIMD-96-84 (govinfo PDF) | https://www.govinfo.gov/content/pkg/GAOREPORTS-AIMD-96-84/pdf/GAOREPORTS-AIMD-96-84.pdf | 2026-11-12 | Confirmed |

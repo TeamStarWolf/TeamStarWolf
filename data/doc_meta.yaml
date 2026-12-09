@@ -145,6 +145,10 @@ corrections:
     date: "2026-12-02"
     pr: 482
     what: "detection-engineering page refreshed from sources and rechecked 2026-12-09: T1070.001 revoked and re-keyed to T1685.005 in ATT&CK v19.0 (28 April 2026); Sigma ISO-8601 date, rule-validation and credential-access tag guidance; AMSI as an integrated interface; ATT&CK Data Sources deprecated for Detection Strategies (v18); Sysmon Event 3/11/22 and Security 1102 / System-log 104 semantics; corrected ATT&CK technique names and tactics (T1134.004, T1053.005, T1547.001, T1218, T1550.002); NIST Rev 5 titles (AU-2 Event Logging, SI-4 System Monitoring); repo and tool updates (apache/caldera, Azure/Azure-Sentinel, signature-base scope, sysmon-config age, YARA maintenance and YARA-X); current cert names (SANS SEC555, Elastic Certified SIEM Analyst, BTL1 via Centri); and DetectionLab's end of maintenance"
+  pr479-ai-ml-accuracy:
+    date: "2026-12-02"
+    pr: 479
+    what: "AI/ML page refreshed from issuer sources: EU AI Act phased dates, Article 5 biometric authorisation and Article 6(1) high-risk scope; differential privacy as a privacy control and partial poisoning mitigation; SA-11/SA-15/RA-3/AU-6 and red-teaming under CA-8(2); ATLAS 2026.11 ids and names; ISC2/CISSP outline, retired AWS exam and the ISACA AAISM / CompTIA SecAI+ note; book authors (Wild Patterns, Varshney, Papernot); ModelScan formats; and vendor/tool status (Protect AI, Lakera, CalypsoAI, Robust Intelligence, ART, Counterfit, Audit-AI, garak)"
 reviews: {}
 pages:
   ACTIVE_DIRECTORY_ATTACKS.md:
@@ -1730,6 +1734,8 @@ pages:
     level: "Beginner to advanced"
     read_when: "You are learning the security risks at each phase of the ML lifecycle, from training data to deployment, and the controls and governance that address them"
     start_at: "[Where to Start](#where-to-start), [ML Lifecycle Attack Surface](#ml-lifecycle-attack-surface), [MLOps Security](#mlops-security)"
+    corrected: "pr479-ai-ml-accuracy"
+    corrected_what: "EU AI Act dates, Article 5 biometric authorisation and Article 6(1) scope; differential privacy as a privacy control and partial poisoning mitigation; SP 800-53 rows and red-teaming under CA-8(2); ATLAS 2026.11 ids and names; CISSP outline, the retired AWS ML exam and the ISACA AAISM / CompTIA SecAI+ note; book authors; ModelScan formats; and vendor/tool status (Protect AI, Lakera, CalypsoAI, Robust Intelligence, ART, Counterfit, Audit-AI, garak)"
     reviewed: null
   disciplines/application-security.md:
     audience: "Developers and security practitioners moving into application security"

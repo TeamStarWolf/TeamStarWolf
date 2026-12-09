@@ -17,7 +17,7 @@ Intermediate to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 35 min (8,122 words at 230 words a minute)
+About 36 min (8,170 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -1182,11 +1182,11 @@ Security Command Center, Cloud Armor, VPC Service Controls, VM Manager, Binary A
 
 | Type | Description | Example |
 |---|---|---|
-| Legacy basic roles (originally primitive roles) | Coarse-grained, project-level; superseded by the current basic roles Admin (roles/admin), Writer (roles/writer), Reader (roles/reader) | roles/owner, roles/editor, roles/viewer |
+| Legacy basic roles (originally primitive roles) | Coarse-grained, project-level; still actively maintained. Google's current basic roles are Admin (roles/admin), Writer (roles/writer) and Reader (roles/reader) | roles/owner, roles/editor, roles/viewer |
 | Predefined roles | Service-specific curated roles | roles/storage.objectViewer, roles/bigquery.dataEditor |
 | Custom roles | User-defined granular roles | Organization or project scope |
 
-Legacy basic roles (Owner, Editor, Viewer; originally called primitive roles) should not be used in production; they grant broad permissions across all services.
+Basic roles carry thousands of permissions across all Google Cloud services; this covers both the current Admin/Writer/Reader roles and the legacy Owner/Editor/Viewer (originally primitive) roles. In production, do not grant basic roles unless there is no alternative; prefer the most limited predefined or custom roles instead. In staging or test environments, Google prefers the Admin, Writer and Reader roles over the legacy basic roles.
 
 #### IAM Policy Binding Structure
 

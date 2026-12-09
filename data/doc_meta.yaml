@@ -1875,7 +1875,7 @@ pages:
     read_when: "You are handling an incident and need the IR lifecycle, containment options and quick triage commands for Windows and Linux"
     start_at: "[Where to Start](#where-to-start), [IR Framework and Lifecycle](#ir-framework-and-lifecycle), [Windows Rapid Triage Commands](#windows-rapid-triage-commands)"
     corrected: "pr486-ir-closeread"
-    corrected_what: "SP 800-53/CMMC baseline claim, IR-6 and IR-7 control text, identity containment, the PowerShell 7 triage command, and HTB and BTL1 certification currency corrected against issuer sources"
+    corrected_what: "whole-page close read: NIST SP 800-53 Rev 5 control text (IR-1/2/6/7/8), the CMMC and FedRAMP framing, the ATT&CK tactic rows, the CISA playbooks, the SP 800-61r3 life cycle, tool and certification currency, and the Windows and Linux triage commands checked against issuer sources"
     reviewed: null
   disciplines/iot-security.md:
     audience: "Practitioners learning to test and secure connected and embedded devices"

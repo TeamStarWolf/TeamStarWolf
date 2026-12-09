@@ -19,7 +19,7 @@ Beginner to intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 63 min (14,393 words at 230 words a minute)
+About 63 min (14,394 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -476,7 +476,7 @@ The Basis column says how strong each tie is, as in the [2016 chronicle](/case-s
 | [`T1498`](/mitre/techniques/T1498.md) | Network Denial of Service | impact | Inferred | Net'Strike call for repeated loading of French government sites, 21 Dec (effect not verified) | [46] |
 | [`T1499`](/mitre/techniques/T1499.md) | Endpoint Denial of Service | impact | Inferred | About 24,000 e-mail messages crash Monmouth University's mail system, 20 Nov | [26] |
 
-Left out on purpose: the 40-bit SSL brute force, the Netscape seed prediction and Kocher's timing attacks, which are cryptanalysis against keys rather than adversary behavior ATT&CK models (T1110 Brute Force covers guessing account credentials, not session keys); the Cybersnare intrusion charge and the Czubinski browsing case, whose records give no technique detail beyond access; the anon.penet.fi disclosure, a legal process; Pile's viruses, which *Virus Bulletin* describes by engine and name without a delivery path the record confirms; and T1090.003 Multi-hop Proxy, left out because ATT&CK files it under command and control and the record says only that the intruder "seemed to break into and work through" sets of overlapping systems, which T1584.004 and T1078 already cover (Inferred).
+Left out on purpose: the 40-bit SSL brute force, the Netscape seed prediction and Kocher's timing attacks, which are cryptanalysis against keys rather than adversary behavior ATT&CK models (T1110 Brute Force covers guessing account credentials, not session keys); the Cybersnare intrusion charge and the Czubinski browsing case, whose records give no technique detail beyond access; the anon.penet.fi disclosure, a legal process; Pile's viruses, which *Virus Bulletin* describes by engine and name without a delivery path the record confirms; and T1090.003 Multi-hop Proxy, left out because ATT&CK files it under command and control and the record says only that the intruder "seemed to break into and work through" sets of overlapping systems [16], which T1584.004 and T1078 already cover (Inferred).
 
 ### ATT&CK for ICS techniques
 

@@ -141,6 +141,10 @@ corrections:
     date: "2026-12-02"
     pr: 478
     what: "AI/LLM page refreshed from issuer sources: NIST 800-53 control framing (support, not satisfy), AU-2 logging, RAG and confidence guidance, the dated 2026 OWASP Top 10 for LLM Applications, retired AWS/Azure exams, and NIST AI RMF / 600-1 / 800-218A status"
+  pr482-detection-eng-accuracy:
+    date: "2026-12-02"
+    pr: 482
+    what: "detection-engineering page refreshed from sources and rechecked 2026-12-09: T1070.001 revoked and re-keyed to T1685.005 in ATT&CK v19.0 (28 April 2026); Sigma ISO-8601 date, rule-validation and credential-access tag guidance; AMSI as an integrated interface; ATT&CK Data Sources deprecated for Detection Strategies (v18); Sysmon Event 3/11/22 and Security 1102 / System-log 104 semantics; corrected ATT&CK technique names and tactics (T1134.004, T1053.005, T1547.001, T1218, T1550.002); NIST Rev 5 titles (AU-2 Event Logging, SI-4 System Monitoring); repo and tool updates (apache/caldera, Azure/Azure-Sentinel, signature-base scope, sysmon-config age, YARA maintenance and YARA-X); current cert names (SANS SEC555, Elastic Certified SIEM Analyst, BTL1 via Centri); and DetectionLab's end of maintenance"
   pr479-ai-ml-accuracy:
     date: "2026-12-02"
     pr: 479
@@ -1794,8 +1798,8 @@ pages:
     level: "Beginner to advanced"
     read_when: "You are writing Sigma rules, or you are learning the log sources and event IDs detections depend on"
     start_at: "[Where to Start](#where-to-start), [Critical Windows Event IDs](#critical-windows-event-ids), [Sigma Rule Structure](#sigma-rule-structure)"
-    corrected: "pr83-revoked-ids"
-    corrected_what: "revoked T1070.001 re-keyed to T1685.005"
+    corrected: "pr482-detection-eng-accuracy"
+    corrected_what: "T1070.001 revoked and re-keyed to T1685.005 in ATT&CK v19.0 (28 April 2026); Sigma date, rule-validation and credential-access tag guidance; AMSI framing; ATT&CK Data Sources deprecated for Detection Strategies (v18); Sysmon Event 3/11/22 and Security 1102 / System-log 104 semantics; corrected ATT&CK technique names and tactics; NIST Rev 5 control titles (AU-2 Event Logging, SI-4 System Monitoring); repo and tool updates (apache/caldera, Azure/Azure-Sentinel, signature-base, sysmon-config, YARA-X); current cert names (SANS SEC555, Elastic Certified SIEM Analyst, BTL1 via Centri); and DetectionLab's end of maintenance"
     reviewed: null
   disciplines/devsecops.md:
     audience: "Developers, DevOps engineers, and security engineers building security into CI/CD"

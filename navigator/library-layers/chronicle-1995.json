@@ -90,10 +90,10 @@
       "comment": "CA-95:15, 8 Nov: SGI IRIX lp and other accounts shipped without passwords, known to intruders (basis: Described; a later mapping, since no 1995 source prints an ATT&CK id). Sources [1] refer to the Sources table of case-studies/CHRONICLE_1995.md."
     },
     {
-      "techniqueID": "T1090.003",
-      "tactic": "command-and-control",
+      "techniqueID": "T1584.004",
+      "tactic": "resource-development",
       "score": 40,
-      "comment": "The Harvard host used as a base for intrusions elsewhere (a weak tie: the record describes staging, not a proxy chain) (basis: Inferred; a later mapping, since no 1995 source prints an ATT&CK id). Sources [16] refer to the Sources table of case-studies/CHRONICLE_1995.md."
+      "comment": "The compromised Harvard FAS host used as a base to stage intrusions into Navy, NASA and Los Alamos systems, Aug to Dec (basis: Inferred; a later mapping, since no 1995 source prints an ATT&CK id). Sources [16] refer to the Sources table of case-studies/CHRONICLE_1995.md."
     },
     {
       "techniqueID": "T1137.001",

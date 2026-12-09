@@ -334,6 +334,9 @@ class DB:
         # F3: CTID Fight Fraud Framework
         f3_p = DATA / "fraud/f3_techniques.jsonl"
         self.f3 = {r["technique_id"]: r for r in (load_jsonl(f3_p) if f3_p.exists() else [])}
+        # F3 ids a release removed keep a stub page (removed banner); data/fraud/f3_removed.jsonl.
+        f3r_p = DATA / "fraud/f3_removed.jsonl"
+        self.f3_removed = {r["technique_id"]: r for r in (load_jsonl(f3r_p) if f3r_p.exists() else [])}
         self.f3_tactics = {r.get("shortname"): r for r in load_jsonl(DATA / "fraud/f3_tactics.jsonl")} if (DATA / "fraud/f3_tactics.jsonl").exists() else {}
         self.f3_subs = defaultdict(list)
         for r in self.f3.values():
@@ -1568,8 +1571,34 @@ def render_f3_landing(db):
             tag = " ⭐ (ATT&CK)" if fid in db.f3_of_attack else ""
             lines.append("- [" + fid + " " + DASH + " " + db.f3[fid].get("name", "") + "](/mitre/f3/" + fid + ".md)" + tag)
         lines.append("")
+    if db.f3_removed:
+        lines.append("## Removed upstream\n")
+        lines.append("IDs a release removed from F3; each page names the release that removed it. They are "
+                     "kept so older links resolve and are not part of the current tactic counts.\n")
+        for fid in sorted(db.f3_removed):
+            r = db.f3_removed[fid]
+            lines.append("- [" + fid + " " + DASH + " " + (r.get("name") or "") + "](/mitre/f3/" + fid +
+                         ".md): removed in F3 v" + str(r.get("removed_in")))
+        lines.append("")
     lines.append(SHORT_FOOTER)
     return "\n".join(lines)
+
+
+def render_f3_removed(db, fid):
+    """Stub page for an F3 technique id a release removed (data/fraud/f3_removed.jsonl): the
+    last-published name, the release that removed it and the one it was last in. F3 removals
+    name no successor, so the page says so and points back to the F3 index."""
+    r = db.f3_removed[fid]
+    out = ["# " + fid + " " + DASH + " " + (r.get("name") or "") + "\n", '<a id="f3-' + fid.lower() + '"></a>\n']
+    added, last = str(r.get("added_in")), str(r.get("last_in"))
+    span = ("published in v" + added + " only") if added == last else \
+           ("added in v" + added + ", last published in v" + last)
+    out.append("> Removed from F3 in v" + str(r.get("removed_in")) + "; " + span +
+               ". The release notes name no successor.\n")
+    out.append("This ID is no longer part of the current F3 release. The page stays so that older links keep "
+               "working; see the [F3 index](/mitre/f3/README.md) for the live techniques.\n")
+    out.append(SHORT_FOOTER)
+    return "\n".join(out)
 
 
 # ----------------------------------------------------------------------------- threat groups
@@ -2073,8 +2102,10 @@ def generate(db, only, out_root):
         for fid in db.f3:
             emit(out_root, d / (fid + ".md"), plain(render_f3_technique(db, fid)))
             n += 1
+        for fid in db.f3_removed:
+            emit(out_root, d / (fid + ".md"), plain(render_f3_removed(db, fid)))
         emit(out_root, d / "README.md", plain(render_f3_landing(db)))
-        print("f3: wrote " + str(n) + " technique pages + README")
+        print("f3: wrote " + str(n) + " technique pages + " + str(len(db.f3_removed)) + " removed-id stubs + README")
 
     if "groups" in only:
         d = out_root / "groups"

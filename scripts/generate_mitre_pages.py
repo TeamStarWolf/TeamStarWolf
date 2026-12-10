@@ -1560,10 +1560,15 @@ def render_f3_landing(db):
             continue
         for t in (as_list(r.get("tactics")) or ["(untagged)"]):
             by_tac[t].append(fid)
+    n_derived = sum(1 for rr in db.f3.values() if str(rr.get("attack_derived")).lower() == "true")
+    n_xlink = len(db.f3_of_attack)
+    n_fraud = len(db.f3) - n_derived
     lines = ["# F3 " + DASH + " Fight Fraud Framework", "",
              "The CTID **Fight Fraud Framework (F3)** models the fraud lifecycle as tactics + techniques, "
-             "alongside ATT&CK. " + str(len(db.f3_of_attack)) + " F3 techniques are ATT&CK-derived and cross-link "
-             "to their [technique pages](/mitre/techniques/README.md); the rest are fraud-specific.", ""]
+             "alongside ATT&CK. Of the " + str(len(db.f3)) + " F3 techniques, " + str(n_derived) +
+             " reuse ATT&CK technique IDs (" + str(n_xlink) + " of them cross-link to their "
+             "[technique pages](/mitre/techniques/README.md)); the other " + str(n_fraud) +
+             " are fraud-specific.", ""]
     for t in sorted(by_tac):
         tn = db.f3_tactics.get(t, {}).get("name", t.title())
         lines.append("## " + tn + " (" + str(len(by_tac[t])) + ")\n")
@@ -1613,12 +1618,14 @@ def render_f3_removed(db, fid):
     span = ("published in v" + added + " only") if added == last else \
            ("added in v" + added + ", last published in v" + last)
     verb = r.get("verb") or "Removed"
-    out.append("> " + verb + " from F3 in v" + str(r.get("removed_in")) + "; " + span + ".\n")
+    out.append("> " + verb + " in F3 v" + str(r.get("removed_in")) + "; " + span + ".\n")
     reps = r.get("replaced_by") or []
     if r.get("absent_changelog"):
-        out.append("No successor is named upstream: the Center for Threat-Informed Defense repository at "
-                   "commit `" + F3_PIN[:7] + "` carries only an F3 v1.3 change log (marked Draft), which does "
-                   "not mention " + fid + ", and ships no v1.2 change log.\n")
+        out.append("No successor is named upstream: the Center for Threat-Informed Defense "
+                   "[fight-fraud-framework repository](https://github.com/center-for-threat-informed-defense/"
+                   "fight-fraud-framework/tree/" + F3_PIN + ") at commit `" + F3_PIN[:7] + "` carries only an "
+                   "F3 v1.3 change log (marked Draft), which does not mention " + fid + ", and ships no "
+                   "v1.2 change log.\n")
     elif reps:
         links = f3_rep_links(db, reps)
         if r.get("by_name"):

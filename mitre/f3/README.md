@@ -1,6 +1,6 @@
 # F3: Fight Fraud Framework
 
-The CTID Fight Fraud Framework (F3) models the fraud lifecycle as tactics + techniques, alongside ATT&CK. 39 F3 techniques are ATT&CK-derived and cross-link to their [technique pages](/mitre/techniques/README.md); the rest are fraud-specific.
+The CTID Fight Fraud Framework (F3) models the fraud lifecycle as tactics + techniques, alongside ATT&CK. Of the 153 F3 techniques, 42 reuse ATT&CK technique IDs (39 of them cross-link to their [technique pages](/mitre/techniques/README.md)); the other 111 are fraud-specific.
 
 ## Defense Impairment (3)
 

@@ -134,5 +134,5 @@ Notes: The editorial boundaries are stated across the executive summary, scope s
 
 - A successful shutdown can still cause a serious outage: safety containment and business availability are separate outcomes, and both deserve assessment.
 - The useful questions are about access paths, dependencies and decisions under uncertainty, not a single headline about a hacked pipeline.
-Caption: Full study and sources: teamstarwolf.github.io, the Colonial Pipeline and DarkSide case study.
+Caption: Full study and sources: library.teamstarwolf.com, the Colonial Pipeline and DarkSide case study.
 Notes: Closing restatement of the study's key findings; no new claims introduced.

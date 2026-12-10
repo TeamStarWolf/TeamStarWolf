@@ -10,14 +10,14 @@ web page. This script writes both in the house style of the first eight exports:
          fenced code, the italic notice lines and the images under case-studies/assets,
          scaled to the text width. Links are underlined text (the URLs stay visible in
          the Sources table). Every page after the first carries the running header
-         TEAM STAR WOLF and the title, and the footer teamstarwolf.github.io, the
+         TEAM STAR WOLF and the title, and the footer library.teamstarwolf.com, the
          published date and Page N. The navigation line under the byline and the
          generated page card (the meta:start to meta:end block) are site furniture and
          are left out.
   Deck   16:9 (13.333 by 7.5 inches), python-pptx, rendered from a slide plan (below).
          Cambria titles, Calibri body, the navy, teal and orange palette, a cover slide,
          then one slide per plan section with a kicker, a narrative title, a body and
-         the footer TEAM STAR WOLF | teamstarwolf.github.io, date | slide number.
+         the footer TEAM STAR WOLF | library.teamstarwolf.com, date | slide number.
 
 Usage (from the repository root; the writers need reportlab and python-pptx):
 
@@ -829,7 +829,7 @@ def build_pdf(md_path: str, out_path=None) -> str:
         canv.line(MARGIN_X, 47.52, PAGE_W - MARGIN_X, 47.52)
         canv.setFillColor(C["muted"])
         canv.setFont("Helvetica", 8)
-        canv.drawString(MARGIN_X, 36, "teamstarwolf.github.io")
+        canv.drawString(MARGIN_X, 36, "library.teamstarwolf.com")
         canv.drawCentredString(PAGE_W / 2, 36, date_t)
         canv.drawRightString(PAGE_W - MARGIN_X, 36, f"Page {doc.page}")
         canv.restoreState()
@@ -1290,7 +1290,7 @@ def _footer(slide, date: str, number: int) -> None:
     base = {"font": "Calibri", "size": 9.0, "color": COLORS["mid"], "level": -1, "after": 0}
     _textbox(slide, Box("footer left", LM, 7.03, 4.0, 0.3, [dict(base, text="TEAM STAR WOLF", bold=True)]))
     _textbox(slide, Box("footer centre", 3.67, 7.03, 6.0, 0.3,
-                        [dict(base, text=f"teamstarwolf.github.io  \u00b7  {date}", bold=False, align="c")]))
+                        [dict(base, text=f"library.teamstarwolf.com  \u00b7  {date}", bold=False, align="c")]))
     _textbox(slide, Box("footer number", 11.71, 7.03, 1.0, 0.3,
                         [dict(base, text=str(number), bold=False, align="r")]))
 

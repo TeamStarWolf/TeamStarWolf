@@ -123,5 +123,5 @@ Notes: The open-source framing and the dependency questions are the study's anal
 - Heartbleed generated many local incident-response timelines inside one wider vulnerability-response event.
 - The useful questions are object-specific: which key was exposed, what it was used for, which connections depended on it, and whether data was still encrypted when disclosed.
 - Patching the library closed the defect; recovering trust meant running processes, credentials, certificates, integrations, suppliers and users.
-Caption: Full study and sources: teamstarwolf.github.io, the Heartbleed 2014 case study.
+Caption: Full study and sources: library.teamstarwolf.com, the Heartbleed 2014 case study.
 Notes: Closing synthesis of the study's state model and central finding; no new claims.

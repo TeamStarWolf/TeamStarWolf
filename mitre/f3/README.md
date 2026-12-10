@@ -153,17 +153,17 @@ The CTID Fight Fraud Framework (F3) models the fraud lifecycle as tactics + tech
 
 ## Removed upstream
 
-IDs a release removed from F3; each page names the release that removed it. They are kept so older links resolve and are not part of the current tactic counts.
+IDs a release removed from F3; each page names the release that removed it and, where upstream's change log gives one, the technique that replaced it. They are kept so older links resolve and are not part of the current tactic counts.
 
-- [F1010: Buy Money Order](/mitre/f3/F1010.md): removed in F3 v1.2
-- [F1025: Electronic Funds Transfer](/mitre/f3/F1025.md): removed in F3 v1.3
-- [F1025.001: Electronic Funds Transfer: Peer-to-Peer Transfer](/mitre/f3/F1025.001.md): removed in F3 v1.3
-- [F1025.002: Electronic Funds Transfer: Regional Payment Rail](/mitre/f3/F1025.002.md): removed in F3 v1.3
-- [F1025.003: Electronic Funds Transfer: Wire Transfer](/mitre/f3/F1025.003.md): removed in F3 v1.3
-- [T1585: Establish Accounts](/mitre/f3/T1585.md): removed in F3 v1.3
-- [T1585.004: Establish Accounts: Dating App Accounts](/mitre/f3/T1585.004.md): removed in F3 v1.3
-- [T1598: Phishing for Information](/mitre/f3/T1598.md): removed in F3 v1.3
-- [T1660: Phishing](/mitre/f3/T1660.md): removed in F3 v1.3
+- [F1010: Buy Money Order](/mitre/f3/F1010.md): removed in F3 v1.2 (no successor named upstream)
+- [F1025: Electronic Funds Transfer](/mitre/f3/F1025.md): deprecated in F3 v1.3 – replaced by [F1047: Transfer of Funds](/mitre/f3/F1047.md)
+- [F1025.001: Electronic Funds Transfer: Peer-to-Peer Transfer](/mitre/f3/F1025.001.md): deprecated in F3 v1.3 – replaced by [F1047.001: Transfer of Funds: Peer-to-Peer Transfer](/mitre/f3/F1047.001.md) (by name)
+- [F1025.002: Electronic Funds Transfer: Regional Payment Rail](/mitre/f3/F1025.002.md): deprecated in F3 v1.3 – replaced by [F1047.003: Transfer of Funds: Regional Payment Rail](/mitre/f3/F1047.003.md) (by name)
+- [F1025.003: Electronic Funds Transfer: Wire Transfer](/mitre/f3/F1025.003.md): deprecated in F3 v1.3 – replaced by [F1047.004: Transfer of Funds: Wire Transfer](/mitre/f3/F1047.004.md) (by name)
+- [T1585: Establish Accounts](/mitre/f3/T1585.md): removed in F3 v1.3 – replaced by [F1060: Create Online Persona](/mitre/f3/F1060.md)
+- [T1585.004: Establish Accounts: Dating App Accounts](/mitre/f3/T1585.004.md): removed in F3 v1.3 – replaced by [F1060.001: Create Online Persona: Dating App Account](/mitre/f3/F1060.001.md) (by name)
+- [T1598: Phishing for Information](/mitre/f3/T1598.md): removed in F3 v1.3 – replaced by [F1069: Phishing](/mitre/f3/F1069.md)
+- [T1660: Phishing](/mitre/f3/T1660.md): removed in F3 v1.3 – replaced by [F1069: Phishing](/mitre/f3/F1069.md)
 
 ---
 

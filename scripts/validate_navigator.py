@@ -166,8 +166,12 @@ def check_layer(rel: str, layer: dict, ids: AttackIds, other: dict, platforms: d
             tid, tac = t.get("techniqueID"), t.get("tactic")
             if tid not in techs:
                 if dom == "f3-financial" and tid in F3_REMOVED:
-                    err(rel, f"techniqueID {tid} was removed from F3 in v{F3_REMOVED[tid].get('removed_in')} "
-                             f"(data/fraud/f3_removed.jsonl); an f3-financial layer must use current ids")
+                    _r = F3_REMOVED[tid]
+                    _rep = _r.get("replaced_by") or []
+                    _hint = (f"; use {', '.join(_rep)}" + (" (paired by name)" if _r.get("by_name") else "")) if _rep \
+                        else "; upstream names no successor"
+                    err(rel, f"techniqueID {tid} was removed from F3 in v{_r.get('removed_in')} "
+                             f"(data/fraud/f3_removed.jsonl){_hint}; an f3-financial layer must use current ids")
                 else:
                     err(rel, f"techniqueID {tid} is not in {OTHER_DOMAINS[dom][0]}")
             elif tac is not None and (tac not in tactics or tac not in (techs[tid].get("tactics") or [])):

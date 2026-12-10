@@ -1573,28 +1573,61 @@ def render_f3_landing(db):
         lines.append("")
     if db.f3_removed:
         lines.append("## Removed upstream\n")
-        lines.append("IDs a release removed from F3; each page names the release that removed it. They are "
-                     "kept so older links resolve and are not part of the current tactic counts.\n")
+        lines.append("IDs a release removed from F3; each page names the release that removed it and, where "
+                     "upstream's change log gives one, the technique that replaced it. They are kept so older "
+                     "links resolve and are not part of the current tactic counts.\n")
         for fid in sorted(db.f3_removed):
             r = db.f3_removed[fid]
-            lines.append("- [" + fid + " " + DASH + " " + (r.get("name") or "") + "](/mitre/f3/" + fid +
-                         ".md): removed in F3 v" + str(r.get("removed_in")))
+            verb = (r.get("verb") or "removed").lower()
+            entry = ("- [" + fid + " " + DASH + " " + (r.get("name") or "") + "](/mitre/f3/" + fid +
+                     ".md): " + verb + " in F3 v" + str(r.get("removed_in")))
+            reps = r.get("replaced_by") or []
+            if r.get("absent_changelog"):
+                entry += " (no successor named upstream)"
+            elif reps:
+                entry += (" " + DASH + " replaced by " + f3_rep_links(db, reps) +
+                          (" (by name)" if r.get("by_name") else ""))
+            lines.append(entry)
         lines.append("")
     lines.append(SHORT_FOOTER)
     return "\n".join(lines)
 
 
+F3_PIN = "d2644749dd20c5b39026ffbbbf19ece9fbe71a59"
+F3_CHANGELOG = ("the upstream [F3 v1.3 Change Log](https://github.com/center-for-threat-informed-defense/"
+                "fight-fraud-framework/blob/" + F3_PIN + "/F3%20v1.3%20Change%20Log.md) (marked Draft)")
+
+
+def f3_rep_links(db, reps):
+    return ", ".join("[" + x + " " + DASH + " " + db.f3.get(x, {}).get("name", "") +
+                     "](/mitre/f3/" + x + ".md)" for x in reps)
+
+
 def render_f3_removed(db, fid):
     """Stub page for an F3 technique id a release removed (data/fraud/f3_removed.jsonl): the
-    last-published name, the release that removed it and the one it was last in. F3 removals
-    name no successor, so the page says so and points back to the F3 index."""
+    last-published name, the release that removed it, and what upstream's change log names as
+    its replacement. Points back to the F3 index."""
     r = db.f3_removed[fid]
     out = ["# " + fid + " " + DASH + " " + (r.get("name") or "") + "\n", '<a id="f3-' + fid.lower() + '"></a>\n']
     added, last = str(r.get("added_in")), str(r.get("last_in"))
     span = ("published in v" + added + " only") if added == last else \
            ("added in v" + added + ", last published in v" + last)
-    out.append("> Removed from F3 in v" + str(r.get("removed_in")) + "; " + span +
-               ". The release notes name no successor.\n")
+    verb = r.get("verb") or "Removed"
+    out.append("> " + verb + " from F3 in v" + str(r.get("removed_in")) + "; " + span + ".\n")
+    reps = r.get("replaced_by") or []
+    if r.get("absent_changelog"):
+        out.append("No successor is named upstream: the Center for Threat-Informed Defense repository at "
+                   "commit `" + F3_PIN[:7] + "` carries only an F3 v1.3 change log (marked Draft), which does "
+                   "not mention " + fid + ", and ships no v1.2 change log.\n")
+    elif reps:
+        links = f3_rep_links(db, reps)
+        if r.get("by_name"):
+            out.append("This library maps it by name to " + links + "; " + F3_CHANGELOG + " states a "
+                       "family-level replacement rather than this one-to-one pairing.\n")
+        else:
+            lead = "Upstream deprecated it" if verb == "Deprecated" else "Upstream removed it"
+            note = (" " + r["note"]) if r.get("note") else ""
+            out.append(lead + " in favor of " + links + ", per " + F3_CHANGELOG + "." + note + "\n")
     out.append("This ID is no longer part of the current F3 release. The page stays so that older links keep "
                "working; see the [F3 index](/mitre/f3/README.md) for the live techniques.\n")
     out.append(SHORT_FOOTER)

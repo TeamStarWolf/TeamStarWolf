@@ -58,9 +58,9 @@ is officially representing the project in public spaces.
 ## Enforcement
 
 Instances of abusive, harassing, or otherwise unacceptable behavior may be
-reported to the project maintainers through [GitHub's private
-reporting](../../security/advisories/new) or by opening a confidential report
-via GitHub's abuse-reporting tools. All complaints will be reviewed and
+reported to the project maintainers through the private security contact
+published in [teamstarwolf.com/.well-known/security.txt](https://teamstarwolf.com/.well-known/security.txt),
+or by opening a confidential report via GitHub's abuse-reporting tools. All complaints will be reviewed and
 investigated promptly and fairly. Maintainers are obligated to respect the privacy
 and security of the reporter of any incident.
 

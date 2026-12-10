@@ -2428,7 +2428,7 @@ TAP vs SPAN Comparison:
 ---
 
 *Document generated: 2026-05-06 | Classification: Internal Security Reference*
-*For updates, vulnerability reports, or corrections: security-docs@teamstarwolf.com*
+*For updates, vulnerability reports, or corrections, see [SECURITY.md](/SECURITY.md).*
 
 <!-- related:start (written by scripts/build_crosslinks.py; do not edit) -->
 

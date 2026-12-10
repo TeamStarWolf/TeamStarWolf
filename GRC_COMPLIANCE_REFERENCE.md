@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 32 min (7,435 words at 230 words a minute)
+About 32 min (7,454 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -246,7 +246,7 @@ FAIR Tools: RiskLens (commercial), PyFAIR (open-source Python library), FAIR-U (
 | Framework | Primary Use | Controls Count | Prescriptiveness | Certifiable? | Best For |
 |-----------|------------|----------------|-----------------|--------------|----------|
 | NIST CSF 2.0 | Risk-based cybersecurity program | ~100 subcategories | Low (outcome-based) | No | Most organizations; flexible starting point |
-| NIST SP 800-53 r5 (release 5.2.0, Aug 2025) | Federal/FedRAMP compliance | 1,189 controls | High (very detailed) | Via FedRAMP/FISMA | Federal agencies; FedRAMP cloud providers |
+| NIST SP 800-53 r5 (release 5.2.0, Aug 2025) | Federal/FedRAMP compliance | 1,196 controls and enhancements | High (very detailed) | Via FedRAMP/FISMA | Federal agencies; FedRAMP cloud providers |
 | CIS Controls v8 | Prioritized cyber hygiene | 153 safeguards across 18 controls | Medium | Via CIS CSAT | SMBs and enterprises wanting prioritized approach |
 | ISO 27001:2022 | ISMS certification | 93 Annex A controls | Medium | Yes (formal cert) | Global enterprises; customer-facing trust |
 | SOC 2 | Service organization trust | ~60 Trust Service Criteria points | Medium | Yes (audit report) | SaaS companies; vendor assessment |
@@ -293,11 +293,11 @@ The Govern function establishes and monitors the organization's cybersecurity ri
 | Improvement | ID.IM | Lessons learned; improvements identified from incidents and exercises |
 
 Key Subcategory Examples:
-- ID.AM-01: Software assets inventoried
-- ID.AM-02: Hardware assets inventoried
-- ID.AM-07: Data flows mapped (NEW in 2.0)
+- ID.AM-01: Hardware assets inventoried
+- ID.AM-02: Software, services, and systems inventoried
+- ID.AM-07: Data and corresponding metadata inventoried (NEW in 2.0)
 - ID.RA-01: Vulnerabilities identified and documented
-- ID.RA-09: Third-party component vulnerabilities assessed (supply chain)
+- ID.RA-09: Authenticity and integrity of hardware and software assessed prior to acquisition and use (supply chain)
 
 #### PR: Protect
 
@@ -408,7 +408,7 @@ Problem OSCAL Solves: Security documentation is traditionally in Word/Excel/PDF 
 
 Governance: NIST maintains OSCAL at `https://pages.nist.gov/OSCAL/`
 Repository: `https://github.com/usnistgov/OSCAL`
-Current Release: OSCAL v1.1.x
+Current Release: OSCAL v1.2.x (latest v1.2.3, August 2026)
 
 ### 3.2 OSCAL Models
 

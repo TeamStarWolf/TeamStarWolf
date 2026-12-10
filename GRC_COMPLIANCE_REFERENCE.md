@@ -1048,9 +1048,9 @@ Technical requirements:
 #### Requirement 6: Secure Software Development
 
 ```
-Patching (v4.0.1; per PCI SSC "Just Published: PCI DSS v4.0.1" post):
-- Critical vulnerabilities: install patches/updates within 30 days of release (v4.0.1 reverted to v3.2.1 language under which the 30-day rule applies only to "critical vulnerabilities")
-- Other (non-critical) patches/updates: not subject to the 30-day rule; installed within a timeframe the entity defines
+Patching (Requirement 6.3.3):
+- Critical vulnerabilities: security patches/updates resolved within one month of release (PCI SSC FAQ 1597). PCI DSS v4.0.1 reverted to v3.2.1 language under which this 30-day requirement applies only to "critical vulnerabilities" (PCI SSC "Just Published: PCI DSS v4.0.1" post).
+- All other applicable patches/updates: installed within appropriate time frames determined by the entity's assessment of the risk to its environment, which should align with the Requirement 6.3.1 risk ranking (for example, high-risk vulnerabilities resolved more quickly than lower-ranked ones) (PCI SSC FAQ 1597).
 - After installation: validate patches do not break security controls
 
 Web Application Security (Req 6.4.2, mandatory 31 March 2025):
@@ -1058,9 +1058,9 @@ Web Application Security (Req 6.4.2, mandatory 31 March 2025):
 - Solution rules/signatures kept current as threats change
 - Replaced the earlier v4.0 option of EITHER an automated solution OR periodic manual review / vulnerability assessment, which ended 31 March 2025
 
-Payment-page script security (NEW - mandatory 31 March 2025; per PCI SSC "Payment Page Security and Preventing E-Skimming" supplement):
+Payment-page script security (NEW - mandatory 31 March 2025; per PCI SSC post "New Information Supplement: Payment Page Security and Preventing E-Skimming"):
 - Req 6.4.3: scripts loaded and executed on payment pages are inventoried, authorized, and checked for integrity
-- Req 11.6.1 (under Requirement 11): a change-and-tamper-detection mechanism monitors payment pages for unauthorized changes. Together, 6.4.3 and 11.6.1 address the careful management of both scripts and security-impacting HTTP headers.
+- Req 11.6.1 (under Requirement 11): a change-and-tamper-detection mechanism monitors payment pages for unauthorized changes, whether in the server environment or as rendered in the consumer's browser. Together, 6.4.3 and 11.6.1 address the careful management of both scripts and security-impacting HTTP headers.
 ```
 
 #### Requirement 8: Authentication

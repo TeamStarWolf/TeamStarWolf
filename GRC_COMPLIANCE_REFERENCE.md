@@ -1069,7 +1069,7 @@ Payment-page script security (NEW - mandatory 31 March 2025):
 v4.0 MFA Requirements:
 - MFA required for ALL access into the CDE, not just remote (future-dated; mandatory 31 March 2025)
 - MFA required for all non-console administrative access to the CDE
-- MFA required for all remote network access originating from outside the entity's network
+- MFA required for all remote network access originating from outside the entity's network that could access or impact the CDE (properly segmented networks with no path to the CDE are out of scope)
 - v4.0.1 applicability note: the MFA requirement for non-administrative access into the CDE does not apply to accounts authenticated only with phishing-resistant factors
 
 Phishing-resistant factors (these qualify for the v4.0.1 exemption above; PCI DSS does not mandate phishing-resistant MFA):

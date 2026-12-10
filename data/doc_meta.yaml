@@ -3185,6 +3185,13 @@ pages:
     start_at: "[Executive summary](#executive-summary), [Part 7: The vulnerability-management view](#part-7-the-vulnerability-management-view), [Part 8: The defender view](#part-8-the-defender-view)"
     pairs_with: "[CVE Reference](/CVE_REFERENCE.md), [Vulnerability Prioritization Reference](/VULNERABILITY_PRIORITIZATION_REFERENCE.md), [Supply Chain Security Reference](/SUPPLY_CHAIN_SECURITY_REFERENCE.md), [The Year 2021 in Intrusions: A Dated Record](/case-studies/CHRONICLE_2021.md)"
     reviewed: null
+  case-studies/NEMESIIS_IIS2BLEED_2026.md:
+    audience: "Windows and IIS administrators, ASP.NET application owners, vulnerability management leads, incident responders and threat intelligence analysts"
+    level: "Intermediate"
+    read_when: "You run IIS or ASP.NET on the .NET Framework, you need the two-days-old facts of NemesIIS (CVE-2026-142748) and IIS2Bleed (CVE-2026-145705), or you want to decide how to patch both, rotate machine keys, hunt and tell the sources apart while the event is still developing"
+    start_at: "[Executive summary](#executive-summary), [Part 4: the defender view](#part-4-the-defender-view), [MITRE mappings](#mitre-mappings)"
+    pairs_with: "[Edge Device Security Reference](/EDGE_DEVICE_SECURITY_REFERENCE.md), [Vulnerability Prioritization Reference](/VULNERABILITY_PRIORITIZATION_REFERENCE.md), [CVE Reference](/CVE_REFERENCE.md), [The SharePoint ToolShell Mass Exploitation: A 2025 Case Study](/case-studies/SHAREPOINT_TOOLSHELL_2025.md)"
+    reviewed: null
   case-studies/NEXTCLOUD_RICHDOCUMENTS_CVE_2026_110447.md:
     audience: "Vulnerability management leads, Nextcloud administrators and self-hosters, incident responders and security engineers"
     level: "Intermediate"

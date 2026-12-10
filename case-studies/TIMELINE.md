@@ -14,6 +14,12 @@ On GitHub, or without JavaScript, the timeline does not load; this list holds th
 
 ### 2026 <!-- {docsify-ignore} -->
 
+- [NemesIIS and IIS2Bleed: The December 2026 IIS and HTTP.sys Flaws (CVE-2026-142748 and CVE-2026-145705)](/case-studies/NEMESIIS_IIS2BLEED_2026.md). Vulnerability, December 2026. Sectors: technology. CVEs: CVE-2026-142748, CVE-2026-145705, CVE-2015-1635. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/NemesIIS_IIS2Bleed_2026_Case_Study.pdf).
+  - 21 November 2026: IIS2Bleed reported to Microsoft (Equixly); Microsoft later closes the report as a duplicate of an earlier one
+  - 2 December 2026: NemesIIS reported to Microsoft; Searchlight Cyber says it and OpenAI reported jointly, Microsoft credits Adam Kues with AssetNote
+  - 8 December 2026: Microsoft discloses and patches both (both assessed not yet exploited); VulnCheck publishes a NemesIIS proof of concept
+  - 9 December 2026: GreyNoise, Huntress and Rapid7 report NemesIIS exploitation in the wild; Talos and CERT-EU publish
+  - 9 December 2026: CISA adds CVE-2026-142748 to the KEV catalog (version 2026.12.09), due 12 December, under BOD 26-04; CVE-2026-145705 is not listed
 - [SSHole: The OpenSSH Authentication Bypass of November 2026 (CVE-2026-123158)](/case-studies/SSHOLE_CVE_2026_123158.md). Vulnerability, November 2026. Sectors: technology. CVEs: CVE-2026-123158, CVE-2016-6210, CVE-2016-10009, CVE-2019-5021, CVE-2023-38408, CVE-2024-6387 and 4 more. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/SSHole_CVE_2026_123158_Case_Study.pdf), [Slides (PowerPoint)](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/slides/SSHole_CVE_2026_123158_Case_Study.pptx).
   - 1 August 2016: OpenSSH 7.3 fixes CVE-2016-6210, the long-password timing flaw whose fake-salt handling the researcher and press trace SSHole to
   - 4 November 2026: OpenSSH learns of the bypass; fix commit 4353fdc, "avoid password authn bypass", authored at 21:18 UTC

@@ -33,10 +33,15 @@
 #   cves_ruled_out
 #                optional: ids the study names only to reject, each on one line as
 #                {"id": "CVE-...", "why": "one line in the study's own terms"}. An id goes here
-#                only when the study says it is not the flaw or product the study covers, is a
-#                source's error, or has no CVE record; a related, compared, chained, later or
-#                same-advisory id stays in cves. These ids are not written to the timeline, so
-#                are neither shown nor searched
+#                when the study names it only to reject a link to its subject: it says the id is
+#                not the flaw or product the study covers, is a source's error, or has no CVE
+#                record, or it is another advisory's id named only to say that advisory is not
+#                about the subject. An id stays in cves when it is a related, compared or chained
+#                flaw; a later or same-advisory id, even one the study says was not exploited (the
+#                three same-day Exchange ids, the Synology one); a duplicate or alias of a covered
+#                flaw, even a rejected one (CVE-2014-0346, CVE-2022-36408); or part of a year's
+#                record (the rejected CVE-1999-0335 in the 1996 chronicle). When in doubt it stays.
+#                These ids are not written to the timeline, so are neither shown nor searched
 #   actors       the ATT&CK group ids the study binds: the groups it links to their library
 #                page as actors in its record, or the bound groups it lists itself; never a
 #                group it says is not bound or not involved, nor one it names only for
@@ -213,12 +218,13 @@ studies:
       - "CVE-2019-16278"
       - "CVE-2019-16920"
       - "CVE-2019-19781"
-      - "CVE-2019-19871"
       - "CVE-2020-10189"
       - "CVE-2021-26855"
       - "CVE-2021-44207"
       - "CVE-2021-44228"
       - "CVE-2022-21894"
+    cves_ruled_out:
+      - {"id": "CVE-2019-19871", "why": "ATT&CK's T1059.004 string for APT41; the study treats it as a typo for CVE-2019-19781 and does not repeat it as a CVE"}
     actors: ["G0096"]
     tags: ["China", "espionage", "cybercrime", "supply chain", "video games"]
     pdf: "APT41_Public_Record_2012_2026_Case_Study.pdf"
@@ -480,7 +486,9 @@ studies:
     core_start: "2026-05-07"
     core_end: "2026-06-15"
     sectors: ["cross-sector", "technology"]
-    cves: ["CVE-2026-50751", "CVE-2026-50752", "CVE-2024-24919", "CVE-2026-0257", "CVE-2026-16232", "CVE-2026-85102", "CVE-2026-85103", "CVE-2026-93616"]
+    cves: ["CVE-2026-50751", "CVE-2026-50752", "CVE-2024-24919", "CVE-2026-0257", "CVE-2026-16232", "CVE-2026-85102", "CVE-2026-93616"]
+    cves_ruled_out:
+      - {"id": "CVE-2026-85103", "why": "a CERT-EU 2026-012 flaw named only to say that advisory, unlike KEV, does not mention the study's subject CVE-2026-50751"}
     actors: []
     tags: ["Check Point", "Quantum Security Gateway", "Spark", "Remote Access VPN", "IKEv1", "authentication bypass", "edge device", "VPN", "Qilin", "ransomware", "KEV"]
     pdf: "Check_Point_VPN_CVE_2026_50751_Case_Study.pdf"
@@ -2093,7 +2101,12 @@ studies:
     core_start: "2026-10-15"
     core_end: "2026-10-21"
     sectors: ["technology", "cross-sector"]
-    cves: ["CVE-2024-1709", "CVE-2025-3935", "CVE-2024-1708", "CVE-2026-84869"]
+    cves: []
+    cves_ruled_out:
+      - {"id": "CVE-2024-1709", "why": "a ConnectWise ScreenConnect KEV entry; the study says no CVE applies to this incident, which abused an application identity, not a software flaw"}
+      - {"id": "CVE-2025-3935", "why": "a ConnectWise ScreenConnect KEV entry; the study says no CVE applies to this incident, which abused an application identity, not a software flaw"}
+      - {"id": "CVE-2024-1708", "why": "a ConnectWise ScreenConnect KEV entry; the study says no CVE applies to this incident, which abused an application identity, not a software flaw"}
+      - {"id": "CVE-2026-84869", "why": "a ConnectWise ScreenConnect KEV entry; the study says no CVE applies to this incident, which abused an application identity, not a software flaw"}
     actors: []
     tags: ["ConnectWise", "SkyKick", "Cloud Backup", "Storm-0940", "ARTEX", "Microsoft 365", "Entra ID", "OAuth", "MSP", "agentic AI", "supply chain"]
     pdf: "ConnectWise_Storm_0940_2026_Case_Study.pdf"
@@ -2757,7 +2770,10 @@ studies:
     start: "2021-08"
     end: "2023-04"
     sectors: ["technology", "cross-sector"]
-    cves: ["CVE-2024-43613", "CVE-2024-49042"]
+    cves: []
+    cves_ruled_out:
+      - {"id": "CVE-2024-43613", "why": "a later Microsoft CVE for an unrelated Azure Database for PostgreSQL extension privilege-escalation flaw, not the no-CVE cloud service flaws this study covers"}
+      - {"id": "CVE-2024-49042", "why": "a later Microsoft CVE for an unrelated Azure Database for PostgreSQL extension privilege-escalation flaw, not the no-CVE cloud service flaws this study covers"}
     actors: []
     tags: ["cloud", "multi-tenant", "tenant isolation", "cross-account", "confused deputy", "OAuth", "Azure Cosmos DB", "Azure Database for PostgreSQL", "AWS AppSync", "Google Cloud Platform", "ChaosDB", "ExtraReplica", "GhostToken"]
     pdf: "Cloud_Managed_Service_Flaws_Case_Study.pdf"
@@ -3439,7 +3455,9 @@ studies:
     start: "2026-08"
     end: "2026-11"
     sectors: ["technology"]
-    cves: ["CVE-2026-110447", "CVE-2025-66208", "CVE-2026-67400"]
+    cves: ["CVE-2026-110447", "CVE-2025-66208"]
+    cves_ruled_out:
+      - {"id": "CVE-2026-67400", "why": "an unrelated low-severity WOPI information leak in richdocuments (GHSA-x4hv-m8g6-5cj4); the study says not to conflate it with the richdocumentscode flaw it covers"}
     actors: []
     tags: ["Nextcloud", "Collabora", "richdocumentscode", "CODE", "command injection", "web shell", "lab"]
     pdf: "Nextcloud_Richdocuments_CVE_2026_110447_Case_Study.pdf"
@@ -3513,7 +3531,9 @@ studies:
     core_start: "2017-06"
     core_end: "2017-06"
     sectors: ["cross-sector", "transport", "manufacturing"]
-    cves: ["CVE-2017-0199"]
+    cves: []
+    cves_ruled_out:
+      - {"id": "CVE-2017-0199", "why": "a reported Office-document campaign connection FireEye explicitly rejected after finding no correlation with the NotPetya victims it examined"}
     actors: []
     tags: ["wiper", "supply chain", "M.E.Doc", "EternalBlue", "attribution"]
     pdf: "NotPetya_2017_Case_Study.pdf"

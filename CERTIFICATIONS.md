@@ -17,7 +17,7 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Length</th><td>
 
-Lookup page: 2,462 words, 75% in tables; look entries up from Start at or the search (about 11 min end to end at 230 words a minute)
+Lookup page: 2,466 words, 75% in tables; look entries up from Start at or the search (about 11 min end to end at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -268,12 +268,12 @@ A comprehensive reference for cybersecurity certifications, organized by domain,
 | Focus | Network traffic analysis, protocol analysis, IDS signatures |
 | Best for | Network security analysts, NDR operators |
 
-### Blue Team Labs Level 1 (BTL1)
+### Blue Team Level 1 (BTL1)
 | Attribute | Detail |
 |---|---|
-| Issuer | Security Blue Team |
-| Cost | £199 |
-| Format | 24-hour practical exam with 6 domains |
+| Issuer | Centri (formerly Security Blue Team) |
+| Cost | £399 |
+| Format | 24-hour practical exam; six content sections |
 | Focus | Log analysis, SIEM, digital forensics, phishing analysis |
 | Best for | Entry blue team; strong practical alternative to CySA+ |
 
@@ -557,10 +557,10 @@ Senior / Specialist (5+ years)
 
 | Tier | Certifications | Typical Cost Range |
 |---|---|---|
-| Free / Low cost | ISC2 CC, BTL1, eJPT, PortSwigger | Free: $250 |
-| Mid-range | Security+, CySA+, CEH, SC-200, AZ-500 | $165: $750 |
-| Premium | CISSP, CISM, OSCP, CCSP, AWS Security | $300: $1,500 |
-| High (with training) | GIAC certs with SANS courses | $7,000: $9,000 |
+| Free / Low cost | ISC2 CC, BTL1, eJPT, PortSwigger | Free to $250 |
+| Mid-range | Security+, CySA+, CEH, SC-200, AZ-500 | $165 to $750 |
+| Premium | CISSP, CISM, OSCP, CCSP, AWS Security | $300 to $1,500 |
+| High (with training) | GIAC certs with SANS courses | $7,000 to $9,000 |
 
 > SANS frequently offers Work Study programs (free if you help with event logistics) and OnDemand bundles. Many employers reimburse for GIAC exams taken after SANS courses.
 
@@ -608,8 +608,8 @@ Senior / Specialist (5+ years)
 
 | Certification | Issuer | Level | Cost | Notes |
 |---|---|---|---|---|
-| BTL1 (Blue Team Labs Level 1) | Security Blue Team | Beginner-Mid | $530 | 24hr practical; SOC + DFIR + threat intel; excellent value |
-| BTL2 (Blue Team Labs Level 2) | Security Blue Team | Advanced | $600 | More advanced DFIR and threat hunting |
+| BTL1 (Blue Team Level 1) | Centri (formerly Security Blue Team) | Beginner-Mid | £399 | 24hr practical; SOC + DFIR + threat intel; excellent value |
+| BTL2 (Blue Team Level 2) | Centri | Advanced | £1,999 | More advanced DFIR and threat hunting |
 | GCIH (GIAC Certified Incident Handler) | SANS/GIAC | Intermediate | $949 | Incident response; DoD 8570 approved (CND Analyst) |
 | GCFE (GIAC Certified Forensic Examiner) | SANS/GIAC | Intermediate | $949 | Windows DFIR; digital forensics |
 | GCFA (GIAC Certified Forensic Analyst) | SANS/GIAC | Advanced | $949 | Memory forensics; threat hunting; advanced DFIR |
@@ -632,7 +632,7 @@ General Strategy
 
 Budget Certification Path (< $500 Total)
 1. CompTIA Security+ (~$369): foundation, DoD 8570 compliant, 3-year validity
-2. BTL1 (~$530 all-in with exam): practical blue team; great ROI
+2. BTL1 (~£399 all-in with exam): practical blue team; great ROI
 3. PNPT (~$399): practical offensive; cheaper than OSCP; accepted by many employers
 
 Mid-Range Path (~$1,000-$2,000)

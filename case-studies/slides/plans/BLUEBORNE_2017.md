@@ -23,7 +23,7 @@ Stat: 8 | Implementation vulnerabilities (Armis)
 Stat: 4 | Android CVEs in the Sept 2017 bulletin
 Stat: 2 | Linux CVEs: userspace and kernel
 Stat: 12 Sep | CERT/CC note VU#240311, 2017
-- Android labeled CVE-2017-0781/-0782 critical RCE, -0783 high and -0785 moderate disclosure.
+- Android labeled CVE-2017-0781/CVE-2017-0782 critical RCE, CVE-2017-0783 high and CVE-2017-0785 moderate disclosure.
 - Linux split CVE-2017-1000250 (BlueZ userspace) from -1000251 (kernel L2CAP).
 - Apple CVE-2017-14315 and Windows CVE-2017-8628 sat in the same collection.
 Caption: Evidence grade: Confirmed from supplier bulletins and coordination notes.

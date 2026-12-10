@@ -1361,7 +1361,7 @@ On GitHub, or without JavaScript, the timeline does not load; this list holds th
   - 7 November 2017: Maersk's Q3 report puts the impact at $250 to $300 million
   - 15 February 2018: The UK attributes NotPetya to the Russian military
   - 19 October 2020: US charges six alleged GRU officers; three-victim losses near $1 billion alleged
-- [WannaCry 2017: How an Unclosed Patch Gap Became a Healthcare Service Crisis](/case-studies/WANNACRY_2017.md). Campaign, March 2017 to September 2018 (core: May 2017). Sectors: healthcare, cross-sector. CVEs: CVE-2017-0143, CVE-2017-0145, CVE-2017-0148. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/WannaCry_2017_Case_Study.pdf), [Slides (PowerPoint)](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/slides/WannaCry_2017_Case_Study.pptx).
+- [WannaCry 2017: How an Unclosed Patch Gap Became a Healthcare Service Crisis](/case-studies/WANNACRY_2017.md). Campaign, March 2017 to September 2018 (core: May 2017). Sectors: healthcare, cross-sector. CVEs: CVE-2017-0143, CVE-2017-0145, CVE-2017-0148, CVE-2017-0144, CVE-2017-0146, CVE-2017-0147. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/WannaCry_2017_Case_Study.pdf), [Slides (PowerPoint)](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/slides/WannaCry_2017_Case_Study.pptx).
   - 14 March 2017: MS17-010 published, covering CVE-2017-0143 through CVE-2017-0148
   - 17 March 2017: The vulnerability is included in an NHS CareCERT weekly advisory
   - 14 April 2017: Shadow Brokers release referenced in the later malware profile
@@ -1373,7 +1373,7 @@ On GitHub, or without JavaScript, the timeline does not load; this list holds th
   - February 2018: The NHS CIO lessons-learned review explains the trust reclassification
   - April 2018: Public Accounts Committee scrutiny and the revised NAO printing
   - 6 September 2018: The US makes public a complaint against Park Jin Hyok
-- [EternalBlue and MS17-010: What a Patch Response Must Prove](/case-studies/ETERNALBLUE_MS17_010_2017.md). Vulnerability, March 2017 to February 2018 (core: May 2017). Sectors: technology, cross-sector. CVEs: CVE-2017-0143, CVE-2017-0144, CVE-2017-0145, CVE-2017-0147. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/EternalBlue_MS17_010_2017_Case_Study.pdf), [Slides (PowerPoint)](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/slides/EternalBlue_MS17_010_2017_Case_Study.pptx).
+- [EternalBlue and MS17-010: What a Patch Response Must Prove](/case-studies/ETERNALBLUE_MS17_010_2017.md). Vulnerability, March 2017 to February 2018 (core: May 2017). Sectors: technology, cross-sector. CVEs: CVE-2017-0143, CVE-2017-0144, CVE-2017-0145, CVE-2017-0147, CVE-2017-0146, CVE-2017-0148. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/EternalBlue_MS17_010_2017_Case_Study.pdf), [Slides (PowerPoint)](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/slides/EternalBlue_MS17_010_2017_Case_Study.pptx).
   - 14 March 2017: Microsoft publishes MS17-010
   - 14 April 2017: The Shadow Brokers release makes EternalBlue public
   - 12 May 2017: The WannaCry campaign begins
@@ -1451,7 +1451,7 @@ On GitHub, or without JavaScript, the timeline does not load; this list holds th
 - [Broadpwn: The Wi-Fi Chip as a Security Boundary](/case-studies/BROADPWN_2017.md). Vulnerability, July 2017 to 2017 (core: 2017). Sectors: technology. CVEs: CVE-2017-9417. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/Broadpwn_2017_Case_Study.pdf), [Slides (PowerPoint)](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/slides/Broadpwn_2017_Case_Study.pptx).
   - 5 July 2017: The July Android security bulletin addresses CVE-2017-9417
   - 27 July 2017: Nitay Artenstein presents Broadpwn at Black Hat USA
-- [BlueBorne: Bluetooth Exposure Beyond the Pairing Prompt](/case-studies/BLUEBORNE_2017.md). Vulnerability, 2017. Sectors: technology. CVEs: CVE-2017-0781, CVE-2017-8628, CVE-2017-14315, CVE-2017-1000250, CVE-2017-1000251. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/BlueBorne_2017_Case_Study.pdf), [Slides (PowerPoint)](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/slides/BlueBorne_2017_Case_Study.pptx).
+- [BlueBorne: Bluetooth Exposure Beyond the Pairing Prompt](/case-studies/BLUEBORNE_2017.md). Vulnerability, 2017. Sectors: technology. CVEs: CVE-2017-0781, CVE-2017-8628, CVE-2017-14315, CVE-2017-1000250, CVE-2017-1000251, CVE-2017-0782 and 2 more. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/BlueBorne_2017_Case_Study.pdf), [Slides (PowerPoint)](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/slides/BlueBorne_2017_Case_Study.pptx).
   - 12 September 2017: Public disclosure of BlueBorne (Armis); CERT/CC note VU#240311; Android bulletin and Ubuntu BlueZ (USN-3413-1) updates
   - 18 September 2017: Ubuntu ships the kernel fix (USN-3420-1) for CVE-2017-1000251
   - 4 October 2017: Red Hat publishes its BlueBorne analysis
@@ -1579,7 +1579,7 @@ On GitHub, or without JavaScript, the timeline does not load; this list holds th
   - 2 February 2016: A trading update estimates a 15 million pound trading impact and about 95,000 attack-attributed customer losses
   - 5 October 2016: The ICO announces a 400,000 pound penalty under the Data Protection Act
   - 1 November 2016: The matter settles; a 320,000 pound early-payment amount is reported
-- [Stagefright: Media Parsing, Patch Completeness and Android's Trust Boundaries](/case-studies/STAGEFRIGHT_2015.md). Vulnerability, July 2015 to 2016 (core: 2015 to 2016). Sectors: technology. CVEs: CVE-2015-1538, CVE-2015-3864, CVE-2015-3824, CVE-2015-6602, CVE-2015-3876, CVE-2015-6610. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/Stagefright_2015_Case_Study.pdf), [Slides (PowerPoint)](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/slides/Stagefright_2015_Case_Study.pptx).
+- [Stagefright: Media Parsing, Patch Completeness and Android's Trust Boundaries](/case-studies/STAGEFRIGHT_2015.md). Vulnerability, July 2015 to 2016 (core: 2015 to 2016). Sectors: technology. CVEs: CVE-2015-1538, CVE-2015-3864, CVE-2015-3824, CVE-2015-6602, CVE-2015-3876, CVE-2015-6610 and 5 more. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/Stagefright_2015_Case_Study.pdf), [Slides (PowerPoint)](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/slides/Stagefright_2015_Case_Study.pptx).
   - 27 July 2015: Zimperium discloses the Stagefright media-parsing vulnerabilities in Android
   - August 2015: Android ships initial corrections; CVE-2015-3864 shows the first patch was incomplete
   - September 2015: A follow-up correction addresses the incomplete fix

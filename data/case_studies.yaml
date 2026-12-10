@@ -2445,7 +2445,7 @@ studies:
     core_start: "2017-05"
     core_end: "2017-05"
     sectors: ["technology", "cross-sector"]
-    cves: ["CVE-2017-0143", "CVE-2017-0144", "CVE-2017-0145", "CVE-2017-0147"]
+    cves: ["CVE-2017-0143", "CVE-2017-0144", "CVE-2017-0145", "CVE-2017-0147", "CVE-2017-0146", "CVE-2017-0148"]
     actors: []
     tags: ["SMBv1", "EternalBlue", "patch assurance", "WannaCry", "NotPetya"]
     pdf: "EternalBlue_MS17_010_2017_Case_Study.pdf"
@@ -4733,7 +4733,7 @@ studies:
     core_start: "2017-05"
     core_end: "2017-05"
     sectors: ["healthcare", "cross-sector"]
-    cves: ["CVE-2017-0143", "CVE-2017-0145", "CVE-2017-0148"]
+    cves: ["CVE-2017-0143", "CVE-2017-0145", "CVE-2017-0148", "CVE-2017-0144", "CVE-2017-0146", "CVE-2017-0147"]
     actors: []
     tags: ["ransomware", "worm", "EternalBlue", "NHS", "patch management"]
     pdf: "WannaCry_2017_Case_Study.pdf"
@@ -5361,7 +5361,7 @@ studies:
     start: "2017"
     end: "2017"
     sectors: ["technology"]
-    cves: ["CVE-2017-0781", "CVE-2017-8628", "CVE-2017-14315", "CVE-2017-1000250", "CVE-2017-1000251"]
+    cves: ["CVE-2017-0781", "CVE-2017-8628", "CVE-2017-14315", "CVE-2017-1000250", "CVE-2017-1000251", "CVE-2017-0782", "CVE-2017-0783", "CVE-2017-0785"]
     actors: []
     tags: ["Bluetooth", "BlueBorne", "remote code execution", "memory safety", "BlueZ", "mobile security"]
     pdf: "BlueBorne_2017_Case_Study.pdf"
@@ -6071,7 +6071,7 @@ studies:
     core_start: "2015"
     core_end: "2016"
     sectors: ["technology"]
-    cves: ["CVE-2015-1538", "CVE-2015-3864", "CVE-2015-3824", "CVE-2015-6602", "CVE-2015-3876", "CVE-2015-6610"]
+    cves: ["CVE-2015-1538", "CVE-2015-3864", "CVE-2015-3824", "CVE-2015-6602", "CVE-2015-3876", "CVE-2015-6610", "CVE-2015-1539", "CVE-2015-3826", "CVE-2015-3827", "CVE-2015-3828", "CVE-2015-3829"]
     actors: []
     tags: ["Stagefright", "Android", "media parsing", "patch completeness", "mobile"]
     pdf: "Stagefright_2015_Case_Study.pdf"

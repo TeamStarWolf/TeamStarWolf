@@ -23,7 +23,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 21 min (4,792 words at 230 words a minute)
+About 21 min (4,793 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -143,7 +143,7 @@ Why it matters: the customer who could see the attack was the one paying for the
 |---|---|
 | Victim surface | Okta's support case management system; customer session tokens inside uploaded HAR files |
 | Root cause (per Okta) | A service account credential had been saved into an employee's personal Google account on an Okta-managed laptop |
-| Window | September 28: October 17, 2023 (20 days of unauthorized access) |
+| Window | September 28 to October 17, 2023 (20 days of unauthorized access) |
 | Impact | Support files of 134 customers accessed; session tokens within HAR files enabled session hijacking against 5 customers |
 | Remediations (per Okta) | Service account disabled, personal Google profiles blocked on managed laptops, session token binding by network location shipped for admin sessions |
 | Public record | [Okta root-cause disclosure, Nov 2023](https://sec.okta.com/articles/2023/11/unauthorized-access-oktas-support-case-management-system-root-cause/) |

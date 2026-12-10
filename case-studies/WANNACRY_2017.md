@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 32 min (7,350 words at 230 words a minute)
+About 32 min (7,354 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -102,7 +102,7 @@ The historical core is the May 2017 outbreak and the NHS response in England. La
 
 ### The security bulletin
 
-MS17-010 is a Microsoft bulletin, not a CVE. Its table covers CVE-2017-0143 through CVE-2017-0148. The most serious listed effects include remote code execution through specially crafted SMBv1 messages; one listed issue concerns information disclosure [2]. The distinction matters when building a vulnerability register: recording a bulletin as if it were a unique vulnerability can distort counts, patch applicability and exception handling.
+MS17-010 is a Microsoft bulletin, not a CVE. Its table covers CVE-2017-0143, CVE-2017-0144, CVE-2017-0145, CVE-2017-0146, CVE-2017-0147 and CVE-2017-0148. The most serious listed effects include remote code execution through specially crafted SMBv1 messages; one listed issue concerns information disclosure [2]. The distinction matters when building a vulnerability register: recording a bulletin as if it were a unique vulnerability can distort counts, patch applicability and exception handling.
 
 Microsoft's contemporary malware analysis names CVE-2017-0145 in its account of EternalBlue-based propagation [1]. Historical accounts use exploit and vulnerability labels inconsistently. This study therefore does not silently assign the entire outbreak to a single CVE. The operational remediation reference remains the relevant update and platform applicability, while any narrower exploit claim retains its source.
 

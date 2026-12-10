@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Length</th><td>
 
-Lookup page: 9,780 words, 89% in tables; look entries up from Start at or the search (about 43 min end to end at 230 words a minute)
+Lookup page: 10,016 words, 88% in tables; look entries up from Start at or the search (about 44 min end to end at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -37,7 +37,7 @@ A fraud desk and the SOC are describing the same incident in different words, yo
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-11-04, intro and version row state that the page follows F3 v1.1 while the current upstream release is v1.2 (138 techniques) ([#175](https://github.com/TeamStarWolf/TeamStarWolf/pull/175))
+2026-12-09, brought the page from F3 v1.1 (123 techniques) to the current upstream v1.3 (153 techniques), and added the Retired technique IDs section and the f3_removed.jsonl dataset ([#490](https://github.com/TeamStarWolf/TeamStarWolf/pull/490))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
@@ -55,12 +55,12 @@ F3 was developed by the MITRE [Center for Threat-Informed Defense](https://ctid.
 
 | | |
 |---|---|
-| Tactics | 8: including the fraud-specific *Stealth*, *Defense Impairment*, *Positioning*, and *Monetization* |
+| Tactics | 8; by their IDs only *Positioning* (FA0001) and *Monetization* (FA0002) are F3's own, the other six (including *Stealth* TA0005 and *Defense Impairment* TA0112) reuse ATT&CK tactic IDs |
 | Techniques | 153 (89 parent, 64 sub-techniques) |
 | Shared with ATT&CK | 42 techniques reuse ATT&CK `T####` IDs where fraud actors use standard cyber TTPs |
 | Version | v1.3 (current upstream release) |
 | Navigator layer | [`navigator/fraud/f3-matrix.json`](https://github.com/TeamStarWolf/TeamStarWolf/blob/main/navigator/fraud/f3-matrix.json) |
-| Datasets | [`data/fraud/f3_techniques.jsonl`](https://github.com/TeamStarWolf/TeamStarWolf/blob/main/data/fraud/f3_techniques.jsonl), [`data/fraud/f3_tactics.jsonl`](https://github.com/TeamStarWolf/TeamStarWolf/blob/main/data/fraud/f3_tactics.jsonl) |
+| Datasets | [`data/fraud/f3_techniques.jsonl`](https://github.com/TeamStarWolf/TeamStarWolf/blob/main/data/fraud/f3_techniques.jsonl), [`data/fraud/f3_tactics.jsonl`](https://github.com/TeamStarWolf/TeamStarWolf/blob/main/data/fraud/f3_tactics.jsonl), [`data/fraud/f3_removed.jsonl`](https://github.com/TeamStarWolf/TeamStarWolf/blob/main/data/fraud/f3_removed.jsonl) |
 
 Why it matters. Traditional ATT&CK coverage stops at the intrusion. Fraud loss usually happens *after* it: in account takeover, mule networks, and cash-out. F3 extends the behavioral model through to Monetization, which is where the money actually leaves. Pair it with the [Threat-Informed Defense Reference](THREAT_INFORMED_DEFENSE_REFERENCE.md) and [CTEM Reference](CTEM_REFERENCE.md) for the full exposure-to-impact picture.
 
@@ -388,6 +388,26 @@ The fraud actor's actions to convert assets, often stolen, into usable funds or 
 | [F1057 Payment via Gift Card](https://ctid.mitre.org/fightfraud/#/technique/F1057) | Fraud actors may obtain or direct payment through physical or digital gift cards to receive, transfer, or launder money. They may use stolen funds to purchase gift cards, coerce victims to provide gift-card numbers or redemption codes, or m... |
 | [F1062 Sale of Securities](https://ctid.mitre.org/fightfraud/#/technique/F1062) | Fraud actors may sell securities associated with fraudulent activity to convert the holdings into funds or other readily usable value. Fraud actors may liquidate securities obtained through stolen funds, unauthorized account access, decepti... |
 | [F1064 Exploit Transaction Processing Gaps](https://ctid.mitre.org/fightfraud/#/technique/F1064) | Fraud actors may exploit gaps or timing differences in how financial transactions are authorized, posted, made available, settled, reconciled, or reversed to obtain or move value before an institution fully validates the transaction. Fraud... |
+
+---
+
+## Retired technique IDs
+
+F3 has retired nine technique IDs across v1.2 and v1.3. Their rows are dropped from the tactic tables above (the counts here follow the current v1.3 release), but each keeps a stub page so older links still resolve. Where upstream's [F3 v1.3 Change Log](https://github.com/center-for-threat-informed-defense/fight-fraud-framework/blob/d2644749dd20c5b39026ffbbbf19ece9fbe71a59/F3%20v1.3%20Change%20Log.md) (marked Draft) names a successor it is shown; a pairing marked "by name" is this library's reading from matching technique names, not an explicit upstream statement.
+
+| Retired ID | Last in | Removed in | Upstream successor |
+|---|---|---|---|
+| [F1010 Buy Money Order](/mitre/f3/F1010.md) | v1.1 | v1.2 | None named upstream (no v1.2 change log) |
+| [F1025 Electronic Funds Transfer](/mitre/f3/F1025.md) | v1.2 | v1.3 (deprecated) | [F1047 Transfer of Funds](/mitre/f3/F1047.md) family |
+| [F1025.001 Peer-to-Peer Transfer](/mitre/f3/F1025.001.md) | v1.2 | v1.3 (deprecated) | [F1047.001 Peer-to-Peer Transfer](/mitre/f3/F1047.001.md) (by name) |
+| [F1025.002 Regional Payment Rail](/mitre/f3/F1025.002.md) | v1.2 | v1.3 (deprecated) | [F1047.003 Regional Payment Rail](/mitre/f3/F1047.003.md) (by name) |
+| [F1025.003 Wire Transfer](/mitre/f3/F1025.003.md) | v1.2 | v1.3 (deprecated) | [F1047.004 Wire Transfer](/mitre/f3/F1047.004.md) (by name) |
+| [T1585 Establish Accounts](/mitre/f3/T1585.md) | v1.2 | v1.3 | [F1060 Create Online Persona](/mitre/f3/F1060.md) family |
+| [T1585.004 Dating App Accounts](/mitre/f3/T1585.004.md) | v1.2 | v1.3 | [F1060.001 Dating App Account](/mitre/f3/F1060.001.md) (by name) |
+| [T1598 Phishing for Information](/mitre/f3/T1598.md) | v1.2 | v1.3 | [F1069 Phishing](/mitre/f3/F1069.md) family |
+| [T1660 Phishing](/mitre/f3/T1660.md) | v1.2 | v1.3 | [F1069 Phishing](/mitre/f3/F1069.md) family |
+
+Upstream's change log also lists T1566 (with four sub-techniques) and T1598.001 through T1598.004 as removed in v1.3, but none of those appeared in the published F3 v1.1 or v1.2 data, so this reference never carried them.
 
 ---
 

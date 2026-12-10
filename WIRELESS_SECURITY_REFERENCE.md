@@ -17,7 +17,7 @@ Intermediate to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 30 min (6,962 words at 230 words a minute)
+About 30 min (6,964 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -1396,12 +1396,12 @@ WIPS products:
 | Alfa AWUS036ACS | 802.11ac dual-band, 2.4/5 GHz, monitor mode, injection | Best general-purpose Wi-Fi pentest adapter |
 | Alfa AWUS036ACH | 802.11ac dual-band, high-power | Dual antenna; good for long-range capture |
 | Alfa AWUS1900 | 802.11ac, 4×4 MIMO | High throughput; for enterprise testing |
-| HackRF One | 1 MHz: 6 GHz TX/RX, 20 MHz BW | SDR: Bluetooth, Zigbee, cellular, custom protocols |
+| HackRF One | 1 MHz to 6 GHz TX/RX, 20 MHz BW | SDR: Bluetooth, Zigbee, cellular, custom protocols |
 | YARD Stick One | Sub-GHz (300-928 MHz) | Z-Wave, LoRa, ISM-band protocols |
 | Ubertooth One | Bluetooth 2.4 GHz sniffer | BLE and Classic Bluetooth capture |
 | Proxmark3 RDV4 | LF/HF RFID (125kHz, 13.56MHz) | Gold standard RFID/NFC research tool |
 | WiFi Pineapple (MK7) | Dual-band evil twin, KARMA, modules | Purpose-built Wi-Fi pentest platform |
-| RTL-SDR v3 | 500kHz: 1.75GHz receive only | Budget SDR for spectrum analysis |
+| RTL-SDR v3 | 500kHz to 1.75GHz receive only | Budget SDR for spectrum analysis |
 | Flipper Zero | Sub-GHz, NFC, RFID, IR, BLE, iButton | Portable multi-protocol tool |
 
 ---

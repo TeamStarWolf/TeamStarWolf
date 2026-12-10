@@ -3449,6 +3449,23 @@ studies:
       - {"date": "2026-11-10", "label": "N-central 2026.4 Hotfix 2 (2026.4.1.26) posted; N-able publishes seven CVE records, two at CVSS v4.0 9.3"}
       - {"date": "2026-11-11", "label": "All hosted N-central servers upgraded (status update, 01:04 dashboard time)"}
       - {"date": "2026-11-11", "label": "N-able blog: unauthenticated paths fixed, more hotfixes to come, calls claims it ignored disclosure inaccurate"}
+  case-studies/NEMESIIS_IIS2BLEED_2026.md:
+    kind: "vulnerability"
+    title: "NemesIIS and IIS2Bleed: The December 2026 IIS and HTTP.sys Flaws (CVE-2026-142748 and CVE-2026-145705)"
+    start: "2026-12"
+    end: "2026-12"
+    sectors: ["technology"]
+    cves: ["CVE-2026-142748", "CVE-2026-145705", "CVE-2015-1635"]
+    actors: []
+    tags: ["IIS", "ASP.NET", "HTTP.sys", "NemesIIS", "IIS2Bleed", "machine keys", "CISA KEV", "BOD 26-04"]
+    pdf: "NemesIIS_IIS2Bleed_2026_Case_Study.pdf"
+    events:
+      - {"date": "2026-11-21", "label": "IIS2Bleed reported to Microsoft (Equixly); Microsoft later closes the report as a duplicate of an earlier one"}
+      - {"date": "2026-12-02", "label": "NemesIIS reported to Microsoft; Searchlight Cyber says it and OpenAI reported jointly, Microsoft credits Adam Kues with AssetNote"}
+      - {"date": "2026-12-08", "label": "Microsoft patches both (rev 1.0, 16:00Z); VulnCheck publishes a NemesIIS PoC; GreyNoise records exploitation by 23:24:59Z (date inferred)"}
+      - {"date": "2026-12-09", "label": "Huntress and Rapid7 report widespread activity (own telemetry); Searchlight publishes its write-up; CERT-EU advisory 2026-024 v1.0 (09:16Z)"}
+      - {"date": "2026-12-09", "label": "CISA adds CVE-2026-142748 to the KEV catalog (version 2026.12.09), due 12 December, under BOD 26-04; CVE-2026-145705 is not listed"}
+      - {"date": "2026-12-10", "label": "Cisco Talos publishes its advisory (00:22Z / 9 December 19:22 US Eastern)"}
   case-studies/NEXTCLOUD_RICHDOCUMENTS_CVE_2026_110447.md:
     kind: "vulnerability"
     title: "Collabora Built-in CODE Server (richdocumentscode), CVE-2026-110447: Lab-Verified Exposure and Fix"

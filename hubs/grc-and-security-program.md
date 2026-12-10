@@ -11,11 +11,11 @@ Part of the [domain hubs](/hubs/README.md). 42 reference documents in this domai
 | Reference | What it covers | Reading time |
 |---|---|---|
 | [Security-Program Management / CISO Handbook](/SECURITY_PROGRAM_MANAGEMENT_REFERENCE.md) | Building & running a security program: first-90-days, org design, budget & headcount, risk prioritization, board reporting, metrics, strategy | 15 min |
-| [GRC Reference](/GRC_REFERENCE.md) | Security governance, risk management (FAIR), SOC 2, ISO 27001, PCI DSS, TPRM, compliance program management | 18 min |
+| [GRC Reference](/GRC_REFERENCE.md) | Security governance, risk management (FAIR), SOC 2, ISO 27001, PCI DSS, TPRM, compliance program management | 19 min |
 | [GRC Compliance Reference](/GRC_COMPLIANCE_REFERENCE.md) | NIST CSF 2.0, OSCAL, ComplianceAsCode/OpenSCAP, CIS Controls v8, PCI DSS v4.0, HIPAA/HITECH, SOC 2 Type II, ISO 27001:2022 | 34 min |
 | [Frameworks Reference](/FRAMEWORKS.md) | Side-by-side comparison of NIST CSF, 800-53, ISO 27001, SOC 2, PCI DSS, CMMC, GDPR, and 10+ other frameworks | 14 min |
 | [Regulatory Landscape Reference](/REGULATORY_LANDSCAPE_REFERENCE.md) | Global cyber-regulation & breach-notification map (NIS2, DORA, EU CRA, AI Act, SEC Item 1.05, CIRCIA, NYDFS 500, HIPAA, GDPR) as a jurisdiction × obligation × deadline matrix | 13 min |
-| [Healthcare & Medical-Device Security](/HEALTHCARE_SECURITY_REFERENCE.md) | HL7/FHIR/DICOM security, IoMT segmentation & lifecycle, FDA premarket/postmarket cybersecurity, IEC 80001, HIPAA Security Rule | 13 min |
+| [Healthcare & Medical-Device Security](/HEALTHCARE_SECURITY_REFERENCE.md) | HL7/FHIR/DICOM security, IoMT segmentation & lifecycle, FDA premarket/postmarket cybersecurity, IEC 80001, HIPAA Security Rule | 14 min |
 | [Security Metrics Reference](/SECURITY_METRICS_REFERENCE.md) | SOC KPIs, vulnerability management SLAs, detection coverage scoring, risk metrics, and executive reporting frameworks | 38 min |
 | [Security Awareness Program](/SECURITY_AWARENESS_REFERENCE.md) | Program design & maturity, phishing simulation (methodology/metrics/ethics), human-risk measurement, culture change, role-based training | 11 min |
 | [Insider Threat Program Reference](/INSIDER_THREAT_REFERENCE.md) | MITRE CTID Insider Threat TTP Knowledge Base v2.0, EO 13587/NITTF/NISPOM foundations, CISA mitigation guide, UAM detection, HR/legal/privacy guardrails, program metrics | 28 min |

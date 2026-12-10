@@ -17,7 +17,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 7 min (1,671 words at 230 words a minute)
+About 7 min (1,673 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -222,7 +222,7 @@ Many tracks align directly to professional certifications; completing the releva
 | Track | Aligned Certification | Notes |
 |---|---|---|
 | Starting Point | CPTS (HTB) or eJPT | Foundation for all other tracks; covers basics of enumeration, exploitation, and reporting |
-| SOC Analyst / CDSA Preparation | HTB CDSA, BTL1 (Security Blue Team) | Blue team fundamentals: log analysis, threat hunting, SIEM workflows |
+| SOC Analyst / CDSA Preparation | HTB CDSA, BTL1 (Centri, formerly Security Blue Team) | Blue team fundamentals: log analysis, threat hunting, SIEM workflows |
 | Active Directory Exploitation | CRTE (Altered Security), CRTP | AD attack and defense; essential before attempting AD-heavy certs |
 | OWASP Top 10 / Web Track | BSCP (PortSwigger Web Security Academy), eWPT | Web application security; pairs well with manual testing methodology |
 | CPTS Preparation | CPTS (HTB Certified Penetration Testing Specialist) | HTB's own professional pentest certification; most complete preparation path |

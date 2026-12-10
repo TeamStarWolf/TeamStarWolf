@@ -17,7 +17,7 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Length</th><td>
 
-Lookup page: 2,462 words, 75% in tables; look entries up from Start at or the search (about 11 min end to end at 230 words a minute)
+Lookup page: 2,461 words, 75% in tables; look entries up from Start at or the search (about 11 min end to end at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -268,10 +268,10 @@ A comprehensive reference for cybersecurity certifications, organized by domain,
 | Focus | Network traffic analysis, protocol analysis, IDS signatures |
 | Best for | Network security analysts, NDR operators |
 
-### Blue Team Labs Level 1 (BTL1)
+### Blue Team Level 1 (BTL1)
 | Attribute | Detail |
 |---|---|
-| Issuer | Security Blue Team |
+| Issuer | Centri (formerly Security Blue Team) |
 | Cost | £199 |
 | Format | 24-hour practical exam with 6 domains |
 | Focus | Log analysis, SIEM, digital forensics, phishing analysis |
@@ -608,8 +608,8 @@ Senior / Specialist (5+ years)
 
 | Certification | Issuer | Level | Cost | Notes |
 |---|---|---|---|---|
-| BTL1 (Blue Team Labs Level 1) | Security Blue Team | Beginner-Mid | $530 | 24hr practical; SOC + DFIR + threat intel; excellent value |
-| BTL2 (Blue Team Labs Level 2) | Security Blue Team | Advanced | $600 | More advanced DFIR and threat hunting |
+| BTL1 (Blue Team Level 1) | Centri (formerly Security Blue Team) | Beginner-Mid | $530 | 24hr practical; SOC + DFIR + threat intel; excellent value |
+| BTL2 (Blue Team Level 2) | Centri | Advanced | $600 | More advanced DFIR and threat hunting |
 | GCIH (GIAC Certified Incident Handler) | SANS/GIAC | Intermediate | $949 | Incident response; DoD 8570 approved (CND Analyst) |
 | GCFE (GIAC Certified Forensic Examiner) | SANS/GIAC | Intermediate | $949 | Windows DFIR; digital forensics |
 | GCFA (GIAC Certified Forensic Analyst) | SANS/GIAC | Advanced | $949 | Memory forensics; threat hunting; advanced DFIR |

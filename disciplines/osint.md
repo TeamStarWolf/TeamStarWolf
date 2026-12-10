@@ -19,7 +19,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 14 min (3,131 words at 230 words a minute)
+About 14 min (3,132 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -216,7 +216,7 @@ Understanding which of these techniques expose your organization's data drives p
 
 ## Certifications
 
-- BTL1 (Blue Team Labs Level 1: Security Blue Team). Hands-on analyst certification with OSINT modules covering threat intelligence collection and investigation; the most accessible entry-level validation for OSINT skills in a defensive context
+- BTL1 (Blue Team Level 1: Centri, formerly Security Blue Team). Hands-on analyst certification with OSINT modules covering threat intelligence collection and investigation; the most accessible entry-level validation for OSINT skills in a defensive context
 - SANS FOR578 (Cyber Threat Intelligence): The most rigorous professional training for threat intelligence OSINT; covers structured analytic techniques, threat actor attribution, and intelligence production; leads to the GCTI certification
 - GCTI (GIAC Cyber Threat Intelligence): The certification paired with FOR578; validates professional-level threat intelligence and OSINT tradecraft; widely respected in corporate threat intelligence programs
 - OSCP (Offensive Security Certified Professional): Provides the offensive recon context that makes OSINT practitioners more effective; hands-on exploitation experience deeply informs what adversaries can do with collected intelligence

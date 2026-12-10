@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 34 min (7,743 words at 230 words a minute)
+About 34 min (7,884 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -1049,8 +1049,13 @@ Technical requirements:
 
 ```
 Patching (Requirement 6.3.3):
-- Critical vulnerabilities: security patches/updates resolved within one month of release (PCI SSC FAQ 1597). PCI DSS v4.0.1 reverted to v3.2.1 language under which this 30-day requirement applies only to "critical vulnerabilities" (PCI SSC "Just Published: PCI DSS v4.0.1" post).
-- All other applicable patches/updates: installed within appropriate time frames determined by the entity's assessment of the risk to its environment, which should align with the Requirement 6.3.1 risk ranking (for example, high-risk vulnerabilities resolved more quickly than lower-ranked ones) (PCI SSC FAQ 1597).
+- Critical vulnerabilities: security patches/updates resolved within one
+  month of release
+- All other applicable patches/updates: installed within appropriate time
+  frames determined by the entity's assessment of the risk to its
+  environment, which should align with the Requirement 6.3.1 risk ranking
+  (for example, high-risk vulnerabilities resolved more quickly than
+  lower-ranked ones)
 - After installation: validate patches do not break security controls
 
 Web Application Security (Req 6.4.2, mandatory 31 March 2025):
@@ -1058,16 +1063,24 @@ Web Application Security (Req 6.4.2, mandatory 31 March 2025):
 - Solution rules/signatures kept current as threats change
 - Replaced the earlier v4.0 option of EITHER an automated solution OR periodic manual review / vulnerability assessment, which ended 31 March 2025
 
-Payment-page script security (NEW - mandatory 31 March 2025; per PCI SSC post "New Information Supplement: Payment Page Security and Preventing E-Skimming"):
-- Req 6.4.3: scripts loaded and executed on payment pages are inventoried, authorized, and checked for integrity
-- Req 11.6.1 (under Requirement 11): a change- and tamper-detection mechanism alerts personnel to unauthorized modification (indicators of compromise, changes, additions, and deletions) of the security-impacting HTTP headers and the script contents of payment pages, as received by the consumer browser. Alerting language and structure: PCI SSC SAQ A-EP for PCI DSS v4.0, Req 11.6.1. The v4.0.1 narrowing to "security-impacting HTTP headers" and "script contents" follows PCI SSC's e-skimming post and its 2024 Community Meeting slides "6.4.3 & 11.6.1: Do You Understand Website Scoping?" (speaker slides summarizing the v4.0.1 requirement, hosted by PCI SSC); v4.0, retired 31 December 2024, read "the HTTP headers and the contents of payment pages". Together, 6.4.3 and 11.6.1 address the careful management of both scripts and security-impacting HTTP headers.
+Payment-page script security (NEW - mandatory 31 March 2025):
+- Req 6.4.3: scripts loaded and executed on payment pages are inventoried,
+  authorized, and checked for integrity
+- Req 11.6.1 (under Requirement 11): a change- and tamper-detection
+  mechanism alerts personnel to unauthorized modification (indicators of
+  compromise, changes, additions, and deletions) of the security-impacting
+  HTTP headers and the script contents of payment pages, as received by the
+  consumer browser
 ```
+
+Sources for the Requirement 6 block: the two patching lines follow PCI SSC FAQ 1597, and PCI DSS v4.0.1 reverted to v3.2.1 language under which this 30-day requirement applies only to "critical vulnerabilities" (PCI SSC "Just Published: PCI DSS v4.0.1" post). The payment-page script block is per PCI SSC post "New Information Supplement: Payment Page Security and Preventing E-Skimming". Alerting language and structure: PCI SSC SAQ A-EP for PCI DSS v4.0, Req 11.6.1. The v4.0.1 narrowing to "security-impacting HTTP headers" and "script contents" follows PCI SSC's e-skimming post and its 2024 Community Meeting slides "6.4.3 & 11.6.1: Do You Understand Website Scoping?" (speaker slides summarizing the v4.0.1 requirement, hosted by PCI SSC); v4.0, retired 31 December 2024, read "the HTTP headers and the contents of payment pages". Together, 6.4.3 and 11.6.1 address the careful management of both scripts and security-impacting HTTP headers.
 
 #### Requirement 8: Authentication
 
 ```
 v4.0 MFA Requirements:
-- MFA required for ALL access into the CDE, not just remote (Req 8.4.2; future-dated, mandatory 31 March 2025)
+- MFA required for ALL access into the CDE, not just remote (Req 8.4.2;
+  future-dated, mandatory 31 March 2025)
 - MFA required for all non-console administrative access to the CDE
 - MFA required for all remote network access originating from outside the entity's network that could access or impact the CDE (properly segmented networks with no path to the CDE are out of scope)
 - v4.0.1 applicability note: the MFA requirement for non-administrative access into the CDE does not apply to accounts authenticated only with phishing-resistant factors

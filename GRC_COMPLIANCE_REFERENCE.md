@@ -1060,7 +1060,7 @@ Web Application Security (Req 6.4.2, mandatory 31 March 2025):
 
 Payment-page script security (NEW - mandatory 31 March 2025; per PCI SSC post "New Information Supplement: Payment Page Security and Preventing E-Skimming"):
 - Req 6.4.3: scripts loaded and executed on payment pages are inventoried, authorized, and checked for integrity
-- Req 11.6.1 (under Requirement 11): a change- and tamper-detection mechanism alerts personnel to unauthorized modification (indicators of compromise, changes, additions, and deletions) of the HTTP headers and the contents of payment pages as received by the consumer browser (PCI SSC SAQ A-EP, Req 11.6.1). Together, 6.4.3 and 11.6.1 address the careful management of both scripts and security-impacting HTTP headers.
+- Req 11.6.1 (under Requirement 11): a change- and tamper-detection mechanism alerts personnel to unauthorized modification (indicators of compromise, changes, additions, and deletions) of the security-impacting HTTP headers and the script contents of payment pages, as received by the consumer browser. Alerting language and structure: PCI SSC SAQ A-EP for PCI DSS v4.0, Req 11.6.1. The v4.0.1 narrowing to "security-impacting HTTP headers" and "script contents" follows PCI SSC's e-skimming post and its 2024 Community Meeting slides "6.4.3 & 11.6.1: Do You Understand Website Scoping?" (speaker slides summarizing the v4.0.1 requirement, hosted by PCI SSC); v4.0, retired 31 December 2024, read "the HTTP headers and the contents of payment pages". Together, 6.4.3 and 11.6.1 address the careful management of both scripts and security-impacting HTTP headers.
 ```
 
 #### Requirement 8: Authentication

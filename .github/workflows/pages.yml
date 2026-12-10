@@ -91,6 +91,12 @@ jobs:
           mkdir _site
           git archive --format=tar HEAD | tar -x -C _site
           rm -rf _site/.github
+          # The upload step now keeps hidden files, so .well-known/ (security.txt)
+          # is served. Drop the other dot entries, which are repo tooling, not site:
+          # .well-known/ is the only dot entry the artifact should carry. .nojekyll
+          # has no effect under Actions deployment (no Jekyll build) and the committed
+          # copy still covers any future branch build.
+          rm -f _site/.gitattributes _site/.gitignore _site/.lycheeignore _site/.nojekyll
 
       - name: Build the search index
         run: python -I scripts/build_search_index.py --site _site
@@ -103,6 +109,9 @@ jobs:
           test -f _site/pagefind/pagefind-entry.json
           test -d _site/pagefind/index
           test -d _site/pagefind/fragment
+          test -f _site/.well-known/security.txt
+          # .well-known/ must be the only dot entry in the artifact, at any depth.
+          test -z "$(find _site -mindepth 1 -name '.*' -not -path '_site/.well-known' -print -quit)"
           {
             echo "### Pages artifact"
             echo ""
@@ -121,6 +130,7 @@ jobs:
         uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: _site
+          include-hidden-files: true
 
   deploy:
     name: Deploy to GitHub Pages

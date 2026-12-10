@@ -19,7 +19,7 @@ Beginner to intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 72 min (16,472 words at 230 words a minute)
+About 72 min (16,473 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -491,7 +491,7 @@ The Basis column says how strong each tie is, as in the [2016 chronicle](/case-s
 | [`T1561.001`](/mitre/techniques/T1561-001.md) | Disk Content Wipe | impact | Reported | Hare.7610 set to overwrite hard drives on 22 Aug and 22 Sep | [69] |
 | [`T1485`](/mitre/techniques/T1485.md) | Data Destruction | impact | Described | Omega Engineering time bomb, charged to 30 Jul, deletes the design and production programs (31 Jul per the Third Circuit); BerkshireNet data erased, 27 Feb | [38][101][50] |
 
-Left out on purpose: the 40-bit SSL break and the smart card and DES fault attacks, which are cryptanalysis rather than adversary behavior ATT&CK models; the Kerberos 4 session-key weakness, for which T1110 Brute Force (credential guessing) is too loose a fit; the DNS data corruption of CA-96.02 and CA-96.04, for which the library's only DNS cache poisoning link is T1584.002 DNS Server, a resource-development technique that does not describe corrupting a victim's resolver (Inferred [96]); the BerkshireNet shutdown, whose source does not say how it was done; the Netcom bounce loop, a mail-list abuse no technique describes well; Boza, which VB says was not in the wild; and T1090.003 Multi-hop Proxy, left out because ATT&CK files it under command and control and the record says only that the intruder "seemed to break into and work through" sets of overlapping systems, which T1584.004 and T1078 already cover (Inferred).
+Left out on purpose: the 40-bit SSL break and the smart card and DES fault attacks, which are cryptanalysis rather than adversary behavior ATT&CK models; the Kerberos 4 session-key weakness, for which T1110 Brute Force (credential guessing) is too loose a fit; the DNS data corruption of CA-96.02 and CA-96.04, for which the library's only DNS cache poisoning link is T1584.002 DNS Server, a resource-development technique that does not describe corrupting a victim's resolver (Inferred [96]); the BerkshireNet shutdown, whose source does not say how it was done; the Netcom bounce loop, a mail-list abuse no technique describes well; Boza, which VB says was not in the wild; and T1090.003 Multi-hop Proxy, left out because ATT&CK files it under command and control and the record says only that the intruder "seemed to break into and work through" sets of overlapping systems [5], which T1584.004 and T1078 already cover (Inferred).
 
 ### ATT&CK for ICS techniques
 
@@ -603,7 +603,7 @@ All sources were opened on 12 November 2026, except sources 101 to 110, opened o
 | 2 | CMU SEI, "1996 CERT Advisories" (landing page) | https://www.sei.cmu.edu/library/1996-cert-advisories/ | 2026-11-12 | Confirmed |
 | 3 | CMU SEI, CERT Coordination Center 1996 annual report summary | https://www.sei.cmu.edu/library/cert-coordination-center-1996-annual-report-summary/ | 2026-11-12 | Confirmed |
 | 4 | US Department of Justice, release #146, 29 March 1996 (Ardita complaint) | https://www.justice.gov/opa/pr/1996/March96/146.txt | 2026-11-12 | Confirmed |
-| 5 | US Department of Justice, release #146, 29 March 1996 (FAS mirror) | https://irp.fas.org/news/1996/146.htm | 2026-11-12 | Confirmed |
+| 5 | US Department of Justice, release 96-146, 29 March 1996 (FAS mirror) | https://irp.fas.org/news/1996/146.htm | 2026-11-12 | Confirmed |
 | 6 | US Department of Justice, Ardita plea release, May 1998 (FAS mirror) | https://irp.fas.org/news/1998/05/arditasnt.htm | 2026-11-12 | Reported |
 | 7 | GAO/AIMD-96-84, Computer Attacks at Department of Defense Pose Increasing Risks (govinfo HTML) | https://www.govinfo.gov/content/pkg/GAOREPORTS-AIMD-96-84/html/GAOREPORTS-AIMD-96-84.htm | 2026-11-12 | Confirmed |
 | 8 | GAO/AIMD-96-84 (govinfo PDF) | https://www.govinfo.gov/content/pkg/GAOREPORTS-AIMD-96-84/pdf/GAOREPORTS-AIMD-96-84.pdf | 2026-11-12 | Confirmed |

@@ -1733,7 +1733,7 @@ The Hub data the figures and counts rest on were read on 13 November 2026: the i
 
 ### Notes to the front matter
 
-1. Abstract. The evidence base, more than one hundred graded case studies from the 1986 Cuckoo's Egg intrusion to the November 2026 gateway wiper: the TeamStarWolf public library, https://teamstarwolf.com/, opened 13 November 2026. Confirmed from the library as published; the claim that six of nine dated edge windows were negative is the paper's reading of Chapter 2's table and is Inferred (see the notes to Chapter 2).
+1. Abstract. The evidence base, more than one hundred graded case studies from the 1986 Cuckoo's Egg intrusion to the November 2026 gateway wiper: the TeamStarWolf public library, https://library.teamstarwolf.com/, opened 13 November 2026. Confirmed from the library as published; the claim that six of nine dated edge windows were negative is the paper's reading of Chapter 2's table and is Inferred (see the notes to Chapter 2).
 
 2. How this paper was built. The Intelligence Hub's published data (the KEV ledger, the CVE index with EPSS scores, Patch Tuesday figures): TeamStarWolf Intelligence Hub data index, https://teamstarwolf.github.io/intelligence-hub/data/v7/index.json, opened 13 November 2026. Confirmed as the Hub's own mirror of the CISA, FIRST and Microsoft records.
 

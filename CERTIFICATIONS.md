@@ -17,7 +17,7 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Length</th><td>
 
-Lookup page: 2,462 words, 75% in tables; look entries up from Start at or the search (about 11 min end to end at 230 words a minute)
+Lookup page: 2,466 words, 75% in tables; look entries up from Start at or the search (about 11 min end to end at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -557,10 +557,10 @@ Senior / Specialist (5+ years)
 
 | Tier | Certifications | Typical Cost Range |
 |---|---|---|
-| Free / Low cost | ISC2 CC, BTL1, eJPT, PortSwigger | Free: $250 |
-| Mid-range | Security+, CySA+, CEH, SC-200, AZ-500 | $165: $750 |
-| Premium | CISSP, CISM, OSCP, CCSP, AWS Security | $300: $1,500 |
-| High (with training) | GIAC certs with SANS courses | $7,000: $9,000 |
+| Free / Low cost | ISC2 CC, BTL1, eJPT, PortSwigger | Free to $250 |
+| Mid-range | Security+, CySA+, CEH, SC-200, AZ-500 | $165 to $750 |
+| Premium | CISSP, CISM, OSCP, CCSP, AWS Security | $300 to $1,500 |
+| High (with training) | GIAC certs with SANS courses | $7,000 to $9,000 |
 
 > SANS frequently offers Work Study programs (free if you help with event logistics) and OnDemand bundles. Many employers reimburse for GIAC exams taken after SANS courses.
 

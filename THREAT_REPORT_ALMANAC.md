@@ -21,7 +21,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 17 min (3,866 words at 230 words a minute)
+About 17 min (3,874 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -179,16 +179,16 @@ A report's cover year is a marketing label; its data window is a methodology fac
 
 | Edition | Actual data window |
 |---|---|
-| Verizon DBIR 2026 | 1 Nov 2024: 31 Oct 2025 |
+| Verizon DBIR 2026 | 1 Nov 2024 to 31 Oct 2025 |
 | M-Trends 2026 | Investigations conducted during calendar 2025 |
-| Unit 42 Global IR Report 2026 | Oct 2024: Sep 2025 |
-| Sophos Active Adversary Report 2026 | 1 Nov 2024: 31 Oct 2025 |
-| Microsoft Digital Defense Report 2025 | Jul 2024: Jun 2025 |
-| ENISA Threat Landscape 2025 | 1 Jul 2024: 30 Jun 2025 |
-| IBM Cost of a Data Breach 2026 | Breaches suffered Mar 2025: Feb 2026 |
+| Unit 42 Global IR Report 2026 | Oct 2024 to Sep 2025 |
+| Sophos Active Adversary Report 2026 | 1 Nov 2024 to 31 Oct 2025 |
+| Microsoft Digital Defense Report 2025 | Jul 2024 to Jun 2025 |
+| ENISA Threat Landscape 2025 | 1 Jul 2024 to 30 Jun 2025 |
+| IBM Cost of a Data Breach 2026 | Breaches suffered Mar 2025 to Feb 2026 |
 | FBI IC3 Internet Crime Report 2025 | Calendar 2025 |
-| ASD Annual Cyber Threat Report 2024-25 | Australian financial year, Jul 2024: Jun 2025 |
-| UK NCSC Annual Review 2025 | 1 Sep 2024: 31 Aug 2025 |
+| ASD Annual Cyber Threat Report 2024-25 | Australian financial year, Jul 2024 to Jun 2025 |
+| UK NCSC Annual Review 2025 | 1 Sep 2024 to 31 Aug 2025 |
 
 Two consequences. First, when a February report and a May report disagree about "last year," check whether they even measured the same year. Second, a fast-moving development (a new exploitation wave, a takedown) can be present in one report's window and absent from another's; absence of a finding is often just a calendar artifact.
 

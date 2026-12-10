@@ -17,7 +17,7 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 19 min (4,472 words at 230 words a minute)
+About 20 min (4,530 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -90,9 +90,9 @@ Salary ranges (USD):
 
 | Level | Title | Salary Range |
 |---|---|---|
-| Entry (Tier 1) | Junior SOC Analyst / SOC Analyst I | $50,000: $75,000 |
-| Mid (Tier 2) | SOC Analyst II / Senior Analyst | $75,000: $105,000 |
-| Senior (Tier 3) | SOC Lead / Principal Analyst | $105,000: $140,000 |
+| Entry (Tier 1) | Junior SOC Analyst / SOC Analyst I | $50,000 to $75,000 |
+| Mid (Tier 2) | SOC Analyst II / Senior Analyst | $75,000 to $105,000 |
+| Senior (Tier 3) | SOC Lead / Principal Analyst | $105,000 to $140,000 |
 
 Key skills:
 
@@ -128,9 +128,9 @@ Salary ranges (USD):
 
 | Level | Title | Salary Range |
 |---|---|---|
-| Entry | Junior IR Analyst / DFIR Analyst | $65,000: $90,000 |
-| Mid | Incident Responder / DFIR Engineer | $90,000: $130,000 |
-| Senior | Senior IR Lead / DFIR Manager | $130,000: $175,000 |
+| Entry | Junior IR Analyst / DFIR Analyst | $65,000 to $90,000 |
+| Mid | Incident Responder / DFIR Engineer | $90,000 to $130,000 |
+| Senior | Senior IR Lead / DFIR Manager | $130,000 to $175,000 |
 
 Key skills:
 
@@ -166,9 +166,9 @@ Salary ranges (USD):
 
 | Level | Title | Salary Range |
 |---|---|---|
-| Entry | Junior Threat Hunter / Hunt Analyst | $75,000: $100,000 |
-| Mid | Threat Hunter | $100,000: $135,000 |
-| Senior | Lead Threat Hunter / Principal Hunter | $135,000: $175,000 |
+| Entry | Junior Threat Hunter / Hunt Analyst | $75,000 to $100,000 |
+| Mid | Threat Hunter | $100,000 to $135,000 |
+| Senior | Lead Threat Hunter / Principal Hunter | $135,000 to $175,000 |
 
 Key skills:
 
@@ -203,9 +203,9 @@ Salary ranges (USD):
 
 | Level | Title | Salary Range |
 |---|---|---|
-| Entry | Junior Penetration Tester / Associate Consultant | $65,000: $90,000 |
-| Mid | Penetration Tester / Security Consultant | $90,000: $130,000 |
-| Senior | Senior Pentester / Engagement Lead | $130,000: $175,000 |
+| Entry | Junior Penetration Tester / Associate Consultant | $65,000 to $90,000 |
+| Mid | Penetration Tester / Security Consultant | $90,000 to $130,000 |
+| Senior | Senior Pentester / Engagement Lead | $130,000 to $175,000 |
 
 Key skills:
 
@@ -241,9 +241,9 @@ Salary ranges (USD):
 
 | Level | Title | Salary Range |
 |---|---|---|
-| Entry | Red Team Analyst / Junior Operator | $85,000: $110,000 |
-| Mid | Red Team Operator | $110,000: $150,000 |
-| Senior | Senior Red Team Operator / Red Team Lead | $150,000: $200,000+ |
+| Entry | Red Team Analyst / Junior Operator | $85,000 to $110,000 |
+| Mid | Red Team Operator | $110,000 to $150,000 |
+| Senior | Senior Red Team Operator / Red Team Lead | $150,000 to $200,000+ |
 
 Key skills:
 
@@ -279,9 +279,9 @@ Salary ranges (USD):
 
 | Level | Title | Salary Range |
 |---|---|---|
-| Entry | Junior AppSec Engineer / Security Analyst | $75,000: $100,000 |
-| Mid | Application Security Engineer | $100,000: $145,000 |
-| Senior | Senior AppSec Engineer / AppSec Lead | $145,000: $195,000 |
+| Entry | Junior AppSec Engineer / Security Analyst | $75,000 to $100,000 |
+| Mid | Application Security Engineer | $100,000 to $145,000 |
+| Senior | Senior AppSec Engineer / AppSec Lead | $145,000 to $195,000 |
 
 Key skills:
 
@@ -317,9 +317,9 @@ Salary ranges (USD):
 
 | Level | Title | Salary Range |
 |---|---|---|
-| Entry | Cloud Security Analyst / Junior Engineer | $80,000: $110,000 |
-| Mid | Cloud Security Engineer | $110,000: $155,000 |
-| Senior | Senior Cloud Security Engineer / Architect | $155,000: $210,000 |
+| Entry | Cloud Security Analyst / Junior Engineer | $80,000 to $110,000 |
+| Mid | Cloud Security Engineer | $110,000 to $155,000 |
+| Senior | Senior Cloud Security Engineer / Architect | $155,000 to $210,000 |
 
 Key skills:
 
@@ -355,9 +355,9 @@ Salary ranges (USD):
 
 | Level | Title | Salary Range |
 |---|---|---|
-| Entry | Junior Detection Engineer / SOC Engineer | $75,000: $100,000 |
-| Mid | Detection Engineer | $100,000: $140,000 |
-| Senior | Senior Detection Engineer / Lead | $140,000: $185,000 |
+| Entry | Junior Detection Engineer / SOC Engineer | $75,000 to $100,000 |
+| Mid | Detection Engineer | $100,000 to $140,000 |
+| Senior | Senior Detection Engineer / Lead | $140,000 to $185,000 |
 
 Key skills:
 
@@ -393,9 +393,9 @@ Salary ranges (USD):
 
 | Level | Title | Salary Range |
 |---|---|---|
-| Entry | GRC Analyst / Compliance Analyst | $55,000: $80,000 |
-| Mid | Senior GRC Analyst / Risk Analyst | $80,000: $115,000 |
-| Senior | GRC Manager / Risk Manager | $115,000: $160,000 |
+| Entry | GRC Analyst / Compliance Analyst | $55,000 to $80,000 |
+| Mid | Senior GRC Analyst / Risk Analyst | $80,000 to $115,000 |
+| Senior | GRC Manager / Risk Manager | $115,000 to $160,000 |
 
 Key skills:
 
@@ -431,9 +431,9 @@ Salary ranges (USD):
 
 | Level | Title | Salary Range |
 |---|---|---|
-| Entry | Vulnerability Analyst | $60,000: $82,000 |
-| Mid | Vulnerability Management Engineer | $82,000: $120,000 |
-| Senior | VM Program Lead / Senior Engineer | $120,000: $160,000 |
+| Entry | Vulnerability Analyst | $60,000 to $82,000 |
+| Mid | Vulnerability Management Engineer | $82,000 to $120,000 |
+| Senior | VM Program Lead / Senior Engineer | $120,000 to $160,000 |
 
 Key skills:
 
@@ -469,9 +469,9 @@ Salary ranges (USD):
 
 | Level | Title | Salary Range |
 |---|---|---|
-| Entry | Junior Threat Intel Analyst | $65,000: $90,000 |
-| Mid | Threat Intelligence Analyst | $90,000: $130,000 |
-| Senior | Senior CTI Analyst / Intel Lead | $130,000: $175,000 |
+| Entry | Junior Threat Intel Analyst | $65,000 to $90,000 |
+| Mid | Threat Intelligence Analyst | $90,000 to $130,000 |
+| Senior | Senior CTI Analyst / Intel Lead | $130,000 to $175,000 |
 
 Key skills:
 
@@ -507,9 +507,9 @@ Salary ranges (USD):
 
 | Level | Title | Salary Range |
 |---|---|---|
-| Entry | Security Engineer (architecture track) | $100,000: $130,000 |
-| Mid | Security Architect | $130,000: $180,000 |
-| Senior | Principal / Enterprise Security Architect | $180,000: $240,000 |
+| Entry | Security Engineer (architecture track) | $100,000 to $130,000 |
+| Mid | Security Architect | $130,000 to $180,000 |
+| Senior | Principal / Enterprise Security Architect | $180,000 to $240,000 |
 
 Key skills:
 
@@ -546,9 +546,9 @@ Salary ranges (USD):
 
 | Level | Title | Salary Range |
 |---|---|---|
-| Entry | Director of Security / VP of Security | $150,000: $200,000 |
-| Mid | CISO (mid-market) | $200,000: $300,000 |
-| Senior | CISO (enterprise / Fortune 500) | $300,000: $500,000+ |
+| Entry | Director of Security / VP of Security | $150,000 to $200,000 |
+| Mid | CISO (mid-market) | $200,000 to $300,000 |
+| Senior | CISO (enterprise / Fortune 500) | $300,000 to $500,000+ |
 
 Key skills:
 
@@ -585,9 +585,9 @@ Salary ranges (USD):
 
 | Level | Title | Salary Range |
 |---|---|---|
-| Entry | Junior Malware Analyst | $70,000: $95,000 |
-| Mid | Malware Analyst / Reverse Engineer | $95,000: $140,000 |
-| Senior | Senior RE / Principal Malware Analyst | $140,000: $190,000 |
+| Entry | Junior Malware Analyst | $70,000 to $95,000 |
+| Mid | Malware Analyst / Reverse Engineer | $95,000 to $140,000 |
+| Senior | Senior RE / Principal Malware Analyst | $140,000 to $190,000 |
 
 Key skills:
 
@@ -623,9 +623,9 @@ Earnings (variable, not salary):
 
 | Level | Profile | Typical Annual Earnings |
 |---|---|---|
-| Beginner | Learning and first P3/P4 bugs | $0: $10,000 |
-| Intermediate | Consistent P2/P3 finder, known program contributor | $15,000: $80,000 |
-| Top Hunter | P1/Critical finder, invited private programs | $100,000: $500,000+ |
+| Beginner | Learning and first P3/P4 bugs | $0 to $10,000 |
+| Intermediate | Consistent P2/P3 finder, known program contributor | $15,000 to $80,000 |
+| Top Hunter | P1/Critical finder, invited private programs | $100,000 to $500,000+ |
 
 Key skills:
 
@@ -669,19 +669,19 @@ Common and well-worn ways to move between roles as you grow.
 
 | From | To | Key Bridge Skills | Estimated Transition Time |
 |---|---|---|---|
-| SOC Analyst (T1/T2) | Threat Hunter | Hypothesis-driven investigation, ATT&CK depth, advanced SIEM queries | 1: 2 years |
-| SOC Analyst (T2/T3) | Detection Engineer | Sigma authoring, git workflows, ATT&CK coverage analysis | 1: 2 years |
-| SOC Analyst | Incident Responder | Memory/disk forensics, Volatility, KAPE, timeline reconstruction | 1: 2 years |
-| Incident Responder | Malware Analyst | x86 assembly, Ghidra/IDA, sandbox analysis, YARA | 1: 3 years |
-| Penetration Tester | Red Team Operator | C2 operations, OPSEC, custom implant development, adversary emulation | 2: 3 years |
-| Penetration Tester | AppSec Engineer | Code review, threat modeling, SAST/DAST tooling, secure SDLC | 1: 2 years |
-| AppSec Engineer | Security Architect | Architecture patterns, threat modeling, risk frameworks, IaC | 2: 4 years |
-| Detection Engineer | Threat Intelligence Analyst | CTI frameworks, STIX/TAXII, adversary profiling, TIP administration | 1: 2 years |
-| GRC Analyst | Risk Manager / CISO track | Cyber risk quantification (FAIR), executive communication, program strategy | 3: 6 years |
-| Any technical role | Security Architect | Breadth across domains, threat modeling, risk frameworks, communication | 5: 8 years |
-| Security Architect / Sr. Manager | CISO | Executive leadership, board communication, FAIR/CTEM, legal/regulatory | 3: 5 years |
-| Bug Bounty Hunter | Penetration Tester | Scoped testing methodology, report writing, engagement management | 1: 2 years |
-| SOC / IR | Cloud Security Engineer | AWS/Azure/GCP fundamentals, IaC, CSPM, cloud IAM | 1: 3 years |
+| SOC Analyst (T1/T2) | Threat Hunter | Hypothesis-driven investigation, ATT&CK depth, advanced SIEM queries | 1 to 2 years |
+| SOC Analyst (T2/T3) | Detection Engineer | Sigma authoring, git workflows, ATT&CK coverage analysis | 1 to 2 years |
+| SOC Analyst | Incident Responder | Memory/disk forensics, Volatility, KAPE, timeline reconstruction | 1 to 2 years |
+| Incident Responder | Malware Analyst | x86 assembly, Ghidra/IDA, sandbox analysis, YARA | 1 to 3 years |
+| Penetration Tester | Red Team Operator | C2 operations, OPSEC, custom implant development, adversary emulation | 2 to 3 years |
+| Penetration Tester | AppSec Engineer | Code review, threat modeling, SAST/DAST tooling, secure SDLC | 1 to 2 years |
+| AppSec Engineer | Security Architect | Architecture patterns, threat modeling, risk frameworks, IaC | 2 to 4 years |
+| Detection Engineer | Threat Intelligence Analyst | CTI frameworks, STIX/TAXII, adversary profiling, TIP administration | 1 to 2 years |
+| GRC Analyst | Risk Manager / CISO track | Cyber risk quantification (FAIR), executive communication, program strategy | 3 to 6 years |
+| Any technical role | Security Architect | Breadth across domains, threat modeling, risk frameworks, communication | 5 to 8 years |
+| Security Architect / Sr. Manager | CISO | Executive leadership, board communication, FAIR/CTEM, legal/regulatory | 3 to 5 years |
+| Bug Bounty Hunter | Penetration Tester | Scoped testing methodology, report writing, engagement management | 1 to 2 years |
+| SOC / IR | Cloud Security Engineer | AWS/Azure/GCP fundamentals, IaC, CSPM, cloud IAM | 1 to 3 years |
 
 ---
 

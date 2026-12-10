@@ -112,7 +112,7 @@ For organizations, the user interface is therefore incomplete evidence. A screen
 
 ## 5. Android's evidence and the patch-date discrepancy
 
-Android's September 2017 bulletin lists CVE-2017-0781 and -0782 as critical remote-code-execution issues, -0783 as high-severity information disclosure, and -0785 as moderate-severity information disclosure. Its revision history says the four records were added on 12 September as part of coordinated disclosure. The bulletin identifies 2017-09-01 and 2017-09-05 patch-level strings, with the latter covering all applicable issues in that bulletin. [3]
+Android's September 2017 bulletin lists CVE-2017-0781 and CVE-2017-0782 as critical remote-code-execution issues, CVE-2017-0783 as high-severity information disclosure, and CVE-2017-0785 as moderate-severity information disclosure. Its revision history says the four records were added on 12 September as part of coordinated disclosure. The bulletin identifies 2017-09-01 and 2017-09-05 patch-level strings, with the latter covering all applicable issues in that bulletin. [3]
 
 The historical CERT/CC and JPCERT/CC pages instead refer to a September 9 Android security patch level. This study preserves that inconsistency and uses the Android supplier bulletin for its patch-level description. It does not create a new recommended threshold by averaging or silently normalizing the dates. [2][3][7]
 

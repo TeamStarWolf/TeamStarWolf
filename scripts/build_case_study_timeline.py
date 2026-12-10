@@ -283,7 +283,7 @@ def validate(data: dict, files: list[str], texts: dict[str, str], groups: dict[s
             if not is_text(rid) or not CVE_RE.match(rid):
                 problems.append(at + "'" + str(rid) + "' is not a CVE id (CVE-YYYY-NNNN)")
             elif rid not in text:
-                problems.append(at + rid + " is ruled out but not named in the study")
+                problems.append(at + rid + " is ruled out but not named in the study; remove it from cves_ruled_out, or name it in the text")
             if is_text(rid):
                 if rid in ruled_set:
                     problems.append(at + rid + " is listed twice in cves_ruled_out")
@@ -298,10 +298,10 @@ def validate(data: dict, files: list[str], texts: dict[str, str], groups: dict[s
                 elif c not in text:
                     problems.append(where + c + " is not named in the study")
                 if c in ruled_set:
-                    problems.append(where + c + " is in both cves and cves_ruled_out")
+                    problems.append(where + c + " is in both cves and cves_ruled_out; an id belongs to exactly one list")
             for c in dict.fromkeys(CVE_FIND.findall(text)):
                 if c not in listed and c not in ruled_set:
-                    problems.append(where + c + " is named in the study but in neither cves nor cves_ruled_out")
+                    problems.append(where + c + " is named in the study but in neither cves nor cves_ruled_out; add it to cves, or to cves_ruled_out with a reason if the study names it only to rule it out")
         if str_list(e["actors"]):
             for g in e["actors"]:
                 if not GROUP_RE.match(g) or g not in groups:

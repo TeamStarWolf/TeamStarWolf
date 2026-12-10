@@ -805,6 +805,12 @@
     /* A long inline path or API route wraps instead of running off a phone screen (break-word,
        not anywhere, so table columns keep their width and the table scrolls instead). */
     .markdown-section :not(pre) > code { overflow-wrap: break-word; }
+    /* A bare address (or other unbreakable string) in prose, a list, or a
+       definition wraps on a phone instead of running off-screen; break-word, not
+       anywhere, and no table cells, so table columns keep their width and the
+       table scrolls instead (as with inline code above). */
+    .markdown-section p, .markdown-section li,
+    .markdown-section dd { overflow-wrap: break-word; }
     .content .markdown-section pre {
       background: var(--tsw-pre-bg);
       border: 1px solid var(--tsw-border-soft);

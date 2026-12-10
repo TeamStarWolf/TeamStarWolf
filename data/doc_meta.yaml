@@ -63,6 +63,10 @@
 # by the page titles.
 
 corrections:
+  pr490-f3-v13:
+    date: "2026-12-09"
+    pr: 490
+    what: "updated to the current upstream F3 v1.3 (123 to 153 techniques), with a Retired technique IDs section and the removed-ID dataset"
   pr51-tactic-rename:
     date: "2026-09-27"
     pr: 51
@@ -791,8 +795,8 @@ pages:
     read_when: "A fraud desk and the SOC are describing the same incident in different words, you need to name a fraud behavior (account takeover, mule cash-out, check fraud) with a standard technique ID, or you are mapping fraud coverage onto ATT&CK-based detections"
     start_at: "[The F3 kill chain](#the-f3-kill-chain) for the 8-tactic overview, [Monetization](#monetization) for where the money actually leaves, [Using F3 with the rest of this library](#using-f3-with-the-rest-of-this-library) to connect it to detections and CTEM"
     learning_path: []
-    corrected: "pr175-currency-claims"
-    corrected_what: "intro and version row state that the page follows F3 v1.1 while the current upstream release is v1.2 (138 techniques)"
+    corrected: "pr490-f3-v13"
+    corrected_what: "brought the page from F3 v1.1 (123 techniques) to the current upstream v1.3 (153 techniques), and added the Retired technique IDs section and the f3_removed.jsonl dataset"
     reviewed: null
   FUZZING_VULNERABILITY_RESEARCH.md:
     audience: "Vulnerability researchers, bug bounty hunters, and security-minded developers"

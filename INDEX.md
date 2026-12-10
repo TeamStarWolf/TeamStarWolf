@@ -97,7 +97,7 @@
 | [Field Notes](research/FIELD_NOTES.md) | Writeups and lessons learned from building, reviewing, and hardening projects in public: what changed, what it surfaced, and what may help others doing similar work |
 | [File Types and Extensions Reference](FILE_TYPES_REFERENCE.md) | Common and uncommon file types and extensions by family: how a type is decided (extension, magic number, handler, Mark of the Web), what opens each one, why it matters, the dated exploitation record, the vendor block lists, the detections and the MITRE mappings |
 | [Firmware & IoT Security Reference](FIRMWARE_IOT_SECURITY_REFERENCE.md) | IoT/Firmware attack surface, extraction, analysis, UEFI/BIOS, protocols, hardware interfaces, standards |
-| [Fight Fraud Framework (MITRE F3)](FRAUD_FRAMEWORK_REFERENCE.md) | 123 cyber-enabled financial fraud techniques across 8 tactics (reconnaissance through monetization) from MITRE's Center for Threat-Informed Defense |
+| [Fight Fraud Framework (MITRE F3)](FRAUD_FRAMEWORK_REFERENCE.md) | 153 cyber-enabled financial fraud techniques across 8 tactics (reconnaissance through monetization) from MITRE's Center for Threat-Informed Defense |
 | [Frameworks Reference](FRAMEWORKS.md) | Side-by-side comparison of NIST CSF, 800-53, ISO 27001, SOC 2, PCI DSS, CMMC, GDPR, and 10+ other frameworks |
 | [Fuzzing & Vulnerability Research](FUZZING_VULNERABILITY_RESEARCH.md) | AFL++, libFuzzer, OSS-Fuzz, binary analysis, Ghidra/angr, symbolic execution, CVE process, bug bounty methodology |
 | [GRC Compliance Reference](GRC_COMPLIANCE_REFERENCE.md) | NIST CSF 2.0, OSCAL, ComplianceAsCode/OpenSCAP, CIS Controls v8, PCI DSS v4.0, HIPAA/HITECH, SOC 2 Type II, ISO 27001:2022 |

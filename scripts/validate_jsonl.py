@@ -201,6 +201,7 @@ PRIMARY_KEYS = {
     "data/engage/engage_goals.jsonl": "goal_id",
     "data/fraud/f3_tactics.jsonl": "tactic_id",
     "data/fraud/f3_techniques.jsonl": "technique_id",
+    "data/fraud/f3_removed.jsonl": "technique_id",
     "data/generated/corpus_signal.jsonl": "technique_id",
     "data/weaknesses/capec.jsonl": "capec_id",
     "data/weaknesses/cwe.jsonl": "cwe_id",

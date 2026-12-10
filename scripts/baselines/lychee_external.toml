@@ -86,6 +86,8 @@ exclude = [
   '^https://www\.rsaconference\.com/?$',
   '^https://www\.rsaconference\.com/library/?$',
   '^https://www\.tracelabs\.org/?$',
+  # Added 2026-12-09 with F3 v1.3: cited in the upstream F1049/F1067 descriptions; Cloudflare "Just a moment..." challenge 403s automated clients (verified live in a browser, headless gets the challenge).
+  '^https://www\.fbi\.gov/how-we-can-help-you/common-frauds-and-scams/money-mules/?$',
 
   # Live: 200 to a browser user agent from a desktop connection; lychee on the GitHub runner is refused (403/404/400/5xx), throttled, or fails the HTTP/2 or TLS handshake.
   '^https://commonslibrary\.parliament\.uk/research-briefings/cbp-10442/?$',

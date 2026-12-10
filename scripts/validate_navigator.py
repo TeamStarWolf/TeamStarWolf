@@ -65,6 +65,9 @@ OTHER_DOMAINS = {
     "atlas-atlas": ("data/ai/atlas_techniques.jsonl", "data/ai/atlas_tactics.jsonl"),
     "f3-financial": ("data/fraud/f3_techniques.jsonl", "data/fraud/f3_tactics.jsonl"),
 }
+# F3 ids a release removed: a layer that still names one is stale (the ATT&CK-Navi sync fault).
+_F3_REMOVED_PATH = ROOT / "data/fraud/f3_removed.jsonl"
+F3_REMOVED = {r["technique_id"]: r for r in read_jsonl(_F3_REMOVED_PATH)} if _F3_REMOVED_PATH.exists() else {}
 ATTACK_ID = re.compile(r"^T\d{4}(\.\d{3})?$")
 COLOR = re.compile(r"^#[0-9A-Fa-f]{6}([0-9A-Fa-f]{2})?$")
 STAGE_NAME = re.compile(r"^Stage (\d+)\s*[\u2014–:-]\s*(.+)$")
@@ -162,7 +165,15 @@ def check_layer(rel: str, layer: dict, ids: AttackIds, other: dict, platforms: d
         for t in techniques:
             tid, tac = t.get("techniqueID"), t.get("tactic")
             if tid not in techs:
-                err(rel, f"techniqueID {tid} is not in {OTHER_DOMAINS[dom][0]}")
+                if dom == "f3-financial" and tid in F3_REMOVED:
+                    _r = F3_REMOVED[tid]
+                    _rep = _r.get("replaced_by") or []
+                    _hint = (f"; use {', '.join(_rep)}" + (" (paired by name)" if _r.get("by_name") else "")) if _rep \
+                        else "; upstream names no successor"
+                    err(rel, f"techniqueID {tid} was removed from F3 in v{_r.get('removed_in')} "
+                             f"(data/fraud/f3_removed.jsonl){_hint}; an f3-financial layer must use current ids")
+                else:
+                    err(rel, f"techniqueID {tid} is not in {OTHER_DOMAINS[dom][0]}")
             elif tac is not None and (tac not in tactics or tac not in (techs[tid].get("tactics") or [])):
                 err(rel, f"{tid}: tactic {tac!r} is not one of its tactics {techs[tid].get('tactics')}")
 

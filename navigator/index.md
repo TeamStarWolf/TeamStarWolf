@@ -242,7 +242,7 @@ The [MITRE Fight Fraud Framework](/FRAUD_FRAMEWORK_REFERENCE.md) matrix, publish
 
 | Layer | Description | Techniques | Version | Load |
 |---|---|---|---|---|
-| [F3 Matrix](https://github.com/TeamStarWolf/TeamStarWolf/blob/main/navigator/fraud/f3-matrix.json) | The full F3 fraud matrix: use with the [F3 reference](/FRAUD_FRAMEWORK_REFERENCE.md) and [datasets](https://github.com/TeamStarWolf/TeamStarWolf/tree/main/data/fraud/) | 123 | F3 v1.1 | [ Navigator](https://mitre-attack.github.io/attack-navigator/#layerURL=https://raw.githubusercontent.com/TeamStarWolf/TeamStarWolf/main/navigator/fraud/f3-matrix.json) |
+| [F3 Matrix](https://github.com/TeamStarWolf/TeamStarWolf/blob/main/navigator/fraud/f3-matrix.json) | The full F3 fraud matrix: use with the [F3 reference](/FRAUD_FRAMEWORK_REFERENCE.md) and [datasets](https://github.com/TeamStarWolf/TeamStarWolf/tree/main/data/fraud/) | 153 | F3 v1.3 | [ Navigator](https://mitre-attack.github.io/attack-navigator/#layerURL=https://raw.githubusercontent.com/TeamStarWolf/TeamStarWolf/main/navigator/fraud/f3-matrix.json) |
 
 ---
 

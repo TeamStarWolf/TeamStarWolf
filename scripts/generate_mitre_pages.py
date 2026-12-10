@@ -334,6 +334,9 @@ class DB:
         # F3: CTID Fight Fraud Framework
         f3_p = DATA / "fraud/f3_techniques.jsonl"
         self.f3 = {r["technique_id"]: r for r in (load_jsonl(f3_p) if f3_p.exists() else [])}
+        # F3 ids a release removed keep a stub page (removed banner); data/fraud/f3_removed.jsonl.
+        f3r_p = DATA / "fraud/f3_removed.jsonl"
+        self.f3_removed = {r["technique_id"]: r for r in (load_jsonl(f3r_p) if f3r_p.exists() else [])}
         self.f3_tactics = {r.get("shortname"): r for r in load_jsonl(DATA / "fraud/f3_tactics.jsonl")} if (DATA / "fraud/f3_tactics.jsonl").exists() else {}
         self.f3_subs = defaultdict(list)
         for r in self.f3.values():
@@ -1557,10 +1560,15 @@ def render_f3_landing(db):
             continue
         for t in (as_list(r.get("tactics")) or ["(untagged)"]):
             by_tac[t].append(fid)
+    n_derived = sum(1 for rr in db.f3.values() if str(rr.get("attack_derived")).lower() == "true")
+    n_xlink = len(db.f3_of_attack)
+    n_fraud = len(db.f3) - n_derived
     lines = ["# F3 " + DASH + " Fight Fraud Framework", "",
              "The CTID **Fight Fraud Framework (F3)** models the fraud lifecycle as tactics + techniques, "
-             "alongside ATT&CK. " + str(len(db.f3_of_attack)) + " F3 techniques are ATT&CK-derived and cross-link "
-             "to their [technique pages](/mitre/techniques/README.md); the rest are fraud-specific.", ""]
+             "alongside ATT&CK. Of the " + str(len(db.f3)) + " F3 techniques, " + str(n_derived) +
+             " reuse ATT&CK technique IDs (" + str(n_xlink) + " of them cross-link to their "
+             "[technique pages](/mitre/techniques/README.md)); the other " + str(n_fraud) +
+             " are fraud-specific.", ""]
     for t in sorted(by_tac):
         tn = db.f3_tactics.get(t, {}).get("name", t.title())
         lines.append("## " + tn + " (" + str(len(by_tac[t])) + ")\n")
@@ -1568,8 +1576,69 @@ def render_f3_landing(db):
             tag = " ⭐ (ATT&CK)" if fid in db.f3_of_attack else ""
             lines.append("- [" + fid + " " + DASH + " " + db.f3[fid].get("name", "") + "](/mitre/f3/" + fid + ".md)" + tag)
         lines.append("")
+    if db.f3_removed:
+        lines.append("## Removed upstream\n")
+        lines.append("IDs a release removed from F3; each page names the release that removed it and, where "
+                     "upstream's change log gives one, the technique that replaced it. They are kept so older "
+                     "links resolve and are not part of the current tactic counts.\n")
+        for fid in sorted(db.f3_removed):
+            r = db.f3_removed[fid]
+            verb = (r.get("verb") or "removed").lower()
+            entry = ("- [" + fid + " " + DASH + " " + (r.get("name") or "") + "](/mitre/f3/" + fid +
+                     ".md): " + verb + " in F3 v" + str(r.get("removed_in")))
+            reps = r.get("replaced_by") or []
+            if r.get("absent_changelog"):
+                entry += " (no successor named upstream)"
+            elif reps:
+                entry += (" " + DASH + " replaced by " + f3_rep_links(db, reps) +
+                          (" (by name)" if r.get("by_name") else ""))
+            lines.append(entry)
+        lines.append("")
     lines.append(SHORT_FOOTER)
     return "\n".join(lines)
+
+
+F3_PIN = "d2644749dd20c5b39026ffbbbf19ece9fbe71a59"
+F3_CHANGELOG = ("the upstream [F3 v1.3 Change Log](https://github.com/center-for-threat-informed-defense/"
+                "fight-fraud-framework/blob/" + F3_PIN + "/F3%20v1.3%20Change%20Log.md) (marked Draft)")
+
+
+def f3_rep_links(db, reps):
+    return ", ".join("[" + x + " " + DASH + " " + db.f3.get(x, {}).get("name", "") +
+                     "](/mitre/f3/" + x + ".md)" for x in reps)
+
+
+def render_f3_removed(db, fid):
+    """Stub page for an F3 technique id a release removed (data/fraud/f3_removed.jsonl): the
+    last-published name, the release that removed it, and what upstream's change log names as
+    its replacement. Points back to the F3 index."""
+    r = db.f3_removed[fid]
+    out = ["# " + fid + " " + DASH + " " + (r.get("name") or "") + "\n", '<a id="f3-' + fid.lower() + '"></a>\n']
+    added, last = str(r.get("added_in")), str(r.get("last_in"))
+    span = ("published in v" + added + " only") if added == last else \
+           ("added in v" + added + ", last published in v" + last)
+    verb = r.get("verb") or "Removed"
+    out.append("> " + verb + " in F3 v" + str(r.get("removed_in")) + "; " + span + ".\n")
+    reps = r.get("replaced_by") or []
+    if r.get("absent_changelog"):
+        out.append("No successor is named upstream: the Center for Threat-Informed Defense "
+                   "[fight-fraud-framework repository](https://github.com/center-for-threat-informed-defense/"
+                   "fight-fraud-framework/tree/" + F3_PIN + ") at commit `" + F3_PIN[:7] + "` carries only an "
+                   "F3 v1.3 change log (marked Draft), which does not mention " + fid + ", and ships no "
+                   "v1.2 change log.\n")
+    elif reps:
+        links = f3_rep_links(db, reps)
+        if r.get("by_name"):
+            out.append("This library maps it by name to " + links + "; " + F3_CHANGELOG + " states a "
+                       "family-level replacement rather than this one-to-one pairing.\n")
+        else:
+            lead = "Upstream deprecated it" if verb == "Deprecated" else "Upstream removed it"
+            note = (" " + r["note"]) if r.get("note") else ""
+            out.append(lead + " in favor of " + links + ", per " + F3_CHANGELOG + "." + note + "\n")
+    out.append("This ID is no longer part of the current F3 release. The page stays so that older links keep "
+               "working; see the [F3 index](/mitre/f3/README.md) for the live techniques.\n")
+    out.append(SHORT_FOOTER)
+    return "\n".join(out)
 
 
 # ----------------------------------------------------------------------------- threat groups
@@ -2073,8 +2142,10 @@ def generate(db, only, out_root):
         for fid in db.f3:
             emit(out_root, d / (fid + ".md"), plain(render_f3_technique(db, fid)))
             n += 1
+        for fid in db.f3_removed:
+            emit(out_root, d / (fid + ".md"), plain(render_f3_removed(db, fid)))
         emit(out_root, d / "README.md", plain(render_f3_landing(db)))
-        print("f3: wrote " + str(n) + " technique pages + README")
+        print("f3: wrote " + str(n) + " technique pages + " + str(len(db.f3_removed)) + " removed-id stubs + README")
 
     if "groups" in only:
         d = out_root / "groups"

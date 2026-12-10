@@ -184,6 +184,8 @@ def build() -> tuple[dict, dict]:
     # Retired ATLAS IDs keep a stub page so old links resolve; they have no data row.
     atlas_retired = frozenset(r["old_id"] for r in rows_of("data/ai/atlas_superseded_by.jsonl")
                               if r.get("old_id"))
+    # F3 IDs a release removed keep a stub page (removed banner); they have no current data row.
+    f3_removed = frozenset(r["technique_id"] for r in rows_of("data/fraud/f3_removed.jsonl"))
     page_maps = {
         "technique": pages_by_id("mitre/techniques/", r"^(T\d{4}(?:\.\d{3})?):"),
         "group": pages_by_id("mitre/groups/", r"^(G\d{4}):"),
@@ -194,7 +196,7 @@ def build() -> tuple[dict, dict]:
         "d3fend": pages_by_id("mitre/d3fend/", r"^D3FEND:\s+(.+)$"),
         "atlas": pages_by_id("mitre/atlas/", r"^(AML\.T\d{4}(?:\.\d{3})?):", atlas_retired),
         "atlas-mitigation": pages_by_id("mitre/atlas/", r"^(AML\.M\d{4}):"),
-        "f3": pages_by_id("mitre/f3/", r"^((?:F|T)\d{4}(?:\.\d{3})?):"),
+        "f3": pages_by_id("mitre/f3/", r"^((?:F|T)\d{4}(?:\.\d{3})?):", f3_removed),
     }
     rows: list[dict] = []
     problems: list[str] = []

@@ -16,7 +16,7 @@ Most of the material is in one of four forms. Reference documents summarize a to
 
 Where a published mapping exists, an ATT&CK technique is linked to the NIST SP 800-53 controls that mitigate it, the detection strategies and analytics MITRE publishes for it, the CAPEC attack patterns that reference it (and through them the related CWE weaknesses), and the countermeasures in MITRE D3FEND. These relationships are also published as data files and ATT&CK Navigator layers.
 
-It can be read on GitHub or on the [website](https://teamstarwolf.github.io/TeamStarWolf/), which renders the same files.
+It can be read on GitHub or on the [website](https://library.teamstarwolf.com/), which renders the same files.
 
 ## Where to start, by goal
 

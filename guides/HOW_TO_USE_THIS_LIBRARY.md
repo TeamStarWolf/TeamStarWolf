@@ -17,7 +17,7 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,146 words at 230 words a minute)
+About 9 min (2,145 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -59,7 +59,7 @@ No review recorded yet
 
 ## Before you start
 
-- [ ] A modern browser pointed at the [live site](https://teamstarwolf.github.io/TeamStarWolf/): everything through Step 7 happens there
+- [ ] A modern browser pointed at the [live site](https://library.teamstarwolf.com/): everything through Step 7 happens there
 - [ ] The ATT&CK vocabulary basics: *tactic*, *technique*, *sub-technique*. Skim the [Glossary](/GLOSSARY.md) or MITRE's official [Get Started resources](https://attack.mitre.org/resources/)
 - [ ] Optional, for Step 8 only: [Git](https://git-scm.com/docs/git-clone), [jq](https://jqlang.org/manual/), and [Python 3](https://www.python.org/downloads/) installed locally
 
@@ -67,7 +67,7 @@ No review recorded yet
 
 The library has two faces backed by the same files:
 
-1. The live site: [teamstarwolf.github.io/TeamStarWolf](https://teamstarwolf.github.io/TeamStarWolf/). It opens on the STARWOLF 64 cover and a [homepage](https://teamstarwolf.github.io/TeamStarWolf/) with three ways in (learning paths, how-to guides, and framework pages), the start-here guides, and full-text search. Use this for reading and finding things. The button at the top right switches between the dark and light themes; your choice is kept in this browser.
+1. The live site: [library.teamstarwolf.com](https://library.teamstarwolf.com/). It opens on the STARWOLF 64 cover and a [homepage](https://library.teamstarwolf.com/) with three ways in (learning paths, how-to guides, and framework pages), the start-here guides, and full-text search. Use this for reading and finding things. The button at the top right switches between the dark and light themes; your choice is kept in this browser.
 2. The GitHub repo: [github.com/TeamStarWolf/TeamStarWolf](https://github.com/TeamStarWolf/TeamStarWolf). It opens on the [README](/README.md), which carries the "Start here" table and links to [About the Library and Its Data](/ABOUT_THE_DATA.md) for the dataset overview. Use this for raw files, datasets, issues, and pull requests.
 
 Every page on the live site has an "Edit this page on GitHub" link at the top, so you can hop between surfaces from wherever you are.

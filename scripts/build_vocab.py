@@ -77,7 +77,7 @@ GROUP_FILES = {"enterprise": "data/attack/groups.jsonl", "ics": "data/attack/ics
                "mobile": "data/attack/mobile/groups.jsonl"}
 SOFTWARE_FILES = {"enterprise": "data/attack/software.jsonl", "ics": "data/attack/ics/software.jsonl",
                   "mobile": "data/attack/mobile/software.jsonl"}
-SITE = "https://teamstarwolf.github.io/TeamStarWolf/"
+SITE = "https://library.teamstarwolf.com/"
 SCHEMA_VERSION = 1
 
 TYPES = ("vendor", "product", "actor", "malware", "sector")

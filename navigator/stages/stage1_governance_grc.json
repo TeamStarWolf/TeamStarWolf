@@ -193,11 +193,11 @@
   "links": [
     {
       "label": "Pipeline Stage 1",
-      "url": "https://teamstarwolf.github.io/TeamStarWolf/#/SECURITY_PIPELINE"
+      "url": "https://library.teamstarwolf.com/#/SECURITY_PIPELINE"
     },
     {
       "label": "GRC Discipline Page",
-      "url": "https://teamstarwolf.github.io/TeamStarWolf/#/disciplines/governance-risk-compliance"
+      "url": "https://library.teamstarwolf.com/#/disciplines/governance-risk-compliance"
     }
   ],
   "showTacticRowBackground": false,

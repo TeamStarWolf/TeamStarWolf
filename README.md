@@ -6,7 +6,7 @@
 
 <div align="center">
 
-**[Website](https://teamstarwolf.github.io/TeamStarWolf/)** · [Intelligence Hub](https://teamstarwolf.github.io/intelligence-hub/) · [ATT&CK-Navi](https://teamstarwolf.github.io/ATTACK-Navi/) · [Browse all references](INDEX.md) · [Contribute](CONTRIBUTING.md)
+**[Website](https://library.teamstarwolf.com/)** · [Intelligence Hub](https://teamstarwolf.github.io/intelligence-hub/) · [ATT&CK-Navi](https://teamstarwolf.github.io/ATTACK-Navi/) · [Browse all references](INDEX.md) · [Contribute](CONTRIBUTING.md)
 
 Explore the library: [Languages](languages/README.md) · [Paradigms](paradigms/README.md) · [Frameworks](frameworks/README.md) · [Commands](commands/README.md) · [Formats](formats/README.md) · [Domains](hubs/README.md) · [Guides](guides/README.md) · [Learning paths](disciplines/README.md) · [ATT&CK](mitre/README.md) · [Detections](detections/TECHNIQUE_DETECTION_LIBRARY.md) · [Data](data/README.md) · [Inventory](data/INVENTORY.md)
 
@@ -20,7 +20,7 @@ Explore the library: [Languages](languages/README.md) · [Paradigms](paradigms/R
 [![license](https://img.shields.io/github/license/TeamStarWolf/TeamStarWolf?style=flat-square&color=2ea043)](https://github.com/TeamStarWolf/TeamStarWolf/blob/main/LICENSE)
 [![last commit](https://img.shields.io/github/last-commit/TeamStarWolf/TeamStarWolf?style=flat-square)](https://github.com/TeamStarWolf/TeamStarWolf/commits/main)
 [![ATT&CK v20.0](https://img.shields.io/badge/ATT%26CK-v20.0-ff6b6b?style=flat-square)](ABOUT_THE_DATA.md)
-[![built with docsify](https://img.shields.io/badge/built%20with-docsify-42b983?style=flat-square)](https://teamstarwolf.github.io/TeamStarWolf/)
+[![built with docsify](https://img.shields.io/badge/built%20with-docsify-42b983?style=flat-square)](https://library.teamstarwolf.com/)
 
 [![X at WolfenLabs](https://img.shields.io/badge/X-%40WolfenLabs-000000?style=flat-square&logo=x&logoColor=white)](https://x.com/WolfenLabs)
 [![GitHub TeamStarWolf](https://img.shields.io/badge/GitHub-TeamStarWolf-181717?style=flat-square&logo=github&logoColor=white)](https://github.com/TeamStarWolf)
@@ -39,7 +39,7 @@ Explore the library: [Languages](languages/README.md) · [Paradigms](paradigms/R
 | Manage vulnerabilities | [Vulnerability Management Reference](VULNERABILITY_MANAGEMENT_REFERENCE.md) |
 | Secure AI systems | [AI Security Reference](AI_SECURITY_REFERENCE.md) |
 
-New here? [How to use this library](guides/HOW_TO_USE_THIS_LIBRARY.md) shows what lives where, and the [website](https://teamstarwolf.github.io/TeamStarWolf/) renders the same files with search.
+New here? [How to use this library](guides/HOW_TO_USE_THIS_LIBRARY.md) shows what lives where, and the [website](https://library.teamstarwolf.com/) renders the same files with search.
 
 ## What's inside
 
@@ -62,7 +62,7 @@ The references, guides, and learning paths are written for defenders, learners, 
 
 | Project | What it is |
 |---|---|
-| [TeamStarWolf](https://github.com/TeamStarWolf/TeamStarWolf) | This library: hand-written references, generated framework pages, and mapping data, published as a [website](https://teamstarwolf.github.io/TeamStarWolf/). |
+| [TeamStarWolf](https://github.com/TeamStarWolf/TeamStarWolf) | This library: hand-written references, generated framework pages, and mapping data, published as a [website](https://library.teamstarwolf.com/). |
 | [Intelligence Hub](https://github.com/TeamStarWolf/intelligence-hub) | Searchable security news, advisories, CVE mitigation guidance, and a sourced historical timeline. [Live feed](https://teamstarwolf.github.io/intelligence-hub/). |
 | [ATT&CK-Navi](https://github.com/TeamStarWolf/ATTACK-Navi) | A browser-based workbench for the Enterprise, ICS, and Mobile ATT&CK matrices, with views for detection coverage, threat intelligence, vulnerability exposure, and compliance. It needs no backend: [live app](https://teamstarwolf.github.io/ATTACK-Navi/). |
 | [cybersecurity-resources](https://github.com/TeamStarWolf/cybersecurity-resources) | A bookmark collection weighted toward vulnerability management and threat intelligence, released under CC0. |
@@ -81,4 +81,4 @@ Microsoft Defender quarantines MALWARE_ANALYSIS_REFERENCE.md on checkout because
 
 Corrections and additions are welcome through [issues](https://github.com/TeamStarWolf/TeamStarWolf/issues) and pull requests; see [CONTRIBUTING](CONTRIBUTING.md), the [voice guide](docs/VOICE.md), the [code of conduct](CODE_OF_CONDUCT.md), and the [security policy](SECURITY.md). Changes are recorded in the [changelog](CHANGELOG.md). Original content is released under the [MIT License](https://github.com/TeamStarWolf/TeamStarWolf/blob/main/LICENSE); data and text drawn from MITRE and other sources stay under their owners' terms, listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). To cite the library, use [CITATION.cff](https://github.com/TeamStarWolf/TeamStarWolf/blob/main/CITATION.cff) or the "Cite this repository" button on the repository page.
 
-<p align="center">TeamStarWolf: <a href="https://teamstarwolf.github.io/TeamStarWolf/">Library</a> · <a href="https://teamstarwolf.github.io/intelligence-hub/">Intelligence Hub</a> · <a href="https://teamstarwolf.github.io/ATTACK-Navi/">ATT&amp;CK-Navi</a> · <a href="https://github.com/TeamStarWolf/cybersecurity-resources">Bookmarks</a></p>
+<p align="center">TeamStarWolf: <a href="https://library.teamstarwolf.com/">Library</a> · <a href="https://teamstarwolf.github.io/intelligence-hub/">Intelligence Hub</a> · <a href="https://teamstarwolf.github.io/ATTACK-Navi/">ATT&amp;CK-Navi</a> · <a href="https://github.com/TeamStarWolf/cybersecurity-resources">Bookmarks</a></p>

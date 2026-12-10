@@ -192,15 +192,15 @@
   "links": [
     {
       "label": "Pipeline Stage 6",
-      "url": "https://teamstarwolf.github.io/TeamStarWolf/#/SECURITY_PIPELINE"
+      "url": "https://library.teamstarwolf.com/#/SECURITY_PIPELINE"
     },
     {
       "label": "Cloud Security Discipline",
-      "url": "https://teamstarwolf.github.io/TeamStarWolf/#/disciplines/cloud-security"
+      "url": "https://library.teamstarwolf.com/#/disciplines/cloud-security"
     },
     {
       "label": "Data Security Discipline",
-      "url": "https://teamstarwolf.github.io/TeamStarWolf/#/disciplines/data-security"
+      "url": "https://library.teamstarwolf.com/#/disciplines/data-security"
     }
   ],
   "showTacticRowBackground": false,

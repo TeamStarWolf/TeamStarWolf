@@ -14,7 +14,7 @@ body:
     attributes:
       label: File or page with the error
       description: Which file or page contains the error?
-      placeholder: disciplines/incident-response.md or https://teamstarwolf.github.io/TeamStarWolf/#/disciplines/incident-response
+      placeholder: disciplines/incident-response.md or https://library.teamstarwolf.com/#/disciplines/incident-response
     validations:
       required: true
 

@@ -67,7 +67,7 @@ A revoked group or software id listed in data/attack/superseded_by.jsonl folds i
 | `superseded_ids` | Revoked ATT&CK ids folded into this row. |
 | `vendor_keys` | The `vendor_normalized` keys of data/vendor_to_technique.jsonl this row stands for, so the crosswalk joins to the vocabulary. |
 | `library_path`, `library_anchor` | The library page that covers the entity, `/`-prefixed from the repo root, and the docsify heading slug on it, computed with `check_docsify_links.docsify_slug` from the curated `library_heading`. Null where no page covers the entity yet. |
-| `library_url` | The rendered site link, `https://teamstarwolf.github.io/TeamStarWolf/#/<page>?id=<anchor>`. |
+| `library_url` | The rendered site link, `https://library.teamstarwolf.com/#/<page>?id=<anchor>`. |
 | `source` | The page or data file the row came from. |
 | `reviewed_at` | The date a person last reviewed a curated row; null for ATT&CK-derived rows. |
 

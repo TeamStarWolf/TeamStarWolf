@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 33 min (7,677 words at 230 words a minute)
+About 34 min (7,743 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -252,7 +252,7 @@ FAIR Tools: RiskLens (commercial), PyFAIR (open-source Python library), FAIR-U (
 | SOC 2 | Service organization trust | ~60 Trust Service Criteria points | Medium | Yes (audit report) | SaaS companies; vendor assessment |
 | PCI DSS v4.0 | Payment card security | 12 requirements / 250+ sub-requirements | High | Yes (QSA audit/SAQ) | Any entity processing card payments |
 | HIPAA Security Rule | Healthcare data | 18 standards / 36 specifications | Medium | No (enforcement-based) | Healthcare providers, payers, BAs |
-| CMMC 2.0 | Defense contractor cybersecurity | 15 / 110 / 134 practices (L1 / L2 / L3) | High | Yes (C3PAO for L2/L3) | DoD contractors |
+| CMMC 2.0 | Defense contractor cybersecurity | 15 / 110 / 134 security requirements (L1 / L2 / L3; L3 adds 24 from NIST SP 800-172 to Level 2's 110) | High | Yes (C3PAO for L2/L3) | DoD contractors |
 | GDPR | EU personal data privacy | Principles + 99 articles | Medium-High | No (regulatory) | Any org processing EU resident data |
 
 ---
@@ -1048,9 +1048,9 @@ Technical requirements:
 #### Requirement 6: Secure Software Development
 
 ```
-Patching SLAs (v4.0):
-- Critical vulnerabilities: patch within defined timeframe per targeted risk analysis
-- High vulnerabilities: patch within defined timeframe
+Patching (v4.0.1; per PCI SSC "Just Published: PCI DSS v4.0.1" post):
+- Critical vulnerabilities: install patches/updates within 30 days of release (v4.0.1 reverted to v3.2.1 language under which the 30-day rule applies only to "critical vulnerabilities")
+- Other (non-critical) patches/updates: not subject to the 30-day rule; installed within a timeframe the entity defines
 - After installation: validate patches do not break security controls
 
 Web Application Security (Req 6.4.2, mandatory 31 March 2025):
@@ -1058,16 +1058,16 @@ Web Application Security (Req 6.4.2, mandatory 31 March 2025):
 - Solution rules/signatures kept current as threats change
 - Replaced the earlier v4.0 option of EITHER an automated solution OR periodic manual review / vulnerability assessment, which ended 31 March 2025
 
-Payment-page script security (NEW - mandatory 31 March 2025):
-- Req 6.4.3: scripts loaded and executed on payment pages are inventoried, authorized, and integrity-assured
-- Req 11.6.1 (under Requirement 11): a change-and-tamper-detection mechanism alerts on unauthorized modifications to the HTTP headers and content of payment pages received by the consumer browser
+Payment-page script security (NEW - mandatory 31 March 2025; per PCI SSC "Payment Page Security and Preventing E-Skimming" supplement):
+- Req 6.4.3: scripts loaded and executed on payment pages are inventoried, authorized, and checked for integrity
+- Req 11.6.1 (under Requirement 11): a change-and-tamper-detection mechanism monitors payment pages for unauthorized changes. Together, 6.4.3 and 11.6.1 address the careful management of both scripts and security-impacting HTTP headers.
 ```
 
 #### Requirement 8: Authentication
 
 ```
 v4.0 MFA Requirements:
-- MFA required for ALL access into the CDE, not just remote (future-dated; mandatory 31 March 2025)
+- MFA required for ALL access into the CDE, not just remote (Req 8.4.2; future-dated, mandatory 31 March 2025)
 - MFA required for all non-console administrative access to the CDE
 - MFA required for all remote network access originating from outside the entity's network that could access or impact the CDE (properly segmented networks with no path to the CDE are out of scope)
 - v4.0.1 applicability note: the MFA requirement for non-administrative access into the CDE does not apply to accounts authenticated only with phishing-resistant factors
@@ -1224,7 +1224,7 @@ Civil Monetary Penalty Tiers (per-violation amounts are inflation-adjusted under
 | Willful neglect: corrected within 30 days | $14,602-$73,011 | $2,190,294 |
 | Willful neglect: not corrected | $73,011-$2,190,294 | $2,190,294 |
 
-Amounts: 45 CFR 102.3 (HHS civil money penalty inflation table), 2025 column, as published in the annual inflation-adjustment final rule at 91 FR 3665 (28 January 2026); the HITECH tiers are codified at 45 CFR 160.404. The regulation applies a single annual cap across all four tiers. Separately, HHS's 2019 notice of enforcement discretion (84 FR 18151) stated that OCR would apply lower annual caps of $25,000 / $100,000 / $250,000 to the first three tiers (the fourth unchanged) pending future rulemaking; those lower caps are enforcement policy, not codified amounts. No inflation adjustment was issued for 2026, so the 2025 figures remain current.
+Amounts: 45 CFR 102.3 (HHS civil money penalty inflation table), 2025 column, as published in the annual inflation-adjustment final rule at 91 FR 3665 (28 January 2026); the HITECH tiers are codified at 45 CFR 160.404. The regulation applies a single annual cap across all four tiers. Separately, HHS's 2019 notice of enforcement discretion (84 FR 18151) stated that OCR would apply lower annual caps of $25,000 / $100,000 / $250,000 to the first three tiers (the fourth unchanged) pending future rulemaking; those lower caps are enforcement policy, not codified amounts. No inflation adjustment was issued for 2026 (HHS, "No Adjustment to HHS Civil Monetary Penalty Amounts for 2026", 91 FR 66566, 21 October 2026), so the 2025 figures remain current.
 
 Notable OCR Settlements:
 - Advocate Health Care (2016): $5.55M: lost unencrypted laptops
@@ -1237,9 +1237,9 @@ Notable OCR Settlements:
 Breach: Impermissible use or disclosure of PHI that compromises security or privacy.
 
 Notification timelines:
-- Individuals: Written notice within 60 days of discovery
-- HHS Secretary: Within 60 days (breaches fewer than 500 records can be reported annually); same day for breaches affecting 500 or more
-- Media: Prominent media notice within 60 days for breaches affecting 500 or more residents of a state/jurisdiction
+- Individuals: written notice without unreasonable delay and in no case later than 60 calendar days after discovery (45 CFR 164.404(b))
+- HHS Secretary: for breaches of 500 or more individuals, notify contemporaneously with the notice to individuals; for fewer than 500 individuals, log them and notify not later than 60 days after the end of the calendar year (45 CFR 164.408)
+- Media: prominent media notice, within the same 60-calendar-day limit, for breaches affecting more than 500 residents of a State or jurisdiction (45 CFR 164.406)
 
 Safe Harbors (no breach notification required):
 - PHI was encrypted per NIST standards AND the decryption key was not compromised

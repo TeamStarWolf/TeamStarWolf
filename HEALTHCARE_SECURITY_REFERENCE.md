@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 13 min (3,104 words at 230 words a minute)
+About 14 min (3,155 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -233,7 +233,9 @@ The proposed overhaul: status matters. On January 6, 2025, HHS OCR published an 
 
 Current status (verified 2026-09-29): the comment period closed March 7, 2025; no final rule has issued, and OMB's regulatory agenda has pushed the projected timeline to around 2027 (it may be revised again or shelved). The existing Security Rule remains in force; build to it now, and track the NPRM as the strategic direction (its proposals mirror the HPH CPGs above and current best practice, so most are worth adopting regardless).
 
-For the breach-notification clock (≤60 days to individuals/HHS; media notice at ≥500) and how HIPAA sits among NIS2/GDPR/SEC/state laws, see [REGULATORY_LANDSCAPE_REFERENCE.md](REGULATORY_LANDSCAPE_REFERENCE.md). For administrative safeguards, BAAs, the 18 identifiers, and audit prep, see [GRC_REFERENCE.md](GRC_REFERENCE.md#hipaa) and [GRC_COMPLIANCE_REFERENCE.md](GRC_COMPLIANCE_REFERENCE.md).
+The Privacy Rule was separately amended by a 2026 final rule (right of access, fees, Notice of Privacy Practices, business associate contracts; effective 19 January 2027, compliance 19 July 2027); see [GRC_REFERENCE.md](GRC_REFERENCE.md#hipaa). The Security Rule and the breach-notification rule are unchanged by it.
+
+For the breach-notification clock (individuals ≤60 days; HHS contemporaneously at 500+ individuals; media notice when >500 residents of a State/jurisdiction) and how HIPAA sits among NIS2/GDPR/SEC/state laws, see [REGULATORY_LANDSCAPE_REFERENCE.md](REGULATORY_LANDSCAPE_REFERENCE.md). For administrative safeguards, BAAs, the 18 identifiers, and audit prep, see [GRC_REFERENCE.md](GRC_REFERENCE.md#hipaa) and [GRC_COMPLIANCE_REFERENCE.md](GRC_COMPLIANCE_REFERENCE.md).
 
 > Legislation to watch: a *Health Infrastructure Security and Accountability Act* was introduced in Congress in 2024 to add mandatory, enforceable healthcare cybersecurity minimums; treat it as proposed (status to confirm before relying on it).
 

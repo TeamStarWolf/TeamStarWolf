@@ -17,7 +17,7 @@ Intermediate to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 36 min (8,170 words at 230 words a minute)
+About 36 min (8,181 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -2600,7 +2600,7 @@ FedRAMP Marketplace: List of authorized cloud services (CSOs). Required for fede
 - Business Associates: Vendors processing PHI on behalf of covered entities: require BAA (Business Associate Agreement)
 - BAA with cloud providers: AWS, Azure, GCP all offer BAAs; specific services covered (review their HIPAA-eligible services lists)
 - Safeguards: Administrative (training, policies, risk analysis), Physical (facility access, workstation security), Technical (access control, audit logs, encryption, integrity)
-- Breach notification: Within 60 days of discovery (500+ individuals -> notify HHS + media; <500 -> annual log to HHS)
+- Breach notification: Within 60 days of discovery (500+ individuals -> notify HHS contemporaneously with individual notice; >500 residents of a State/jurisdiction -> media notice; <500 -> annual log to HHS)
 
 #### CCPA/CPRA (California Consumer Privacy Act)
 

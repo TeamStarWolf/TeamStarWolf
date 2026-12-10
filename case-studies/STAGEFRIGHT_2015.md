@@ -82,7 +82,7 @@ The article distinguishes a source's historical publication date from later page
 
 ## 2. A family name should not replace vulnerability identity
 
-The original Zimperium list includes CVE-2015-1538, -1539, -3824, -3826, -3827, -3828 and -3829. [1] CERT/CC's VU#924951, first released on 28 July 2015 and later revised, organizes multiple parser issues and documents additional media entry paths. Its catalog also shows that several individual processing flaws can share a CVE. [2]
+The original Zimperium list includes CVE-2015-1538, CVE-2015-1539, CVE-2015-3824, CVE-2015-3826, CVE-2015-3827, CVE-2015-3828 and CVE-2015-3829. [1] CERT/CC's VU#924951, first released on 28 July 2015 and later revised, organizes multiple parser issues and documents additional media entry paths. Its catalog also shows that several individual processing flaws can share a CVE. [2]
 
 The original analytical conclusion is that a memorable name is an index, not a complete technical specification. An asset record saying Stagefright fixed leaves open which issue, which product and which correction it means. The label may be adequate for a conversation, but it is insufficient for an auditable remediation decision.
 

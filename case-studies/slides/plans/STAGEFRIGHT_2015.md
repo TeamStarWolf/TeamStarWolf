@@ -21,7 +21,7 @@ Stat: 7 | CVEs in the original Zimperium list
 Stat: Jul 27 | 2015 public research announcement
 Stat: Sep 9 | 2015 bulletin fixing CVE-2015-3864
 - Zimperium publicly described Joshua Drake's research on 27 July 2015 with seven CVE identifiers. [1]
-- The original set is CVE-2015-1538, -1539, -3824, -3826, -3827, -3828 and -3829. [1]
+- The original set is CVE-2015-1538, CVE-2015-1539, CVE-2015-3824, CVE-2015-3826, CVE-2015-3827, CVE-2015-3828 and CVE-2015-3829. [1]
 - The announcement estimated exposure across a very large Android population, a capability claim and not a count of compromised devices.
 Caption: Evidence grade: Confirmed CVE list and dates; exposure figure is Reported.
 Notes: CVE set and announcement from [1]; CERT catalog context VU#924951 from [2].

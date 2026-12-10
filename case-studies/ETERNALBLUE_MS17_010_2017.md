@@ -82,7 +82,7 @@ The date of this draft is important. Version numbers and platform choices in 201
 
 ## 2. What the March bulletin covered
 
-Microsoft's MS17-010 bulletin, published on 14 March 2017, addressed several SMBv1 server vulnerabilities. It grouped five identifiers as remote-code-execution issues, CVE-2017-0143, -0144, -0145, -0146 and -0148, and separately described CVE-2017-0147 as information disclosure. For the execution issues it explained that, in most situations, an unauthenticated attacker could reach the vulnerable processing through a crafted request. The update changed how the server handled those requests. [1]
+Microsoft's MS17-010 bulletin, published on 14 March 2017, addressed several SMBv1 server vulnerabilities. It grouped five identifiers as remote-code-execution issues, CVE-2017-0143, CVE-2017-0144, CVE-2017-0145, CVE-2017-0146 and CVE-2017-0148, and separately described CVE-2017-0147 as information disclosure. For the execution issues it explained that, in most situations, an unauthenticated attacker could reach the vulnerable processing through a crafted request. The update changed how the server handled those requests. [1]
 
 This is enough technical detail to establish the defensive boundary without reproducing exploitation mechanics. The relevant risk was not limited to a person voluntarily opening a malicious document. A reachable service could process hostile network input. Its correction therefore belonged in operating-system maintenance and network exposure management, as well as ordinary endpoint protection.
 

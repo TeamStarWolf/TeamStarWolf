@@ -17,7 +17,7 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Length</th><td>
 
-Lookup page: 2,461 words, 75% in tables; look entries up from Start at or the search (about 11 min end to end at 230 words a minute)
+Lookup page: 2,462 words, 75% in tables; look entries up from Start at or the search (about 11 min end to end at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -272,8 +272,8 @@ A comprehensive reference for cybersecurity certifications, organized by domain,
 | Attribute | Detail |
 |---|---|
 | Issuer | Centri (formerly Security Blue Team) |
-| Cost | £199 |
-| Format | 24-hour practical exam with 6 domains |
+| Cost | £399 |
+| Format | 24-hour practical exam; six content sections |
 | Focus | Log analysis, SIEM, digital forensics, phishing analysis |
 | Best for | Entry blue team; strong practical alternative to CySA+ |
 
@@ -608,8 +608,8 @@ Senior / Specialist (5+ years)
 
 | Certification | Issuer | Level | Cost | Notes |
 |---|---|---|---|---|
-| BTL1 (Blue Team Level 1) | Centri (formerly Security Blue Team) | Beginner-Mid | $530 | 24hr practical; SOC + DFIR + threat intel; excellent value |
-| BTL2 (Blue Team Level 2) | Centri | Advanced | $600 | More advanced DFIR and threat hunting |
+| BTL1 (Blue Team Level 1) | Centri (formerly Security Blue Team) | Beginner-Mid | £399 | 24hr practical; SOC + DFIR + threat intel; excellent value |
+| BTL2 (Blue Team Level 2) | Centri | Advanced | £1,999 | More advanced DFIR and threat hunting |
 | GCIH (GIAC Certified Incident Handler) | SANS/GIAC | Intermediate | $949 | Incident response; DoD 8570 approved (CND Analyst) |
 | GCFE (GIAC Certified Forensic Examiner) | SANS/GIAC | Intermediate | $949 | Windows DFIR; digital forensics |
 | GCFA (GIAC Certified Forensic Analyst) | SANS/GIAC | Advanced | $949 | Memory forensics; threat hunting; advanced DFIR |
@@ -632,7 +632,7 @@ General Strategy
 
 Budget Certification Path (< $500 Total)
 1. CompTIA Security+ (~$369): foundation, DoD 8570 compliant, 3-year validity
-2. BTL1 (~$530 all-in with exam): practical blue team; great ROI
+2. BTL1 (~£399 all-in with exam): practical blue team; great ROI
 3. PNPT (~$399): practical offensive; cheaper than OSCP; accepted by many employers
 
 Mid-Range Path (~$1,000-$2,000)

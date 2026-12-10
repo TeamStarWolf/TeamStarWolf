@@ -2,6 +2,7 @@
 # (library.teamstarwolf.com). RFC 9116. The full policy, scope and what-to-report
 # table live at the Policy link below.
 
+# Contact is the platform's shared private reporting address, the same one https://teamstarwolf.com/.well-known/security.txt publishes; keep the two in step.
 Contact: https://github.com/TeamStarWolf/ATTACK-Navi/security/advisories/new
 Expires: 2027-11-13T00:00:00.000Z
 Preferred-Languages: en

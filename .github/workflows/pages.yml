@@ -110,7 +110,8 @@ jobs:
           test -d _site/pagefind/index
           test -d _site/pagefind/fragment
           test -f _site/.well-known/security.txt
-          test ! -e _site/.gitignore
+          # .well-known/ must be the only dot entry in the artifact, at any depth.
+          test -z "$(find _site -mindepth 1 -name '.*' -not -path '_site/.well-known' -print -quit)"
           {
             echo "### Pages artifact"
             echo ""

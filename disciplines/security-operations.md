@@ -17,7 +17,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 11 min (2,474 words at 230 words a minute)
+About 11 min (2,475 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -269,7 +269,7 @@ Example: Phishing Triage Playbook
 | GCFE (GIAC Certified Forensic Examiner) | GIAC | Windows forensics and evidence analysis for SOC investigations |
 | Splunk Core Certified User | Splunk | Splunk search, dashboards, and data analysis fundamentals |
 | SC-200 (Security Operations Analyst) | Microsoft | Microsoft Sentinel, Defender XDR, and Azure security operations |
-| BTL1 (Blue Team Labs Level 1) | Security Blue Team | Practical SOC analyst skills in a hands-on lab environment |
+| BTL1 (Blue Team Level 1) | Centri (formerly Security Blue Team) | Practical SOC analyst skills in a hands-on lab environment |
 | SANS FOR508 / GCFA | GIAC | Advanced incident response and digital forensics |
 
 ---

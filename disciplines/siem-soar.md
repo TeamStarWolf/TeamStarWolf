@@ -15,7 +15,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 8 min (1,843 words at 230 words a minute)
+About 8 min (1,844 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -351,7 +351,7 @@ Sophisticated attackers actively study and evade SIEM detection. Understanding t
 | Elastic Certified Analyst | Elastic | ELK Stack, EQL, Elastic SIEM |
 | SC-200 (Microsoft Security Operations Analyst) | Microsoft | Microsoft Sentinel, Defender XDR |
 | GCIA (GIAC Certified Intrusion Analyst) | GIAC/SANS | Deep packet analysis, IDS/SIEM |
-| BTL1 (Blue Team Labs Level 1) | Security Blue Team | Practical SOC analyst skills |
+| BTL1 (Blue Team Level 1) | Centri (formerly Security Blue Team) | Practical SOC analyst skills |
 | CySA+ | CompTIA | Cybersecurity analyst; SIEM/threat detection |
 | eCDFP | eLearnSecurity | Digital forensics integrated with SIEM analysis |
 

@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 32 min (7,454 words at 230 words a minute)
+About 33 min (7,677 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -246,13 +246,13 @@ FAIR Tools: RiskLens (commercial), PyFAIR (open-source Python library), FAIR-U (
 | Framework | Primary Use | Controls Count | Prescriptiveness | Certifiable? | Best For |
 |-----------|------------|----------------|-----------------|--------------|----------|
 | NIST CSF 2.0 | Risk-based cybersecurity program | ~100 subcategories | Low (outcome-based) | No | Most organizations; flexible starting point |
-| NIST SP 800-53 r5 (release 5.2.0, Aug 2025) | Federal/FedRAMP compliance | 1,196 controls and enhancements | High (very detailed) | Via FedRAMP/FISMA | Federal agencies; FedRAMP cloud providers |
+| NIST SP 800-53 r5 (release 5.2.0, Aug 2025) | Federal/FedRAMP compliance | 1,196 control objects (1,014 active, 182 withdrawn) | High (very detailed) | Via FedRAMP/FISMA | Federal agencies; FedRAMP cloud providers |
 | CIS Controls v8 | Prioritized cyber hygiene | 153 safeguards across 18 controls | Medium | Via CIS CSAT | SMBs and enterprises wanting prioritized approach |
 | ISO 27001:2022 | ISMS certification | 93 Annex A controls | Medium | Yes (formal cert) | Global enterprises; customer-facing trust |
 | SOC 2 | Service organization trust | ~60 Trust Service Criteria points | Medium | Yes (audit report) | SaaS companies; vendor assessment |
 | PCI DSS v4.0 | Payment card security | 12 requirements / 250+ sub-requirements | High | Yes (QSA audit/SAQ) | Any entity processing card payments |
 | HIPAA Security Rule | Healthcare data | 18 standards / 36 specifications | Medium | No (enforcement-based) | Healthcare providers, payers, BAs |
-| CMMC 2.0 | Defense contractor cybersecurity | 110-320 practices (L1-L3) | High | Yes (C3PAO for L2/L3) | DoD contractors |
+| CMMC 2.0 | Defense contractor cybersecurity | 15 / 110 / 134 practices (L1 / L2 / L3) | High | Yes (C3PAO for L2/L3) | DoD contractors |
 | GDPR | EU personal data privacy | Principles + 99 articles | Medium-High | No (regulatory) | Any org processing EU resident data |
 
 ---
@@ -991,14 +991,14 @@ Applies to: Any entity that stores, processes, or transmits cardholder data (CHD
 
 | Area | v3.2.1 | v4.0 Change |
 |------|--------|-------------|
-| Authentication (Req 8) | MFA required only for remote access | MFA required for all access to CDE (not just remote) |
-| Password Policy (Req 8) | 7+ char, change every 90 days | Passphrase option; change 90-day requirement replaced with complexity metrics |
+| Authentication (Req 8) | MFA required for non-console administrative access to the CDE and for remote access | MFA required for all access to CDE (not just remote) |
+| Password Policy (Req 8) | 7+ char, change every 90 days | Minimum length raised to 12 characters; 90-day change still required where a password is the only authentication factor (unless the account's security posture is dynamically analyzed) |
 | Customized Approach | Not available | New: Organizations can meet intent of requirement using custom controls with formal risk assessment |
 | Targeted Risk Analysis | Not structured | Required for several requirements to define frequency of activities |
-| Phishing Resistance (Req 8) | Not specified | Phishing-resistant MFA for all non-console admin access and all access to cardholder web pages |
+| Phishing Resistance (Req 8) | Not specified | v4.0.1 note: accounts authenticated only with phishing-resistant factors are exempt from the MFA requirement for non-administrative access into the CDE (an exemption, not a requirement) |
 | Web App Scanning (Req 6) | WAF required for public-facing apps | WAF still required; automated technical solutions for detecting/preventing web attacks expanded |
 | Responsibility Matrix | Not required | Required: All entities must document which PCI DSS requirements are their responsibility vs. service provider |
-| E-commerce Security | Limited coverage | Req 6.4: All payment pages monitored for unauthorized script changes (skimming attacks) |
+| E-commerce Security | Limited coverage | Reqs 6.4.3 and 11.6.1: payment-page scripts inventoried and authorized (6.4.3, Req 6); a change-and-tamper-detection mechanism alerts on unauthorized modifications to payment pages (11.6.1, Req 11) to counter skimming |
 
 ### 6.4 Self-Assessment Questionnaire (SAQ) Types
 
@@ -1053,26 +1053,26 @@ Patching SLAs (v4.0):
 - High vulnerabilities: patch within defined timeframe
 - After installation: validate patches do not break security controls
 
-Web Application Security:
-- WAF deployed in front of all public-facing web apps processing CHD
-- WAF rules updated as threats change
-- OR: Web application vulnerability assessment annually and after changes
+Web Application Security (Req 6.4.2, mandatory 31 March 2025):
+- Automated technical solution (e.g., a WAF) deployed in front of all public-facing web apps, continually detecting and preventing web-based attacks
+- Solution rules/signatures kept current as threats change
+- Replaced the earlier v4.0 option of EITHER an automated solution OR periodic manual review / vulnerability assessment, which ended 31 March 2025
 
-Requirement 6.4 (NEW - mandatory March 2025):
-- All scripts loaded by payment pages must be authorized
-- Integrity of payment page scripts monitored for unauthorized changes
-- Change/tamper detection methods deployed
+Payment-page script security (NEW - mandatory 31 March 2025):
+- Req 6.4.3: scripts loaded and executed on payment pages are inventoried, authorized, and integrity-assured
+- Req 11.6.1 (under Requirement 11): a change-and-tamper-detection mechanism alerts on unauthorized modifications to the HTTP headers and content of payment pages received by the consumer browser
 ```
 
 #### Requirement 8: Authentication
 
 ```
 v4.0 MFA Requirements:
-- MFA required for ALL access into the CDE (not just remote)
-- For non-console admin access: phishing-resistant MFA required by March 2025
-- For all access to cardholder web pages: phishing-resistant MFA by March 2025
+- MFA required for ALL access into the CDE, not just remote (future-dated; mandatory 31 March 2025)
+- MFA required for all non-console administrative access to the CDE
+- MFA required for all remote network access originating from outside the entity's network
+- v4.0.1 applicability note: the MFA requirement for non-administrative access into the CDE does not apply to accounts authenticated only with phishing-resistant factors
 
-Phishing-resistant MFA options:
+Phishing-resistant factors (these qualify for the v4.0.1 exemption above; PCI DSS does not mandate phishing-resistant MFA):
 - FIDO2/WebAuthn hardware keys (YubiKey, etc.)
 - PKI-based smart cards
 - NOT: TOTP apps, SMS codes (these are MFA but not phishing-resistant)
@@ -1206,29 +1206,31 @@ Required BAA provisions:
 - BA will make internal practices available to HHS/OCR for audit
 
 Cloud BAAs: Major cloud providers offer BAAs:
-- AWS: Sign via AWS Artifact; covers 130+ services
+- AWS: Sign via AWS Artifact; applies to the services on AWS's HIPAA Eligible Services Reference list
 - Azure: Covered under Microsoft Online Services Agreement; BAA available via portal
 - GCP: Healthcare and Life Sciences addendum (BAA) available for all customers
-- Microsoft 365: HIPAA BAA available for E3/E5 licenses and above
+- Microsoft 365: HIPAA BAA offered by default to covered entities and business associates through the Microsoft Online Services Data Protection Addendum (not limited to specific license tiers)
 
 ### 7.6 HITECH: Increased Penalties
 
 HITECH (2009) significantly increased HIPAA penalties and extended liability to Business Associates.
 
-Civil Monetary Penalty Tiers:
+Civil Monetary Penalty Tiers (per-violation amounts are inflation-adjusted under 45 CFR 102.3; 2025 figures shown, carried into 2026 with no further adjustment):
 
-| Violation Category | Per Violation | Annual Cap |
+| Violation Category | Per Violation (min-max) | Annual cap, identical violations |
 |-------------------|---------------|------------|
-| Did not know (and with reasonable diligence would not have known) | $100-$50,000 | $25,000 |
-| Reasonable cause (not willful neglect) | $1,000-$50,000 | $100,000 |
-| Willful neglect: corrected | $10,000-$50,000 | $250,000 |
-| Willful neglect: not corrected | $50,000-$1,900,000 | $1,900,000 |
+| Did not know (and with reasonable diligence would not have known) | $145-$73,011 | $2,190,294 |
+| Reasonable cause (not willful neglect) | $1,461-$73,011 | $2,190,294 |
+| Willful neglect: corrected within 30 days | $14,602-$73,011 | $2,190,294 |
+| Willful neglect: not corrected | $73,011-$2,190,294 | $2,190,294 |
+
+Amounts: 45 CFR 102.3 (HHS civil money penalty inflation table), 2025 column, as published in the annual inflation-adjustment final rule at 91 FR 3665 (28 January 2026); the HITECH tiers are codified at 45 CFR 160.404. The regulation applies a single annual cap across all four tiers. Separately, HHS's 2019 notice of enforcement discretion (84 FR 18151) stated that OCR would apply lower annual caps of $25,000 / $100,000 / $250,000 to the first three tiers (the fourth unchanged) pending future rulemaking; those lower caps are enforcement policy, not codified amounts. No inflation adjustment was issued for 2026, so the 2025 figures remain current.
 
 Notable OCR Settlements:
 - Advocate Health Care (2016): $5.55M: lost unencrypted laptops
 - Memorial Hermann (2017): $2.4M: PHI on press release
 - Premera Blue Cross (2020): $6.85M: inadequate risk analysis; 10.4M records breached
-- Montefiore Medical Center (2023): $4.75M: insider threat; inadequate access controls
+- Montefiore Medical Center (2024): $4.75M: malicious insider stole and sold patient ePHI; inadequate risk analysis and audit controls
 
 ### 7.7 Breach Notification Requirements
 

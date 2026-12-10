@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 18 min (4,078 words at 230 words a minute)
+About 19 min (4,262 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -544,11 +544,13 @@ Required before any vendor receives, creates, or transmits ePHI on behalf of a c
 
 Breach notification rule:
 - Individual notification: without unreasonable delay, no later than 60 days after discovery
-- HHS notification: same 60-day rule; breaches of 500+ in a state require simultaneous media notification
+- HHS notification: for breaches of 500 or more individuals, contemporaneously with the individual notice; breaches affecting more than 500 residents of a State or jurisdiction also require media notification (without unreasonable delay, no later than 60 days)
 - Annual HHS reporting for breaches affecting fewer than 500 individuals
 - Risk assessment to determine if incident is a breach (4 factors: nature/extent of PHI, who accessed, whether PHI was actually acquired, extent of mitigation)
 
 OCR audit protocol categories: Security Management Process, Workforce Training & Management, Access Management, Audit Controls, Transmission Security, Business Associate Agreements, Notice of Privacy Practices.
+
+2026 Privacy Rule update. On 19 November 2026 HHS OCR published a final rule, [HIPAA Privacy Rule: Changes To Support Coordinated Care and Individual Engagement and Reduce Regulatory Burdens](https://www.federalregister.gov/documents/2026/11/19/2026-23429/hipaa-privacy-rule-changes-to-support-coordinated-care-and-individual-engagement-and-reduce) (91 FR 74848), effective 19 January 2027, with a compliance date of 19 July 2027. It amends the Privacy Rule only; the Security Rule and the breach-notification rule are unchanged. What matters for a privacy or security team: the individual right-of-access response time drops from 30 to no more than 15 calendar days (one extension of up to 30 days); covered entities must post an estimated fee schedule for copies of PHI; a direct treatment provider no longer has to obtain a written acknowledgment of the Notice of Privacy Practices; and business associate contracts are deemed compliant until the earlier of their renewal or modification on or after 19 July 2027, or 18 January 2028. The proposed exception to the minimum necessary standard was not adopted. (Verified against the Federal Register document, 2026-12-10.)
 
 ---
 

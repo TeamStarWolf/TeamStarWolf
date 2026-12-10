@@ -101,7 +101,7 @@
   "links": [
     {
       "label": "PHP 8.4.27, CVE-2026-109618 and CVE-2026-109619: Two Fixes Verified in the Lab",
-      "url": "https://teamstarwolf.github.io/TeamStarWolf/#/case-studies/PHP_8_4_27_CVES"
+      "url": "https://library.teamstarwolf.com/#/case-studies/PHP_8_4_27_CVES"
     }
   ],
   "showTacticRowBackground": false,

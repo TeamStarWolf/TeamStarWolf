@@ -55,7 +55,7 @@ No review recorded yet
 
 ## How to read this catalog
 
-Each section groups tools by what they do. A linked name has a page in this library; an unlinked name is listed for completeness and orientation. Licensing is mixed: some entries are commercial platforms, others are open-source projects, command-line utilities, intelligence services, or frameworks. Use the [website](https://teamstarwolf.github.io/TeamStarWolf/) search to jump to any tool that has a page.
+Each section groups tools by what they do. A linked name has a page in this library; an unlinked name is listed for completeness and orientation. Licensing is mixed: some entries are commercial platforms, others are open-source projects, command-line utilities, intelligence services, or frameworks. Use the [website](https://library.teamstarwolf.com/) search to jump to any tool that has a page.
 
 ## Tool categories
 

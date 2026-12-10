@@ -30,7 +30,7 @@
   which strips the classes; spaces between the card parts keep the stripped text readable.
 -->
 
-<p class="tsw-gh-only">This file is the homepage of the TeamStarWolf site, laid out for the site; its links work there, not on GitHub. Read it at <a href="https://teamstarwolf.github.io/TeamStarWolf/" target="_blank" rel="noopener">teamstarwolf.github.io/TeamStarWolf</a>, or start from the <a href="https://github.com/TeamStarWolf/TeamStarWolf#readme" target="_blank" rel="noopener">README</a> on GitHub.</p>
+<p class="tsw-gh-only">This file is the homepage of the TeamStarWolf site, laid out for the site; its links work there, not on GitHub. Read it at <a href="https://library.teamstarwolf.com/" target="_blank" rel="noopener">library.teamstarwolf.com</a>, or start from the <a href="https://github.com/TeamStarWolf/TeamStarWolf#readme" target="_blank" rel="noopener">README</a> on GitHub.</p>
 
 <div class="tsw-anchor" id="quick-router"></div><div class="tsw-anchor" id="learning-paths"></div>
 

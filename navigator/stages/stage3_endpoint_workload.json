@@ -212,11 +212,11 @@
   "links": [
     {
       "label": "Pipeline Stage 3",
-      "url": "https://teamstarwolf.github.io/TeamStarWolf/#/SECURITY_PIPELINE"
+      "url": "https://library.teamstarwolf.com/#/SECURITY_PIPELINE"
     },
     {
       "label": "Malware Analysis Discipline",
-      "url": "https://teamstarwolf.github.io/TeamStarWolf/#/disciplines/malware-analysis"
+      "url": "https://library.teamstarwolf.com/#/disciplines/malware-analysis"
     }
   ],
   "showTacticRowBackground": false,

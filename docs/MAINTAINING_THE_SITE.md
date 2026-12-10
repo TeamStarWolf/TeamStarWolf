@@ -4,7 +4,7 @@
 
 ## How the site works
 
-The site at [teamstarwolf.github.io/TeamStarWolf](https://teamstarwolf.github.io/TeamStarWolf/) is the Markdown in this repository rendered in the browser by [docsify](https://docsify.js.org/) 4.13.1. There is no static-site build: `index.html` loads docsify and the pinned plugins from jsDelivr (each with a Subresource Integrity hash), and docsify fetches the `.md` file for the route in the address bar.
+The site at [library.teamstarwolf.com](https://library.teamstarwolf.com/) is the Markdown in this repository rendered in the browser by [docsify](https://docsify.js.org/) 4.13.1. There is no static-site build: `index.html` loads docsify and the pinned plugins from jsDelivr (each with a Subresource Integrity hash), and docsify fetches the `.md` file for the route in the address bar.
 
 - A page's route is its path without `.md`: `SIEM_REFERENCE.md` is `#/SIEM_REFERENCE`, and a folder's `README.md` is the folder route (`#/guides/`). The homepage is `HOME.md` at `#/`.
 - A heading's anchor is `?id=<slug>`, using docsify 4.13.1's slug rules. Docsify slugs the heading's rendered HTML, not its Markdown: lower case, `&` becomes `amp` and an apostrophe becomes `39` (`## Cloud & Supply Chain` is `?id=cloud-amp-supply-chain`), other punctuation dropped, spaces to hyphens, `_` before a leading digit, `-1`, `-2` on repeats. The docstring of `scripts/check_docsify_links.py` lists the rules the link check applies.

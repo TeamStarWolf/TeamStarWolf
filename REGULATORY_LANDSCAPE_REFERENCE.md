@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 13 min (3,104 words at 230 words a minute)
+About 14 min (3,109 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -157,7 +157,7 @@ All 50 states have breach-notification statutes; requirements vary by definition
 ### US HIPAA Breach Notification Rule (45 CFR 164.400-414)
 
 - Scope. Covered entities (health plans, clearinghouses, most providers) and business associates handling unsecured PHI.
-- Reporting timeline. Notify affected individuals without unreasonable delay, no later than 60 days after discovery; breaches of 500 or more individuals also require notice to HHS contemporaneously with the individual notice, and breaches of more than 500 residents of a State or jurisdiction also require media notice (no later than 60 days); fewer than 500 are logged and reported to HHS annually. Business associates notify the covered entity (typically within 60 days).
+- Reporting timeline. Notify affected individuals without unreasonable delay, no later than 60 days after discovery; breaches of 500 or more individuals also require notice to HHS contemporaneously with the individual notice, and breaches of more than 500 residents of a State or jurisdiction also require media notice (no later than 60 days); fewer than 500 are logged and reported to HHS annually. Business associates notify the covered entity (no later than 60 days; 45 CFR 164.410(b)).
 - Detail. Full technical/administrative safeguard and BAA guidance lives in [GRC_REFERENCE.md](GRC_REFERENCE.md#hipaa) and [GRC_COMPLIANCE_REFERENCE.md](GRC_COMPLIANCE_REFERENCE.md); this doc carries only the notification clock.
 - Source. [HHS Breach Notification Rule](https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html).
 

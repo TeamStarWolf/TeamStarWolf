@@ -294,13 +294,14 @@ jobs:
       - name: Category bar collapses when the list does not fit (no overlay)
         run: node scripts/check_category_bar.js
 
-      # The "More in <hub>" sibling box resolves a page's hub route to Markdown (via
-      # assets/nav-helpers.js) and reads the hub's reference links. Behavioural guard: it runs
-      # those helpers and checks a folder-root route (e.g. "hubs/") maps to README.md not
-      # "hubs/.md" (a 404 on every hub page), parseRefs matches site-nav's hub membership for all
-      # twelve hubs (>= 2 pages each, no learning-path/how-to/platform/domain link), and index.html
-      # fetches through the module with no hub[1] bypass. --self-test plants those regressions.
-      - name: Sibling-box fetch and hub reference list (behavioural guard)
+      # The "More in <hub>" sibling box. assets/nav-helpers.js decides the whole box as pure
+      # functions (hubTarget: box or not, and which hub file; buildBox: the model). Behavioural
+      # guard: it runs them over every site-nav page and checks a page not assigned to a hub (the
+      # hub pages, hubs/README, anything outside hubs) gets no box and no fetch, while an assigned
+      # page gets an on-disk fetch target, items equal to its site-nav hub pages, and exactly one
+      # current item (itself); plus index.html (comments stripped) takes the target and the list
+      # only from the module. --self-test plants each regression, including the hub-page box.
+      - name: Sibling box decision and hub reference list (behavioural guard)
         run: |
           node scripts/check_sibling_fetch.js
           node scripts/check_sibling_fetch.js --self-test

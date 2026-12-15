@@ -3703,18 +3703,6 @@
           }
           return textCache[url];
         }
-        function parseRefs(md) {
-          var m = /\n##\s+References?\b[^\n]*\n([\s\S]*?)(?:\n#{1,2}\s|$)/.exec('\n' + md);
-          var block = m ? m[1] : '';
-          var re = /\[([^\]]+)\]\((\/[^)]+?)\.md\)/g, out = [], seen = {}, x;
-          while ((x = re.exec(block))) {
-            var href = '#' + x[2];
-            if (seen[href]) { continue; }
-            seen[href] = 1;
-            out.push({ title: x[1].replace(/\s+/g, ' ').trim(), href: href });
-          }
-          return out;
-        }
         hook.doneEach(function () {
           var side = document.querySelector('.sidebar-nav');
           if (!side || side.querySelector('.tsw-siblings')) { return; }
@@ -3726,15 +3714,15 @@
             if (!/^hubs\//.test(hub[1])) { return; }
             var here = '#/' + myFile.replace(/\.md$/i, '');
             if (here === '#/' + hub[1]) { return; }   // on the hub page itself
-            // A folder-root chain entry ends in "/" (e.g. "hubs/"); its file is the folder
-            // README, the way docsify resolves a trailing-slash route, not "<route>.md" (which
-            // 404s). Guarded by scripts/check_sibling_fetch.js.
-            var hubFile = /\/$/.test(hub[1]) ? hub[1] + 'README.md' : hub[1] + '.md';
-            getText(hubFile).then(function (md) {
+            // Resolve the hub route to its Markdown file - a folder-root route like "hubs/"
+            // resolves to README.md, not "hubs/.md" (which 404s) - then read its reference
+            // links. Both helpers live in assets/nav-helpers.js, so the same code runs in the
+            // browser and in scripts/check_sibling_fetch.js.
+            getText(tswNav.hubFileFor(hub[1])).then(function (md) {
               // The route may have changed while the hub page was fetched.
               side = document.querySelector('.sidebar-nav');
               if (!side || vm.route.file !== myFile || side.querySelector('.tsw-siblings')) { return; }
-              var refs = parseRefs(md);
+              var refs = tswNav.parseRefs(md);
               if (refs.length < 2) { return; }
               var box = el('details', { className: 'tsw-siblings' });
               if (!(window.matchMedia && window.matchMedia('(max-width: 768px)').matches)) { box.open = true; }
@@ -4545,6 +4533,12 @@
        is one exported function so it can be driven against the markup in a DOM stand-in
        (scripts/test_platform_band.js). Loaded before docsify; the band exists by now. -->
   <script src="assets/platform-band.js"></script>
+
+  <!-- Navigation helpers: the site-nav route->file map and the hub reference parser for the
+       "More in <hub>" sibling box (window.tswNav). One module so the exact same code runs in the
+       browser and in the node guard (scripts/check_sibling_fetch.js). Loaded before docsify, so
+       tswNav exists before the navigation plugin's doneEach runs. -->
+  <script src="assets/nav-helpers.js"></script>
 
   <!-- Docsify core. Stays on 4.13.1: 5.0.0 was tried in P2 and not adopted, because it builds
        heading ids from the raw Markdown without collapsing hyphens ("A & B" gives a--b, not

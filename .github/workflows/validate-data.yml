@@ -294,12 +294,16 @@ jobs:
       - name: Category bar collapses when the list does not fit (no overlay)
         run: node scripts/check_category_bar.js
 
-      # The "More in <hub>" sibling box fetches the page's hub Markdown. A folder-root chain
-      # entry ends in "/" (hub pages carry [["Domains","hubs/"]]); it must resolve to README.md,
-      # the way docsify resolves a trailing-slash route, not "<route>.md" (which 404s, e.g.
-      # "hubs/.md", on every hub page). Fails if the route->file mapping is reverted or bypassed.
-      - name: Sibling-box fetch resolves folder-root routes to README.md (no "/.md" 404)
-        run: node scripts/check_sibling_fetch.js
+      # The "More in <hub>" sibling box resolves a page's hub route to Markdown (via
+      # assets/nav-helpers.js) and reads the hub's reference links. Behavioural guard: it runs
+      # those helpers and checks a folder-root route (e.g. "hubs/") maps to README.md not
+      # "hubs/.md" (a 404 on every hub page), parseRefs matches site-nav's hub membership for all
+      # twelve hubs (>= 2 pages each, no learning-path/how-to/platform/domain link), and index.html
+      # fetches through the module with no hub[1] bypass. --self-test plants those regressions.
+      - name: Sibling-box fetch and hub reference list (behavioural guard)
+        run: |
+          node scripts/check_sibling_fetch.js
+          node scripts/check_sibling_fetch.js --self-test
 
       - name: Explore page and assets/explore.json match data/
         run: python scripts/build_explore.py --check

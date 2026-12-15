@@ -17,7 +17,7 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Length</th><td>
 
-Lookup page: 2,811 words, 78% in tables; look entries up from Start at or the search (about 12 min end to end at 230 words a minute)
+Lookup page: 2,826 words, 77% in tables; look entries up from Start at or the search (about 12 min end to end at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -649,12 +649,12 @@ General Strategy
 - Flashcards for terminology-heavy certs: Security+, CISSP have many acronyms; Anki + Quizlet
 - Lab practice for technical certs: OSCP, BTL1, CRTO: no amount of reading substitutes for hands-on
 
-Budget Certification Path (lowest-cost picks)
+Budget Certification Path ($838 plus £399 in exam fees)
 1. CompTIA Security+ ($439): foundation, DoD 8140 qualifying, 3-year validity
 2. BTL1 (~£399 all-in with exam): practical blue team; great ROI
 3. PNPT (~$399): practical offensive; cheaper than OSCP; accepted by many employers
 
-Mid-Range Path (~$2,000-$2,250 in exam fees)
+Mid-Range Path (~$2,000-$2,250 in exam fees with GCIH; with BTL2, ~$1,080-$1,280 plus £1,999)
 1. CompTIA Security+ + CySA+
 2. PNPT or eWPT for offensive
 3. GCIH or BTL2 for defensive

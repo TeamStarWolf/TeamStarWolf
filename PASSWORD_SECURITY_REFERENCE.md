@@ -18,7 +18,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 15 min (3,336 words at 230 words a minute)
+About 15 min (3,373 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -89,7 +89,7 @@ No review recorded yet
 | NTLMv2 | `user::domain:challenge:HASH:blob` | 5600 | Challenge-response (modern Windows auth) |
 | Net-NTLMv2 | `User::Domain:challenge:hash:blob` | 5600 | Active Directory network auth; from Responder capture |
 | bcrypt | `$2a$12$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy` | 3200 | 60 chars; `$2a$`, `$2b$`, `$2y$` prefixes |
-| scrypt | `$s2$16384$8$1$SALT$HASH` | 8900 | Memory-hard; less common in databases |
+| scrypt | `SCRYPT:16384:8:1:SALT:HASH` | 8900 | Memory-hard; less common in databases |
 | Argon2id | `$argon2id$v=19$m=65536,t=3,p=4$c2FsdHNhbHRzYWx0$RdescudvJCsgt3ub+b+dWRWJTmaaJObG` | 34000 | PHC winner; preferred KDF (mode 34000 added in hashcat v7.0.0) |
 | PBKDF2-SHA256 (Django) | `pbkdf2_sha256$260000$SALT$HASH` | 10000 | Django default (generic PBKDF2-HMAC-SHA256 is mode 10900) |
 | MD5crypt | `$1$SALT$HASH` | 500 | Old Linux/BSD passwords |
@@ -110,7 +110,7 @@ No review recorded yet
 | Cisco Type 9 | `$9$SALT$HASH` | 9300 | scrypt; IOS 15.3(3)+ |
 | Oracle 11g | `S:HASH` | 112 | SHA-1 with salt |
 | MSSQL 2012+ | `0x0200HASH` | 1731 | SHA-512; `sys.sql_logins` |
-| SAP CODVN H | `{SHA}HASH` | 10300 | SAP application passwords (iSSHA-1; CODVN B BCODE is 7700) |
+| SAP CODVN H | `{x-issha, 1024}BASE64HASH` | 10300 | SAP application passwords (iSSHA-1; CODVN B BCODE is 7700) |
 | vBulletin 3.x | `HASH:SALT` | 2611 | MD5 salted |
 | phpBB3 | `$H$SALT$HASH` | 400 | Phpass portable hash |
 
@@ -787,7 +787,7 @@ The following algorithms are cryptographically fast, designed for speed, which m
 
 Rule: If an algorithm was designed for speed (checksums, data integrity), do not use it for passwords.
 
-### Recommended Algorithms (OWASP + NIST SP 800-63B)
+### Recommended Algorithms (OWASP; NIST SP 800-63B-4 requires a suitable salted hashing scheme but names none)
 
 #### Argon2id: First Choice (OWASP Primary Recommendation)
 
@@ -911,7 +911,8 @@ def pbkdf2_verify(password: str, stored: str) -> bool:
     return hmac.compare_digest(key.hex(), hash_hex)  # Constant-time comparison
 
 # Django's default PBKDF2-SHA256 iteration count rose each release:
-# 4.2: 600,000; 5.0: 720,000; 5.1: 870,000; 5.2: 1,000,000
+# 4.2: 600,000; 5.0: 720,000; 5.1: 870,000; 5.2: 1,000,000;
+# 6.0: 1,200,000; 6.1: 1,500,000
 # Format: pbkdf2_sha256$<iterations>$SALT$HASH
 
 # Java: Spring Security
@@ -1477,7 +1478,7 @@ Revoke-AzureADUserAllRefreshToken -ObjectId "user-object-id"
 
 | Standard | Password/Auth Requirements |
 |----------|--------------------------|
-| NIST SP 800-63B-4 | Argon2id/PBKDF2/bcrypt/scrypt for storage; 15-char min for single-factor (8 with another factor); ban breached passwords; no forced rotation |
+| NIST SP 800-63B-4 | Salt and hash with a suitable password hashing scheme (no algorithm named; an approved SP 800-132 scheme, i.e. PBKDF2, SHOULD be used), cost factor as high as practical, salt at least 32 bits; 15-char min for single-factor (8 with another factor); ban breached passwords; no forced rotation |
 | OWASP ASVS 5.0 (V6 Authentication, §6.2; was v4.0 §V2.1) | Argon2id preferred; bcrypt/scrypt/PBKDF2 acceptable; 8-char min, 15 strongly recommended (§6.2.1); MFA required from L2 |
 | PCI DSS 4.0.1 | MFA for all non-console admin access; min 12 characters (8 if 12 unsupported), Req 8.3.6; for password-only use, change every 90 days or dynamically analyze posture, Req 8.3.9 |
 | HIPAA | Strong authentication; unique user IDs; automatic logoff; encryption of credentials |

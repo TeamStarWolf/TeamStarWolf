@@ -122,16 +122,25 @@ function checkPages(mod, nav, readHub, errs, counts) {
   if (counts) { counts.box = box; counts.nobox = nobox; }
 }
 
-function stripComments(html) {
-  return html.replace(/<!--[\s\S]*?-->/g, '')     // HTML comments (a commented-out <script>)
-             .replace(/\/\*[\s\S]*?\*\//g, '')     // JS/CSS block comments
-             .replace(/^[ \t]*\/\/.*$/mg, '');     // whole-line JS comments
+// Remove a delimited span (HTML comment, JS block comment) repeatedly until the text stops
+// changing, so removing one span cannot leave a fresh delimiter behind.
+function stripAll(text, re) {
+  let prev;
+  do { prev = text; text = text.replace(re, ''); } while (text !== prev);
+  return text;
 }
+function stripHtmlComments(html) { return stripAll(html, /<!--[\s\S]*?-->/g); }
+function stripComments(html) {
+  return stripAll(stripHtmlComments(html), /\/\*[\s\S]*?\*\//g)   // HTML then JS/CSS block comments
+    .replace(/^[ \t]*\/\/.*$/mg, '');                             // whole-line JS comments
+}
+// Escape every regex metacharacter (backslash included) so a value can be matched literally.
+function reEscape(s) { return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'); }
 
 // What must stay in index.html: comments stripped, the fetch target and the item list come
 // only from the module, no hub[1]/"<route>.md" bypass. The named-variable form is accepted.
 function checkIntegrity(htmlRaw, errs) {
-  const htmlNoHtml = htmlRaw.replace(/<!--[\s\S]*?-->/g, '');
+  const htmlNoHtml = stripHtmlComments(htmlRaw);
   if (!/<script src=["']assets\/nav-helpers\.js["']><\/script>/.test(htmlNoHtml)) {
     errs.push('index.html does not load assets/nav-helpers.js (is the <script> tag commented out?)');
   }
@@ -150,7 +159,7 @@ function checkIntegrity(htmlRaw, errs) {
   }
   const derived = args.some(a => /\.hubFile\b/.test(a))
     || args.some(a => /^[A-Za-z_$][\w$]*$/.test(a)
-         && new RegExp('\\bvar\\s+' + a.replace(/[$]/g, '\\$&') + '\\s*=\\s*[^;]*(?:\\.hubFile\\b|tswNav\\.hubTarget\\()').test(s));
+         && new RegExp('\\bvar\\s+' + reEscape(a) + '\\s*=\\s*[^;]*(?:\\.hubFile\\b|tswNav\\.hubTarget\\()').test(s));
   if (!derived) { errs.push('the hub fetch target is not taken from tswNav.hubTarget(...).hubFile'); }
 }
 

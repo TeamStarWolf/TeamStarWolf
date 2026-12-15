@@ -398,7 +398,7 @@ pages:
   CERTIFICATIONS.md:
     audience: "People choosing a first or next security certification"
     level: "Beginner"
-    read_when: "You are choosing your first or next security cert, you are comparing costs before asking for training budget, or you are checking a cert's renewal or DoD 8570 status"
+    read_when: "You are choosing your first or next security cert, you are comparing costs before asking for training budget, or you are checking a cert's renewal or DoD 8140 status"
     start_at: "[Quick Selection Guide](#quick-selection-guide), [Certification Progression Map](#certification-progression-map), [Exam Preparation Tips](#exam-preparation-tips)"
     pairs_with: "[Career Paths & Cert Roadmap](CAREER_PATHS.md), [Hands-On Labs](LABS.md), [Security Tools Reference](TOOLS.md)"
     learning_path: []

@@ -741,7 +741,7 @@ Common and well-worn ways to move between roles as you grow.
 
 | Resource | What it covers |
 |---|---|
-| [CERTIFICATIONS.md](CERTIFICATIONS.md) | 40+ certifications with cost, difficulty, DoD 8570 mapping, and target audience |
+| [CERTIFICATIONS.md](CERTIFICATIONS.md) | 40+ certifications with cost, difficulty, DoD 8140 mapping, and target audience |
 | [LABS.md](LABS.md) | Free and paid hands-on lab environments, CTF platforms, and home lab builds |
 | [TOOLS.md](TOOLS.md) | 100+ security tools organized by category with OSS/commercial tags |
 | [research/HTB_TRACKS.md](research/HTB_TRACKS.md) | Structured HackTheBox learning paths mapped to career tracks |

@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 13 min (2,950 words at 230 words a minute)
+About 13 min (2,988 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -154,13 +154,13 @@ PAM                   → WHO gets elevated privilege and WHEN (vaulting, JIT)
 | OpenID Connect | 1.0 | Identity layer on top of OAuth 2.0 |
 | SAML | 2.0 | XML-based SSO federation standard |
 | FIDO2 | 1.0 | Passwordless authentication specification |
-| WebAuthn | Level 2 | W3C API implementing FIDO2 in browsers |
+| WebAuthn | Level 3 | W3C API implementing FIDO2 in browsers |
 | XACML | 3.0 | Policy language for ABAC/PBAC |
 | SPIFFE | 1.0 | Workload identity framework |
 
 ### IAM Failure Modes
 
-- Verizon DBIR 2024: 74% of breaches involve the human element; credential-based attacks remain the top initial access vector.
+- Verizon DBIR 2024: 68% of breaches involve the human element; use of stolen credentials remains the top breach action.
 - Credential stuffing: Automated use of leaked credential pairs against other services. Countered by MFA, breached password lists, rate limiting, CAPTCHA.
 - Privilege abuse: Legitimate users exceeding authorized access scope. Detected via UEBA, access reviews, JIT enforcement.
 - Account takeover (ATO): Adversary authenticates as a legitimate user. Attack surface includes SIM swap, phishing, adversary-in-the-middle (AiTM), MFA bypass.
@@ -189,11 +189,11 @@ PAM                   → WHO gets elevated privilege and WHEN (vaulting, JIT)
 
 ## 2. Authentication Technologies
 
-### Password Security: NIST SP 800-63B Guidelines
+### Password Security: NIST SP 800-63B-4 Guidelines
 
-| Requirement | NIST SP 800-63B Guidance |
+| Requirement | NIST SP 800-63B-4 Guidance |
 |------------|--------------------------|
-| Minimum length | 8 characters (memorized secrets); 6-digit OTPs |
+| Minimum length | 15 characters for single-factor passwords; 8 when the password is one factor within MFA; 6-digit OTPs |
 | Maximum length | At least 64 characters must be supported |
 | Complexity rules | NOT mandated: remove composition requirements |
 | Periodic rotation | NOT required unless compromise is suspected |
@@ -524,7 +524,7 @@ Open Source ReBAC Implementations:
 
 | System | Language | Notes |
 |--------|---------|-------|
-| OpenFGA | Go | CNCF sandbox; Okta-backed; FGA modeling language |
+| OpenFGA | Go | CNCF incubating; Okta-backed; FGA modeling language |
 | Ory Keto | Go | Zanzibar-compatible REST/gRPC API |
 | SpiceDB | Go | Production-grade Zanzibar; AuthZed commercial |
 | Warrant | Go/TypeScript | SaaS and self-hosted |
@@ -909,7 +909,7 @@ vault read database/creds/analyst-role
 # Vault auto-revokes at TTL expiry; full audit trail
 ```
 
-GCP PAM (Preview):
+GCP PAM:
 ```
 Just-in-time access to Google Cloud resources
 Entitlement: defines who can request what role on which resource
@@ -1772,7 +1772,7 @@ A.8.3  Information access restriction    → RBAC, least privilege
 A.8.5  Secure authentication             → MFA, FIDO2, password policy
 A.8.6  Capacity management              → (less identity-specific)
 A.8.18 Use of privileged utility programs → Privileged access controls
-A.8.35 Secure development lifecycle      → Service account governance in SDLC
+A.8.25 Secure development life cycle     → Service account governance in SDLC
 ```
 
 PCI DSS v4.0, Requirements 7 & 8:
@@ -2012,12 +2012,12 @@ Shortlist: top 3 vendors → proof of concept in lab environment
 
 | Standard | Body | URL |
 |---------|------|-----|
-| NIST SP 800-63B | NIST | csrc.nist.gov/publications/detail/sp/800-63b |
+| NIST SP 800-63B-4 | NIST | csrc.nist.gov/pubs/sp/800/63/b/4/final |
 | NIST SP 800-207 | NIST | csrc.nist.gov/publications/detail/sp/800-207 |
 | OAuth 2.1 | IETF | datatracker.ietf.org/doc/html/draft-ietf-oauth-v2-1 |
 | OpenID Connect 1.0 | OpenID Foundation | openid.net/connect |
 | SAML 2.0 | OASIS | docs.oasis-open.org/security/saml/v2.0 |
-| FIDO2 / WebAuthn | FIDO Alliance / W3C | fidoalliance.org / w3.org/TR/webauthn-2 |
+| FIDO2 / WebAuthn | FIDO Alliance / W3C | fidoalliance.org / w3.org/TR/webauthn-3 |
 | SCIM 2.0 | IETF | RFC 7643/7644 |
 | SPIFFE | CNCF | spiffe.io |
 | W3C DID | W3C | w3.org/TR/did-core |
@@ -2043,4 +2043,4 @@ Shortlist: top 3 vendors → proof of concept in lab environment
 
 ---
 
-*Last updated: 2026-05-06 | TeamStarWolf Cybersecurity Reference Library*
+*Last updated: 2026-05-06 | NIST SP 800-63B-4 (Rev 4, July 2025) | W3C WebAuthn Level 3 (Recommendation, 2026-08-25) | Verizon 2024 DBIR (human element 68%) | ISO/IEC 27002:2022 control 8.25 | TeamStarWolf Cybersecurity Reference Library*

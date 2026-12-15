@@ -20,7 +20,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 15 min (3,483 words at 230 words a minute)
+About 16 min (3,650 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -96,12 +96,12 @@ adoption, remote work, and SaaS proliferation mean that identity is now the
 primary control plane for access decisions. According to the Verizon 2024
 Data Breach Investigations Report (DBIR):
 
-- 74 % of all breaches involve a human element (credentials, privilege
-  abuse, social engineering, or error)
-- 86 % of web application attacks use stolen credentials
-- Credential theft is the #1 initial access vector in ransomware incidents
-- Identity-based attacks take an average of 287 days to detect and contain
-  (IBM Cost of a Data Breach 2024)
+- 68 % of breaches involved a non-malicious human element (the 2024 edition
+  narrowed this from the 74 % reported in 2023 by excluding malicious insiders)
+- 77 % of Basic Web Application Attacks involved stolen credentials
+- Stolen credentials remain the top way attackers gain initial access
+- A breach took on average 258 days to identify and contain (194 to identify
+  plus 64 to contain), per IBM Cost of a Data Breach 2024
 
 ### Attack Taxonomy
 
@@ -148,11 +148,15 @@ An attacker systematically tries all possible passwords until the correct one
 is found.
 
 Defenses:
-- Account lockout policy: Lock after 5-10 failed attempts, 15-minute
-  observation window (CIS Benchmark recommendation)
-- Smart lockout (Entra ID): Locks accounts for 60 s after 10 failures;
-  duration doubles per subsequent failure; separate tracking per location
-  (`az ad sp show` or portal -> Security -> Authentication methods)
+- Account lockout policy: lock after a small number of failed attempts with a
+  timed reset window (exact thresholds vary by hardening baseline, for example
+  the CIS Benchmarks and Microsoft security baselines)
+- Smart lockout (Entra ID): default 10 failed attempts then a 60 s lockout
+  (3 attempts for Azure US Government tenants); the lockout lengthens after
+  each further failure (Microsoft does not publish the rate); familiar and
+  unfamiliar locations keep separate counters; customizing the values needs
+  Entra ID P1 (Entra admin center -> Entra ID -> Authentication methods ->
+  Password protection)
 - CAPTCHA after N failed attempts
 
 #### Credential Stuffing (T1110.004)
@@ -191,7 +195,7 @@ Defenses:
 | Hardware token (FIDO2) | CTAP2 | Yes | YubiKey 5 NFC, FEITIAN ePass |
 | Hardware token (YubiKey OTP) | Yubico OTP (AES-128) | No (replay-proof but not phishing-resistant) | YubiKey 5 |
 | Certificate-based (CBA) | X.509 / TLS client cert | Yes | Smart cards, PIV, CAC |
-| Windows Hello for Business | TPM-backed FIDO2 | Yes | Windows 10/11 enterprise |
+| Windows Hello for Business | TPM-bound key/certificate (not FIDO2) | Yes | Windows 10/11 enterprise |
 
 ---
 
@@ -231,7 +235,7 @@ Attestation Types:
 Synced Passkeys (e.g., iCloud Keychain, Google Password Manager):
 - Discoverable credential synced across devices via encrypted cloud backup
 - Threat: cloud account compromise can expose all passkeys
-- FIDO Alliance guidance: treat synced passkeys as AAL2 (not AAL3)
+- NIST SP 800-63B-4 treats syncable (synced) passkeys as AAL2, not AAL3
 
 Device-Bound Passkeys:
 - Credential never leaves the device (hardware-backed, YubiKey, TPM)
@@ -251,15 +255,17 @@ Windows Hello for Business (WHfB):
 - Enrolls a TPM-bound asymmetric key pair per device per user
 - Authentication: device TPM signs IdP challenge (no password ever sent)
 - Deployment modes: Key Trust (requires line-of-sight DC), Certificate Trust,
-  Cloud Trust (hybrid: requires Entra Kerberos)
-- Requires: Windows 10 1703+, TPM 1.2+ (2.0 preferred), Entra ID or Hybrid
-  Entra joined
+  Cloud Kerberos Trust (hybrid: requires Entra Kerberos)
+- Requires: cloud Kerberos trust needs Windows 10 21H2 (KB5010415) or
+  Windows 11 21H2 (KB5010414) and later; key and certificate trust run on any
+  supported Windows version. TPM 2.0 recommended (keys fall back to software
+  without a TPM). Microsoft Entra joined or Microsoft Entra hybrid joined
 
 Microsoft Authenticator Passwordless:
 - Phone sign-in: push + biometric/PIN
 - Behind the scenes: asymmetric key pair stored in phone secure enclave
 - Conditional Access: compatible as a phishing-resistant factor with
-  Authentication Strengths policy (Entra P2)
+  Authentication Strengths policy (Entra ID P1)
 
 ---
 
@@ -277,8 +283,12 @@ Attack Flow (EvilGinx2 / Modlishka):
    14-90 days for refresh token)
 
 Real Incidents:
-- Storm-0867 (2023): AiTM campaign targeting 10,000+ M365 organizations
-- DEV-0537 (Lapsus$, 2022): Combined AiTM with MFA fatigue
+- Large-scale AiTM phishing campaign (Microsoft, July 2022): targeted 10,000+
+  organizations since September 2021; Microsoft did not name an actor at
+  disclosure
+- DEV-0537 / Lapsus$ (renamed Strawberry Tempest in 2023): used stolen and
+  replayed session tokens plus MFA-fatigue prompt bombing and SIM-swapping,
+  not AiTM proxies (Microsoft, March 2022)
 
 Microsoft Entra Detection Signals:
 - Sign-in risk: `Token issuer anomaly`
@@ -295,7 +305,7 @@ Microsoft Entra Detection Signals:
   ```
 
 Defenses:
-- Conditional Access + Token Protection (Entra P2): binds token to device
+- Conditional Access + Token Protection (Entra ID P1): binds token to device
   TPM; replayed token on different device is rejected
 - CAE (Continuous Access Evaluation): IdP pushes revocation events in
   near-real-time to resource providers (Exchange, SharePoint, Teams)
@@ -310,12 +320,14 @@ Technique: Attacker with stolen credentials sends repeated push MFA
 requests, hoping victim approves accidentally or out of frustration.
 
 Real Incident (Uber 2022):
-- Attacker obtained contractor credentials via dark web
-- Sent ~20 push notifications; victim did not approve
-- Attacker then contacted victim via WhatsApp claiming to be IT support,
-  asking victim to approve the next push
-- Victim approved; attacker gained full access including Thycotic PAM, GSuite,
-  Slack, AWS
+- Attacker had the contractor's Uber corporate password (Uber: likely bought on
+  the dark web after the contractor's personal device was infected with malware)
+- Repeated MFA push-approval requests initially blocked access; the contractor
+  eventually approved one and the attacker signed in
+- The attacker then reached other employee accounts and internal tools,
+  including G-Suite and Slack, and posted to a company-wide Slack channel
+  (per Uber's own security update; widely reported WhatsApp/PAM/AWS details were
+  the attacker's claims, not in Uber's statement)
 
 Defenses:
 - Number matching (Microsoft Authenticator): app displays a 2-digit number;
@@ -498,7 +510,7 @@ Get-MgRiskyUser -Filter "riskLevel eq 'high'" |
     Select-Object UserPrincipalName, RiskLevel, RiskState, RiskLastUpdatedDateTime
 
 # Confirm a user as compromised
-Invoke-MgConfirmIdentityRiskyUserCompromised -UserIds "<userId>"
+Confirm-MgRiskyUserCompromised -UserIds "<userId>"
 
 # Dismiss user risk
 Invoke-MgDismissRiskyUser -UserIds "<userId>"
@@ -507,20 +519,20 @@ Invoke-MgDismissRiskyUser -UserIds "<userId>"
 Get-MgIdentityConditionalAccessPolicy |
     Select-Object DisplayName, State, Id | Sort-Object DisplayName
 
-# Enable MFA registration policy (Authentication methods)
+# Read the authentication methods policy
 $policy = Get-MgPolicyAuthenticationMethodPolicy
-# Set FIDO2 to enabled
+# Enable FIDO2 in the authentication methods policy
 Update-MgPolicyAuthenticationMethodPolicyAuthenticationMethodConfiguration `
     -AuthenticationMethodConfigurationId "fido2" `
-    -IsRegistrationRequired $true
+    -State "enabled"
 
 # Block legacy auth: check Named Locations
 Get-MgIdentityConditionalAccessNamedLocation | Select-Object DisplayName, Id
 
-# Export risky sign-ins (last 30 days)
+# Export sign-in logs (last 30 days); review riskLevelDuringSignIn for risk
 $start = (Get-Date).AddDays(-30).ToString("yyyy-MM-ddTHH:mm:ssZ")
-Get-MgAuditLogRiskySignIn -Filter "createdDateTime ge $start" |
-    Export-Csv risky_signins.csv -NoTypeInformation
+Get-MgAuditLogSignIn -Filter "createdDateTime ge $start" |
+    Export-Csv signins.csv -NoTypeInformation
 ```
 
 ---
@@ -528,7 +540,8 @@ Get-MgAuditLogRiskySignIn -Filter "createdDateTime ge $start" |
 ### PIM (Privileged Identity Management)
 
 Just-In-Time (JIT) Activation Flow:
-1. User opens Entra PIM portal or runs `az role assignment create --justification`
+1. User requests activation in the Entra PIM portal (PIM activation is not done
+   with `az role assignment create`)
 2. User provides business justification (required if configured)
 3. Approver receives email/Teams notification (if approval workflow enabled)
 4. Role activated for configured duration (1-24 hours, default 1 h)
@@ -543,7 +556,7 @@ Require approval to activate: Yes (Global Admin, Privileged Role Admin)
 Assignment expiration: eligible assignments expire in 180 days
 Active assignment expiration: active assignments expire in 1 day
 Send notifications: to role activations
-Require Azure AD Conditional Access authentication context: CAx-PIM
+Require Microsoft Entra Conditional Access authentication context: CAx-PIM
 ```
 
 Access Reviews:

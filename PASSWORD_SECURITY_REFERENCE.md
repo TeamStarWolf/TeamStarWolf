@@ -18,7 +18,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 15 min (3,373 words at 230 words a minute)
+About 15 min (3,382 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -787,7 +787,10 @@ The following algorithms are cryptographically fast, designed for speed, which m
 
 Rule: If an algorithm was designed for speed (checksums, data integrity), do not use it for passwords.
 
-### Recommended Algorithms (OWASP; NIST SP 800-63B-4 requires a suitable salted hashing scheme but names none)
+### Recommended Algorithms (OWASP)
+
+These algorithm choices are OWASP's recommendations. NIST SP 800-63B-4 requires
+a suitable salted password hashing scheme but names no specific algorithm.
 
 #### Argon2id: First Choice (OWASP Primary Recommendation)
 

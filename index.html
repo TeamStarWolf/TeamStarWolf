@@ -245,7 +245,13 @@
        300px offset but dropped right: 0, which pushed every desktop page 300px past the
        viewport. The mobile layout keeps its relative .content (see the 768px block). */
     .sidebar, .content, main { z-index: 1; }
-    main { position: relative; }
+    /* vue.css sets main to width: 100vw, which counts the classic scrollbar
+       gutter; with a vertical scrollbar that pushes .content (positioned
+       right: 0 inside main) 15px past the viewport, so every desktop page
+       scrolled sideways. Constrain main to its container instead of hiding
+       root overflow, which would mask real overflow bugs and can break
+       sticky positioning. */
+    main { position: relative; width: 100%; }
     /* On a phone, main must not form a stacking context: docsify puts the menu button inside
        it, and a context at z-index 1 kept that button (and the opened sidebar) under the
        cover, so the landing screen showed no menu. The cover drops to z-index 2 there (set in

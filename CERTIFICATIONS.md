@@ -15,9 +15,9 @@ People choosing a first or next security certification
 Beginner
 
 </td></tr>
-<tr><th scope="row" align="left" valign="top">Length</th><td>
+<tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-Lookup page: 2,466 words, 75% in tables; look entries up from Start at or the search (about 11 min end to end at 230 words a minute)
+About 11 min (2,573 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -89,13 +89,16 @@ A comprehensive reference for cybersecurity certifications, organized by domain,
 | Attribute | Detail |
 |---|---|
 | Issuer | CompTIA |
+| Current exam | V8 (SY0-801), launched 17 November 2026; the earlier V7 (SY0-701) stays available until it retires 11 June 2027 (English) / 13 August 2027 (translated languages) |
 | Cost | ~$392 (exam voucher) |
-| Experience required | None (2 years IT recommended) |
-| Exam format | 90 questions, multiple choice + performance-based, 90 min |
-| Passing score | 750/900 |
+| Experience required | None required; CompTIA recommends ~2 years in a security administrator role |
+| Exam format | Up to 90 questions, multiple choice + performance-based, 90 min |
+| Passing score | 750 (scale 100-900) |
 | Renewal | CE: 50 CPEs in 3 years, or retake |
 | DoD 8570 | Yes (IAT Level II, IAM Level I) |
 | Best for | Entry-level security analyst, junior SOC, IT admin moving into security |
+
+Security+ V8 (SY0-801) exam domains and weights, from CompTIA's [Security+ V8 page](https://www.comptia.org/en-us/certifications/security/v8/) (read 2026-12-15): General Security Concepts (16%), Threats, Vulnerabilities, and Attacks (24%), Security Architecture (19%), Security Operations (27%), Security Program Management and Oversight (14%). V8 is the first version with a dedicated objective on the security risks of artificial intelligence. The retiring V7 (SY0-701) exam stays available in English until 11 June 2027 and in translated languages until 13 August 2027.
 
 ### ISC2 Certified in Cybersecurity (CC)
 | Attribute | Detail |

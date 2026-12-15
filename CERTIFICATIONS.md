@@ -17,7 +17,7 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Length</th><td>
 
-Lookup page: 2,761 words, 77% in tables; look entries up from Start at or the search (about 12 min end to end at 230 words a minute)
+Lookup page: 2,826 words, 77% in tables; look entries up from Start at or the search (about 12 min end to end at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -67,6 +67,12 @@ A comprehensive reference for cybersecurity certifications, organized by domain,
 | How to read the rows | A certification is a qualification option for specific Defense Cyber Workforce Framework (DCWF) work roles at a Basic, Intermediate or Advanced proficiency level; the counts and levels below use the matrix's own terms, and the matrix lists the specific work roles |
 | Validation status | The matrix marks each row Active or Pending Validation, and the counts below include both. Pending: Security+ 1 of 30, CySA+ 2 of 22, PenTest+ 1 of 22, GCIH 3 of 22, CCSP 1 of 27, CISSP 1 of 22, Cloud+ 1 of 29; CEH has none |
 
+### CompTIA exam prices
+
+| Item | Detail |
+|---|---|
+| Source | CompTIA exam-voucher prices on this page are the US list price (shown as "My Price" to a visitor who is not signed in) on the [CompTIA Exam Vouchers](https://www.comptia.org/en-us/certifications/exam-vouchers/) store page, read 2026-12-15. A+ is priced per exam and needs two exams |
+
 ---
 
 ## Quick Selection Guide
@@ -99,7 +105,7 @@ A comprehensive reference for cybersecurity certifications, organized by domain,
 |---|---|
 | Issuer | CompTIA |
 | Current exam | V8 (SY0-801), launched 17 November 2026; earlier V7 (SY0-701) available until it retires 11 June 2027 (English) / 13 August 2027 (translated languages) |
-| Cost | ~$392 (exam voucher) |
+| Cost | $439 (exam voucher) |
 | Experience required | None required; CompTIA recommends a security administrator role with two years of hands-on experience |
 | Exam format | Up to 90 questions, multiple choice + performance-based, 90 min |
 | Passing score | 750 (scale 100-900) |
@@ -124,7 +130,7 @@ A comprehensive reference for cybersecurity certifications, organized by domain,
 | Attribute | Detail |
 |---|---|
 | Issuer | CompTIA |
-| Cost | ~$338 |
+| Cost | $399 |
 | Focus | Networking fundamentals: prerequisite knowledge for security |
 | Best for | Before Security+ if no networking background |
 
@@ -132,7 +138,7 @@ A comprehensive reference for cybersecurity certifications, organized by domain,
 | Attribute | Detail |
 |---|---|
 | Issuer | CompTIA |
-| Cost | ~$246 per exam (2 exams required) |
+| Cost | $274 per exam (2 exams required) |
 | Focus | IT fundamentals, hardware, OS, troubleshooting |
 | Best for | Absolute beginners building foundational IT literacy |
 
@@ -154,7 +160,7 @@ A comprehensive reference for cybersecurity certifications, organized by domain,
 | Attribute | Detail |
 |---|---|
 | Issuer | CompTIA |
-| Cost | ~$392 |
+| Cost | $439 |
 | Focus | Threat detection, SIEM, behavioral analysis, incident response |
 | DoD 8140 | Listed for 22 DCWF work roles at Intermediate and Advanced proficiency |
 | Best for | SOC analyst L2/L3, detection engineering entry |
@@ -171,7 +177,7 @@ A comprehensive reference for cybersecurity certifications, organized by domain,
 | Attribute | Detail |
 |---|---|
 | Issuer | CompTIA |
-| Cost | ~$392 |
+| Cost | $439 |
 | Focus | Pentest methodology, tools, reporting |
 | DoD 8140 | Listed for 22 DCWF work roles at Intermediate and Advanced proficiency |
 | Best for | Entry-to-mid pentest certification alongside eJPT |
@@ -570,9 +576,9 @@ Senior / Specialist (5+ years)
 
 | Tier | Certifications | Typical Cost Range |
 |---|---|---|
-| Free / Low cost | ISC2 CC, BTL1, eJPT, PortSwigger | Free to $250 |
-| Mid-range | Security+, CySA+, CEH, SC-200, AZ-500 | $165 to $750 |
-| Premium | CISSP, CISM, OSCP, CCSP, AWS Security | $300 to $1,500 |
+| Free / Low cost | ISC2 CC, eJPT, PortSwigger | Free to $250 |
+| Mid-range | Security+, CySA+, SC-200, AZ-500, BTL1 | $165 to $750 |
+| Premium | CISSP, CISM, OSCP, CCSP, AWS Security, CEH | $300 to $1,500 |
 | High (with training) | GIAC certs with SANS courses | $7,000 to $9,000 |
 
 > SANS frequently offers Work Study programs (free if you help with event logistics) and OnDemand bundles. Many employers reimburse for GIAC exams taken after SANS courses.
@@ -598,7 +604,7 @@ Senior / Specialist (5+ years)
 | Google Professional Cloud Security Engineer | Google | Advanced | $200 | 2 years | Not listed |
 | CCSP (Certified Cloud Security Professional) | ISC2 | Advanced | $599 | 3 years | Yes (Int/Adv) |
 | CCSK (Certificate of Cloud Security Knowledge) | CSA | Foundation | $395 | Lifetime | Not listed |
-| CompTIA Cloud+ | CompTIA | Mid | $369 | 3 years | Yes (Basic/Int/Adv) |
+| CompTIA Cloud+ | CompTIA | Mid | $399 | 3 years | Yes (Basic/Int/Adv) |
 
 ### Offensive Security Certifications
 
@@ -643,12 +649,12 @@ General Strategy
 - Flashcards for terminology-heavy certs: Security+, CISSP have many acronyms; Anki + Quizlet
 - Lab practice for technical certs: OSCP, BTL1, CRTO: no amount of reading substitutes for hands-on
 
-Budget Certification Path (< $500 Total)
-1. CompTIA Security+ (~$369): foundation, DoD 8140 qualifying, 3-year validity
+Budget Certification Path ($838 plus £399 in exam fees)
+1. CompTIA Security+ ($439): foundation, DoD 8140 qualifying, 3-year validity
 2. BTL1 (~£399 all-in with exam): practical blue team; great ROI
 3. PNPT (~$399): practical offensive; cheaper than OSCP; accepted by many employers
 
-Mid-Range Path (~$1,000-$2,000)
+Mid-Range Path (~$2,000-$2,250 in exam fees with GCIH; with BTL2, ~$1,080-$1,280 plus £1,999)
 1. CompTIA Security+ + CySA+
 2. PNPT or eWPT for offensive
 3. GCIH or BTL2 for defensive

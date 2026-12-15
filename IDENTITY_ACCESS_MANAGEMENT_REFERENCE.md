@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 13 min (2,988 words at 230 words a minute)
+About 13 min (3,034 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -153,10 +153,10 @@ PAM                   → WHO gets elevated privilege and WHEN (vaulting, JIT)
 | OAuth | 2.1 (draft) | Delegated authorization framework |
 | OpenID Connect | 1.0 | Identity layer on top of OAuth 2.0 |
 | SAML | 2.0 | XML-based SSO federation standard |
-| FIDO2 | 1.0 | Passwordless authentication specification |
+| FIDO2 | n/a | Passwordless: WebAuthn + CTAP, not one versioned spec |
 | WebAuthn | Level 3 | W3C API implementing FIDO2 in browsers |
 | XACML | 3.0 | Policy language for ABAC/PBAC |
-| SPIFFE | 1.0 | Workload identity framework |
+| SPIFFE | n/a | Workload identity framework; specs are unversioned |
 
 ### IAM Failure Modes
 
@@ -178,7 +178,7 @@ PAM                   → WHO gets elevated privilege and WHEN (vaulting, JIT)
 | T1110 | Brute Force | Password spraying, stuffing, dictionary attacks |
 | T1110.001 | Password Guessing | Targeted credential guessing |
 | T1110.003 | Password Spraying | Low-and-slow to avoid lockout |
-| T1556 | Modify Authentication Process | Skeleton key, DCShadow, AAD backdoor |
+| T1556 | Modify Authentication Process | Skeleton key, AAD backdoor |
 | T1606 | Forge Web Credentials | SAML golden ticket, OAuth token abuse |
 | T1528 | Steal Application Access Token | OAuth token theft from browser/app storage |
 | T1539 | Steal Web Session Cookie | Session hijacking post-authentication |
@@ -195,8 +195,8 @@ PAM                   → WHO gets elevated privilege and WHEN (vaulting, JIT)
 |------------|--------------------------|
 | Minimum length | 15 characters for single-factor passwords; 8 when the password is one factor within MFA; 6-digit OTPs |
 | Maximum length | At least 64 characters must be supported |
-| Complexity rules | NOT mandated: remove composition requirements |
-| Periodic rotation | NOT required unless compromise is suspected |
+| Complexity rules | SHALL NOT impose composition/complexity rules |
+| Periodic rotation | SHALL NOT require periodic change; only on compromise |
 | Breached password check | REQUIRED: check against known-compromised lists |
 | Password hints/questions | NOT permitted |
 | Password managers | ENCOURAGED: do not prevent paste |
@@ -620,14 +620,14 @@ Grant Controls (require ALL or ANY):
   Require MFA
   Require compliant device (Intune)
   Require Hybrid AD joined device
-  Require approved client app
+  Require approved client app (retiring March 2026; use app protection policy)
   Require app protection policy (MAM)
   Require password change (risk remediation)
 
 Session Controls:
   Sign-in frequency    → Re-auth interval (e.g., 4 hours)
   Persistent browser   → Disable "stay signed in"
-  MCAS session proxy   → Real-time session monitoring/blocking
+  MCAS session proxy   → Session control; now Defender for Cloud Apps
   Token binding        → Prevent token theft replay
 ```
 
@@ -641,7 +641,7 @@ Time-Bound:              Assignments expire automatically
 Access Reviews:          Periodic review of active/eligible assignments
 ```
 
-Entra ID Connect (Hybrid Sync):
+Microsoft Entra Connect (Hybrid Sync):
 ```
 Security Considerations:
   - Sync account has DCSync rights in AD: protect it like a Tier 0 asset
@@ -868,7 +868,7 @@ Safeguard for Privileged Analytics:  Behavioral analytics
 AWS:
 ```bash
 # STS: Short-Lived Credentials
-aws sts assume-role   --role-arn arn:aws:iam::123456789:role/SecurityAudit   --role-session-name incident-response-alice   --duration-seconds 3600
+aws sts assume-role   --role-arn arn:aws:iam::123456789012:role/SecurityAudit   --role-session-name incident-response-alice   --duration-seconds 3600
 
 # IAM Identity Center (SSO): Centralized access
 # Users authenticate via IdP → assume permission sets
@@ -901,7 +901,13 @@ vault secrets enable database
 vault write database/config/mydb   plugin_name=postgresql-database-plugin   connection_url="postgresql://{{username}}:{{password}}@db:5432/app"   allowed_roles="analyst-role"   username="vault" password="vaultpass"
 
 # Create dynamic role (ephemeral credentials)
-vault write database/roles/analyst-role   db_name=mydb   creation_statements="CREATE ROLE '{{name}}' WITH LOGIN PASSWORD '{{password}}'     VALID UNTIL '{{expiration}}'; GRANT SELECT ON ALL TABLES IN SCHEMA public TO '{{name}}';"   default_ttl=1h max_ttl=4h
+vault write database/roles/analyst-role \
+    db_name=mydb \
+    creation_statements="CREATE ROLE \"{{name}}\" WITH LOGIN \
+      PASSWORD '{{password}}' VALID UNTIL '{{expiration}}'; \
+      GRANT SELECT ON ALL TABLES IN SCHEMA public \
+      TO \"{{name}}\";" \
+    default_ttl=1h max_ttl=4h
 
 # Get ephemeral credentials
 vault read database/creds/analyst-role
@@ -938,10 +944,10 @@ Audit: all requests, approvals, and grants logged to Cloud Audit Logs
 
 | Platform | Deployment | Key Strengths |
 |---------|-----------|--------------|
-| SailPoint IdentityNow | SaaS/cloud | AI-powered role management, certifications, access requests, SoD |
+| SailPoint IdentityNow (now Identity Security Cloud) | SaaS/cloud | AI-powered role management, certifications, access requests, SoD |
 | SailPoint IIQ | On-prem | Mature, highly customizable, large enterprise |
 | Saviynt | Cloud-native | Converged IGA+PAM+SSPM; strong cloud coverage |
-| IBM Security Verify Governance | Hybrid | Deep SAP integration, compliance reporting |
+| IBM Verify Identity Governance | Hybrid | Deep SAP integration, compliance reporting |
 | One Identity Manager | On-prem/cloud | Strong AD/Exchange integration, attestation |
 | Omada Identity | SaaS | European compliance focus, GDPR alignment |
 | Sailpoint IdentityAI | SaaS | AI-driven peer group analysis for access recommendations |
@@ -1234,12 +1240,12 @@ Emerging Tools:
 |-----------|---------|-------------|
 | Leaked Credentials | Offline | Credentials found in dark web/breach dumps |
 | Anonymous IP Address | Real-time | Tor, VPN, known anonymizer |
-| Atypical Travel | Offline | Auth from geographically impossible locations |
-| Malware-Linked IP | Real-time | IP associated with botnet/malware C2 |
+| Atypical Travel | Real-time | Auth from geographically impossible locations |
+| Malicious IP Address | Offline | IP address with known malicious activity |
 | Unfamiliar Sign-in Properties | Real-time | New device, location, or browser fingerprint |
 | Suspicious Inbox Rules | Offline | Rules forwarding to external; BEC indicator |
-| Password Spray | Offline | Low-and-slow pattern across many accounts |
-| Token Issuer Anomaly | Real-time | SAML/OIDC token anomalies |
+| Password Spray | Real-time or Offline | Low-and-slow pattern across many accounts |
+| Token Issuer Anomaly | Offline | SAML/OIDC token anomalies |
 | Admin Confirmed Compromised | Manual | Security team marks account compromised |
 
 Risk-Based Policy Responses:
@@ -1272,7 +1278,7 @@ Session Duration        Unusually long or active session   Low
 Resource Sensitivity    Classification of requested data   High
 
 Continuous Access Evaluation (CAE):
-  CAEP (Continuous Access Evaluation Protocol): SSE standard
+  CAEP (Continuous Access Evaluation Profile): Shared Signals Framework
   IdP pushes revocation events to resource server in near-real-time
   Events: user disabled, password changed, MFA revoked, high risk
   Resource server terminates active sessions within seconds
@@ -1381,7 +1387,7 @@ jobs:
     steps:
       - uses: aws-actions/configure-aws-credentials@v4
         with:
-          role-to-assume: arn:aws:iam::123456789:role/GitHubActionsDeployRole
+          role-to-assume: arn:aws:iam::123456789012:role/GitHubActionsDeployRole
           aws-region: us-east-1
           # No access keys needed: OIDC token exchanged for STS credentials
 ```
@@ -1391,7 +1397,7 @@ AWS IAM Trust Policy for GitHub OIDC:
 {
   "Statement": [{
     "Effect": "Allow",
-    "Principal": {"Federated": "arn:aws:iam::123456789:oidc-provider/token.actions.githubusercontent.com"},
+    "Principal": {"Federated": "arn:aws:iam::123456789012:oidc-provider/token.actions.githubusercontent.com"},
     "Action": "sts:AssumeRoleWithWebIdentity",
     "Condition": {
       "StringEquals": {
@@ -1530,7 +1536,7 @@ Certificate Rotation in Mesh:
 ```
 Istio:   Citadel (istiod) issues workload certs; 24h TTL by default
          Automatic rotation before expiry
-         SPIFFE SVIDs used as peer identity (mTLS CN)
+         SPIFFE SVIDs used as peer identity (mTLS SAN URI)
 
 Linkerd: Built-in certificate rotation; 24h leaf certs
          anchor.crt (root, long-lived) → issuer.crt → leaf (24h)
@@ -1779,24 +1785,26 @@ PCI DSS v4.0, Requirements 7 & 8:
 
 | Requirement | Description | IAM Control |
 |------------|-------------|------------|
-| 7.1 | Access control system implemented | IGA, RBAC implementation |
-| 7.2 | Least privilege access | Minimum necessary access |
-| 7.3 | All access assigned to accounts, not shared | Unique user IDs mandatory |
-| 8.2 | Unique IDs for all users | No shared accounts |
-| 8.3 | Strong authentication for all users and admins | MFA required |
-| 8.4 | MFA for non-console admin access | FIDO2/TOTP for admin |
-| 8.5 | Secure individual non-consumer authentication | Service account controls |
-| 8.6 | System/application accounts managed by policy | Service account governance |
-| 8.7 | Database access controlled | PAM for database access |
+| 7.1 | Access-restriction processes defined (need-to-know) | IAM policy, governance |
+| 7.2 | Access appropriately defined and assigned | Least privilege, role design |
+| 7.2.6 | Query access to stored cardholder data restricted | PAM for database access |
+| 7.3 | Access managed via an access control system | IGA, RBAC enforcement |
+| 8.2 | User IDs and accounts managed across the lifecycle | Unique user IDs, JML |
+| 8.3 | Strong authentication established and managed | MFA required |
+| 8.4 | MFA to secure access into the CDE | FIDO2/TOTP for admins |
+| 8.5 | MFA systems configured to prevent misuse | Phishing-resistant MFA, no bypass |
+| 8.6 | Application and system accounts strictly managed | Service account governance |
 
 HIPAA, §164.312(a)(1), Technical Safeguards:
 ```
 §164.312(a)(2)(i):  Unique user identification, assign unique name/number
 §164.312(a)(2)(ii): Emergency access procedure, break-glass documented
-§164.312(a)(2)(iii): Automatic logoff, session timeout required
-§164.312(a)(2)(iv): Encryption/decryption, protect ePHI in transit/at rest
+§164.312(a)(2)(iii): Automatic logoff (Addressable), end session on inactivity
+§164.312(a)(2)(iv): Encryption and decryption (Addressable), ePHI at rest
 §164.312(b):         Audit controls, record/examine activity in systems with ePHI
 §164.312(d):         Person or entity authentication; verify user identity
+§164.312(e)(1):      Transmission security standard
+§164.312(e)(2)(ii): Encryption (Addressable), protect ePHI in transit
 ```
 
 NIST SP 800-53, AC Control Family:
@@ -1808,9 +1816,9 @@ NIST SP 800-53, AC Control Family:
 | AC-3 | Access Enforcement | PEP enforcement; RBAC/ABAC |
 | AC-5 | Separation of Duties | SoD matrix; IGA enforcement |
 | AC-6 | Least Privilege | Minimal entitlements; JIT |
-| AC-7 | Unsuccessful Login Attempts | Lockout/throttling controls |
-| AC-11 | Session Lock | Screensaver + re-auth |
-| AC-14 | Permitted Actions Without Identification | Define explicit exceptions |
+| AC-7 | Unsuccessful Logon Attempts | Lockout/throttling controls |
+| AC-11 | Device Lock | Screensaver + re-auth |
+| AC-14 | Permitted Actions Without Identification or Authentication | Define explicit exceptions |
 | AC-17 | Remote Access | VPN/ZTNA/CA policies |
 | AC-20 | Use of External Systems | BYOD policy; CA for unmanaged |
 | AC-25 | Reference Monitor | PEP cannot be bypassed |
@@ -1894,19 +1902,20 @@ Verifiable Credentials (VC):
 Status: Emerging, limited enterprise adoption; government-led (EU Digital Identity Wallet)
 ```
 
-CAEP (Continuous Access Evaluation Protocol):
+CAEP (Continuous Access Evaluation Profile):
 ```
 Problem:  OAuth access tokens valid for hours; revocation not immediate
 Solution: CAEP allows IdPs to push revocation events to resource servers
 
 Events:
-  session.revoked          → Account disabled or force sign-out
-  credential.change        → Password or MFA changed
-  assurance.level.change   → Authentication downgraded
-  device.compliance.change → Device became non-compliant
-  token.claims.change      → Risk level increased
+  session-revoked          → Account disabled or force sign-out
+  credential-change        → Password or MFA changed
+  assurance-level-change   → Authentication downgraded
+  device-compliance-change → Device became non-compliant
+  token-claims-change      → Token claim values changed
+  risk-level-change        → Account risk level changed
 
-SSE (Shared Signals and Events) framework from OpenID Foundation
+Shared Signals Framework (SSF) from the OpenID Foundation
 Implementations: Entra ID (CAE), Cisco Duo, Ping Identity
 ```
 
@@ -2043,4 +2052,4 @@ Shortlist: top 3 vendors → proof of concept in lab environment
 
 ---
 
-*Last updated: 2026-05-06 | NIST SP 800-63B-4 (Rev 4, July 2025) | W3C WebAuthn Level 3 (Recommendation, 2026-08-25) | Verizon 2024 DBIR (human element 68%) | ISO/IEC 27002:2022 control 8.25 | TeamStarWolf Cybersecurity Reference Library*
+*Last updated: 2026-05-06. Sources verified 2026-12-15: Verizon 2024 DBIR; NIST SP 800-63B-4 (July 2025) and SP 800-53 Rev 5; W3C WebAuthn Level 3 (2026-08-25); ISO/IEC 27002:2022; PCI DSS v4.0.1; HIPAA 45 CFR 164.312; OpenID CAEP 1.0 (Shared Signals Framework). | TeamStarWolf Cybersecurity Reference Library*

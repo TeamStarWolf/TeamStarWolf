@@ -3703,48 +3703,37 @@
           }
           return textCache[url];
         }
-        function parseRefs(md) {
-          var m = /\n##\s+References?\b[^\n]*\n([\s\S]*?)(?:\n#{1,2}\s|$)/.exec('\n' + md);
-          var block = m ? m[1] : '';
-          var re = /\[([^\]]+)\]\((\/[^)]+?)\.md\)/g, out = [], seen = {}, x;
-          while ((x = re.exec(block))) {
-            var href = '#' + x[2];
-            if (seen[href]) { continue; }
-            seen[href] = 1;
-            out.push({ title: x[1].replace(/\s+/g, ' ').trim(), href: href });
-          }
-          return out;
-        }
         hook.doneEach(function () {
           var side = document.querySelector('.sidebar-nav');
           if (!side || side.querySelector('.tsw-siblings')) { return; }
           var myFile = vm.route.file;
           getJson('assets/site-nav.json').then(function (nav) {
             var chain = nav && nav.pages ? nav.pages[myFile] : null;
-            if (!chain || !chain.length) { return; }
-            var hub = chain[chain.length - 1];   // [label, route like "hubs/offensive-security"]
-            if (!/^hubs\//.test(hub[1])) { return; }
-            var here = '#/' + myFile.replace(/\.md$/i, '');
-            if (here === '#/' + hub[1]) { return; }   // on the hub page itself
-            getText(hub[1] + '.md').then(function (md) {
+            // The module decides everything: whether this page gets a box (a page assigned
+            // to a specific hub does; hub pages and anything outside hubs do not) and which
+            // hub file to read. index.html only builds DOM from the result and makes no
+            // routing decisions. Same code runs in scripts/check_sibling_fetch.js.
+            var target = tswNav.hubTarget(chain, myFile);
+            if (!target) { return; }   // no box, no fetch
+            getText(target.hubFile).then(function (md) {
               // The route may have changed while the hub page was fetched.
               side = document.querySelector('.sidebar-nav');
               if (!side || vm.route.file !== myFile || side.querySelector('.tsw-siblings')) { return; }
-              var refs = parseRefs(md);
-              if (refs.length < 2) { return; }
+              var model = tswNav.buildBox(md, myFile, target);
+              if (!model) { return; }
               var box = el('details', { className: 'tsw-siblings' });
               if (!(window.matchMedia && window.matchMedia('(max-width: 768px)').matches)) { box.open = true; }
-              box.appendChild(el('summary', {}, 'More in ' + hub[0]));
+              box.appendChild(el('summary', {}, model.title));
               var ul = el('ul', {});
-              refs.forEach(function (r) {
-                var a = el('a', { href: r.href }, r.title);
-                if (r.href === here) { a.className = 'tsw-sib-on'; a.setAttribute('aria-current', 'page'); }
+              model.items.forEach(function (it) {
+                var a = el('a', { href: it.href }, it.title);
+                if (it.current) { a.className = 'tsw-sib-on'; a.setAttribute('aria-current', 'page'); }
                 var li = el('li', {});
                 li.appendChild(a);
                 ul.appendChild(li);
               });
               box.appendChild(ul);
-              box.appendChild(el('a', { href: '#/' + hub[1], className: 'tsw-siblings-all' }, 'All of ' + hub[0]));
+              box.appendChild(el('a', { href: model.allHref, className: 'tsw-siblings-all' }, model.allLabel));
               var toc = side.querySelector('.tsw-toc');
               if (toc) { side.insertBefore(box, toc.nextSibling); }
               else { side.insertBefore(box, side.firstChild); }
@@ -4541,6 +4530,12 @@
        is one exported function so it can be driven against the markup in a DOM stand-in
        (scripts/test_platform_band.js). Loaded before docsify; the band exists by now. -->
   <script src="assets/platform-band.js"></script>
+
+  <!-- Navigation helpers: the site-nav route->file map and the hub reference parser for the
+       "More in <hub>" sibling box (window.tswNav). One module so the exact same code runs in the
+       browser and in the node guard (scripts/check_sibling_fetch.js). Loaded before docsify, so
+       tswNav exists before the navigation plugin's doneEach runs. -->
+  <script src="assets/nav-helpers.js"></script>
 
   <!-- Docsify core. Stays on 4.13.1: 5.0.0 was tried in P2 and not adopted, because it builds
        heading ids from the raw Markdown without collapsing hyphens ("A & B" gives a--b, not

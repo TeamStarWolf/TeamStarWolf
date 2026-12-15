@@ -96,6 +96,7 @@ Generated blocks inside pages sit between `<!-- name:start -->` and `<!-- name:e
 | `check_voice.py` | The voice rules in [docs/VOICE.md](/docs/VOICE.md) on hand-written pages | Before every pull request |
 | `check_contrast.py` | Every text and background pair in the `index.html` theme tokens meets WCAG AA in both themes | A colour token changes |
 | `check_category_bar.js` | The category bar still collapses to the "Categories" button when the list does not fit, so it cannot overlay the page (structural guard; `--procedure` prints the in-browser per-width check) | The navbar categories or the `index.html` category-bar code change |
+| `check_sibling_fetch.js` | The "More in <hub>" sibling box. `assets/nav-helpers.js` decides the box as pure functions; run over every site-nav page, a page not assigned to a hub gets no box or fetch, an assigned page gets an on-disk hub file, items equal to its site-nav hub pages, and itself marked current; `index.html` (comments stripped) takes the fetch target and list only from the module (behavioural guard; `--self-test` plants the regressions) | The `index.html` sibling-box code or `assets/nav-helpers.js` changes |
 | `check_repo_hygiene.py` | No tracked junk, valid UTF-8, no new revoked ATT&CK IDs, no build-machine paths in pages, decks or PDFs | Before every pull request |
 | `validate_jsonl.py`, `validate_navigator.py` | The JSONL edge tables and the Navigator layers | A data change |
 

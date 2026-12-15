@@ -17,7 +17,7 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Length</th><td>
 
-Lookup page: 2,466 words, 75% in tables; look entries up from Start at or the search (about 11 min end to end at 230 words a minute)
+Lookup page: 2,562 words, 76% in tables; look entries up from Start at or the search (about 11 min end to end at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -89,13 +89,17 @@ A comprehensive reference for cybersecurity certifications, organized by domain,
 | Attribute | Detail |
 |---|---|
 | Issuer | CompTIA |
+| Current exam | V8 (SY0-801), launched 17 November 2026; earlier V7 (SY0-701) available until it retires 11 June 2027 (English) / 13 August 2027 (translated languages) |
 | Cost | ~$392 (exam voucher) |
-| Experience required | None (2 years IT recommended) |
-| Exam format | 90 questions, multiple choice + performance-based, 90 min |
-| Passing score | 750/900 |
+| Experience required | None required; CompTIA recommends a security administrator role with two years of hands-on experience |
+| Exam format | Up to 90 questions, multiple choice + performance-based, 90 min |
+| Passing score | 750 (scale 100-900) |
+| Exam domains (V8) | General Security Concepts 16%; Threats, Vulnerabilities, and Attacks 24%; Security Architecture 19%; Security Operations 27%; Security Program Management and Oversight 14% |
+| New in V8 | A dedicated objective on the security risks of artificial intelligence (AI), under Threats, Vulnerabilities, and Attacks; V7's objectives summary has no AI objective |
 | Renewal | CE: 50 CPEs in 3 years, or retake |
 | DoD 8570 | Yes (IAT Level II, IAM Level I) |
 | Best for | Entry-level security analyst, junior SOC, IT admin moving into security |
+| Source | CompTIA [Security+ V8](https://www.comptia.org/en-us/certifications/security/v8/), [V7](https://www.comptia.org/en-us/certifications/security/v7/) and [Security+](https://www.comptia.org/en-us/certifications/security/) pages, read 2026-12-15 |
 
 ### ISC2 Certified in Cybersecurity (CC)
 | Attribute | Detail |

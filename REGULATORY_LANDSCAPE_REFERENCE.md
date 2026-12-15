@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 13 min (3,076 words at 230 words a minute)
+About 13 min (3,104 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -70,7 +70,7 @@ The centerpiece. Deadlines are the *reporting* clocks (time to notify an authori
 | US CIRCIA (6 U.S.C. 681b) | US federal | Covered entities in the 16 critical-infrastructure sectors above SBA small-business size | Covered "substantial cyber incident"; ransom payment | CISA | 72h (incident); 24h (ransom payment), *not yet enforceable* | Statute enacted 2022; final rule targeted Sep 2026 (NPRM Apr 2024) | CISA CIRCIA |
 | US NYDFS Part 500 (23 NYCRR 500) | New York State | DFS-licensed financial-services "covered entities" | Reportable cybersecurity event; ransom payment | NYDFS, via online portal | 72h notification; ransom-payment notice 24h, plus 30-day written explanation | 2nd Amendment effective 1 Nov 2023; phase-ins through 1 Nov 2025 | [NYDFS 23 NYCRR 500](https://www.dfs.ny.gov/cybersecurity) |
 | US California breach law (Cal. Civ. Code §1798.82 / .29) | California | Any person/business/agency holding CA residents' personal info | Breach of unencrypted PI (or encrypted + key) | Affected residents; AG if >500 residents | 30 days to residents (per SB 446); AG within 15 days of notifying residents; sample copy to AG if >500 | SB 446 firm deadlines effective 1 Jan 2026 (previously "expedient, without unreasonable delay") | [Cal. Civ. Code §1798.82](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?sectionNum=1798.82.&lawCode=CIV), [CA OAG reporting](https://oag.ca.gov/privacy/databreach/reporting) |
-| US HIPAA Breach Notification (45 CFR 164.400-414) | US healthcare | Covered entities & business associates | Breach of unsecured PHI | Individuals + HHS (+ media if ≥500 in a state/jurisdiction) | ≤60 days to individuals & HHS for ≥500; <500 logged and reported to HHS annually | In force | [HHS Breach Rule](https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html), [GRC_REFERENCE.md](GRC_REFERENCE.md) |
+| US HIPAA Breach Notification (45 CFR 164.400-414) | US healthcare | Covered entities & business associates | Breach of unsecured PHI | Individuals; HHS (contemporaneously if 500+ individuals); media if >500 residents of a State/jurisdiction | ≤60 days to individuals; HHS contemporaneously for 500+ individuals; <500 logged and reported to HHS annually | In force | [HHS Breach Rule](https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html), [GRC_REFERENCE.md](GRC_REFERENCE.md) |
 | GDPR (Reg (EU) 2016/679, Art. 33-34; UK GDPR mirrors) | EU/EEA (+ UK) | Controllers (processors notify their controller) | Personal data breach | Supervisory authority; data subjects if high risk | 72h to the supervisory authority; data subjects "without undue delay" if high risk | In force since 25 May 2018 | [GDPR Art. 33](https://gdpr-info.eu/art-33-gdpr/), [FRAMEWORKS.md](FRAMEWORKS.md) |
 
 Reading the matrix: most EU regimes now share a 24h / 72h / longer-form cascade, but the *trigger* differs (network incident vs. financial ICT incident vs. exploited product vulnerability vs. personal-data breach), so a single event can start several clocks at once. See [Conflicting Clocks](#conflicting-clocks-practical-guidance).
@@ -157,7 +157,7 @@ All 50 states have breach-notification statutes; requirements vary by definition
 ### US HIPAA Breach Notification Rule (45 CFR 164.400-414)
 
 - Scope. Covered entities (health plans, clearinghouses, most providers) and business associates handling unsecured PHI.
-- Reporting timeline. Notify affected individuals and HHS without unreasonable delay, no later than 60 days after discovery; breaches of ≥500 residents in a state/jurisdiction also require media notice and prompt HHS reporting; <500 are logged and reported to HHS annually. Business associates notify the covered entity (typically within 60 days).
+- Reporting timeline. Notify affected individuals without unreasonable delay, no later than 60 days after discovery; breaches of 500 or more individuals also require notice to HHS contemporaneously with the individual notice, and breaches of more than 500 residents of a State or jurisdiction also require media notice (no later than 60 days); fewer than 500 are logged and reported to HHS annually. Business associates notify the covered entity (typically within 60 days).
 - Detail. Full technical/administrative safeguard and BAA guidance lives in [GRC_REFERENCE.md](GRC_REFERENCE.md#hipaa) and [GRC_COMPLIANCE_REFERENCE.md](GRC_COMPLIANCE_REFERENCE.md); this doc carries only the notification clock.
 - Source. [HHS Breach Notification Rule](https://www.hhs.gov/hipaa/for-professionals/breach-notification/index.html).
 

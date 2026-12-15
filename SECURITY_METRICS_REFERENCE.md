@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 38 min (8,838 words at 230 words a minute)
+About 38 min (8,847 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -1102,7 +1102,7 @@ Direct Cost Components:
 Indirect Cost Components:
 - Business downtime (revenue-generating systems unavailable × hourly revenue)
 - Customer churn (estimated based on incident severity and sector)
-- Regulatory fines (GDPR: up to 4% global annual revenue; HIPAA: up to $1.9M per violation category)
+- Regulatory fines (GDPR: up to 4% global annual revenue; HIPAA: civil penalties capped at $2,190,294 per year for identical violations, 45 CFR 102.3)
 - Reputational damage (stock price impact, brand value decline)
 
 IBM Cost of a Data Breach 2024 global average: $4.88M per breach. Track your organization's rolling 12-month mean incident cost against this benchmark.

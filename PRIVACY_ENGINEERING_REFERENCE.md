@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 19 min (4,377 words at 230 words a minute)
+About 19 min (4,398 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -294,7 +294,7 @@ CPPA (California Privacy Protection Agency): Independent enforcement body create
 | APPI | Japan | 2003, major revisions 2022 | Opt-in consent for sensitive data; 3rd party transfer restrictions; breach notification to PPC and subjects; PPC as authority |
 | PDPA (Thailand) | Thailand | Jun 2022 | GDPR-inspired; consent-first; PDPC as authority; fines up to THB 5M criminal + THB 3M administrative |
 | PDPA (Singapore) | Singapore | Jul 2014, amended 2021 | Consent, purpose limitation, data breach notification (mandatory since 2021); PDPC; fines up to S$1M |
-| HIPAA | US healthcare | 1996, updated 2013 (Omnibus) | PHI protection; Privacy Rule + Security Rule; BAAs with vendors; breach notification to HHS + patients; fines up to $1.9M/category/year |
+| HIPAA | US healthcare | 1996; 2013 Omnibus; 2026 Privacy Rule (access, fees, notice), eff. 19 Jan 2027, compliance 19 Jul 2027 | PHI protection; Privacy Rule + Security Rule; BAAs with vendors; breach notification to HHS + patients; civil penalties capped at $2,190,294/year for identical violations (45 CFR 102.3) |
 | GLBA (GLB Act) | US financial | 1999 | Safeguards Rule (FTC); require financial institutions to protect NPI; written security plan; vendor oversight |
 | FERPA | US education | 1974 | Protect student education records; parental rights until age 18; restrict disclosure without consent; no fines but loss of federal funding |
 | COPPA | US children online | 1998, updated 2013 | Verifiable parental consent for under-13 data collection; no behavioral advertising to children; FTC enforcement; up to $51,744/violation |

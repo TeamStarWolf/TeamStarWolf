@@ -3726,7 +3726,11 @@
             if (!/^hubs\//.test(hub[1])) { return; }
             var here = '#/' + myFile.replace(/\.md$/i, '');
             if (here === '#/' + hub[1]) { return; }   // on the hub page itself
-            getText(hub[1] + '.md').then(function (md) {
+            // A folder-root chain entry ends in "/" (e.g. "hubs/"); its file is the folder
+            // README, the way docsify resolves a trailing-slash route, not "<route>.md" (which
+            // 404s). Guarded by scripts/check_sibling_fetch.js.
+            var hubFile = /\/$/.test(hub[1]) ? hub[1] + 'README.md' : hub[1] + '.md';
+            getText(hubFile).then(function (md) {
               // The route may have changed while the hub page was fetched.
               side = document.querySelector('.sidebar-nav');
               if (!side || vm.route.file !== myFile || side.querySelector('.tsw-siblings')) { return; }

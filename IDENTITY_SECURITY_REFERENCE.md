@@ -20,7 +20,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 16 min (3,650 words at 230 words a minute)
+About 16 min (3,669 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -99,7 +99,8 @@ Data Breach Investigations Report (DBIR):
 - 68 % of breaches involved a non-malicious human element (the 2024 edition
   narrowed this from the 74 % reported in 2023 by excluding malicious insiders)
 - 77 % of Basic Web Application Attacks involved stolen credentials
-- Stolen credentials remain the top way attackers gain initial access
+- Stolen credentials appeared in about one-third (31 %) of breaches over the
+  past decade
 - A breach took on average 258 days to identify and contain (194 to identify
   plus 64 to contain), per IBM Cost of a Data Breach 2024
 
@@ -195,7 +196,7 @@ Defenses:
 | Hardware token (FIDO2) | CTAP2 | Yes | YubiKey 5 NFC, FEITIAN ePass |
 | Hardware token (YubiKey OTP) | Yubico OTP (AES-128) | No (replay-proof but not phishing-resistant) | YubiKey 5 |
 | Certificate-based (CBA) | X.509 / TLS client cert | Yes | Smart cards, PIV, CAC |
-| Windows Hello for Business | TPM-bound key/certificate (not FIDO2) | Yes | Windows 10/11 enterprise |
+| Windows Hello for Business | TPM-bound key or certificate (works with FIDO2/WebAuthn) | Yes | Windows 10/11 enterprise |
 
 ---
 
@@ -258,8 +259,9 @@ Windows Hello for Business (WHfB):
   Cloud Kerberos Trust (hybrid: requires Entra Kerberos)
 - Requires: cloud Kerberos trust needs Windows 10 21H2 (KB5010415) or
   Windows 11 21H2 (KB5010414) and later; key and certificate trust run on any
-  supported Windows version. TPM 2.0 recommended (keys fall back to software
-  without a TPM). Microsoft Entra joined or Microsoft Entra hybrid joined
+  supported Windows version. The key pair is bound to the TPM when available,
+  otherwise protected in software. Microsoft Entra joined or Microsoft Entra
+  hybrid joined
 
 Microsoft Authenticator Passwordless:
 - Phone sign-in: push + biometric/PIN
@@ -326,8 +328,9 @@ Real Incident (Uber 2022):
   eventually approved one and the attacker signed in
 - The attacker then reached other employee accounts and internal tools,
   including G-Suite and Slack, and posted to a company-wide Slack channel
-  (per Uber's own security update; widely reported WhatsApp/PAM/AWS details were
-  the attacker's claims, not in Uber's statement)
+  (per Uber's own security update; the WhatsApp contact and the claims of full
+  privileged-access-tool and cloud-console access come from the attacker's own
+  account and are not confirmed by Uber)
 
 Defenses:
 - Number matching (Microsoft Authenticator): app displays a 2-digit number;
@@ -499,11 +502,13 @@ Named Location Definition (Trusted HQ):
 # Install required modules
 Install-Module Microsoft.Graph.Identity.SignIns -Scope CurrentUser
 Install-Module Microsoft.Graph.Identity.Governance -Scope CurrentUser
+Install-Module Microsoft.Graph.Reports -Scope CurrentUser
 
-# Connect
-Connect-MgGraph -Scopes "IdentityRiskyUser.Read.All",
+# Connect (scopes match the commands this block runs)
+Connect-MgGraph -Scopes "IdentityRiskyUser.ReadWrite.All",
+                         "AuditLog.Read.All",
                          "Policy.Read.All",
-                         "Policy.ReadWrite.ConditionalAccess"
+                         "Policy.ReadWrite.AuthenticationMethod"
 
 # List high-risk users
 Get-MgRiskyUser -Filter "riskLevel eq 'high'" |
@@ -535,7 +540,7 @@ Update-MgPolicyAuthenticationMethodPolicyAuthenticationMethodConfiguration `
 Get-MgIdentityConditionalAccessNamedLocation | Select-Object DisplayName, Id
 
 # Export sign-in logs (last 30 days); review riskLevelDuringSignIn for risk
-$start = (Get-Date).AddDays(-30).ToString("yyyy-MM-ddTHH:mm:ssZ")
+$start = [datetime]::UtcNow.AddDays(-30).ToString("yyyy-MM-ddTHH:mm:ssZ")
 Get-MgAuditLogSignIn -All -Filter "createdDateTime ge $start" |
     Export-Csv signins.csv -NoTypeInformation
 ```

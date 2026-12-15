@@ -18,7 +18,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 14 min (3,218 words at 230 words a minute)
+About 15 min (3,336 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -90,8 +90,8 @@ No review recorded yet
 | Net-NTLMv2 | `User::Domain:challenge:hash:blob` | 5600 | Active Directory network auth; from Responder capture |
 | bcrypt | `$2a$12$N9qo8uLOickgx2ZMRZoMyeIjZAgcfl7p92ldGxad68LJZdL17lhWy` | 3200 | 60 chars; `$2a$`, `$2b$`, `$2y$` prefixes |
 | scrypt | `$s2$16384$8$1$SALT$HASH` | 8900 | Memory-hard; less common in databases |
-| Argon2id | `$argon2id$v=19$m=65536,t=3,p=4$c2FsdHNhbHRzYWx0$RdescudvJCsgt3ub+b+dWRWJTmaaJObG` | 13400 | PHC winner; preferred KDF |
-| PBKDF2-SHA256 | `pbkdf2_sha256$260000$SALT$HASH` | 10900 | Django default; FIPS-compliant |
+| Argon2id | `$argon2id$v=19$m=65536,t=3,p=4$c2FsdHNhbHRzYWx0$RdescudvJCsgt3ub+b+dWRWJTmaaJObG` | 34000 | PHC winner; preferred KDF (mode 34000 added in hashcat v7.0.0) |
+| PBKDF2-SHA256 (Django) | `pbkdf2_sha256$260000$SALT$HASH` | 10000 | Django default (generic PBKDF2-HMAC-SHA256 is mode 10900) |
 | MD5crypt | `$1$SALT$HASH` | 500 | Old Linux/BSD passwords |
 | SHA512crypt | `$6$SALT$HASH` | 1800 | Modern Linux `/etc/shadow` |
 | sha256crypt | `$5$SALT$HASH` | 7400 | Linux alternative |
@@ -101,7 +101,7 @@ No review recorded yet
 | Kerberos TGS AES256 | `$krb5tgs$18$*user*domain*service*...` | 19700 | AES-256 Kerberoasting (harder to crack) |
 | DPAPI MasterKey | Binary blob (80 bytes typically) | N/A | Windows credential store; encrypted with user password |
 | WPA/WPA2 Handshake | PMKID / hccapx format | 22000 / 2500 | Wi-Fi pre-shared key cracking |
-| WPA-PMKID | `WPA*01*PMKID*BSSID*STA*ESSID*` | 22801 | Clientless WPA capture (hcxtools) |
+| WPA-PMKID | `WPA*01*PMKID*BSSID*STA*ESSID*` | 22000 | Clientless WPA capture (hcxtools); 22000 format |
 | SHA-1 salted | `SALT:HASH` or `HASH:SALT` | various | Many web apps; identify by context |
 | MySQL 4.x | `606717496665bcba` | 200 | Older MySQL hashes |
 | MySQL 5.x | `*2470C0C06DEE42FD1618BB99005ADCA2EC9D1E19` | 300 | Current MySQL password hashes |
@@ -110,7 +110,7 @@ No review recorded yet
 | Cisco Type 9 | `$9$SALT$HASH` | 9300 | scrypt; IOS 15.3(3)+ |
 | Oracle 11g | `S:HASH` | 112 | SHA-1 with salt |
 | MSSQL 2012+ | `0x0200HASH` | 1731 | SHA-512; `sys.sql_logins` |
-| SAP CODVN B | `{SHA}HASH` | 10300 | SAP application passwords |
+| SAP CODVN H | `{SHA}HASH` | 10300 | SAP application passwords (iSSHA-1; CODVN B BCODE is 7700) |
 | vBulletin 3.x | `HASH:SALT` | 2611 | MD5 salted |
 | phpBB3 | `$H$SALT$HASH` | 400 | Phpass portable hash |
 
@@ -181,7 +181,7 @@ mysql -u root -p -e "SELECT user, authentication_string FROM mysql.user;"
 
 Hashcat is GPU-accelerated using NVIDIA CUDA or AMD OpenCL/ROCm, achieving massively parallel hash computations. CPU-only cracking is feasible only for slow hashes (bcrypt, Argon2id) where GPU advantages diminish.
 
-Performance benchmarks (approximate):
+Performance benchmarks (approximate, for illustration only; actual speeds vary by hashcat version, GPU drivers, and configuration):
 
 | Hardware | MD5 (mode 0) | NTLM (mode 1000) | bcrypt w=12 (mode 3200) |
 |----------|-------------|------------------|------------------------|
@@ -775,7 +775,7 @@ crunch 10 10 -t Company@@## -o company_pattern.txt # Company + 2 alpha + 2 digit
 
 The following algorithms are cryptographically fast, designed for speed, which makes them catastrophically unsuitable for password storage:
 
-| Algorithm | Why Unsuitable | Example Attack Speed (RTX 4090) |
+| Algorithm | Why Unsuitable | Example Attack Speed (RTX 4090, illustrative) |
 |-----------|---------------|-------------------------------|
 | MD5 (unsalted) | Reversible via rainbow table; ~164 GH/s cracking | All 8-char passwords cracked in ~seconds |
 | MD5 (salted) | Still 164 GH/s per salt; GPU makes salting irrelevant at scale | Minutes-hours for most passwords |
@@ -831,10 +831,11 @@ $hash = password_hash($password, PASSWORD_ARGON2ID, [
 $valid = password_verify($password, $hash);
 ```
 
-OWASP 2023 minimum parameters:
-- `m=19456` (19 MiB), `t=2`, `p=1`: absolute minimum
-- `m=65536` (64 MiB), `t=3`, `p=4`: recommended
-- `m=262144` (256 MiB), `t=4`, `p=8`: high-security contexts
+OWASP Password Storage Cheat Sheet minimum configurations (read 2026-12-15):
+- `m=47104` (46 MiB), `t=1`, `p=1`
+- `m=19456` (19 MiB), `t=2`, `p=1` (equivalent defense)
+
+Higher memory, such as the `m=65536` (64 MiB) in the example above, raises the cost further.
 
 #### bcrypt: Second Choice (Wide Compatibility)
 
@@ -877,7 +878,7 @@ if (password_needs_rehash($hash, PASSWORD_BCRYPT, ['cost' => 14])) {
 ```
 
 Work factor guidance:
-- Minimum: 10 (OWASP 2023 minimum; deprecated)
+- Minimum: 10 (OWASP Password Storage Cheat Sheet minimum; bcrypt is for legacy systems only)
 - Recommended: 12 (hash takes ~0.3 seconds; good balance)
 - High security: 14 (hash takes ~1.5 seconds; privileged accounts)
 - Target ~1 second hash time on target hardware; adjust rounds accordingly
@@ -892,7 +893,7 @@ import hashlib, os, base64
 
 def pbkdf2_hash(password: str) -> str:
     salt = os.urandom(32)                         # 256-bit salt
-    iterations = 600000                            # OWASP 2023: 600,000 for SHA-256
+    iterations = 600000                            # OWASP: 600,000 for SHA-256
     key = hashlib.pbkdf2_hmac(
         'sha256',
         password.encode('utf-8'),
@@ -909,8 +910,9 @@ def pbkdf2_verify(password: str, stored: str) -> bool:
     key = hashlib.pbkdf2_hmac('sha256', password.encode(), salt, int(iterations))
     return hmac.compare_digest(key.hex(), hash_hex)  # Constant-time comparison
 
-# Django uses PBKDF2-SHA256 by default with 600,000 iterations (Django 4.2+)
-# Format: pbkdf2_sha256$600000$SALT$HASH
+# Django's default PBKDF2-SHA256 iteration count rose each release:
+# 4.2: 600,000; 5.0: 720,000; 5.1: 870,000; 5.2: 1,000,000
+# Format: pbkdf2_sha256$<iterations>$SALT$HASH
 
 # Java: Spring Security
 PasswordEncoder encoder = new Pbkdf2PasswordEncoder("", 16, 600000,
@@ -919,10 +921,10 @@ String encoded = encoder.encode(rawPassword);
 boolean matches = encoder.matches(rawPassword, encoded);
 ```
 
-Iteration count guidance (OWASP 2023):
-- PBKDF2-SHA1: 1,300,000 iterations
-- PBKDF2-SHA256: 600,000 iterations
-- PBKDF2-SHA512: 210,000 iterations
+Iteration count guidance (OWASP Password Storage Cheat Sheet, read 2026-12-15):
+- PBKDF2-SHA256: 600,000 iterations (recommended)
+- PBKDF2-SHA512: 220,000 iterations
+- PBKDF2-SHA1: 1,400,000 iterations (legacy only; do not select for new systems)
 
 #### scrypt: Memory-Hard Alternative
 
@@ -935,7 +937,7 @@ import hashlib, os
 def scrypt_hash(password: str) -> str:
     salt = os.urandom(32)
     # OWASP recommendation: N=2^17, r=8, p=1 (128 MiB memory)
-    # Minimum: N=2^15 (32 MiB), r=8, p=1
+    # Lower-memory option: N=2^15 (32 MiB), r=8, p=3
     key = hashlib.scrypt(
         password.encode('utf-8'),
         salt=salt,
@@ -951,15 +953,15 @@ def scrypt_hash(password: str) -> str:
 # N=32768, r=8: 128 * 32768 * 8 = 32 MiB (minimum for OWASP)
 ```
 
-### Parameters Comparison (OWASP 2023)
+### Parameters Comparison (OWASP Password Storage Cheat Sheet, read 2026-12-15)
 
 | Algorithm | OWASP Minimum Parameters | Memory Required | GPU-Resistant | FIPS-Compliant |
 |-----------|--------------------------|----------------|---------------|----------------|
 | Argon2id | t=2, m=19456 KiB (19 MiB), p=1 | 19 MiB min | Yes (memory-hard) | No (not FIPS) |
 | bcrypt | work factor ≥ 10 (recommend 12) | ~4 KiB | Moderate | No |
-| scrypt | N=2^15 (32768), r=8, p=1 | 32 MiB min | Yes (memory-hard) | No |
+| scrypt | N=2^15 (32768), r=8, p=3 | 32 MiB min | Yes (memory-hard) | No |
 | PBKDF2-SHA256 | 600,000 iterations | Minimal | No | Yes |
-| PBKDF2-SHA512 | 210,000 iterations | Minimal | No | Yes |
+| PBKDF2-SHA512 | 220,000 iterations | Minimal | No | Yes |
 
 ### Pepper (Application-Level Secret)
 
@@ -984,12 +986,12 @@ def hash_with_pepper(password: str) -> str:
 
 ## Enterprise Password Policies
 
-### NIST SP 800-63B (2024 Revision) Key Guidelines
+### NIST SP 800-63B-4 (Revision 4, 2025) Key Guidelines
 
-NIST guidance has dramatically changed from legacy complexity rules. The 2024 revision codifies these modern recommendations:
+NIST guidance has dramatically changed from legacy complexity rules. Revision 4 (SP 800-63B-4, published 2025) codifies these modern recommendations:
 
 What to REQUIRE:
-- Minimum 8 characters for memorized secrets (longer strongly encouraged)
+- Minimum 15 characters for a password used alone (single-factor); minimum 8 characters when the password is only part of multi-factor authentication
 - Allow up to at least 64 characters
 - Accept all printable ASCII and Unicode (including spaces: enables passphrases)
 - Check against breached password lists at creation and change
@@ -1054,9 +1056,9 @@ Get-AzureADPasswordProtectionSummaryReport  # Policy effectiveness report
 
 ### CIS Benchmark Password Recommendations
 
-| Setting | CIS Level 1 Recommendation | NIST SP 800-63B |
+| Setting | CIS recommendation | NIST SP 800-63B-4 |
 |---------|---------------------------|-----------------|
-| Minimum password length | 14 characters | 8 characters (encourage longer) |
+| Minimum password length | 14 (8 with MFA) | 15 single-factor; 8 with another factor |
 | Maximum password length | 128+ characters | At least 64 characters |
 | Complexity requirements | Not required | Not required |
 | Password rotation | Not required (only on breach) | Only on suspected compromise |
@@ -1226,7 +1228,7 @@ vault read ad/creds/sql-admin
 | Phishing (AiTM proxy) | No: unless phishing-resistant | Evilginx2 bypasses TOTP |
 | SIM swap | No | Defeats SMS OTP; not TOTP/hardware keys |
 
-### NIST AAL Levels (SP 800-63B)
+### NIST AAL Levels (SP 800-63B-4)
 
 | Level | Description | Factors Required | Examples | Use Cases |
 |-------|-------------|-----------------|---------|-----------|
@@ -1475,9 +1477,9 @@ Revoke-AzureADUserAllRefreshToken -ObjectId "user-object-id"
 
 | Standard | Password/Auth Requirements |
 |----------|--------------------------|
-| NIST SP 800-63B Rev. 4 | Argon2id/PBKDF2/bcrypt/scrypt for storage; 8-char min; ban breached passwords; no forced rotation |
-| OWASP ASVS 5.0 (V6 Authentication; was v4.0 §V2.1) | Argon2id preferred; bcrypt/scrypt/PBKDF2 acceptable; 12-char min recommended; MFA required for sensitive |
-| PCI DSS 4.0 | MFA for all non-console admin access; min 12 characters; 90-day rotation (or behavioral controls) |
+| NIST SP 800-63B-4 | Argon2id/PBKDF2/bcrypt/scrypt for storage; 15-char min for single-factor (8 with another factor); ban breached passwords; no forced rotation |
+| OWASP ASVS 5.0 (V6 Authentication, §6.2; was v4.0 §V2.1) | Argon2id preferred; bcrypt/scrypt/PBKDF2 acceptable; 8-char min, 15 strongly recommended (§6.2.1); MFA required from L2 |
+| PCI DSS 4.0.1 | MFA for all non-console admin access; min 12 characters (8 if 12 unsupported), Req 8.3.6; for password-only use, change every 90 days or dynamically analyze posture, Req 8.3.9 |
 | HIPAA | Strong authentication; unique user IDs; automatic logoff; encryption of credentials |
 | SOC 2 CC6.1 | Logical access controls; MFA for remote access; credential management |
 | CIS Control 5 | Account management; MFA; privileged account separation; LAPS |
@@ -1498,4 +1500,4 @@ Revoke-AzureADUserAllRefreshToken -ObjectId "user-object-id"
 
 ---
 
-*Reference compiled from OWASP Password Storage Cheat Sheet (2023), NIST SP 800-63B Rev. 4, CIS Benchmark v8, Microsoft Security Documentation, Hashcat documentation, MITRE ATT&CK v20.0, and community research on password security.*
+*Reference compiled from OWASP Password Storage Cheat Sheet, NIST SP 800-63B-4, CIS Controls v8 (Safeguard 5.2), Microsoft Security Documentation, Hashcat documentation, MITRE ATT&CK v20.0, and community research on password security. Standards figures verified against issuer pages, read 2026-12-15.*

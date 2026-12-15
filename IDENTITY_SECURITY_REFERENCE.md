@@ -521,17 +521,22 @@ Get-MgIdentityConditionalAccessPolicy |
 
 # Read the authentication methods policy
 $policy = Get-MgPolicyAuthenticationMethodPolicy
-# Enable FIDO2 in the authentication methods policy
+# Enable FIDO2 in the authentication methods policy (the @odata.type
+# discriminator must be included in the body)
+$fido2 = @{
+    "@odata.type" = "#microsoft.graph.fido2AuthenticationMethodConfiguration"
+    state         = "enabled"
+}
 Update-MgPolicyAuthenticationMethodPolicyAuthenticationMethodConfiguration `
     -AuthenticationMethodConfigurationId "fido2" `
-    -State "enabled"
+    -BodyParameter $fido2
 
 # Block legacy auth: check Named Locations
 Get-MgIdentityConditionalAccessNamedLocation | Select-Object DisplayName, Id
 
 # Export sign-in logs (last 30 days); review riskLevelDuringSignIn for risk
 $start = (Get-Date).AddDays(-30).ToString("yyyy-MM-ddTHH:mm:ssZ")
-Get-MgAuditLogSignIn -Filter "createdDateTime ge $start" |
+Get-MgAuditLogSignIn -All -Filter "createdDateTime ge $start" |
     Export-Csv signins.csv -NoTypeInformation
 ```
 

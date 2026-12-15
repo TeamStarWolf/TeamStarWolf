@@ -184,4 +184,9 @@ exclude = [
   '^https://cloudidentity\.googleapis\.com/v1/groups/?$',
   '^https://medium\.com/mlearning-ai/careful-who-you-colab-with-fa8001f933e7/?$',
   '^https://mydomain\.com/folder/file\.sct/?$',
+
+  # Added 2026-12-15 (PR 507, DoD 8570 -> 8140 on CERTIFICATIONS.md): the DoD Cyber Workforce host returns
+  # Akamai "Access Denied" (403) to automated clients but 200 in a browser; both links verified live.
+  '^https://www\.cyberworkforce\.mil/DoD-8140/Document-Library/?$',
+  '^https://www\.cyberworkforce\.mil/Portals/157/8140/QM/documents/unclass-dod-manual-8140_03\.pdf/?$',
 ]

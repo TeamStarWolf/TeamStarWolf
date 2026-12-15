@@ -445,7 +445,7 @@ Research compensation thoroughly before any negotiation. Key sources:
 
 ## Related Resources
 - [Career Paths](CAREER_PATHS.md): role descriptions, salary ranges, and progression maps
-- [Certifications Reference](CERTIFICATIONS.md): 40+ certs with costs, difficulty, and DoD 8570 status
+- [Certifications Reference](CERTIFICATIONS.md): 40+ certs with costs, difficulty, and DoD 8140 status
 - [Hands-On Labs](LABS.md): HTB, THM, BTLO, and other practice platforms
 - [HTB Learning Tracks](research/HTB_TRACKS.md): structured learning paths on HackTheBox
 - [Security Tools Reference](TOOLS.md): tool matrix by category

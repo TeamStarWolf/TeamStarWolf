@@ -17,7 +17,7 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Length</th><td>
 
-Lookup page: 2,708 words, 77% in tables; look entries up from Start at or the search (about 12 min end to end at 230 words a minute)
+Lookup page: 2,761 words, 77% in tables; look entries up from Start at or the search (about 12 min end to end at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -63,8 +63,9 @@ A comprehensive reference for cybersecurity certifications, organized by domain,
 | Item | Detail |
 |---|---|
 | Source | [DoD 8140 Qualification Matrix V3.0](https://www.cyberworkforce.mil/DoD-8140/Document-Library/), dated 5 October 2026, read 2026-12-15 |
-| What 8140 replaced | DoD 8140 replaced the retired DoD 8570 baseline; a certification no longer carries an IAT/IAM/CSSP level |
-| How to read the rows | Under 8140 a certification is a qualification option for specific Defense Cyber Workforce Framework (DCWF) work roles at a Basic, Intermediate or Advanced proficiency level; the counts and levels below use the matrix's own terms, and the matrix lists the specific work roles |
+| What 8140 replaced | [DoD Manual 8140.03](https://www.cyberworkforce.mil/Portals/157/8140/QM/documents/unclass-dod-manual-8140_03.pdf) (effective 15 February 2023) incorporates and cancels DoD 8570.01-M, the 8570 baseline; the matrix has no IAT, IAM or CSSP column |
+| How to read the rows | A certification is a qualification option for specific Defense Cyber Workforce Framework (DCWF) work roles at a Basic, Intermediate or Advanced proficiency level; the counts and levels below use the matrix's own terms, and the matrix lists the specific work roles |
+| Validation status | The matrix marks each row Active or Pending Validation, and the counts below include both. Pending: Security+ 1 of 30, CySA+ 2 of 22, PenTest+ 1 of 22, GCIH 3 of 22, CCSP 1 of 27, CISSP 1 of 22, Cloud+ 1 of 29; CEH has none |
 
 ---
 

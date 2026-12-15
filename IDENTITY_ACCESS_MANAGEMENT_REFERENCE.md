@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 13 min (3,034 words at 230 words a minute)
+About 13 min (3,064 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -620,7 +620,7 @@ Grant Controls (require ALL or ANY):
   Require MFA
   Require compliant device (Intune)
   Require Hybrid AD joined device
-  Require approved client app (retiring March 2026; use app protection policy)
+  Require approved client app (read-only since 2026-06-30)
   Require app protection policy (MAM)
   Require password change (risk remediation)
 
@@ -630,6 +630,10 @@ Session Controls:
   MCAS session proxy   → Session control; now Defender for Cloud Apps
   Token binding        → Prevent token theft replay
 ```
+
+"Require approved client app" has been read-only since 2026-06-30: existing
+enabled policies stay enforced, but new or edited policies must instead use
+"Require app protection policy" (Microsoft Entra migration guidance).
 
 Entra ID PIM (Privileged Identity Management):
 ```

@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 13 min (3,064 words at 230 words a minute)
+About 13 min (3,068 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -948,13 +948,13 @@ Audit: all requests, approvals, and grants logged to Cloud Audit Logs
 
 | Platform | Deployment | Key Strengths |
 |---------|-----------|--------------|
-| SailPoint IdentityNow (now Identity Security Cloud) | SaaS/cloud | AI-powered role management, certifications, access requests, SoD |
+| SailPoint IdentityNow (later Identity Security Cloud, now SailPoint Human Fabric) | SaaS/cloud | AI-powered role management, certifications, access requests, SoD |
 | SailPoint IIQ | On-prem | Mature, highly customizable, large enterprise |
 | Saviynt | Cloud-native | Converged IGA+PAM+SSPM; strong cloud coverage |
 | IBM Verify Identity Governance | Hybrid | Deep SAP integration, compliance reporting |
 | One Identity Manager | On-prem/cloud | Strong AD/Exchange integration, attestation |
 | Omada Identity | SaaS | European compliance focus, GDPR alignment |
-| Sailpoint IdentityAI | SaaS | AI-driven peer group analysis for access recommendations |
+| SailPoint IdentityAI | SaaS | AI-driven peer group analysis for access recommendations |
 
 ### Access Certification Campaigns
 
@@ -1210,7 +1210,7 @@ Questions to answer:
   "Which policies apply to external consultants accessing SharePoint?"
   "Is there any path to M365 without MFA?"
 
-Entra portal: Azure AD → Security → Conditional Access → What If
+Entra portal: Microsoft Entra admin center → Entra ID → Conditional Access → Policies → What If
 ```
 
 Named Locations Configuration:
@@ -1307,7 +1307,7 @@ Stage 3 – Advanced
 Stage 4 – Optimal
   Fully automated identity orchestration; AI-driven access decisions
   Zero standing privilege; ITDR integration; all workload identity governed
-  CAEP/SSE real-time revocation; behavioral baselines for all principals
+  CAEP/SSF real-time revocation; behavioral baselines for all principals
 ```
 
 ---
@@ -1785,7 +1785,7 @@ A.8.18 Use of privileged utility programs → Privileged access controls
 A.8.25 Secure development life cycle     → Service account governance in SDLC
 ```
 
-PCI DSS v4.0, Requirements 7 & 8:
+PCI DSS v4.0.1, Requirements 7 & 8:
 
 | Requirement | Description | IAM Control |
 |------------|-------------|------------|
@@ -2035,9 +2035,9 @@ Shortlist: top 3 vendors → proof of concept in lab environment
 | SPIFFE | CNCF | spiffe.io |
 | W3C DID | W3C | w3.org/TR/did-core |
 | Verifiable Credentials | W3C | w3.org/TR/vc-data-model |
-| CAEP/SSE | OpenID Foundation | openid.net/wg/sharedsignals |
+| CAEP/SSF | OpenID Foundation | openid.net/wg/sharedsignals |
 | XACML 3.0 | OASIS | docs.oasis-open.org/xacml/3.0 |
-| PCI DSS v4.0 | PCI SSC | pcisecuritystandards.org |
+| PCI DSS v4.0.1 | PCI SSC | pcisecuritystandards.org |
 | HIPAA Security Rule | HHS | hhs.gov/hipaa/for-professionals/security |
 | ISO 27001:2022 | ISO | iso.org/standard/82875.html |
 

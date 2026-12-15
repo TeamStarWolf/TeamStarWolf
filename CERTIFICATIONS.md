@@ -1,6 +1,6 @@
 # Cybersecurity Certifications Reference
 
-> In one minute: A catalog of cybersecurity certifications organized by domain (entry-level, offensive, blue team, DFIR, cloud, management, and more), with each cert's cost, difficulty, exam format, renewal rules, and who it's best for. Use it to pick the right cert for your goal and budget without wading through vendor marketing. It also maps progressions from entry to senior level and flags which certs satisfy DoD 8570 (the US Department of Defense's baseline certification requirement).
+> In one minute: A catalog of cybersecurity certifications organized by domain (entry-level, offensive, blue team, DFIR, cloud, management, and more), with each cert's cost, difficulty, exam format, renewal rules, and who it's best for. Use it to pick the right cert for your goal and budget without wading through vendor marketing. It also maps progressions from entry to senior level and flags which certs are listed under DoD 8140 (the US Department of Defense's cyber workforce qualification program, which replaced the 8570 baseline).
 
 <!-- meta:start (written by scripts/build_doc_meta.py from data/doc_meta.yaml; do not edit) -->
 
@@ -17,12 +17,12 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Length</th><td>
 
-Lookup page: 2,562 words, 76% in tables; look entries up from Start at or the search (about 11 min end to end at 230 words a minute)
+Lookup page: 2,708 words, 77% in tables; look entries up from Start at or the search (about 12 min end to end at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
 
-You are choosing your first or next security cert, you are comparing costs before asking for training budget, or you are checking a cert's renewal or DoD 8570 status
+You are choosing your first or next security cert, you are comparing costs before asking for training budget, or you are checking a cert's renewal or DoD 8140 status
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Start at</th><td>
@@ -57,6 +57,14 @@ No review recorded yet
 <!-- meta:end -->
 
 A comprehensive reference for cybersecurity certifications, organized by domain, with cost, difficulty, renewal requirements, and who should pursue each. For career-progression roadmaps, see [Career Paths & Cert Roadmap](CAREER_PATHS.md).
+
+### DoD 8140 note
+
+| Item | Detail |
+|---|---|
+| Source | [DoD 8140 Qualification Matrix V3.0](https://www.cyberworkforce.mil/DoD-8140/Document-Library/), dated 5 October 2026, read 2026-12-15 |
+| What 8140 replaced | DoD 8140 replaced the retired DoD 8570 baseline; a certification no longer carries an IAT/IAM/CSSP level |
+| How to read the rows | Under 8140 a certification is a qualification option for specific Defense Cyber Workforce Framework (DCWF) work roles at a Basic, Intermediate or Advanced proficiency level; the counts and levels below use the matrix's own terms, and the matrix lists the specific work roles |
 
 ---
 
@@ -97,7 +105,7 @@ A comprehensive reference for cybersecurity certifications, organized by domain,
 | Exam domains (V8) | General Security Concepts 16%; Threats, Vulnerabilities, and Attacks 24%; Security Architecture 19%; Security Operations 27%; Security Program Management and Oversight 14% |
 | New in V8 | A dedicated objective on the security risks of artificial intelligence (AI), under Threats, Vulnerabilities, and Attacks; V7's objectives summary has no AI objective |
 | Renewal | CE: 50 CPEs in 3 years, or retake |
-| DoD 8570 | Yes (IAT Level II, IAM Level I) |
+| DoD 8140 | Listed for 30 DCWF work roles at Basic, Intermediate and Advanced proficiency |
 | Best for | Entry-level security analyst, junior SOC, IT admin moving into security |
 | Source | CompTIA [Security+ V8](https://www.comptia.org/en-us/certifications/security/v8/), [V7](https://www.comptia.org/en-us/certifications/security/v7/) and [Security+](https://www.comptia.org/en-us/certifications/security/) pages, read 2026-12-15 |
 
@@ -147,7 +155,7 @@ A comprehensive reference for cybersecurity certifications, organized by domain,
 | Issuer | CompTIA |
 | Cost | ~$392 |
 | Focus | Threat detection, SIEM, behavioral analysis, incident response |
-| DoD 8570 | Yes (IAT Level III, CSSP Analyst) |
+| DoD 8140 | Listed for 22 DCWF work roles at Intermediate and Advanced proficiency |
 | Best for | SOC analyst L2/L3, detection engineering entry |
 
 ### eLearnSecurity Junior Penetration Tester (eJPT)
@@ -164,7 +172,7 @@ A comprehensive reference for cybersecurity certifications, organized by domain,
 | Issuer | CompTIA |
 | Cost | ~$392 |
 | Focus | Pentest methodology, tools, reporting |
-| DoD 8570 | Yes (CSSP Analyst, CSSP Infrastructure Support) |
+| DoD 8140 | Listed for 22 DCWF work roles at Intermediate and Advanced proficiency |
 | Best for | Entry-to-mid pentest certification alongside eJPT |
 
 ### Certified Ethical Hacker (CEH)
@@ -173,9 +181,9 @@ A comprehensive reference for cybersecurity certifications, organized by domain,
 | Issuer | EC-Council |
 | Cost | ~$1,199 (exam only) |
 | Focus | Broad ethical hacking domains |
-| DoD 8570 | Yes (IAT Level II, CSSP Analyst) |
+| DoD 8140 | Listed for 21 DCWF work roles at Basic, Intermediate and Advanced proficiency |
 | Note | More recognized in enterprise/government than in technical pentest community |
-| Best for | Government contractors, those needing DoD 8570 compliance |
+| Best for | Government contractors, those needing DoD 8140 qualification |
 
 ---
 
@@ -253,7 +261,7 @@ A comprehensive reference for cybersecurity certifications, organized by domain,
 | Issuer | GIAC (SANS) |
 | Cost | ~$949 (exam only) |
 | Focus | Incident handling, attacker techniques, IR process |
-| DoD 8570 | Yes |
+| DoD 8140 | Listed for 22 DCWF work roles at Intermediate and Advanced proficiency |
 | Best for | SOC analysts, IR specialists |
 
 ### GIAC Certified Enterprise Defender (GCED)
@@ -397,7 +405,7 @@ A comprehensive reference for cybersecurity certifications, organized by domain,
 | Cost | $599 |
 | Experience required | 5 years IT + 3 years cloud security (or sponsor) |
 | Focus | Cloud architecture, governance, risk, compliance, data security |
-| DoD 8570 | Yes (IAM Level III) |
+| DoD 8140 | Listed for 27 DCWF work roles at Intermediate and Advanced proficiency |
 | Best for | Senior cloud security architects, vendor-agnostic cloud cert |
 
 ---
@@ -412,7 +420,7 @@ A comprehensive reference for cybersecurity certifications, organized by domain,
 | Experience required | 5 years in 2+ of 8 domains (or Associate path with 0 years) |
 | Exam format | CAT (125-175 questions) or linear (250 questions) |
 | Renewal | 120 CPEs in 3 years, annual AMF |
-| DoD 8570 | Yes (IAM Level I/II/III) |
+| DoD 8140 | Listed for 22 DCWF work roles at Intermediate and Advanced proficiency |
 | Best for | Security managers, architects, CISOs; the industry's top credential |
 
 ### Certified Information Security Manager (CISM)
@@ -581,15 +589,15 @@ Senior / Specialist (5+ years)
 
 ### Cloud Security Certifications
 
-| Certification | Issuer | Level | Cost (USD) | Validity | DoD 8570? |
+| Certification | Issuer | Level | Cost (USD) | Validity | DoD 8140? |
 |---|---|---|---|---|---|
-| AWS Certified Security: Specialty | Amazon | Advanced | $300 | 3 years | No |
-| Azure Security Engineer Associate (AZ-500) | Microsoft | Mid | $165 | Perpetual | No |
-| Microsoft Security Operations Analyst (SC-200) | Microsoft | Mid | $165 | Perpetual | No |
-| Google Professional Cloud Security Engineer | Google | Advanced | $200 | 2 years | No |
-| CCSP (Certified Cloud Security Professional) | ISC2 | Advanced | $599 | 3 years | IAT Level III |
-| CCSK (Certificate of Cloud Security Knowledge) | CSA | Foundation | $395 | Lifetime | No |
-| CompTIA Cloud+ | CompTIA | Mid | $369 | 3 years | No |
+| AWS Certified Security: Specialty | Amazon | Advanced | $300 | 3 years | Not listed |
+| Azure Security Engineer Associate (AZ-500) | Microsoft | Mid | $165 | Perpetual | Not listed |
+| Microsoft Security Operations Analyst (SC-200) | Microsoft | Mid | $165 | Perpetual | Not listed |
+| Google Professional Cloud Security Engineer | Google | Advanced | $200 | 2 years | Not listed |
+| CCSP (Certified Cloud Security Professional) | ISC2 | Advanced | $599 | 3 years | Yes (Int/Adv) |
+| CCSK (Certificate of Cloud Security Knowledge) | CSA | Foundation | $395 | Lifetime | Not listed |
+| CompTIA Cloud+ | CompTIA | Mid | $369 | 3 years | Yes (Basic/Int/Adv) |
 
 ### Offensive Security Certifications
 
@@ -602,7 +610,7 @@ Senior / Specialist (5+ years)
 | OSMR (EXP-312) | Offensive Security | Advanced | $1,499 | 48hr practical | macOS control bypass |
 | BSCP (Burp Suite Certified Practitioner) | PortSwigger | Intermediate | $99 | 4hr practical | Web app focus; Burp Pro fluency required |
 | PNPT (Practical Network Penetration Tester) | TCM Security | Intermediate | $399 | 5-day + report | No MCQ; practical exam; cheaper OSCP alternative |
-| CEH (Certified Ethical Hacker) | EC-Council | Beginner-Mid | $1,199 | MCQ | Lower technical bar than OSCP; DoD approved; widely recognized |
+| CEH (Certified Ethical Hacker) | EC-Council | Beginner-Mid | $1,199 | MCQ | Lower technical bar than OSCP; listed under DoD 8140; widely recognized |
 | GPEN (GIAC Penetration Tester) | SANS/GIAC | Intermediate | $949 (exam only) | MCQ + practical | GIAC quality; expensive but respected; SANS training pairs well |
 | CRTO (Certified Red Team Operator) | Zero-Point Security | Intermediate | £399 | 48hr lab exam | Cobalt Strike focused; outstanding value |
 | CRTE (Certified Red Team Expert) | Altered Security | Advanced | $249 | 24hr | Active Directory red team; excellent AD coverage |
@@ -614,7 +622,7 @@ Senior / Specialist (5+ years)
 |---|---|---|---|---|
 | BTL1 (Blue Team Level 1) | Centri (formerly Security Blue Team) | Beginner-Mid | £399 | 24hr practical; SOC + DFIR + threat intel; excellent value |
 | BTL2 (Blue Team Level 2) | Centri | Advanced | £1,999 | More advanced DFIR and threat hunting |
-| GCIH (GIAC Certified Incident Handler) | SANS/GIAC | Intermediate | $949 | Incident response; DoD 8570 approved (CND Analyst) |
+| GCIH (GIAC Certified Incident Handler) | SANS/GIAC | Intermediate | $949 | Incident response; listed under DoD 8140 |
 | GCFE (GIAC Certified Forensic Examiner) | SANS/GIAC | Intermediate | $949 | Windows DFIR; digital forensics |
 | GCFA (GIAC Certified Forensic Analyst) | SANS/GIAC | Advanced | $949 | Memory forensics; threat hunting; advanced DFIR |
 | GREM (GIAC Reverse Engineering Malware) | SANS/GIAC | Advanced | $949 | Gold standard for malware analysts |
@@ -635,7 +643,7 @@ General Strategy
 - Lab practice for technical certs: OSCP, BTL1, CRTO: no amount of reading substitutes for hands-on
 
 Budget Certification Path (< $500 Total)
-1. CompTIA Security+ (~$369): foundation, DoD 8570 compliant, 3-year validity
+1. CompTIA Security+ (~$369): foundation, DoD 8140 qualifying, 3-year validity
 2. BTL1 (~£399 all-in with exam): practical blue team; great ROI
 3. PNPT (~$399): practical offensive; cheaper than OSCP; accepted by many employers
 

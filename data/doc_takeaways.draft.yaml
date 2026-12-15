@@ -264,7 +264,7 @@ pages:
     items:
       - {"text": "Certifications are grouped by domain, each with cost, difficulty, exam format, renewal rules, and who it suits.", "from": "#cybersecurity-certifications-reference", "quote": "with each cert's cost, difficulty, exam format, renewal rules, and who it's best for."}
       - {"text": "The page maps progressions from entry level to senior level.", "from": "#cybersecurity-certifications-reference", "quote": "It also maps progressions from entry to senior level"}
-      - {"text": "It flags which certifications satisfy DoD 8570, the US Department of Defense baseline certification requirement.", "from": "#cybersecurity-certifications-reference", "quote": "flags which certs satisfy DoD 8570"}
+      - {"text": "It flags which certifications are listed under DoD 8140, the US Department of Defense's cyber workforce qualification program that replaced the 8570 baseline.", "from": "#cybersecurity-certifications-reference", "quote": "flags which certs are listed under DoD 8140"}
   CONTAINER_SECURITY_REFERENCE.md:
     batch: 2
     items:

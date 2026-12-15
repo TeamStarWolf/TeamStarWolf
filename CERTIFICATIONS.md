@@ -17,7 +17,7 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Length</th><td>
 
-Lookup page: 2,808 words, 78% in tables; look entries up from Start at or the search (about 12 min end to end at 230 words a minute)
+Lookup page: 2,811 words, 78% in tables; look entries up from Start at or the search (about 12 min end to end at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -576,9 +576,9 @@ Senior / Specialist (5+ years)
 
 | Tier | Certifications | Typical Cost Range |
 |---|---|---|
-| Free / Low cost | ISC2 CC, BTL1, eJPT, PortSwigger | Free to $250 |
-| Mid-range | Security+, CySA+, CEH, SC-200, AZ-500 | $165 to $750 |
-| Premium | CISSP, CISM, OSCP, CCSP, AWS Security | $300 to $1,500 |
+| Free / Low cost | ISC2 CC, eJPT, PortSwigger | Free to $250 |
+| Mid-range | Security+, CySA+, SC-200, AZ-500, BTL1 | $165 to $750 |
+| Premium | CISSP, CISM, OSCP, CCSP, AWS Security, CEH | $300 to $1,500 |
 | High (with training) | GIAC certs with SANS courses | $7,000 to $9,000 |
 
 > SANS frequently offers Work Study programs (free if you help with event logistics) and OnDemand bundles. Many employers reimburse for GIAC exams taken after SANS courses.
@@ -649,12 +649,12 @@ General Strategy
 - Flashcards for terminology-heavy certs: Security+, CISSP have many acronyms; Anki + Quizlet
 - Lab practice for technical certs: OSCP, BTL1, CRTO: no amount of reading substitutes for hands-on
 
-Budget Certification Path (< $500 Total)
+Budget Certification Path (lowest-cost picks)
 1. CompTIA Security+ ($439): foundation, DoD 8140 qualifying, 3-year validity
 2. BTL1 (~£399 all-in with exam): practical blue team; great ROI
 3. PNPT (~$399): practical offensive; cheaper than OSCP; accepted by many employers
 
-Mid-Range Path (~$1,000-$2,000)
+Mid-Range Path (~$2,000-$2,250 in exam fees)
 1. CompTIA Security+ + CySA+
 2. PNPT or eWPT for offensive
 3. GCIH or BTL2 for defensive

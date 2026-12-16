@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 7 min (1,566 words at 230 words a minute)
+About 7 min (1,588 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -117,7 +117,7 @@ Day-to-day operations include reviewing blocked and allowed traffic, tuning cate
 
 Zscaler integrates with identity providers through `SAML` and `SCIM` so that policy can reference real user and group identity. Device posture can draw on signals from endpoint tools to gate access.
 
-Logging to a SIEM uses two services, one for each access product. Internet Access logs are held in the Zscaler cloud and streamed out by the Nanolog Streaming Service (NSS): either a VM-based NSS server in your network or Cloud NSS, a cloud HTTPS feed, delivers them to the SIEM. Private Access access and policy events are streamed by the Log Streaming Service (LSS), which sends them through a log receiver to the SIEM. Either stream lets a security operations team correlate Zscaler events with endpoint and identity data, and build detections on blocked destinations, sandbox verdicts, and anomalous access.
+Logging to a SIEM uses two services, one for each access product. Internet Access logs are held in the Zscaler cloud and streamed out by the Nanolog Streaming Service (NSS): either a VM-based NSS server in the organization's network or Cloud NSS, a cloud HTTPS feed, delivers them to the SIEM. Private Access logs, such as user activity and connector status, are streamed by the Log Streaming Service (LSS): an App Connector in the organization's environment receives the stream and forwards it to a log receiver, the destination that captures the log types for the SIEM. Either stream lets a security operations team correlate Zscaler events with endpoint and identity data, and build detections on blocked destinations, sandbox verdicts, and anomalous access.
 
 APIs allow configuration and reporting to be automated. Administrators can pull policy, read logs, and manage objects programmatically, which supports version control and change review.
 

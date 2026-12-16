@@ -17,7 +17,7 @@ Intermediate to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 23 min (5,381 words at 230 words a minute)
+About 23 min (5,383 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -779,7 +779,7 @@ Passive asset discovery is mandatory: active scanning can disrupt OT operations.
 | Claroty | Passive network tap + selective active | Deep protocol parsing, vulnerability mapping |
 | Dragos | Passive network tap | Threat intelligence, behavior detection |
 | Nozomi Guardian | Passive network tap | Process variable baselining |
-| Tenable OT | Passive + Tenable.sc active scan | CVE correlation, patch gap analysis |
+| Tenable OT | Passive + Tenable Security Center active scan | CVE correlation, patch gap analysis |
 | Microsoft Defender for IoT | Passive sensor | Azure integration, OT/IoT focus |
 
 ---

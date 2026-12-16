@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 12 min (2,769 words at 230 words a minute)
+About 12 min (2,777 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -60,7 +60,7 @@ No review recorded yet
 - Falcon Insight XDR: EDR/XDR with real-time detection, threat graph and response
 - Falcon Spotlight: scanless, real-time vulnerability management with CVE-to-endpoint mapping and ExPRT.AI exploit-prediction prioritization
 - Falcon Exposure Management (FEM): unified exposure platform consolidating Spotlight (vuln), Surface (EASM) and Discover (asset/app/account discovery)
-- Falcon Surface: external attack surface management (internet-facing exposure); CrowdStrike's current capability page is titled "CrowdStrike EASM" (External Attack Surface Management)
+- Falcon Surface: external attack surface management (internet-facing exposure); CrowdStrike's current capability page names the capability "CrowdStrike EASM" (External Attack Surface Management)
 - Falcon Discover: IT hygiene: unmanaged asset, application and account discovery; CrowdStrike's current capability page presents this as CAASM (Cyber Asset Attack Surface Management)
 - Network Vulnerability Assessment (GA 2025): scanless, agentless assessment of network devices (routers, switches, firewalls) with no extra scanners/hardware
 - Falcon Identity Protection: identity threat detection and response
@@ -180,7 +180,7 @@ CrowdStrikeVulnerabilities
 - Detect-only vs Prevent: a policy in Detect mode logs the behaviour but does NOT block it; a detection record alone does not prove mitigation: confirm the policy mode and that an action was taken.
 - FDR must be enabled by CrowdStrike support, and SIEM ingestion pipelines commonly DROP sensor-health/telemetry-only events as low-signal: a 'silent' host may be a filtered pipeline, not a dead sensor.
 - Spotlight endpoints REQUIRE a filter and reject wildcards; host_last_seen_timestamp is only populated after >=3 days offline, so it is not a general 'last seen' field (use the Hosts API last_seen for that).
-- Spotlight exposes vulnerabilities at GET /spotlight/combined/vulnerabilities/v1 (full records from an FQL filter) and GET /spotlight/queries/vulnerabilities/v1 (IDs only), per the [CrowdStrike Developer Center Spotlight reference](https://developer.crowdstrike.com/api-reference/collections/spotlight/). The following come from CrowdStrike's in-console documentation and are not in that public reference as read 16 December 2026: the sub_status and host_last_seen_timestamp fields, the status value 'expired' and its 45-day/3-day behaviour, and whether apps.remediation.ids is filterable or supports negation (it is a response field, read by PSFalcon). Before operationalizing, confirm the base URL for your Falcon cloud region, the Windows sensor version command for current builds, and the FDR prevention event_simpleName against the Falcon API reference in your console.
+- Spotlight exposes vulnerabilities at GET /spotlight/combined/vulnerabilities/v1 (full records from an FQL filter) and GET /spotlight/queries/vulnerabilities/v1 (IDs only), per the [CrowdStrike Developer Center Spotlight reference](https://developer.crowdstrike.com/api-reference/collections/spotlight/). The following are not in that public reference as read 16 December 2026, so they are unverified here and should be confirmed in CrowdStrike's in-console documentation: the sub_status and host_last_seen_timestamp fields, the status value 'expired' and its 45-day/3-day behaviour, and whether apps.remediation.ids is filterable or supports negation (it is a response field, read by PSFalcon). Before operationalizing, confirm the base URL for your Falcon cloud region, the Windows sensor version command for current builds, and the FDR prevention event_simpleName against the Falcon API reference in your console.
 
 ## Documentation & repositories
 

@@ -24,7 +24,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 8 min (1,779 words at 230 words a minute)
+About 8 min (1,932 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -88,7 +88,7 @@ A single real-world weakness can appear under several identifiers, and deduplica
 Tenable runs from the Nessus engine, through Tenable Vulnerability Management (formerly Tenable.io) and Tenable Security Center (on-premises), up to the Tenable One exposure platform that unifies vulnerability, cloud, identity, and operational-technology findings. Deployment covers network scanners, Nessus Agents, and cloud connectors.
 
 - Findings: `plugins`, grouped into plugin families (for example Windows, Web Servers, SSL, Databases). A plugin encodes the detection logic and the CVEs it covers.
-- Severity: CVSS plus the Vulnerability Priority Rating (VPR), a dynamic score that folds in exploitation and threat context.
+- Severity: CVSS plus the Vulnerability Priority Rating (VPR), a dynamic 0.1 to 10.0 score that estimates the likelihood of exploitation in the next 28 days on top of the CVSS base severity.
 - ServiceNow: the Tenable connector creates Vulnerable Items keyed to the plugin and asset.
 
 ### Qualys
@@ -96,7 +96,7 @@ Tenable runs from the Nessus engine, through Tenable Vulnerability Management (f
 Qualys VMDR (Vulnerability Management, Detection and Response) uses scanner appliances (physical, virtual, or cloud) and the Qualys Cloud Agent.
 
 - Findings: `QIDs` (Qualys IDs), each a detection with a type (Confirmed, Potential, or Information Gathered) and a category.
-- Severity: a 1 to 5 severity level, with the TruRisk score as the prioritization layer.
+- Severity: a 1 to 5 severity level per QID, with the Qualys TruRisk framework as the prioritization layer: a Qualys Detection Score (QDS) from 1 to 100 per detection and an asset-level TruRisk score capped at 1000.
 - ServiceNow: the Qualys integration maps QIDs to Vulnerable Items, and a single item can carry multiple detections.
 
 ### Rapid7 InsightVM
@@ -104,7 +104,7 @@ Qualys VMDR (Vulnerability Management, Detection and Response) uses scanner appl
 InsightVM (the successor to Nexpose) uses scan engines and the Insight Agent.
 
 - Findings: vulnerability checks, reported against assets and asset groups.
-- Severity: CVSS plus the Real Risk Score, a 1 to 1000 scale weighted by exploit and malware exposure.
+- Severity: CVSS plus Active Risk, Rapid7's built-in risk strategy on a 0 to 1000 scale that compounds the latest CVSS metrics with exploit and malware-exposure intelligence. Active Risk replaced the legacy Real Risk strategy, which Rapid7 deprecated on 21 January 2026 along with Temporal, TemporalPlus, Weighted, and PCI ASV 2.0.
 - ServiceNow: the Rapid7 connector feeds Vulnerable Items and supports remediation projects.
 
 ### Microsoft Defender Vulnerability Management
@@ -125,7 +125,7 @@ Falcon Exposure Management (the evolution of Falcon Spotlight) is cloud-only and
 
 ### Wiz
 
-Wiz is a cloud-native application protection platform (CNAPP) that scans cloud workloads agentlessly by reading disk snapshots through the cloud provider API, and ingests control-plane posture through a cloud connector.
+Wiz, which Google Cloud acquired in March 2026, is a cloud-native application protection platform (CNAPP) that scans cloud workloads agentlessly by reading disk snapshots through the cloud provider API, and ingests control-plane posture through a cloud connector. It keeps its own brand and continues to run across AWS, Azure, Google Cloud, and Oracle Cloud.
 
 - Findings: Issues, which combine a detection with context; the platform highlights toxic combinations where several findings together create an attack path (for example a public workload with a critical CVE and a high-privilege role).
 - Severity: Critical through Low, driven by the Wiz risk model rather than CVSS alone.
@@ -141,7 +141,7 @@ Snyk is a developer-first platform for software composition analysis, static ana
 
 ### Invicti
 
-Invicti (which includes the former Acunetix) is a dynamic application security testing (DAST) platform that scans running web applications and APIs.
+Invicti (whose portfolio also includes Acunetix) is a dynamic application security testing (DAST) platform that scans running web applications and APIs.
 
 - Findings: web vulnerabilities by class (for example SQL injection, cross-site scripting, broken access control), mapped to `CWE` and the OWASP Top 10.
 - Severity: Critical through Informational, with proof-based scanning that confirms many findings by safe exploitation to cut false positives.
@@ -149,7 +149,7 @@ Invicti (which includes the former Acunetix) is a dynamic application security t
 
 ### Nessus and OpenVAS
 
-Nessus is the widely deployed standalone scanner underneath Tenable's platforms. OpenVAS, maintained by Greenbone, is the open-source network scanner; its detections are Network Vulnerability Tests (NVTs). Both are the baseline for network and credentialed scanning and are covered with install and command detail in the [Vulnerability Management Reference](/VULNERABILITY_MANAGEMENT_REFERENCE.md).
+Nessus is the widely deployed standalone scanner underneath Tenable's platforms. OpenVAS, maintained by Greenbone, is the open-source network scanner; its detections are called Vulnerability Tests (VTs), historically Network Vulnerability Tests (NVTs), delivered through the Greenbone Community Feed. Both are the baseline for network and credentialed scanning and are covered with install and command detail in the [Vulnerability Management Reference](/VULNERABILITY_MANAGEMENT_REFERENCE.md).
 
 ## A cross-scanner findings catalog
 
@@ -181,7 +181,7 @@ The practical implication for an analyst: deduplicate at the Vulnerable Item and
 
 ## Operational notes
 
-- Credentialed and agent findings outrank unauthenticated findings for accuracy; when they disagree, trust the authenticated result.
+- Credentialed and agent findings outrank unauthenticated findings for missing-patch and configuration accuracy, because they read local state directly; when they disagree on that state, trust the authenticated result. A network check can still confirm exposure the host view misses, such as a service actually reachable or a certificate presented on the wire, so reconcile by finding type rather than overriding the network result in every case.
 - Reconcile overlap: the same host scanned by Tenable, an agent, and a CNAPP will produce three finding sets. Map them to one asset and one CVE before counting.
 - Overlay exploitation signals (KEV, then EPSS, then environment) on top of every platform's native score to set remediation order, rather than fixing by raw severity. See [Vulnerability Prioritization Reference](/VULNERABILITY_PRIORITIZATION_REFERENCE.md).
 - Watch scan coverage, not just scan results: an asset that no model reaches is a silent gap, which is what continuous exposure management is meant to close. See [CTEM Reference](/CTEM_REFERENCE.md).

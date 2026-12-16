@@ -113,6 +113,7 @@ EM_DASH = "\u2014"
 # exporter existed; keep them.
 EXPORT_NAMES = {
     "NEMESIIS_IIS2BLEED_2026": "NemesIIS_IIS2Bleed_2026",
+    "ORACLE24SHELL_2026": "Oracle24Shell_2026",
     "MGM_2019": "MGM_2019",
     "TMOBILE_2021": "T-Mobile_2021",
     "ATLANTA_SAMSAM_2018": "Atlanta_SamSam_2018",

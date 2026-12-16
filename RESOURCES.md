@@ -17,7 +17,7 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Length</th><td>
 
-Lookup page: 1,770 words, 92% in tables; look entries up from Start at or the search (about 8 min end to end at 230 words a minute)
+Lookup page: 1,774 words, 92% in tables; look entries up from Start at or the search (about 8 min end to end at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -138,7 +138,6 @@ A curated reference of books, courses, platforms, communities, and standards for
 | [CyberWire Daily](https://thecyberwire.com/podcasts/daily-podcast) | Dave Bittner | Daily (~20 min) | Concise daily news briefing covering threats, policy, and industry moves |
 | [Unsupervised Learning](https://danielmiessler.com/podcast) | Daniel Miessler | Weekly | Threat intel, security strategy, AI implications, and mental models |
 | [Hacking Humans](https://thecyberwire.com/podcasts/hacking-humans) | Dave Bittner & Joe Carrigan | Weekly | Social engineering tactics, phishing campaigns, and human risk research |
-
 | [The Social-Engineer Podcast](https://www.social-engineer.org/podcast/) | Chris Hadnagy | Variable | Deep dives into SE techniques and psychology |
 | [CISO Series](https://cisoseries.com) | David Spark | Weekly | Career-focused; leadership perspective for security executives |
 | [Defense in Depth](https://cisoseries.com/defense-in-depth/) | David Spark, Allan Alford | Short episodes | Conceptual security strategy; 15-minute format |
@@ -177,6 +176,8 @@ A curated reference of books, courses, platforms, communities, and standards for
 | CryptoHack | [cryptohack.org](https://cryptohack.org) | Interactive cryptography challenges from stream ciphers to elliptic curves |
 | RingZer0 | [ringzer0ctf.com](https://ringzer0ctf.com) | Broad challenge categories including reversing, forensics, web, and crypto |
 
+| Platform | Level | Notes | Site |
+|---|---|---|---|
 | [PortSwigger Web Academy](https://portswigger.net/web-security) | Beginner-Advanced | Web labs; always available | portswigger.net/web-security |
 | [Hack The Box](https://hackthebox.com) | All levels | Machine-based; CTF events | hackthebox.com |
 | [CyberDefenders](https://cyberdefenders.org) | Blue team | DFIR investigations | cyberdefenders.org |

@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 12 min (2,777 words at 230 words a minute)
+About 12 min (2,799 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -63,13 +63,14 @@ No review recorded yet
 - Falcon Surface: external attack surface management (internet-facing exposure); CrowdStrike's current capability page names the capability "CrowdStrike EASM" (External Attack Surface Management)
 - Falcon Discover: IT hygiene: unmanaged asset, application and account discovery; CrowdStrike's current capability page presents this as CAASM (Cyber Asset Attack Surface Management)
 - Network Vulnerability Assessment (GA 2025): scanless, agentless assessment of network devices (routers, switches, firewalls) with no extra scanners/hardware
-- Falcon Identity Protection: identity threat detection and response
+- Falcon Next-Gen Identity Security: identity threat detection and response (ITDR); CrowdStrike's current product page is titled "CrowdStrike Falcon Next-Gen Identity Security"
 - Falcon Cloud Security (CNAPP/CWPP/CSPM) and Falcon Data Security (DLP/DSPM)
 - Falcon Fusion SOAR: workflow automation/orchestration
 - Falcon LogScale (SIEM/next-gen logging) and Falcon Next-Gen SIEM
 - Falcon for IT: IT automation/remediation on the same agent
 - Charlotte AI: agentic/generative AI analyst for triage, prioritization and response
 - Falcon Complete: fully managed MDR service
+- Falcon Adversary OverWatch: managed threat hunting (24/7, cross-domain)
 
 **Architecture & deployment.** 100% cloud-native SaaS with a single lightweight Falcon sensor (agent) per endpoint; all modules are activated on that one agent (no additional agent per capability). Telemetry streams to the CrowdStrike Security Cloud / Threat Graph for correlation and analytics. Vulnerability assessment is 'scanless': derived continuously from sensor telemetry, so there are no scan jobs, scan windows or credentialed scan infrastructure for covered endpoints. Network Vulnerability Assessment extends coverage to network devices without additional scanners, agents or hardware. Covers Windows, macOS, Linux, cloud workloads/containers and, via agentless methods, cloud and network assets.
 

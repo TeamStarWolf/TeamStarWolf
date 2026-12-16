@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 27 min (6,152 words at 230 words a minute)
+About 27 min (6,156 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -1530,14 +1530,14 @@ Attivo Networks (now part of SentinelOne):
 - Automated incident response integration
 - Cloud (AWS/Azure/GCP) deception coverage
 
-SentinelOne Singularity Ranger Deception:
+SentinelOne Singularity Identity:
 - Agent-based deception on existing endpoints
 - Fake credentials and files planted by the agent
 - Network decoys created dynamically
 - Integration with SentinelOne EDR for correlated response
 - Identity-based deception (fake cached credentials)
 
-Illusive Networks:
+Illusive Networks (now Proofpoint Identity Threat Defense):
 - Agentless deception via network-level injection
 - Deceptive credentials planted in memory without agents
 - Active Directory deception

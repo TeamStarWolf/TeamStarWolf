@@ -468,6 +468,9 @@ SELF_TEST_RAWBLOCK = [
     ("| --- | --- |\n| c | d |\n", []),                                     # a delimiter is Shape B's, not a Shape C candidate; the next row begins no block
     ("| a | b |\n| : | : |\n", []),                                         # colon-only delimiter: marked forms a table, so not an offender
     ("| a |\n:::\n", [1]),                                                  # pipeless colon-only row: STRICTER - marked forms a 1-col table, but the no-dash-no-pipe guard rejects ":::", so Shape C flags the header (removing that guard makes this []; absent from the repo)
+    ("| a | b |\n| - |  |\n", [1]),                                         # empty cell: STRICTER - marked forms a table, _is_delimiter_row rejects the empty cell, so Shape C flags the header (accepting an empty cell makes this []; absent from the repo)
+    ("| a | b |\n| - - | - |\n", [1]),                                      # internal space in a cell: STRICTER - marked forms a table, _is_delimiter_row rejects it, so Shape C flags the header (accepting an internal space makes this []; absent from the repo)
+    ("```\ncode\n\n| a | b |\n```\n", []),                                  # pipe line after a blank line INSIDE a fence: masked, not a Shape C candidate (dropping the fence mask from Shape C makes this [4]; pins the mask)
 ]
 
 

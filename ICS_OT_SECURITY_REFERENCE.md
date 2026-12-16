@@ -17,7 +17,7 @@ Intermediate to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 23 min (5,381 words at 230 words a minute)
+About 23 min (5,386 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -666,7 +666,7 @@ client.disconnect()
 | Claroty Platform | Commercial/Passive | Asset discovery, vulnerability assessment, network monitoring |
 | Dragos Platform | Commercial/Passive | Threat detection mapped to ATT&CK for ICS |
 | Nozomi Guardian | Commercial/Passive | Behavioral anomaly detection, passive monitoring |
-| Tenable OT Security | Commercial/Passive | Vulnerability scanning with passive and selective active |
+| Tenable One OT Exposure | Commercial/Passive | Vulnerability scanning with passive and selective active |
 | Plcscan | Open Source | PLC scanner supporting S7, Modbus |
 | Redpoint (Digitalbond) | Open Source | NMAP scripts for ICS protocol enumeration |
 | CyberX (now Microsoft Defender for IoT) | Commercial | OT asset inventory and threat detection |
@@ -779,7 +779,7 @@ Passive asset discovery is mandatory: active scanning can disrupt OT operations.
 | Claroty | Passive network tap + selective active | Deep protocol parsing, vulnerability mapping |
 | Dragos | Passive network tap | Threat intelligence, behavior detection |
 | Nozomi Guardian | Passive network tap | Process variable baselining |
-| Tenable OT | Passive + Tenable.sc active scan | CVE correlation, patch gap analysis |
+| Tenable One OT Exposure | Passive + Tenable Security Center active scan | CVE correlation, patch gap analysis |
 | Microsoft Defender for IoT | Passive sensor | Azure integration, OT/IoT focus |
 
 ---

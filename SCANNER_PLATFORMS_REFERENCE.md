@@ -24,7 +24,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,029 words at 230 words a minute)
+About 9 min (2,030 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -85,7 +85,7 @@ A single real-world weakness can appear under several identifiers, and deduplica
 
 ### Tenable
 
-Tenable runs from the Nessus engine, through Tenable Vulnerability Management (formerly Tenable.io) and Tenable Security Center (on-premises), up to the Tenable One exposure platform that unifies vulnerability, cloud, identity, and operational-technology findings. Deployment covers network scanners, Tenable Agents (the renamed Nessus Agent), and cloud connectors.
+Tenable runs from the Nessus engine, through Tenable One Vulnerability Management (formerly Tenable.io) and Tenable Security Center (on-premises), up to the Tenable One exposure platform that unifies vulnerability, cloud, identity, and operational-technology findings. Deployment covers network scanners, Tenable Agents (the renamed Nessus Agent), and cloud connectors.
 
 - Findings: `plugins`, grouped into plugin families (for example Windows, Web Servers, SSL, Databases). A plugin encodes the detection logic and the CVEs it covers.
 - Severity: CVSS plus the Vulnerability Priority Rating (VPR), a dynamic 0.1 to 10.0 rating from Tenable's Predictive Prioritization that combines a technical-impact component (which Tenable equates to the CVSSv3 impact subscore) with a threat component reflecting recent and likely near-term exploitation activity.

@@ -17,7 +17,7 @@ Intermediate to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 36 min (8,181 words at 230 words a minute)
+About 36 min (8,184 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -1712,7 +1712,7 @@ CNAPP Platforms (commercial):
 | Lacework FortiCNAPP | Anomaly detection, behavioral analysis |
 | Aqua Security | Container/serverless focus, supply chain |
 | Sysdig | Falco-based runtime, eBPF agent |
-| Tenable Cloud Security (Ermetic) | CIEM focus, net-effective permissions |
+| Tenable One Cloud Exposure (Ermetic) | CIEM focus, net-effective permissions |
 | CrowdStrike Falcon Cloud | EDR + cloud workload combined |
 
 ---
@@ -1974,7 +1974,7 @@ Cloud Infrastructure Entitlement Management tools analyze net-effective permissi
 
 | Tool | Approach |
 |---|---|
-| Tenable Cloud Security (Ermetic) | Net-effective permissions graph; human + machine identities |
+| Tenable One Cloud Exposure (Ermetic) | Net-effective permissions graph; human + machine identities |
 | Authomize | Identity security platform; cross-cloud |
 | CrowdStrike Falcon CIEM | Integrated with EDR platform |
 | Wiz CIEM | Part of CNAPP; attack path + entitlement analysis |
@@ -2265,7 +2265,7 @@ Authomize:
 # Track remediation progress
 ```
 
-Tenable Cloud Security (Ermetic):
+Tenable One Cloud Exposure (Ermetic):
 ```bash
 # Net-effective permissions analysis
 # "Can user X actually delete production RDS?" → traces through all policies

@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 21 min (4,862 words at 230 words a minute)
+About 21 min (4,864 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -533,7 +533,7 @@ _Learning & reference_
 _Official documentation & manuals_
 - [Tenable Documentation Hub (all products)](https://docs.tenable.com)
 - [Tenable One Exposure Management Platform docs](https://docs.tenable.com/exposure-management.htm)
-- [Tenable Vulnerability Management (formerly Tenable.io) docs](https://docs.tenable.com/Tenableio.htm)
+- [Tenable One Vulnerability Management (formerly Tenable.io) docs](https://docs.tenable.com/vulnerability-management.htm)
 - [Tenable Nessus documentation (Essentials/Professional/Expert/Manager)](https://docs.tenable.com/Nessus.htm)
 - [Tenable Security Center docs](https://docs.tenable.com/security-center.htm)
 
@@ -552,7 +552,7 @@ _GitHub (official)_
 _Community / integration / detection repos_
 - [Tenable Add-On for Splunk (Splunkbase app 4060, TA-tenable; SIEM integration)](https://splunkbase.splunk.com/app/4060)
 - [Security-Hub: Tenable.io to AWS Security Hub integration](https://github.com/tenable/Security-Hub)
-- [Navi (packetchaos/navi), a community command-line tool for the Tenable Vulnerability Management API](https://github.com/packetchaos/navi)
+- [Navi (packetchaos/navi), a community command-line tool for the Tenable One Vulnerability Management API](https://github.com/packetchaos/navi)
 
 _Learning & reference_
 - [Tenable University / training](https://www.tenable.com/education)

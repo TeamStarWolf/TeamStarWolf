@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 6 min (1,473 words at 230 words a minute)
+About 6 min (1,479 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -278,7 +278,7 @@ Techniques mitigated: T1530 (Data from Cloud Storage), T1552 (Unsecured Credenti
 | DLP | [Microsoft Purview](https://www.microsoft.com/en-us/security/business/information-protection/microsoft-purview-information-protection), [Forcepoint](https://www.forcepoint.com/) |
 | CASB | [Netskope](https://www.netskope.com/), [Microsoft Defender for Cloud Apps](https://www.microsoft.com/en-us/security/business/siem-and-xdr/microsoft-defender-cloud-apps) |
 | Open Source | [Prowler](https://github.com/prowler-cloud/prowler), [ScoutSuite](https://github.com/nccgroup/ScoutSuite) |
-| VM / Scanning | [Tenable.io](https://www.tenable.com/products/tenable-io), [Qualys VMDR](https://www.qualys.com/apps/vulnerability-management-detection-response/) |
+| VM / Scanning | [Tenable One Vulnerability Management](https://www.tenable.com/products/vulnerability-management), [Qualys VMDR](https://www.qualys.com/apps/vulnerability-management-detection-response/) |
 
 ### Navigator Layer
 Load the [VM / CSPM Vendor Layer](https://mitre-attack.github.io/attack-navigator/#layerURL=https://raw.githubusercontent.com/TeamStarWolf/TeamStarWolf/main/navigator/vendors/vuln_mgmt_tenable_qualys_wiz.json) in ATT&CK Navigator.
@@ -347,7 +347,7 @@ This maps security tools to pipeline stages across the full enterprise security 
 
 | Stage | Open Source Tools | Commercial Tools | Key Capability |
 |---|---|---|---|
-| Asset Inventory | Amass, Shodan CLI, Censys CLI, Nmap | Qualys AssetView, Tenable.io ASM, Axonius | Discover all assets including shadow IT |
+| Asset Inventory | Amass, Shodan CLI, Censys CLI, Nmap | Qualys AssetView, Tenable One Attack Surface Management, Axonius | Discover all assets including shadow IT |
 | Vulnerability Scanning | OpenVAS, Nuclei | Tenable Nessus, Qualys VM, Rapid7 InsightVM | Identify vulnerabilities at scale |
 | Patch Management | WSUS, Chocolatey, Ansible | Tanium Patch, SCCM/Intune, BigFix | Remediate vulnerabilities |
 | Email Security | Rspamd, SpamAssassin, GoPhish | Proofpoint TAP, Microsoft Defender O365 | Block phishing, BEC, malware delivery |

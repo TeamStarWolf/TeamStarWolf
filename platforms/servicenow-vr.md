@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 7 min (1,499 words at 230 words a minute)
+About 7 min (1,552 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -75,10 +75,10 @@ Configuration item matching connects findings to the Configuration Management Da
 
 - Ingestion of findings from multiple scanners, including Tenable, Qualys, Rapid7, and others, through vendor integration packs.
 - Automatic creation and deduplication of Vulnerable Items so one finding on one asset is one record.
-- Remediation Tasks (formerly Vulnerability Groups) that let a team work many related items as one effort and report progress at the task level.
+- Remediation Tasks (`sn_vul_vulnerability`, formerly Vulnerability Groups): a collection of related Vulnerable Items organized for remediation, carrying the fix work, linking to change requests, and holding closure notes, so a team works many items as one effort and reports progress at the task level.
 - CMDB reconciliation that maps findings to configuration items and their owning groups.
 - Assignment rules that route work without manual triage.
-- Remediation Tasks (`sn_vul_remediation_task`) that carry the fix work, link to change requests, and hold closure notes.
+- A separate Remediation Task table (`sn_vul_remediation_task`, added in version 18.0) that collects the remediation tasks across Vulnerability Response and its application, container, and test-result variants, and gives users who lack access to the `sn_vul_vulnerability` records a list view of the same work.
 - Service-level agreements that set time-to-remediate targets by severity and track breaches.
 - Risk scoring and calculators that combine vulnerability severity, asset importance, and exposure signals into a prioritized order.
 - Dashboards and reporting built on platform reporting, with drill-down from program metrics to individual items.
@@ -87,7 +87,7 @@ Configuration item matching connects findings to the Configuration Management Da
 
 VR is delivered as a scoped application on a ServiceNow instance. A customer activates the plugin and configures integrations, rules, and roles. There is no separate server to run; it lives in the same instance as the rest of the platform.
 
-Day-to-day operation centers on the import schedules, the grouping and assignment rules, and the state of the CMDB. An administrator tunes grouping so that work units are meaningful, and tunes assignment so that items land with the right teams.
+Day-to-day operation centers on the import schedules, the remediation task rules and assignment rules, and the state of the CMDB. An administrator tunes grouping so that work units are meaningful, and tunes assignment so that items land with the right teams.
 
 The role `sn_vul.read_all` grants read access across all vulnerability data and is a common grant for program analysts and reporting users. Writer and admin roles are separate and scoped more tightly. Roles should be assigned by job need, not by convenience.
 
@@ -97,7 +97,7 @@ State models track each Vulnerable Item from open through assigned, in progress,
 
 The inbound side pulls from scanners. Integration packs for Tenable, Qualys, Rapid7, and similar products fetch findings on a schedule and map them into Vulnerable Items. Third-party vulnerability content feeds populate and update vulnerability entries.
 
-The outbound and lateral side uses the platform. Remediation Tasks can open or link to Change Requests in Change Management. Notifications and approvals use platform workflow. Findings and groups feed platform reporting and Performance Analytics for trend tracking.
+The outbound and lateral side uses the platform. Remediation Tasks can open or link to Change Requests in Change Management. Notifications and approvals use platform workflow. Findings and Remediation Tasks feed platform reporting and Performance Analytics for trend tracking.
 
 Data flows one direction for findings (scanner into VR) and one direction for state back to reporting. VR does not push fixes to assets; it directs the people and changes that apply them.
 
@@ -109,7 +109,7 @@ Because VR concentrates every scanner's findings mapped to named assets and hold
 
 - Reading the consolidated finding data: `sn_vul.read_all` and broad ACLs expose a map of every known weakness tied to a named configuration item, which is ready-made target selection ([CWE-862](https://cwe.mitre.org/data/definitions/862.html)).
 - Abusing integration service accounts (ATT&CK T1078, Valid Accounts): each scanner integration authenticates with a service account, so a stolen one reaches the connected scanner with the scanner's own access ([CWE-798](https://cwe.mitre.org/data/definitions/798.html)).
-- Suppressing work (ATT&CK T1685, Disable or Modify Tools): with write access an attacker closes Vulnerable Items as false positive or risk accepted, or edits grouping and assignment rules so findings are silently redirected or dropped.
+- Suppressing work (ATT&CK T1685, Disable or Modify Tools): with write access an attacker closes Vulnerable Items as false positive or risk accepted, or edits remediation task rules and assignment rules so findings are silently redirected or dropped.
 - Blending through the platform: VR shares an instance with IT Service Management, so malicious record changes can read as routine platform activity.
 
 ### Residual risk and own exposure
@@ -130,7 +130,7 @@ Scope the integration accounts. Each scanner integration authenticates to the sc
 
 Handle integration credentials with care. Store scanner credentials in the platform credential store, not in script fields, system properties, or integration definitions in plaintext. Hardcoded or plaintext credentials map to CWE-798 (Use of Hard-coded Credentials). Rotate them on a schedule and when staff change.
 
-Audit changes to grouping and assignment rules. A rule change can silently redirect or suppress work, so track who changed what and review the effect.
+Audit changes to remediation task rules and assignment rules. A rule change can silently redirect or suppress work, so track who changed what and review the effect.
 
 ## Where it fits in the program
 

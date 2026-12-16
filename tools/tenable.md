@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,172 words at 230 words a minute)
+About 9 min (2,183 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -60,7 +60,7 @@ No review recorded yet
 - Tenable One Vulnerability Management (formerly Tenable.io) - cloud-delivered VM
 - Tenable Security Center (formerly Tenable.sc) - on-prem/self-managed VM console
 - VPR - dynamic ML risk score (threat actor activity, exploit code maturity, vuln age + CVSS impact; enhanced VPR weights threat and impact equally)
-- Tenable One: Exposure View (exposure scoring), Attack Path Analysis, Exposure Signals, Asset Inventory
+- Tenable One: Exposure View (Cyber Exposure Score/CES, Asset Exposure Score/AES), Attack Path Analysis, Exposure Signals, Asset Inventory
 - Tenable One Cloud Exposure (CNAPP/CSPM/CIEM; DSPM via Eureka), Tenable One OT Exposure, Tenable One Identity Exposure (AD/Entra), Tenable One Web App Scanning (DAST), Tenable One Attack Surface Management (external/EASM)
 - Tenable One AI Exposure (govern and secure AI usage and AI the org builds - from Apex Security)
 - Vulcan Cyber-derived capabilities: third-party findings aggregation (100+ tools), risk prioritization, remediation/mitigation orchestration
@@ -75,12 +75,12 @@ No review recorded yet
 **Differentiators**
 - Broad Nessus plugin and vulnerability coverage from Tenable Research
 - VPR adds dynamic exploitability-aware prioritization on top of CVSS, updated as threats change
-- Tenable One unifies IT/cloud/OT/identity/web/EASM exposure in one Exposure View with attack-path analysis
+- Tenable One unifies IT/cloud/OT/identity/web/EASM exposure in one Cyber Exposure Score with attack-path analysis
 - Vulcan Cyber acquisition (2025) adds mature third-party findings aggregation and remediation orchestration
 - Strong OT/ICS depth (Tenable One OT Exposure, ex-Indegy) that pure-IT VM vendors lack
 
 **Limitations & considerations**
-- Severity semantics differ by product: Tenable One Vulnerability Management surfaces CVSS-based severity while Tenable One's exposure view ranks by VPR - expect different values between consoles
+- Severity semantics differ by product: Tenable One Vulnerability Management calculates severity from CVSS while Tenable Exposure Management uses VPR only - expect different values between consoles
 - Vulns without a CVE (many Info findings) receive no VPR, falling back to CVSS severity
 - Tenable One licensing/bundling can be complex and asset counts drive cost
 - Breadth across many acquired modules (Vulcan, Apex, Eureka, Ermetic) means integration maturity varies by domain
@@ -94,7 +94,7 @@ Tenable's primary VM role is Discover-Assess-Prioritize, telling teams which exp
 
 **Framework mapping:** NIST CSF 2.0: Identify (asset/vuln discovery), Protect, Detect; CIS Controls v8: 1 (Inventory), 2 (Software Inventory), 7 (Continuous Vulnerability Management), 4 (Secure Configuration), 12 (Network); MITRE ATT&CK mitigations: M1051 Update Software, M1016 Vulnerability Scanning, M1030 Network Segmentation (attack-path remediation)
 
-**In a critical-CVE scenario.** First 24-72h on a critical CVE in an internet-facing app + cloud workload: (1) Query Tenable One Attack Surface Management, Asset Inventory and Cloud Exposure for all affected internet-facing and cloud assets; (2) run targeted Nessus/agent and Web App Scanning + agentless cloud checks to confirm presence and exploitability; (3) use VPR and Attack Path Analysis to rank which exposed assets sit on paths to crown-jewel assets; (4) push prioritized remediation/mitigation tickets (ServiceNow/Jira) and recommend compensating controls or segmentation via Vulcan-derived orchestration; (5) re-scan to validate and track exposure-score reduction.
+**In a critical-CVE scenario.** First 24-72h on a critical CVE in an internet-facing app + cloud workload: (1) Query Tenable One Attack Surface Management, Asset Inventory and Cloud Exposure for all affected internet-facing and cloud assets; (2) run targeted Nessus/agent and Web App Scanning + agentless cloud checks to confirm presence and exploitability; (3) use VPR and Attack Path Analysis to rank which exposed assets sit on paths to crown-jewel assets; (4) push prioritized remediation/mitigation tickets (ServiceNow/Jira) and recommend compensating controls or segmentation via Vulcan-derived orchestration; (5) re-scan to validate and track CES reduction.
 
 ## Adversary perspective
 
@@ -204,7 +204,7 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-Tenable acquired Vulcan Cyber (announced Jan 29 2025, closed Feb 7 2025, ~$148.5M) for third-party findings aggregation and remediation; acquired Apex Security (June 2025, ~$47.8M) for AI exposure, now Tenable One AI Exposure; earlier acquired Eureka Security (June 2024, DSPM) and Ermetic (2023, CNAPP/CIEM). VPR has an 'enhanced' version weighting threat and impact equally. Product renames: Tenable.io -> Tenable One Vulnerability Management (earlier Tenable Vulnerability Management), Tenable.sc -> Tenable Security Center; the cloud, OT, identity, web-app and attack-surface products now carry Tenable One names (Tenable One Cloud Exposure, OT Exposure, Identity Exposure, Web App Scanning, Attack Surface Management).
+Tenable acquired Vulcan Cyber (announced Jan 29 2025, closed Feb 7 2025, ~$148.5M) for third-party findings aggregation and remediation; acquired Apex Security (June 2025, ~$47.8M) for AI exposure, now Tenable One AI Exposure; earlier acquired Eureka Security (June 2024, DSPM) and Ermetic (2023, CNAPP/CIEM). VPR has an 'enhanced' version weighting threat and impact equally. Product renames: Tenable.io -> Tenable One Vulnerability Management (Tenable also uses the name Tenable Vulnerability Management), Tenable.sc -> Tenable Security Center; the cloud, OT, identity, web-app and attack-surface products now carry Tenable One names (Tenable One Cloud Exposure, OT Exposure, Identity Exposure, Web App Scanning, Attack Surface Management).
 
 ## Related pages
 

@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 6 min (1,464 words at 230 words a minute)
+About 6 min (1,457 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -57,7 +57,7 @@ Tenable sits in the vulnerability management and exposure management part of a s
 
 Tenable One is the platform layer. It pulls asset and finding data from the operational products into a shared asset inventory and exposure view. Teams use it to prioritize across many asset classes rather than one scan at a time.
 
-The operational products include Tenable One Vulnerability Management (earlier Tenable Vulnerability Management and, before that, Tenable.io), the Tenable Nessus scanner, Tenable One Web App Scanning, Tenable One Cloud Exposure (formerly Tenable Cloud Security), and Tenable One Identity Exposure. Each covers a different surface, and each feeds the shared model.
+The operational products include Tenable One Vulnerability Management (formerly Tenable.io; Tenable also uses the name Tenable Vulnerability Management), the Tenable Nessus scanner, Tenable One Web App Scanning, Tenable One Cloud Exposure (formerly Tenable Cloud Security), and Tenable One Identity Exposure. Each covers a different surface, and each feeds the shared model.
 
 ## Architecture and how it works
 
@@ -142,7 +142,7 @@ In a mature program, Tenable findings open tickets in ServiceNow Vulnerability R
 - Tenable One Identity Exposure documentation
 - Tenable products page: the Tenable One domains, including Tenable One Cloud Exposure (read 25 November 2026)
 - Tenable: the former /products/tenable-cloud-security address redirects to the "Tenable One Cloud Exposure Management (CNAPP)" page, so the earlier name was Tenable Cloud Security (observed 25 November 2026)
-- Tenable: the product's current name is "Tenable One Vulnerability Management" (title of docs.tenable.com/vulnerability-management.htm and tenable.com/products/vulnerability-management); Tenable's documentation on that page also uses the earlier name "Tenable Vulnerability Management" (its user guide is named Tenable_Vulnerability_Management-User_Guide.pdf); the former /products/tenable-io address redirects to the current page, so "Tenable.io" was the earliest name (read 16 December 2026)
+- Tenable: the current name is "Tenable One Vulnerability Management", which Tenable's release notes give as "(formerly Tenable.io)" (docs.tenable.com/release-notes/Content/vulnerability-management/tenableio.htm; also the page title at tenable.com/products/vulnerability-management); Tenable's documentation also uses the name "Tenable Vulnerability Management" (e.g. its user guide Tenable_Vulnerability_Management-User_Guide.pdf) (read 16 December 2026)
 
 ## Related pages
 

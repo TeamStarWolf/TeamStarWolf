@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,013 words at 230 words a minute)
+About 10 min (2,351 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -66,7 +66,7 @@ No review recorded yet
 
 **Architecture & deployment.** SaaS platform. Customers define scope and policy; researchers/pentesters test the customer's internet-facing and internal (via VPN/agent) targets. Reports flow into the HackerOne platform for triage (Hai AI + human Triage analysts), dedup, severity rating and routing to the customer's dev/ticketing systems. It is an orchestration + human/AI-testing layer, not a scanner or inline control. Code security integrates with SCM for AI-native review.
 
-**Editions & licensing.** Subscription for platform access plus program-specific costs: a bug bounty program is a platform/subscription fee plus variable bounty payouts the customer sets, pentests are priced per engagement or by subscription, and Response/VDP and Code are licensed as products. As of December 2026 HackerOne's platform page prices by quote only - three H1 Platform tiers (Professional, Enterprise and Enterprise Plus), each "Talk to Sales", with no public figures. The one published list price is on AWS Marketplace, where the "HackerOne" listing (sold by HackerOne) sets a 12-month "HackerOne Platform" contract at $500,000 plus a $0.01-per-unit rewards-overage fee, with a request-private-offer option for a custom contract.
+**Editions & licensing.** The H1 Platform is sold as one of three editions - Professional, Enterprise or Enterprise Plus (HackerOne's pricing page, read December 2026, calls them "editions", each "Talk to Sales") - plus the products a program activates on it (H1 Bounty, H1 Pentest, H1 Agentic Pentest, H1 AI Red Teaming, H1 Code). HackerOne does not publish list prices for these editions; its pricing FAQ ("Why don't you list prices publicly?") says it scopes an itemized quote to each program. A committed platform subscription is paired with prepaid "Agentic Credits" that agentic products (H1 Continuous Testing, H1 Remediation, H1 Code Security Audit) draw on, and every edition includes a credit allotment. A bug bounty program adds a rewards service fee confirmed in the quote; the rewards themselves are set and approved by the customer and are separate from the subscription. The same FAQ says always-on VDP coverage is included in every edition's subscription and is not a separate add-on (earlier editing here licensed Response/VDP as its own product; that is the earlier model, corrected December 2026). A published figure appears on AWS Marketplace, on the one HackerOne-sold listing read here ("HackerOne", sold by HackerOne): a 12-month "HackerOne Platform" contract at $500,000 plus a "Rewards overage fee" of $0.01 per unit (the listing does not define the unit), with a request-private-offer option. Separately, HackerOne Community Edition - a free Enterprise subscription for eligible open-source projects - is free, with a 5% payment processing fee on cash bounty payouts. These map to HackerOne's current product names across its site: H1 Bounty, H1 Response (VDP), H1 Pentest, H1 Agentic Pentest, H1 Code and the overall H1 Platform.
 
 **Key integrations.** Ticketing/dev: Jira, GitHub, GitLab, ServiceNow, Azure DevOps; SIEM/SOAR; Collaboration: Slack, Microsoft Teams; SCM for HackerOne Code; APIs for findings export; AWS Marketplace availability.
 
@@ -119,19 +119,19 @@ A tester respects scope and safe harbor and treats report data as sensitive; a d
 - Integrations: Jira/ServiceNow, and SIEM/SOAR connectors (Elastic HackerOne integration, Tracecat, Mindflow).
 - Undocumented GraphQL at hackerone.com/graphql backs the public Hacktivity feed - it moves and is NOT authoritative; use REST for report/scope/bounty data.
 
-**Telemetry format / transport.** JSON:API over HTTPS REST (api.hackerone.com); integration-specific formats downstream (e.g. Elastic ECS). Token auth from program settings; API access is plan-gated (the HackerOne API docs say API access is included in the current plan, and return a plan-related access-denial otherwise).
+**Telemetry format / transport.** JSON:API over HTTPS REST (api.hackerone.com); integration-specific formats downstream (e.g. Elastic ECS). Token auth from program settings. Per the API docs (December 2026), an admin can generate a token only when the organization's current plan includes API access; a request without it - or a write where the plan allows only read-only API access - returns 403 Forbidden with a plan-related detail. (Earlier editing here listed API access on Professional/Community/Enterprise editions; the free Community Edition, a free Enterprise subscription for eligible open-source projects, still lists API as a feature today, but the getting-started page no longer enumerates which paid editions include API access, so that edition list is unverified as of December 2026.)
 
 **Control-presence check (present & configured?).** The 'control' is continuous adversarial validation over an asset. Confirm it is active by checking the program's structured_scopes: entries marked eligible_for_submission (URLs, domains, IPs, CIDR blocks) define what is actually under test. An asset NOT in a structured scope receives no validation (a coverage gap that can masquerade as 'no findings'). Confirm API access with a program token.
 
 **Validation signals (actually working?)**
-- Report state machine new -> triaged -> resolved. The RETEST flow is the strong signal: the program requests a retest (via a comment/activity), the researcher re-runs the actual exploit against production, and on program approval the report closes as Resolved with a bounty; if the retest is not performed the status returns to Triaged. Resolved-after-researcher-retest = human-verified that the fix actually stops the exploit.
+- Report state machine includes a dedicated retest flow (and a "retesting" state). The program requests a retest with POST /reports/{id}/retests; the researcher re-runs the actual exploit against production; the program then approves with POST /reports/{id}/retests/approve, which marks the retest resolved ("the bug has been fixed by the hacker") and closes the report, or rejects (POST .../retests/reject) or cancels (DELETE .../retests/cancel), either of which reverts the report to its previous state. An award is attached only for Bug Bounty Programs and Challenges, and only when the team's retest subscription allows awarding. Resolved-after-approved-retest = human-verified that the fix actually stops the exploit.
 - The /reports/{id}/state_changes endpoint records the transition (e.g. auto-resolve when the linked internal ticket is resolved).
 - hai_priority_score / hai_prioritization_tier attributes (recent report-object additions) for triage context.
 - CONFIGURED vs VERIFIED: a team can set state=resolved WITHOUT an independent retest (auto-resolve on ticket close) - only the researcher-approved retest path is external validation.
 
 **Key events / fields / tables / APIs**
 - Report object attributes: state (new, triaged, resolved, duplicate, informative, not-applicable, spam, ...), created_at, triaged_at, closed_at, title, severity/rating, weakness (CWE), plus structured_scope and bounty relationships.
-- Endpoints: GET /v1/reports (list + filter by state/program), GET /v1/reports/{id}, POST /v1/reports/{id}/state_changes (change state), POST /v1/reports/{id}/activities (comments, incl. retest request), structured-scopes resource.
+- Endpoints: GET /v1/reports (list + filter by state/program), GET /v1/reports/{id}, POST /v1/reports/{id}/state_changes (change state), POST /v1/reports/{id}/activities (comments), the retest endpoints POST /v1/reports/{id}/retests (request), POST .../retests/approve (approve + close), POST .../retests/reject and DELETE .../retests/cancel (revert to previous state), plus the structured-scopes resource.
 - Attribute spellings (e.g. a bounty-amount field name, the retest relationship) drift (hai_* were added recently); confirm them in the Core Resources reference or by inspecting a real report response.
 
 **Example queries**
@@ -139,7 +139,7 @@ A tester respects scope and safe harbor and treats report data as sensitive; a d
 *List fix-validated (resolved) reports for a program since a date* (API/REST)
 
 ```
-curl -s -u $H1_USER:$H1_TOKEN 'https://api.hackerone.com/v1/reports?filter%5Bprogram%5D%5B%5D=<handle>&filter%5Bstate%5D%5B%5D=resolved&filter%5Blast_activity_at__gt%5D=2026-01-01T00:00:00Z'  (verify filter keys against Core Resources)
+curl -s -u $H1_USER:$H1_TOKEN 'https://api.hackerone.com/v1/reports?filter%5Bprogram%5D%5B%5D=<handle>&filter%5Bstate%5D%5B%5D=resolved&filter%5Blast_activity_at__gt%5D=2026-01-01T00:00:00Z'
 ```
 
 *Record a verified fix by transitioning a report to resolved* (API/REST)
@@ -148,10 +148,10 @@ curl -s -u $H1_USER:$H1_TOKEN 'https://api.hackerone.com/v1/reports?filter%5Bpro
 curl -s -X POST -u $H1_USER:$H1_TOKEN 'https://api.hackerone.com/v1/reports/<id>/state_changes' -H 'Content-Type: application/json' -d '{"data":{"type":"state-change","attributes":{"state":"resolved","message":"Retest passed, fix verified in prod"}}}'
 ```
 
-*Request the finder re-test after deploying a fix (drives the validation flow)* (API/REST)
+*Request the finder re-test after deploying a fix - drives the validation flow (omit retest_award_amount unless a Bug Bounty Program or Challenge whose retest subscription allows awarding)* (API/REST)
 
 ```
-curl -s -X POST -u $H1_USER:$H1_TOKEN 'https://api.hackerone.com/v1/reports/<id>/activities' -H 'Content-Type: application/json' -d '{"data":{"type":"activity-comment","attributes":{"message":"Fix deployed - please retest","internal":false}}}'
+curl -s -X POST -u $H1_USER:$H1_TOKEN 'https://api.hackerone.com/v1/reports/<id>/retests' -H 'Content-Type: application/json' -d '{"data":{"type":"retest","attributes":{"message":"Fix deployed - please retest"}}}'
 ```
 
 **How it mitigates (mechanism).** HackerOne is human adversarial validation: a report resolved after an approved retest means an external researcher re-executed the real exploit against the live system and it no longer works - the strongest real-world proof a mitigation holds. The observable is the state transition to Resolved recorded via state_changes plus the retest approval, not any config or inline-block signal.
@@ -159,7 +159,7 @@ curl -s -X POST -u $H1_USER:$H1_TOKEN 'https://api.hackerone.com/v1/reports/<id>
 **Logging gotchas**
 - 'Resolved' can be set by the team without an independent retest (e.g. auto-resolve on internal ticket close) - only the researcher-approved retest path is true external validation; distinguish a state_changes-set resolution from a completed retest.
 - The hackerone.com/graphql / Hacktivity endpoint is undocumented, moves, and is not authoritative - use REST for scope/state/bounty.
-- API access is plan-gated (included in the current plan per the API docs) and exact attribute names drift (hai_* recently added) - verify against the Core Resources reference, do not hardcode.
+- API access depends on the plan: a token works only when the current plan includes API access, and a write on a read-only plan gets 403 Forbidden with a plan-related detail - and exact attribute names drift (hai_* recently added), so verify against the Core Resources reference, do not hardcode.
 - structured_scope eligible_for_submission defines what is actually under test; assets outside it get no validation - absence of reports there is a coverage gap, not assurance.
 
 ## Documentation & repositories

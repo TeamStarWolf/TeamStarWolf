@@ -364,15 +364,16 @@ jobs:
           fi
 
       # docsify (via its bundled marked) renders a pipe table only when its header
-      # row begins a block and the delimiter sits directly under it. Two shapes
+      # row begins a block and the delimiter sits directly under it. Three shapes
       # break that and show raw pipes: a header row under a line of prose (Shape A),
-      # and a double-spaced table whose rows are blank-separated (Shape B). The
-      # self-test runs planted inputs for both, each matched to the renderer; the
-      # check (no flag) fails with file:line on any offender.
+      # a double-spaced table whose rows are blank-separated (Shape B), and a pipe
+      # block with no delimiter row (Shape C). The self-test runs planted inputs for
+      # all three, each matched to the renderer; the check (no flag) fails with
+      # file:line on any offender.
       - name: Table raw-pipe rules (planted cases)
         run: python scripts/check_table_blank_line.py --self-test
 
-      - name: No table renders as raw pipes (header under text, or double-spaced)
+      - name: No table renders as raw pipes (header under text, double-spaced, or no delimiter row)
         run: python scripts/check_table_blank_line.py
 
   doc-meta:

@@ -1555,6 +1555,7 @@ Linkerd: Built-in certificate rotation; 24h leaf certs
 ### Threat Detection Use Cases
 
 1. Credential Stuffing
+
 ```
 Indicators:
   - High volume failed logins from distributed source IPs
@@ -1578,6 +1579,7 @@ Mitigations: Smart lockout, CAPTCHA after N failures, IP-based rate limiting,
 ```
 
 2. Impossible Travel
+
 ```
 Logic:
   Successful auth from Location A, then successful auth from Location B
@@ -1603,6 +1605,7 @@ KQL:
 ```
 
 3. MFA Fatigue / Push Bombing
+
 ```
 Indicators:
   - High volume of MFA push requests to single user in short window
@@ -1623,6 +1626,7 @@ Mitigations:
 ```
 
 4. Service Account Interactive Login
+
 ```
 KQL:
   SigninLogs
@@ -1636,6 +1640,7 @@ KQL:
 ```
 
 5. Privilege Escalation Events
+
 ```
 KQL (Azure RBAC changes):
   AzureActivity
@@ -1648,6 +1653,7 @@ KQL (Azure RBAC changes):
 ```
 
 6. Dormant Account Sudden Activity
+
 ```
 Logic:
   Account with no sign-in in past 90 days suddenly authenticates

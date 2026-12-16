@@ -15,7 +15,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,084 words at 230 words a minute)
+About 9 min (2,085 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -117,7 +117,7 @@ Traditional perimeter-based security assumed that everything inside the corporat
 | Palo Alto Prisma Access | SASE + Prisma Cloud for workload protection |
 | Microsoft Entra + Defender XDR | Integrated identity, device, and app zero trust stack |
 | Okta Identity Cloud | Identity-first ZTA: SSO, MFA, lifecycle management, PAM |
-| CrowdStrike Falcon Zero Trust | Device trust + identity protection integrated with EDR |
+| CrowdStrike Falcon Next-Gen Identity Security | Device trust + identity protection integrated with EDR |
 | Fortinet Zero Trust Access | Network-centric ZTA with ZTNA and NAC |
 | Illumio Core | Workload microsegmentation for data center and cloud |
 

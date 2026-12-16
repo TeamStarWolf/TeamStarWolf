@@ -19,7 +19,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 12 min (2,858 words at 230 words a minute)
+About 12 min (2,859 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -129,7 +129,7 @@ Open-source tools cover analyst workflows well, but enterprise TI programs typic
 |---|---|
 | Recorded Future | The market leader for machine-speed threat intelligence; aggregates open web, dark web, paste sites, and technical sources into a unified intelligence graph; strongest for strategic and operational intelligence at enterprise scale; real-time alerting and API integration with every major SIEM |
 | Mandiant Advantage (Google) | Unmatched adversary research depth from decades of IR engagements; the most accurate APT profiles in the industry; finished intelligence from the firm that coined "Advanced Persistent Threat"; now part of Google Cloud |
-| CrowdStrike Falcon Intelligence | Integrated with the Falcon EDR platform; adversary tracking focused on eCrime and nation-state groups with real-time alerts and ATT&CK-mapped reporting; Adversary Intelligence module provides named threat actor dossiers |
+| CrowdStrike Falcon Adversary Intelligence | Integrated with the Falcon EDR platform; adversary tracking focused on eCrime and nation-state groups with real-time alerts and ATT&CK-mapped reporting; Adversary Intelligence module provides named threat actor dossiers |
 | ThreatConnect | TI platform and SOAR hybrid; strongest for operationalizing intelligence into detection and response workflows; extensive integration library and CAL (Collective Analytics Layer) for automated enrichment |
 | Anomali ThreatStream | Enterprise TI platform with strong STIX/TAXII support and ISAC integration; well-suited for organizations operating across multiple intelligence sharing communities |
 | Silobreaker | Natural language intelligence aggregation and geopolitical analysis; strongest for strategic intelligence, executive reporting, and early warning on emerging threats |

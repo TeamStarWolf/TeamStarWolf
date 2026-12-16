@@ -24,7 +24,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,001 words at 230 words a minute)
+About 9 min (2,017 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -113,7 +113,7 @@ Defender Vulnerability Management (MDVM) is built on the Microsoft Defender for 
 
 - Findings: security recommendations and weaknesses tied to software inventory, plus configuration findings against baselines.
 - Severity: CVSS, surfaced through the organization and device exposure score and the Microsoft Secure Score for Devices.
-- ServiceNow: imported by the "Microsoft Defender Integration for Security Exposure Management" app, which pulls from the Defender Vulnerability Management export APIs (part of the Microsoft Defender for Endpoint API set).
+- ServiceNow: brought in by the "Microsoft Defender Integration for Security Exposure Management" app, which bundles ServiceNow's Microsoft Threat and Vulnerability Management (MS TVM) integration; that integration imports vulnerability, recommendation, and asset data and matches it to assets to create Vulnerable Items.
 
 ### CrowdStrike Falcon Exposure Management
 
@@ -172,12 +172,12 @@ Regardless of platform, findings fall into a small set of classes. Reading the c
 Most enterprises route scanner output into ServiceNow Vulnerability Response (VR) so that remediation runs through the same change and task process as the rest of IT.
 
 - Vulnerable Items (`sn_vul_vulnerable_item`): one record per vulnerability on one asset, created automatically when a third-party integration imports results. Carries a risk rating, a risk score, and a state that starts at Open and moves through Under Investigation to a closed state. A single Vulnerable Item can hold multiple detections when more than one scan or scanner reports the same vulnerability on the same asset.
-- Remediation Tasks (`sn_vul_vulnerability`), the rollup ServiceNow previously labeled Vulnerability Groups: gathers many Vulnerable Items under a rule, for example all items for one CVE or one assignment group, so remediation and reporting happen in bulk rather than item by item.
+- Remediation Tasks (`sn_vul_vulnerability`), the rollup ServiceNow previously labeled Vulnerability Groups: gathers many Vulnerable Items under a remediation task rule, for example all items for one CVE or one assignment group, so remediation and reporting happen in bulk rather than item by item.
 - CMDB and configuration items: Vulnerable Items reconcile to configuration items, which drive asset ownership, assignment groups, and business-criticality context.
 - Change management: a Remediation Task connects to the change process, and some integrations open vendor tickets as related records.
-- Integrations: Tenable, Qualys, Rapid7, Wiz, and others ship certified connectors that create and update these records on a schedule. Viewing the imported data on these records needs at least the `sn_vul.read_all` role; narrower personas such as the remediation owner see only the records assigned to them.
+- Integrations: Tenable, Qualys, Rapid7, Wiz, and others ship certified connectors that create and update these records on a schedule. `sn_vul.read_all` is the role ServiceNow names for viewing the imported data across all records; a remediation owner without it sees only the items assigned to them or their group.
 
-The practical implication for an analyst: deduplicate at the Vulnerable Item and Remediation Task level, not at the raw-finding level, and let the group rule and CI ownership decide who gets the work.
+The practical implication for an analyst: deduplicate at the Vulnerable Item and Remediation Task level, not at the raw-finding level, and let the remediation task rule and CI ownership decide who gets the work.
 
 ## Operational notes
 

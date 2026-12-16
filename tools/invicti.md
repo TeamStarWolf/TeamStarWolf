@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,198 words at 230 words a minute)
+About 10 min (2,232 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -116,16 +116,16 @@ Knowing that coverage depends on crawl reach and valid authentication, and that 
 
 **Log sources**
 - Invicti Platform / Invicti Enterprise (cloud or on-prem) and Invicti Standard (desktop).
-- Invicti Enterprise REST API (API-key/token) for scans and issues; a documented Scan REST API accepts OpenAPI3/Swagger2/RAML/WADL/Postman definitions for API scanning.
+- Invicti Enterprise REST API (HTTP Basic auth: user ID and API token) for scans and issues; a documented Scan REST API accepts OpenAPI3/Swagger2/RAML/WADL/Postman definitions for API scanning.
 - Webhooks and send-to integrations (Jira, ServiceNow, etc.); report exports with a 'confirmed issues only' option (PDF/HTML, not JSON).
-- Third-party pull (e.g. the Praetorian integration) reads issues over the Enterprise REST API with HTTP Basic auth; the specific issue states it filters on are described only in Praetorian's sign-in-gated changelog, so that detail is unverified here.
+- Third-party pull (e.g. the Praetorian integration) reads scan results via the REST API; Praetorian's integration article and changelog require a sign-in, and the issue states it filters on are not publicly documented.
 
-**Telemetry format / transport.** JSON over REST API + webhook POST payloads; report exports (PDF/HTML/XML/JSON). The /api/1.0/ paths are the Invicti Enterprise API, whose definition is public (netsparkercloud.com/swagger/docs/v1, HTTP Basic auth). The newer Invicti Platform API (base https://platform.invicti.com, with EU and CA regions, X-Auth header) manages vulnerabilities through its Inventory API (GET /api/inventory/v1/vulnerabilities, filtered by status). For the Platform API, Invicti keeps request and response details in the interactive Swagger opened from the API-key page.
+**Telemetry format / transport.** JSON over REST API + webhook POST payloads; report exports (PDF/HTML/XML/JSON). The /api/1.0/ paths are the Invicti Enterprise API, whose definition is public (netsparkercloud.com/swagger/docs/v1, HTTP Basic auth). The newer Invicti Platform API (base platform.invicti.com, with EU and CA regions, X-Auth header) manages vulnerabilities through its Inventory API (GET /api/inventory/v1/vulnerabilities, filtered by status). For the Platform API, Invicti keeps request and response details in the interactive Swagger opened from the API-key page.
 
 **Control-presence check (present & configured?).** DAST confirms an app-layer control is present by actually exercising it. Invicti's Proof-Based Scanning issues a safe exploit and attaches PROOF (e.g. echoed command output / extracted data) when a finding is Confirmed. Issue statuses (Invicti Enterprise): Present (default on discovery), Accepted Risk, False Positive, Fixed (Unconfirmed), Fixed (Confirmed), Fixed (Can't Retest), Ignored; on Invicti Platform, Present, Fixed (Confirmed), Fixed (Unconfirmed), Revived, Ignored and False Positive map to open, fixed, fixedUnconfirmed, reDiscovered, ignored and falsePositive, while Accepted Risk, Fixed (Can't Retest) and Scanning have no Invicti Platform status of the same name. A WAF / input-validation / auth control being present and effective shows up as Invicti's attack being neutralized so the issue is NOT confirmed (or moves to Fixed (Confirmed) on retest).
 
 **Validation signals (actually working?)**
-- Retest -> 'Fixed (Confirmed)': when an issue is marked Fixed (Unconfirmed), Invicti Enterprise retests the fix automatically; if it confirms the vulnerability is no longer present the status becomes Fixed (Confirmed) = the fix / WAF rule actually stops the attack (verified, not merely deployed).
+- Retest -> 'Fixed (Confirmed)': when an issue is marked Fixed (Unconfirmed), Invicti Enterprise retests the fix automatically; if the vulnerability is gone it closes as Fixed (Confirmed) = the fix / WAF rule actually stops the attack (verified, not merely deployed); otherwise the task is reassigned to the original user and the status returns to Present.
 - 'Rediscovered' / 'Revived' status = a previously-fixed issue reappears on a later scan = the mitigation regressed or was removed.
 - 'Confirmed'=true + a proof artifact on a still-OPEN (Present) issue = the control is absent or ineffective at the app layer.
 - CONFIGURED vs VERIFIED line: Fixed (Unconfirmed) = remediation reported but NOT retested; Fixed (Can't Retest) = Invicti could not verify - neither should be treated as mitigated. Only Fixed (Confirmed) is proof.
@@ -134,7 +134,7 @@ Knowing that coverage depends on crawl reach and valid authentication, and that 
 - Issue State strings (Invicti Enterprise API definition, IssueSummaryListModel State enum): Present, FixedUnconfirmed, FixedCantRetest, FixedConfirmed, Revived, Scanning, Ignored, AcceptedRisk, FalsePositive.
 - Per-issue: confirmed flag, severity, vulnerability type / CWE, proof/evidence content, retest scan status.
 - Scan REST API (scan create/status, API-definition import). A scan retest is launched via the API (Enterprise POST /api/1.0/scans/retest, Platform POST /api/inventory/v1/retest); an issue-level retest is triggered in the UI by marking an issue Fixed (Unconfirmed) under the Issues menu.
-- Field names are documented: the IE-to-IP API upgrade reference maps Enterprise FirstSeenDate/LastSeenDate/State/LatestVulnerabilityIsConfirmed to Platform firstSeen/lastSeen/status/confirmed, so the Swagger is left only as the source of truth for the Platform request bodies and query-parameter names.
+- Field names are documented: the IE-to-IP API upgrade reference maps Enterprise FirstSeenDate/LastSeenDate/State/LatestVulnerabilityIsConfirmed to Platform firstSeen/lastSeen/status/confirmed (and confirmedByHuman); beyond the endpoints and mapped fields it documents, the Platform Swagger is the source of truth for request and response details.
 
 **Example queries**
 
@@ -148,14 +148,15 @@ GET https://<enterprise-host>/api/1.0/issues/allissues?page=1&pageSize=200
   LatestVulnerabilityIsConfirmed is true
 ```
 
-*Validate a fix for one vulnerability (produces Fixed (Confirmed) when verified)* (Native UI)
+*Validate a fix for one vulnerability (Fixed (Confirmed) if verified gone, otherwise reassigned and back to Present)* (Native UI)
 
 ```
 Issues > To Do (or All Issues) > open the issue > set status to
-Fixed (Unconfirmed); Invicti Enterprise retests the fix automatically and
-lists it under Issues > Waiting for Retest, becoming Fixed (Confirmed) if it
-confirms the vulnerability is no longer present. Issues it cannot retest can
-only be set to Fixed (Can't Retest).
+Fixed (Unconfirmed); Invicti Enterprise retests automatically (the issue
+moves to Issues > Waiting for Retest). If the vulnerability is gone it is
+closed as Fixed (Confirmed); otherwise the task is reassigned to the original
+user and the status returns to Present. Non-retestable issues cannot be
+retested and can be set to Fixed (Can't Retest).
 ```
 
 *Alert when a confirmed issue regresses after a reported fix* (SPL (over forwarded Invicti webhook/issue JSON))
@@ -169,7 +170,7 @@ index=appsec sourcetype=invicti:issues (state="Revived" OR state="Rediscovered")
 **Logging gotchas**
 - Fixed (Unconfirmed) and Fixed (Can't Retest) are NOT verification - only Fixed (Confirmed) proves the control works. Auth-gated apps often fall into Can't Retest when login/logout isn't set for the retest profile.
 - A WAF that blocks only the specific probe can produce Fixed (Confirmed) while the underlying code is still vulnerable (virtual patch vs real fix) - DAST confirms the attack PATH is closed, not that the bug is gone.
-- Invicti publishes the Platform API sections (Inventory, DAST, Reports and more), regional base URLs and the Enterprise-to-Platform field and status mapping, so the vulnerabilities schema and field names are documented; the per-tenant Swagger is the source of truth only for the Platform request bodies and query-parameter names. A Platform webhook that fires specifically on 'confirmed issue' is not clearly documented; Invicti Standard's send-to webhook is a manual per-issue action.
+- Invicti publishes the Platform API sections (Inventory, DAST, Reports and more), regional base URLs and the Enterprise-to-Platform field and status mapping. The Enterprise vulnerability schema and field names are in its public definition; for Invicti Platform the mapped fields are documented and the Swagger is the source of truth for the rest of its request and response details. A Platform webhook that fires specifically on 'confirmed issue' is not clearly documented; Invicti Standard's send-to webhook is a manual per-issue action.
 - The 'confirmed issues only' report export is PDF/HTML, not a JSON feed.
 
 ## Documentation & repositories

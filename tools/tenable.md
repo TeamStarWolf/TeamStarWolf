@@ -2,7 +2,7 @@
 
 *Tenable Holdings, Inc. (NASDAQ: TENB) · Exposure management / vulnerability management (VM) + attack-surface and risk prioritization*
 
-Tenable is the long-standing vulnerability-management vendor whose Nessus scanner is the de facto industry standard for vulnerability assessment. Tenable One is its unified Exposure Management platform that ingests findings across VM, cloud, OT, identity, web apps and attack surface, then prioritizes them against real-world threat context so teams fix what actually matters. VPR (Vulnerability Priority Rating) is its dynamic, ML-driven 0.1-10.0 risk score that supplements static CVSS by weighting exploitability and threat activity.
+Tenable is the long-standing vulnerability-management vendor whose Nessus scanner is one of the most widely used vulnerability assessment scanners. Tenable One is its unified Exposure Management platform that ingests findings across VM, cloud, OT, identity, web apps and attack surface, then prioritizes them against real-world threat context so teams fix what actually matters. VPR (Vulnerability Priority Rating) is its dynamic, ML-driven 0.1-10.0 risk score that supplements static CVSS by weighting exploitability and threat activity.
 
 <!-- meta:start (written by scripts/build_doc_meta.py from data/doc_meta.yaml; do not edit) -->
 
@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,119 words at 230 words a minute)
+About 9 min (2,172 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -56,31 +56,31 @@ No review recorded yet
 ## Capabilities & architecture
 
 **Core capabilities**
-- Nessus scanner (authenticated/unauthenticated, credentialed, agent and network scanning) - largest VM dataset in the industry
-- Tenable Vulnerability Management (formerly Tenable.io) - cloud-delivered VM
+- Nessus scanner (authenticated/unauthenticated, credentialed, agent and network scanning) - broad plugin and vulnerability coverage maintained by Tenable Research
+- Tenable One Vulnerability Management (formerly Tenable.io) - cloud-delivered VM
 - Tenable Security Center (formerly Tenable.sc) - on-prem/self-managed VM console
 - VPR - dynamic ML risk score (threat actor activity, exploit code maturity, vuln age + CVSS impact; enhanced VPR weights threat and impact equally)
-- Tenable One: Lumin Exposure View (unified Cyber Exposure Score/CES, Asset Exposure Score/AES), Attack Path Analysis, Asset Inventory
-- Tenable Cloud Security (CNAPP/CSPM/CIEM; DSPM via Eureka), Tenable OT Security, Tenable Identity Exposure (AD/Entra), Tenable Web App Scanning (DAST), Tenable Attack Surface Management (external/EASM)
-- Tenable AI Exposure (govern and secure AI usage and AI the org builds - from Apex Security)
+- Tenable One: Exposure View (exposure scoring), Attack Path Analysis, Exposure Signals, Asset Inventory
+- Tenable One Cloud Exposure (CNAPP/CSPM/CIEM; DSPM via Eureka), Tenable One OT Exposure, Tenable One Identity Exposure (AD/Entra), Tenable One Web App Scanning (DAST), Tenable One Attack Surface Management (external/EASM)
+- Tenable One AI Exposure (govern and secure AI usage and AI the org builds - from Apex Security)
 - Vulcan Cyber-derived capabilities: third-party findings aggregation (100+ tools), risk prioritization, remediation/mitigation orchestration
-- Tenable Patch Management, Container Security, PCI ASV, Network Monitor, Nessus Agent
+- Tenable Patch Management, Tenable Container Security, PCI ASV, Tenable Network Monitor, Tenable Agent
 
-**Architecture & deployment.** Hybrid. Nessus deploys as a scanner (software/appliance/VM); Nessus Agents run on endpoints for authenticated/offline scanning. Tenable Vulnerability Management, Tenable One, Cloud Security and ASM are SaaS. Security Center is self-managed on-prem. Cloud Security is largely agentless (API/cloud connectors) with optional agents. Scanners and agents collect data, which flows to the cloud (or Security Center) for analysis, VPR scoring, correlation and exposure scoring. Tenable One sits as the aggregation/analytics layer above the sensors and third-party data feeds.
+**Architecture & deployment.** Hybrid. Nessus deploys as a scanner (software/appliance/VM); Tenable Agents run on endpoints for authenticated/offline scanning. Tenable One Vulnerability Management, Tenable One, Cloud Exposure and ASM are SaaS. Security Center is self-managed on-prem. Cloud Exposure is largely agentless (API/cloud connectors) with optional agents. Scanners and agents collect data, which flows to the cloud (or Security Center) for analysis, VPR scoring, correlation and exposure scoring. Tenable One sits as the aggregation/analytics layer above the sensors and third-party data feeds.
 
-**Editions & licensing.** Nessus sold as Nessus Professional (per-scanner annual subscription) and Nessus Expert. Tenable Vulnerability Management and Tenable One are subscription, priced primarily per-asset (assets under management). Tenable One is tiered/bundled across the exposure domains. Cloud Security and OT Security licensed separately (per resource / per asset). Add-on model for domain modules rolled into the Tenable One bundle.
+**Editions & licensing.** Nessus sold as Nessus Professional (per-scanner annual subscription) and Nessus Expert. Tenable One Vulnerability Management and Tenable One are subscription, priced primarily per-asset (assets under management). Tenable One is tiered/bundled across the exposure domains. Cloud Exposure and OT Exposure licensed separately (per resource / per asset). Add-on model for domain modules rolled into the Tenable One bundle.
 
 **Key integrations.** SIEM/SOAR: Splunk, Microsoft Sentinel, QRadar, Cortex XSOAR; Ticketing/ITSM: ServiceNow VR, Jira; CMDB: ServiceNow; Cloud: AWS, Azure, GCP; Identity: Active Directory, Entra ID; Patch tools and 100+ third-party security tools ingested via Vulcan-derived connectors; API and pyTenable SDK.
 
 **Differentiators**
-- Nessus plugin/vuln coverage breadth is unmatched; largest VM dataset
+- Broad Nessus plugin and vulnerability coverage from Tenable Research
 - VPR adds dynamic exploitability-aware prioritization on top of CVSS, updated as threats change
-- Tenable One unifies IT/cloud/OT/identity/web/EASM exposure in one Cyber Exposure Score with attack-path analysis
+- Tenable One unifies IT/cloud/OT/identity/web/EASM exposure in one Exposure View with attack-path analysis
 - Vulcan Cyber acquisition (2025) adds mature third-party findings aggregation and remediation orchestration
-- Strong OT/ICS depth (Tenable OT Security, ex-Indegy) that pure-IT VM vendors lack
+- Strong OT/ICS depth (Tenable One OT Exposure, ex-Indegy) that pure-IT VM vendors lack
 
 **Limitations & considerations**
-- Severity semantics differ by product: Tenable One VM calculates severity from CVSS while Tenable Exposure Management uses VPR only - expect different values between consoles
+- Severity semantics differ by product: Tenable One Vulnerability Management surfaces CVSS-based severity while Tenable One's exposure view ranks by VPR - expect different values between consoles
 - Vulns without a CVE (many Info findings) receive no VPR, falling back to CVSS severity
 - Tenable One licensing/bundling can be complex and asset counts drive cost
 - Breadth across many acquired modules (Vulcan, Apex, Eureka, Ermetic) means integration maturity varies by domain
@@ -94,7 +94,7 @@ Tenable's primary VM role is Discover-Assess-Prioritize, telling teams which exp
 
 **Framework mapping:** NIST CSF 2.0: Identify (asset/vuln discovery), Protect, Detect; CIS Controls v8: 1 (Inventory), 2 (Software Inventory), 7 (Continuous Vulnerability Management), 4 (Secure Configuration), 12 (Network); MITRE ATT&CK mitigations: M1051 Update Software, M1016 Vulnerability Scanning, M1030 Network Segmentation (attack-path remediation)
 
-**In a critical-CVE scenario.** First 24-72h on a critical CVE in an internet-facing app + cloud workload: (1) Query Tenable ASM/Inventory and Cloud Security for all affected internet-facing and cloud assets; (2) run targeted Nessus/agent and Web App Scanning + agentless cloud checks to confirm presence and exploitability; (3) use VPR and Attack Path Analysis to rank which exposed assets sit on paths to crown-jewel assets; (4) push prioritized remediation/mitigation tickets (ServiceNow/Jira) and recommend compensating controls or segmentation via Vulcan-derived orchestration; (5) re-scan to validate and track CES reduction.
+**In a critical-CVE scenario.** First 24-72h on a critical CVE in an internet-facing app + cloud workload: (1) Query Tenable One Attack Surface Management, Asset Inventory and Cloud Exposure for all affected internet-facing and cloud assets; (2) run targeted Nessus/agent and Web App Scanning + agentless cloud checks to confirm presence and exploitability; (3) use VPR and Attack Path Analysis to rank which exposed assets sit on paths to crown-jewel assets; (4) push prioritized remediation/mitigation tickets (ServiceNow/Jira) and recommend compensating controls or segmentation via Vulcan-derived orchestration; (5) re-scan to validate and track exposure-score reduction.
 
 ## Adversary perspective
 
@@ -117,12 +117,12 @@ A tester goes after the scanner's credentials and its findings store; a defender
 ## Validation & telemetry
 
 **Log sources**
-- Native console: Tenable One / Tenable Vulnerability Management (ex-Tenable.io); sensors = Nessus, Nessus Agent, Nessus Network Monitor (NNM).
+- Native console: Tenable One / Tenable One Vulnerability Management (ex-Tenable.io); sensors = Nessus, Tenable Agent, Tenable Network Monitor (NNM).
 - REST Exports API (asynchronous): POST /vulns/export -> GET /vulns/export/{export_uuid}/status -> GET /vulns/export/{export_uuid}/chunks/{chunk_id}; POST /compliance/export for audit/config checks; GET /audit-log/v1/events for tenant activity; GET /plugins/plugin for plugin metadata.
 - SIEM: Tenable Add-on for Splunk (modular input URI tenable_io://<input>) with sourcetypes tenable:io:vuln, tenable:io:assets, tenable:io:plugin, tenable:io:compliance, tenable:io:audit_logs, and WAS sourcetype tenable:io:vuln:was; CIM field mapping via the CyberCX TA (search-head only). Sumo Logic Tenable cloud-to-cloud source also pulls via API.
 - Collection is scheduled API pull; retention/latency are governed by your SIEM and your export cadence, not by Tenable.
 
-**Telemetry format / transport.** JSON over REST (gzip export chunks); Splunk modular-input JSON events. TVM cloud is API-PULL, not a native CEF/syslog stream (Tenable.sc can syslog/CEF separately; for TVM cloud, plan on pulling through the export API rather than expecting a CEF push).
+**Telemetry format / transport.** JSON over REST (gzip export chunks); Splunk modular-input JSON events. TVM cloud is API-PULL, not a native CEF/syslog stream (Tenable Security Center can syslog/CEF separately; for TVM cloud, plan on pulling through the export API rather than expecting a CEF push).
 
 **Control-presence check (present & configured?).** Confirm the scanner can actually SEE the device's state (prerequisite for any 'fixed' claim): Nessus plugin 19506 'Nessus Scan Information' output must contain 'Credentialed checks : yes' (SSH form: 'yes as <user> via ssh'). Degraded/unauth scans show plugin 21745 (Authentication Failure - Local Checks Not Run) or 24786 (Windows admin privileges not used). To confirm a CONFIG/HARDENING control is present on a host, run a compliance audit (CIS/DISA .audit); each check returns result = Passed/Failed/Warning/Info/Skipped/Error/Unknown (Unix compliance = plugin 21157; Security Center renumbers compliance plugins into the 1,000,000+ range). A 'Passed' check means the control/setting is actually present and correctly configured on that device. Sensor/agent health: asset.last_scanned / agent last_seen + scan status via the scans API.
 
@@ -174,7 +174,7 @@ sourcetype="tenable:io:vuln" "plugin.cve"="CVE-2024-3400" | stats latest(state) 
 _Official documentation & manuals_
 - [Tenable Documentation Hub (all products)](https://docs.tenable.com)
 - [Tenable One Exposure Management Platform docs](https://docs.tenable.com/exposure-management.htm)
-- [Tenable Vulnerability Management (formerly Tenable.io) docs](https://docs.tenable.com/Tenableio.htm)
+- [Tenable One Vulnerability Management (formerly Tenable.io) docs](https://docs.tenable.com/vulnerability-management.htm)
 - [Tenable Nessus documentation (Essentials/Professional/Expert/Manager)](https://docs.tenable.com/Nessus.htm)
 - [Tenable Security Center docs](https://docs.tenable.com/security-center.htm)
 
@@ -193,18 +193,18 @@ _GitHub (official)_
 _Community / integration / detection repos_
 - [Tenable Add-On for Splunk (Splunkbase app 4060, TA-tenable; SIEM integration)](https://splunkbase.splunk.com/app/4060)
 - [Security-Hub: Tenable.io to AWS Security Hub integration](https://github.com/tenable/Security-Hub)
-- [Navi (packetchaos/navi), a community command-line tool for the Tenable Vulnerability Management API](https://github.com/packetchaos/navi)
+- [Navi (packetchaos/navi), a community command-line tool for the Tenable One Vulnerability Management API](https://github.com/packetchaos/navi)
 
 _Learning & reference_
 - [Tenable University / training](https://www.tenable.com/education)
 - [Tenable Research blog](https://www.tenable.com/blog)
 - [Tenable Community (forums/knowledge)](https://community.tenable.com)
 
-> Note: Nessus documentation is versioned: each user guide (Tenable Nessus 10.12.x at the time of writing) has a version selector on [docs.tenable.com](https://docs.tenable.com/nessus/Content/GettingStarted.htm). For current REST APIs, use the [Tenable Developer Portal](https://developer.tenable.com/) and its API Explorer. [Tenable One](https://www.tenable.com/products/tenable-one) is Tenable's exposure-management platform; its product pages list Vulnerability Management, Web App Scanning, Cloud Security, OT Security, Identity Security and Attack Surface Management. The [Tenable GitHub organization](https://github.com/tenable) hosts pyTenable and Tenable's integration repositories.
+> Note: Nessus documentation is versioned: each user guide (Tenable Nessus 10.12.x at the time of writing) has a version selector on [docs.tenable.com](https://docs.tenable.com/nessus/Content/GettingStarted.htm). For current REST APIs, use the [Tenable Developer Portal](https://developer.tenable.com/) and its API Explorer. [Tenable One](https://www.tenable.com/products/tenable-one) is Tenable's exposure-management platform; its product pages list Vulnerability Management, Web App Scanning, Cloud Exposure, OT Exposure, Identity Exposure, Attack Surface Management and AI Exposure. The [Tenable GitHub organization](https://github.com/tenable) hosts pyTenable and Tenable's integration repositories.
 
 ## Current state (2025-26)
 
-Tenable acquired Vulcan Cyber (announced Jan 29 2025, closed Feb 7 2025, ~$148.5M) for third-party findings aggregation and remediation; acquired Apex Security (June 2025, ~$47.8M) for AI exposure, now Tenable AI Exposure; earlier acquired Eureka Security (June 2024, DSPM) and Ermetic (2023, CNAPP/CIEM). VPR has an 'enhanced' version weighting threat and impact equally. Product renames: Tenable.io -> Tenable Vulnerability Management, Tenable.sc -> Tenable Security Center.
+Tenable acquired Vulcan Cyber (announced Jan 29 2025, closed Feb 7 2025, ~$148.5M) for third-party findings aggregation and remediation; acquired Apex Security (June 2025, ~$47.8M) for AI exposure, now Tenable One AI Exposure; earlier acquired Eureka Security (June 2024, DSPM) and Ermetic (2023, CNAPP/CIEM). VPR has an 'enhanced' version weighting threat and impact equally. Product renames: Tenable.io -> Tenable One Vulnerability Management (earlier Tenable Vulnerability Management), Tenable.sc -> Tenable Security Center; the cloud, OT, identity, web-app and attack-surface products now carry Tenable One names (Tenable One Cloud Exposure, OT Exposure, Identity Exposure, Web App Scanning, Attack Surface Management).
 
 ## Related pages
 

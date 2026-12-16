@@ -18,7 +18,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 25 min (5,757 words at 230 words a minute)
+About 25 min (5,759 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -1954,7 +1954,7 @@ OT Security Monitoring Platforms:
 | Claroty | OT/IoT | Protocol deep inspection, CVE correlation |
 | Nozomi Networks | OT/IoT/ICS | AI anomaly detection, Guardian sensor |
 | Dragos | ICS-specific | Threat intelligence, playbooks |
-| Tenable OT (ex-Indegy) | Active+passive | Asset inventory, vulnerability assessment |
+| Tenable One OT Exposure (ex-Indegy) | Active+passive | Asset inventory, vulnerability assessment |
 | Microsoft Defender for IoT | OT/IoT | Azure integration, formerly CyberX |
 
 Shodan Industrial Searches:

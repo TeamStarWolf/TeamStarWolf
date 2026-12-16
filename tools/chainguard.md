@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,316 words at 230 words a minute)
+About 11 min (2,474 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -56,16 +56,16 @@ No review recorded yet
 ## Capabilities & architecture
 
 **Core capabilities**
-- Chainguard Containers (Images): 2,000+ minimal, zero-CVE container images built on Wolfi (a container-optimized undistro/Linux distribution), stripped of shells, package managers and unnecessary utilities to minimize attack surface; :latest and :latest-dev variants
+- Chainguard Containers (Images): 3,000+ minimal, zero-CVE container images built from source (Free container images on Wolfi, a container-optimized undistro/Linux distribution; Production images on Chainguard OS), stripped of shells, package managers and unnecessary utilities to minimize attack surface; :latest and :latest-dev variants
 - Build-time SBOMs, signed attestations (Sigstore-based provenance), and a CVE-remediation SLA on paid/production images
-- Chainguard Libraries: malware-resistant, built-from-source language libraries for Python, Java and JavaScript
+- Chainguard Libraries: malware-resistant, built-from-source language libraries for Python, Java, JavaScript, Go and .NET
 - Chainguard VMs: minimal VM images optimized for cloud and security
 - Chainguard OS: a minimal, continuously-updated Linux distribution underpinning the products; the Chainguard Factory build system (Factory 2.0 / DriftlessAF) rebuilds 10,000+ OSS projects daily from source whenever upstream changes
 - OS Packages, Chainguard Actions, Agent Skills (AI agent skills, continuously reviewed/hardened), Image Directory (updated daily), and FIPS-validated image variants for regulated environments
 
 **Architecture & deployment.** Delivered as a catalog of signed artifacts (OCI container images, library packages, VM images) pulled from Chainguard's registry into your own CI/CD, registries and clusters - not an agent or SaaS scanner. You adopt them as drop-in base images/dependencies; a management console provides entitlements, private repositories and pull controls for enterprise. The Chainguard Factory continuously rebuilds artifacts from source and re-publishes patched versions, which you pull and redeploy. Integrates with standard scanners (Trivy, Grype, Snyk, Wiz) to demonstrate the reduced/zero-CVE result.
 
-**Editions & licensing.** Freemium plus enterprise subscription. A free tier offers ~50 unguarded images tagged :latest/:latest-dev without login (not covered by the CVE-remediation SLA). Production images are sold by custom/enterprise subscription (contact sales) and add the remediation SLA, private repositories, full catalog access, FIPS variants, and the entitlements/management console; pricing is generally per-image-stream/consumption and negotiated. Chainguard Libraries had a promotional free period (reported free until June 30, 2026 - verify current status). Also offered via AWS Marketplace.
+**Editions & licensing.** A public set of Free container images (latest tags only) is available outside the CVE SLA, alongside three plans: Starter (free; up to five non-FIPS catalog images, Chainguard Libraries and more, no CVE SLA), Team ($500/month by card; higher limits), and Enterprise (by contract, adding FIPS images, the contractual CVE-remediation SLA, Custom Assembly, SSO and full-catalog access; licensed by Catalog or Per-Image). Chainguard Libraries are included in the free Starter plan (with monthly pull limits). Also offered via AWS Marketplace.
 
 **Key integrations.** Container registries and CI/CD (Docker/OCI, Kubernetes, GitHub Actions); Vulnerability scanners for verification (Trivy, Grype, Snyk, Wiz); Cloud platforms (AWS Marketplace listing, GCP, Azure); SBOM/attestation tooling (Sigstore/cosign); Works beneath any CNAPP - reduces findings in AWS Inspector/ECR, Defender for Cloud and Wiz; Guardener integration referenced by the vendor.
 
@@ -77,10 +77,10 @@ No review recorded yet
 - Shifts patching burden from the customer to Chainguard's Factory - operational relief at scale
 
 **Limitations & considerations**
-- The 'zero-CVE' claim is contested: it reflects minimal surface + fast remediation + triage (not-affected) flags, and a 2026 analysis argues treating triage as proof of 'not vulnerable' conflates prioritization with absence of vulnerabilities - best read as near-zero known CVEs
+- 'Zero-CVE' is point-in-time, not a guarantee: it reflects minimal surface, rebuild-from-source and published advisories, so it means near-zero known CVEs at publish, and treating a triage ('not affected') flag as proof of absence conflates prioritization with real absence of vulnerabilities (the argument Chainguard itself makes against Debian-based hardened images, reported by The New Stack, February 2026, which concludes CVE counts alone are not enough to be certain an image is completely safe)
 - Migration effort: minimal images lack shells/package managers/debug tools, which breaks workflows and requires re-tooling build/debug practices (multi-stage builds, ephemeral debug images)
 - Covers the image/dependency layer only - does not address your own application code's vulnerabilities, misconfigurations, or runtime threats (needs a CNAPP/scanner alongside)
-- Enterprise pricing is custom/opaque; full catalog and SLA gated behind paid subscription (free tier limited to ~50 images, no SLA)
+- Full catalog, FIPS images and the contractual CVE-remediation SLA require the Enterprise tier (by contract, Catalog or Per-Image); the free Starter plan is capped at five non-FIPS images with no CVE SLA, and Team ($500/month) raises limits but not the SLA
 - Competition emerging (e.g. Docker Hardened Images) and some coverage/variant gaps for niche software stacks
 - Not a detection or patch-orchestration tool for existing fleets - value only realized when you actually adopt and redeploy the artifacts
 
@@ -119,11 +119,11 @@ A tester probes the verification policy and the unguarded free-tier image; a def
 - Signed in-toto attestations per build: (1) SPDX SBOM (predicate `https://spdx.dev/Document`), (2) SLSA provenance (predicate `https://slsa.dev/provenance/v1`) describing the build environment, (3) apko build-config (direct deps, users, entrypoint).
 - Signatures: keyless Sigstore: Fulcio cert tied to the GitHub Actions OIDC identity of Chainguard's release workflow, logged in the Rekor transparency log.
 - Validation/collection points: CI (cosign verify / verify-attestation), admission time (Sigstore policy-controller, Kyverno, or Chainguard/enforce policy), and the registry/scanner pipeline. Operational logs of these checks live in CI run logs, the Kubernetes admission controller / kube-audit log, and Rekor, not in Chainguard itself.
-- VERIFIED: three attestation types (SLSA provenance v1, apko config, SPDX SBOM); cosign download/verify-attestation flow; keyless verify reporting Rekor-entry + cert-chain validation; retrieval guide current to July 2025.
+- VERIFIED: three attestation types (SLSA provenance v1, apko config, SPDX SBOM); cosign verify-attestation and download-attestation flow; keyless verify reporting Rekor-entry + cert-chain validation; re-checked against Chainguard's verification docs, December 2026.
 
-**Telemetry format / transport.** in-toto attestation statements in a Sigstore DSSE envelope (JSON; SBOM payload base64 inside), predicate types SPDX / SLSA provenance / apko config. Transport: OCI registry referrers/attachments (cosign download sbom / download attestation). Verification evidence: cosign CLI JSON output, Kubernetes admission-review JSON, Rekor transparency-log entries.
+**Telemetry format / transport.** in-toto attestation statements in a Sigstore DSSE envelope (JSON; SBOM payload base64 inside), predicate types SPDX / SLSA provenance / apko config. Transport: OCI registry referrers/attachments (cosign download attestation). Verification evidence: cosign CLI JSON output, Kubernetes admission-review JSON, Rekor transparency-log entries.
 
-**Control-presence check (present & configured?).** Presence is proven by a successful cosign verification pinned to Chainguard's build identity, not by the attestation merely existing. Signature: `cosign verify cgr.dev/chainguard/<image> --certificate-oidc-issuer=https://token.actions.githubusercontent.com --certificate-identity-regexp='https://github.com/chainguard-images/images.*release.*'`. Attestation by type: `cosign verify-attestation --type https://slsa.dev/provenance/v1 ...` and `--type https://spdx.dev/Document ...`: a pass reports predicate validates, Rekor entry exists (checked offline), cert chains to trusted CA. SBOM retrieval: `cosign download sbom cgr.dev/chainguard/<image>`. Cluster-side: query the ClusterImagePolicy / Kyverno policy object to confirm a rule requires these attestations for the target namespace.
+**Control-presence check (present & configured?).** Presence is proven by a successful cosign verification pinned to Chainguard's build identity, not by the attestation merely existing. Signature: `cosign verify cgr.dev/chainguard/<image> --certificate-oidc-issuer=https://token.actions.githubusercontent.com --certificate-identity-regexp='https://github.com/chainguard-images/images.*release.*'`. Attestation by type: `cosign verify-attestation --type https://slsa.dev/provenance/v1 ...` and `--type https://spdx.dev/Document ...`: a pass reports predicate validates, Rekor entry exists (checked offline), cert chains to trusted CA. SBOM retrieval: `cosign download attestation --predicate-type=https://spdx.dev/Document --platform=linux/amd64 cgr.dev/chainguard/<image>`. Cluster-side: query the ClusterImagePolicy / Kyverno policy object to confirm a rule requires these attestations for the target namespace.
 
 **Validation signals (actually working?)**
 - CONFIGURED: a ClusterImagePolicy/Kyverno/enforce policy requires the Chainguard signature+attestations for the namespace, AND standalone cosign verify-attestation passes on the image.
@@ -152,7 +152,13 @@ cosign verify-attestation --type https://slsa.dev/provenance/v1 \
 *Validation: pull the SPDX SBOM and scan it so the hardened-image CVE posture is proven, not assumed* (Bash)
 
 ```bash
-cosign download attestation --predicate-type https://spdx.dev/Document cgr.dev/chainguard/nginx@sha256:<digest> | jq -r .payload | base64 -d | jq .predicate > sbom.spdx.json && grype sbom:sbom.spdx.json -o table
+cosign download attestation \
+  --predicate-type=https://spdx.dev/Document \
+  --platform=linux/amd64 \
+  cgr.dev/chainguard/nginx@sha256:<digest> \
+  | jq -rs 'map(.payload // empty) + map(.dsseEnvelope.payload // empty) | first' \
+  | base64 -d | jq .predicate > sbom.spdx.json \
+  && grype sbom:sbom.spdx.json -o table
 ```
 
 *Validation (admission enforcement actively blocked a bad image) against kube-audit shipped to Log Analytics/Sentinel* (KQL)
@@ -198,7 +204,7 @@ _GitHub (official)_
 - [chainguard-dev/images-autodocs (generates Academy image reference docs)](https://github.com/chainguard-dev/images-autodocs)
 
 _Community / integration / detection repos_
-- [Wolfi OS (undistro Linux base behind Chainguard Images/Starter tier)](https://github.com/wolfi-dev/os)
+- [Wolfi OS (undistro Linux base behind Chainguard's Free container images)](https://github.com/wolfi-dev/os)
 - [Sigstore cosign (image signing/verification used by Chainguard supply-chain flow)](https://github.com/sigstore/cosign)
 - [Sigstore project org](https://github.com/sigstore)
 
@@ -207,11 +213,11 @@ _Learning & reference_
 - [Chainguard Unchained blog](https://www.chainguard.dev/unchained)
 - [Chainguard developer resources hub](https://edu.chainguard.dev/developer-resources/)
 
-> Note: Supply-chain focused: minimal, distroless, 0-known-CVE hardened container images plus signing/provenance tooling. Note the two GitHub orgs: chainguard-dev (tools: apko, melange, chainctl, images-autodocs) and chainguard-images (image build configs). Images are distroless by default with a `-dev` variant (shell/package manager) for build stages. Free Starter tier is built on Wolfi; other images on Chainguard OS. Full catalog and private-registry (cgr.dev) pulls require an org account. All GitHub/edu URLs here were surfaced or corroborated in search; the Terraform cosign provider path follows Chainguard's standard registry namespace.
+> Note: Supply-chain focused: minimal, distroless, 0-known-CVE hardened container images plus signing/provenance tooling. Note the two GitHub orgs: chainguard-dev (tools: apko, melange, chainctl, images-autodocs) and chainguard-images (image build configs). Images are distroless by default with a `-dev` variant (shell/package manager) for build stages. Free container images are built on Wolfi; Production images on Chainguard OS. Full catalog and private-registry (cgr.dev) pulls require an org account. All GitHub/edu URLs here were surfaced or corroborated in search; the Terraform cosign provider path follows Chainguard's standard registry namespace.
 
 ## Current state (2025-26)
 
-Chainguard positions a broad product line: Containers/Images (2,000+ zero-CVE images on Wolfi), Libraries (Python/Java/JS, built from source), VMs, OS Packages, Chainguard OS, Actions, and AI Agent Skills, all produced by the Chainguard Factory (reported Factory 2.0 / DriftlessAF rebuilding from source on upstream drift). Raised a $356M Series D in April 2025 (co-led by Kleiner Perkins and IVP; ~$612M total funding). Chainguard Libraries reported free until June 30, 2026 (verify current status). Integrations with Trivy, Grype, Snyk and Wiz. The 'zero-CVE' marketing is independently contested (Feb 2026 analysis) and is best described as minimal-surface, near-zero known CVEs with an SLA. Remains independent; verify catalog size and specific FIPS/SLA terms on Chainguard's own docs.
+Chainguard positions a broad product line: Containers/Images (3,000+ images built from source), Libraries (Python, Java, JavaScript, Go and .NET, built from source), VMs, OS Packages, Chainguard OS, Actions, and AI Agent Skills, all produced by the Chainguard Factory (reported Factory 2.0 / DriftlessAF rebuilding from source on upstream drift). Raised a $356M Series D in April 2025 (co-led by Kleiner Perkins and IVP), then a $280M growth financing from General Catalyst's Customer Value Fund in October 2025, which Chainguard says it will use to accelerate go-to-market while preserving equity for product and engineering, bringing total funding to about $892M. Chainguard Libraries are included in the free Starter plan (no end date). Integrations with Trivy, Grype, Snyk and Wiz. Chainguard defines 'zero-CVE' as no known CVEs at publish time, a point-in-time measure rather than a permanent guarantee; it is best described as minimal-surface, near-zero known CVEs with an SLA. Remains independent; FIPS images and the contractual CVE-remediation SLA are Enterprise-plan features, and Chainguard's published CVE policy sets remediation targets of one day for a CISA KEV, seven days for Critical and fourteen days for High, Medium and Low, measured from when a qualifying patch is public, on commercially reasonable efforts.
 
 ## Related pages
 

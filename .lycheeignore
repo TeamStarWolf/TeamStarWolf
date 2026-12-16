@@ -42,3 +42,9 @@ github\.com/TeamStarWolf/TeamStarWolf/(blob|tree|raw)/
 # names the apt repo root, which returns 404 to a browser while apt resolves dists/ beneath it.
 # Scoped to the base only; the key file (/trivy-repo/deb/public.key) is a real 200 and still checked.
 ^https?://aquasecurity\.github\.io/trivy-repo/deb/?$
+
+# in-toto / cosign predicate-type identifier inside a cosign command, not a web page:
+# the SPDX SBOM attestation type `https://spdx.dev/Document` is a type string that cosign
+# matches on (--predicate-type / --type), and it returns 404 to any client (verified in
+# CI 2026-12-16). The command stays as Chainguard documents it; the identifier is skipped.
+^https?://spdx\.dev/Document/?$

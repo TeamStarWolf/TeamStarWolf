@@ -94,22 +94,30 @@ def _fence_in_list(lines: list[str], open_idx: int, fence_indent: int) -> bool:
     over blank lines and the item's own more-indented content, the first line at
     an indent below the fence is a list marker whose content column the fence
     reaches. A fence not under any marker (indented or at column 0) is not in a
-    list and renders fine however it is spaced."""
+    list and renders fine however it is spaced. Two consecutive blank lines in
+    the walk end the list (the fence below them is a standalone block, not a
+    continuation), and a marker indented >= 4 columns is an indented code line,
+    not a list marker."""
     j = open_idx - 1
+    blanks = 0
     while j >= 0:
         line = lines[j]
         if line.strip() == "":
+            blanks += 1
+            if blanks >= 2:
+                return False    # two blank lines end the list before the fence
             j -= 1
             continue
+        blanks = 0
         indent = _indent_cols(line)
         if indent >= fence_indent:
             j -= 1              # the item's own continuation content; keep walking
             continue
         m = _LIST_MARKER.match(line)
-        if m:
+        if m and len(m.group(1)) <= 3:
             content_col = len(m.group(1)) + len(m.group(2)) + len(m.group(3))
             return fence_indent >= content_col
-        return False            # a non-marker line below the fence's indent: not a list
+        return False            # prose, or an indented (>= 4 col) code line: not a list
     return False
 
 
@@ -140,13 +148,15 @@ def find_col0_fence_split(text: str) -> list[int]:
     """Shape 2: 1-based opening-fence line of every column-0 fenced block opened
     directly under a list marker (no blank line between) whose body holds a
     truly-empty line immediately followed by a column-0 (unindented) content
-    line."""
+    line. A "marker" indented >= 4 columns is an indented code line, not a list
+    item, so the fence below it is a standalone block that renders as code."""
     lines = text.split("\n")
     out = []
     for open_idx, close_idx, indent in _fenced_blocks(lines):
         if indent != 0 or open_idx == 0:
             continue
-        if not _LIST_MARKER.match(lines[open_idx - 1]):
+        m = _LIST_MARKER.match(lines[open_idx - 1])
+        if not m or len(m.group(1)) > 3:
             continue
         for j in range(open_idx + 1, close_idx - 1):
             if lines[j] == "" and lines[j + 1] != "" and _indent_cols(lines[j + 1]) == 0:
@@ -167,6 +177,7 @@ SELF_TEST_SHAPE1 = [
     ("   ```python\n   a = 1\n\n\n   b = 2\n   ```\n", []),                     # indented fence, not in a list: fine (mut: drop list check -> flags)
     ("Text\n\n   ```python\n   a = 1\n\n\n   b = 2\n   ```\n", []),            # indented fence under prose: fine (mut: drop list check -> flags)
     ("```python\na = 1\n\n\nb = 2\n```\n", []),                                # column-0 fence, not in a list: fine
+    ("1. S\n\n\n   ```python\n   a = 1\n\n\n   b = 2\n   ```\n", []),           # two blank lines before the fence end the list: standalone code, fine (mut: skip any number of blanks to the marker -> flags)
 ]
 
 # (markdown, expected Shape-2 lines) -- expected == docsify 4.13.1's verdict.
@@ -177,6 +188,8 @@ SELF_TEST_SHAPE2 = [
     ("1. Title\n```python\nq = 1\n\n   r = 2\n```\n", []),                     # empty then an INDENTED line: fine (mut: flag empty-then-any -> flags)
     ("1. Title\n\n```python\nq = 1\n\nr = 2\n```\n", []),                      # blank line between marker and fence: fine (mut: drop no-blank-between -> flags)
     ("Prose line\n```python\nq = 1\n\nr = 2\n```\n", []),                      # col-0 fence under prose, not a list: fine (mut: drop marker-above -> flags)
+    ("    - Title\n```python\nq = 1\n\nr = 2\n```\n", []),                      # 4-space "marker" is indented code, not a list: fine (mut: accept a marker indented >= 4 -> flags)
+    ("   - Title\n```python\nq = 1\n\nr = 2\n```\n", [2]),                      # 3-space marker is still a list item: breaks (pins the <= 3 indent boundary)
 ]
 
 

@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 11 min (2,463 words at 230 words a minute)
+About 11 min (2,474 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -152,7 +152,13 @@ cosign verify-attestation --type https://slsa.dev/provenance/v1 \
 *Validation: pull the SPDX SBOM and scan it so the hardened-image CVE posture is proven, not assumed* (Bash)
 
 ```bash
-cosign download attestation --predicate-type=https://spdx.dev/Document --platform=linux/amd64 cgr.dev/chainguard/nginx@sha256:<digest> | jq -r .payload | base64 -d | jq .predicate > sbom.spdx.json && grype sbom:sbom.spdx.json -o table
+cosign download attestation \
+  --predicate-type=https://spdx.dev/Document \
+  --platform=linux/amd64 \
+  cgr.dev/chainguard/nginx@sha256:<digest> \
+  | jq -rs 'map(.payload // empty) + map(.dsseEnvelope.payload // empty) | first' \
+  | base64 -d | jq .predicate > sbom.spdx.json \
+  && grype sbom:sbom.spdx.json -o table
 ```
 
 *Validation (admission enforcement actively blocked a bad image) against kube-audit shipped to Log Analytics/Sentinel* (KQL)
@@ -211,7 +217,7 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-Chainguard positions a broad product line: Containers/Images (3,000+ images built from source), Libraries (Python, Java, JavaScript, Go and .NET, built from source), VMs, OS Packages, Chainguard OS, Actions, and AI Agent Skills, all produced by the Chainguard Factory (reported Factory 2.0 / DriftlessAF rebuilding from source on upstream drift). Raised a $356M Series D in April 2025 (co-led by Kleiner Perkins and IVP), then a $280M growth financing from General Catalyst's Customer Value Fund in October 2025 (structured capital that preserves equity), bringing total funding to about $892M. Chainguard Libraries are included in the free Starter plan (no end date). Integrations with Trivy, Grype, Snyk and Wiz. Chainguard defines 'zero-CVE' as no known CVEs at publish time, a point-in-time measure rather than a permanent guarantee; it is best described as minimal-surface, near-zero known CVEs with an SLA. Remains independent; FIPS images and the contractual CVE-remediation SLA are Enterprise-plan features, and Chainguard's published CVE policy sets remediation targets of one day for a CISA KEV, seven days for Critical and fourteen days for High, Medium and Low, measured from when a qualifying patch is public, on commercially reasonable efforts.
+Chainguard positions a broad product line: Containers/Images (3,000+ images built from source), Libraries (Python, Java, JavaScript, Go and .NET, built from source), VMs, OS Packages, Chainguard OS, Actions, and AI Agent Skills, all produced by the Chainguard Factory (reported Factory 2.0 / DriftlessAF rebuilding from source on upstream drift). Raised a $356M Series D in April 2025 (co-led by Kleiner Perkins and IVP), then a $280M growth financing from General Catalyst's Customer Value Fund in October 2025, which Chainguard says it will use to accelerate go-to-market while preserving equity for product and engineering, bringing total funding to about $892M. Chainguard Libraries are included in the free Starter plan (no end date). Integrations with Trivy, Grype, Snyk and Wiz. Chainguard defines 'zero-CVE' as no known CVEs at publish time, a point-in-time measure rather than a permanent guarantee; it is best described as minimal-surface, near-zero known CVEs with an SLA. Remains independent; FIPS images and the contractual CVE-remediation SLA are Enterprise-plan features, and Chainguard's published CVE policy sets remediation targets of one day for a CISA KEV, seven days for Critical and fourteen days for High, Medium and Low, measured from when a qualifying patch is public, on commercially reasonable efforts.
 
 ## Related pages
 

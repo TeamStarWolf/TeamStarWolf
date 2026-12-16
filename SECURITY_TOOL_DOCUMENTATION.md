@@ -514,7 +514,7 @@ _GitHub (official)_
 - [chainguard-dev/images-autodocs (generates Academy image reference docs)](https://github.com/chainguard-dev/images-autodocs)
 
 _Community / integration / detection repos_
-- [Wolfi OS (undistro Linux base behind Chainguard Images/Starter tier)](https://github.com/wolfi-dev/os)
+- [Wolfi OS (undistro Linux base behind Chainguard's Free container images)](https://github.com/wolfi-dev/os)
 - [Sigstore cosign (image signing/verification used by Chainguard supply-chain flow)](https://github.com/sigstore/cosign)
 - [Sigstore project org](https://github.com/sigstore)
 
@@ -523,7 +523,7 @@ _Learning & reference_
 - [Chainguard Unchained blog](https://www.chainguard.dev/unchained)
 - [Chainguard developer resources hub](https://edu.chainguard.dev/developer-resources/)
 
-> Note: Supply-chain focused: minimal, distroless, 0-known-CVE hardened container images plus signing/provenance tooling. Note the two GitHub orgs: chainguard-dev (tools: apko, melange, chainctl, images-autodocs) and chainguard-images (image build configs). Images are distroless by default with a `-dev` variant (shell/package manager) for build stages. Free Starter tier is built on Wolfi; other images on Chainguard OS. Full catalog and private-registry (cgr.dev) pulls require an org account. All GitHub/edu URLs here were surfaced or corroborated in search; the Terraform cosign provider path follows Chainguard's standard registry namespace.
+> Note: Supply-chain focused: minimal, distroless, 0-known-CVE hardened container images plus signing/provenance tooling. Note the two GitHub orgs: chainguard-dev (tools: apko, melange, chainctl, images-autodocs) and chainguard-images (image build configs). Images are distroless by default with a `-dev` variant (shell/package manager) for build stages. Free container images are built on Wolfi; Production images on Chainguard OS. Full catalog and private-registry (cgr.dev) pulls require an org account. All GitHub/edu URLs here were surfaced or corroborated in search; the Terraform cosign provider path follows Chainguard's standard registry namespace.
 
 
 ## Vulnerability Management & AppSec

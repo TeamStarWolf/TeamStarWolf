@@ -1,20 +1,33 @@
 #!/usr/bin/env python3
-"""Fail when a GFM table's header row sits directly under a text line.
+"""Fail when a GFM table's header row renders as raw pipes on the site.
 
-docsify 4.13.1 (the site's renderer, via its bundled marked) only parses a
-pipe table when its header row begins a block: a blank line, a heading, a
-blockquote or an HTML line must come first. When the header row instead
-follows a line of ordinary prose with no blank line between, marked folds the
-whole table into that paragraph and the live page shows a run of raw pipes
-("| a | b |") instead of a table.
+docsify 4.13.1 (the site's renderer, via its bundled marked) parses a pipe
+table only when its header row begins a new block. When the header row instead
+continues the line above, marked folds the whole table into that line and the
+live page shows a run of raw pipes ("| a | b |") instead of a table.
 
-Detection rule (outside fenced code blocks): a line whose stripped form starts
-with "|", whose next line is a table delimiter row, and whose previous line is
-non-empty and does not start with "|", "#", ">" or "<". The previous-line
-exclusions mean a table directly under a heading, a blockquote or an HTML line
-is NOT flagged; those begin a block and render. Reading is done through
-repo_files.read_text, which normalises CRLF to LF, so CRLF and LF inputs give
-the same verdict.
+A candidate is a line (outside fenced code) whose stripped form starts with "|"
+and whose next line is a table delimiter row. It is FLAGGED unless the line
+above lets the table begin a block. Verified against the renderer, these
+predecessors let it render (not flagged): a blank line; a bare ">" (an empty
+blockquote); an ATX heading (one to six "#" then a space or end of line); a
+one-line HTML comment "<!-- ... -->"; a list item; another pipe row; the header
+being the file's first line; or a fenced-code line above (a block boundary). An
+indented (>= 4 columns) header is a genuine indented code block only when the
+line above is blank or also indented; under a column-0 prose line it is a lazy
+continuation and renders raw, so it is flagged.
+
+These DO render raw and ARE flagged: ordinary prose; blockquote text ("> x");
+an HTML tag or autolink line ("<div>", "<https://...>"); prose beginning "<";
+and a "#" run that is not a one-to-six-"#" heading ("#tag", seven "#").
+
+The check is deliberately STRICTER than the renderer where it still flags a few
+inputs that render: a "---" rule, a setext underline, the closing "-->" line of
+a MULTI-line comment, and a list item's lazy continuation text. It is LENIENT
+for two pipe rows in a row (not flagged, though they render raw). Reading is via
+repo_files.read_text, which strips a BOM and normalises CRLF to LF; a file whose
+lines end with a lone CR is not split into lines and so passes unread, and a
+named file that cannot be read is skipped.
 
 Usage:
   python scripts/check_table_blank_line.py              # fail with file:line on each offender
@@ -32,29 +45,9 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from repo_files import ROOT, read_bytes, read_text, tracked_files  # noqa: E402
 
-FENCE_CHARS = ("```", "~~~")
-
-# A predecessor that begins its own block lets marked still parse the table:
-# a blank line, a heading (#), a blockquote (>), an HTML line (<), another pipe
-# row (|), or a list item. The renderer confirms this (CHRONICLE_2021.md:142,
-# a table under "- EO 14028 ...", renders as a <table>), so these are not bugs.
-_LIST_RE = re.compile(r"^(?:[-*+]|\d+[.)])\s")
-
-
-def _prev_starts_block(prev: str) -> bool:
-    """True when the previous line begins a block, so the table still renders.
-    A blank line, a heading (#), a blockquote (>), an HTML line (<), another pipe
-    row (|), a code fence (``` or ~~~), or a list item all begin a block. The
-    fence case covers a table placed directly under a closing code fence (the
-    fenced block is a block boundary); find_offenders also guards this via the
-    fence mask, and this keeps the predecessor test correct on its own."""
-    if not prev:
-        return True      # blank: correctly separated
-    if prev[0] in "|#><":
-        return True
-    if prev.startswith("```") or prev.startswith("~~~"):
-        return True
-    return bool(_LIST_RE.match(prev))
+_BOM = "﻿"
+_ATX_RE = re.compile(r"^#{1,6}(?:\s|$)")          # one to six "#" then space/eol
+_LIST_RE = re.compile(r"^(?:[-*+]|\d+[.)])\s")      # bullet or ordered list item
 
 
 def _fence_info(line: str):
@@ -122,61 +115,78 @@ def _indent_cols(line: str) -> int:
     return len(expanded) - len(expanded.lstrip(" "))
 
 
+# Verdict for a candidate (a pipe line whose next line is a delimiter row),
+# against docsify 4.13.1's bundled marked:
+#   "flag"       - renders raw; the header folds into the line above. THE BUG.
+#   "start"      - header is the file's first line; nothing precedes it.
+#   "fence"      - the line above is a fenced-code line (a block boundary).
+#   "indented"   - header indented >= 4 cols with a blank or indented line above:
+#                  a genuine indented code block, shown as literal text on purpose.
+#   "blank"      - a blank line separates them.
+#   "bare-quote" - the line above is a bare ">" (an empty blockquote).
+#   "heading"    - an ATX heading (one to six "#" then space/eol).
+#   "comment"    - a one-line HTML comment "<!-- ... -->".
+#   "list"       - a list item.
+#   "pipe"       - another pipe row above (two pipe rows in a row in fact render
+#                  raw, but we do not flag them: a documented leniency).
+# Every verdict but "flag" means the table renders (or is intentional code).
+def _candidate_verdict(lines: list[str], mask: list[bool], i: int) -> str:
+    if i == 0:
+        return "start"
+    if mask[i - 1]:
+        return "fence"
+    prev_raw = lines[i - 1]
+    if _indent_cols(lines[i]) >= 4:
+        # A table cannot be indented >= 4; this is either a genuine indented code
+        # block (blank or indented line above) or a lazy continuation of a
+        # column-0 paragraph (renders raw).
+        if not prev_raw.strip() or _indent_cols(prev_raw) >= 4:
+            return "indented"
+        return "flag"
+    prev = prev_raw.strip()
+    if not prev:
+        return "blank"
+    if prev == ">":
+        return "bare-quote"
+    if _ATX_RE.match(prev):
+        return "heading"
+    if prev.startswith("<!--") and prev.endswith("-->"):
+        return "comment"
+    if _LIST_RE.match(prev):
+        return "list"
+    if prev[0] == "|":
+        return "pipe"
+    return "flag"
+
+
+def _candidates(lines: list[str], mask: list[bool]):
+    """Yield (i, verdict) for every candidate header row."""
+    for i, line in enumerate(lines):
+        if mask[i] or not line.lstrip().startswith("|"):
+            continue
+        if i + 1 >= len(lines) or mask[i + 1] or not _is_delimiter_row(lines[i + 1]):
+            continue
+        yield i, _candidate_verdict(lines, mask, i)
+
+
 def find_offenders(text: str) -> list[int]:
     """Return 1-based line numbers of header rows that render as raw pipes."""
     lines = text.split("\n")
     mask = _fence_mask(lines)
-    offenders: list[int] = []
-    for i, line in enumerate(lines):
-        if mask[i]:
-            continue
-        if not line.lstrip().startswith("|"):
-            continue
-        if _indent_cols(line) >= 4:
-            continue        # indented >= 4 cols is an indented code block, not a table
-        if i + 1 >= len(lines) or mask[i + 1] or not _is_delimiter_row(lines[i + 1]):
-            continue
-        if i == 0:
-            continue
-        if mask[i - 1]:
-            continue        # table right after a fenced block; the fence is a block boundary
-        prev = lines[i - 1].strip()
-        if _prev_starts_block(prev):
-            continue
-        offenders.append(i + 1)      # 1-based
-    return offenders
+    return [i + 1 for i, verdict in _candidates(lines, mask) if verdict == "flag"]
+
+
+_VERDICTS = ("flag", "start", "fence", "indented", "blank", "bare-quote",
+             "heading", "comment", "list", "pipe")
 
 
 def categorize(text: str) -> dict:
-    """Counts by predecessor kind, for the --scan report."""
+    """1-based line numbers bucketed by verdict, for the --scan report."""
     lines = text.split("\n")
-    cats = {"text": [], "heading": [], "html": [], "blockquote": [], "pipe": [],
-            "list": [], "fence": [], "start": []}
     mask = _fence_mask(lines)
-    for i, line in enumerate(lines):
-        if mask[i]:
-            continue
-        if not line.lstrip().startswith("|"):
-            continue
-        if _indent_cols(line) >= 4:
-            continue        # indented code block, not a table
-        if i + 1 >= len(lines) or mask[i + 1] or not _is_delimiter_row(lines[i + 1]):
-            continue
-        if i == 0:
-            cats["start"].append(i + 1)
-            continue
-        if mask[i - 1]:
-            cats["fence"].append(i + 1)     # after a fenced block: a block boundary
-            continue
-        prev = lines[i - 1].strip()
-        if not prev:
-            continue            # correctly separated; not a table-start-after-text
-        if _LIST_RE.match(prev):
-            kind = "list"
-        else:
-            kind = {"|": "pipe", "#": "heading", ">": "blockquote",
-                    "<": "html"}.get(prev[0], "text")
-        cats[kind].append(i + 1)
+    cats = {k: [] for k in _VERDICTS}
+    for i, verdict in _candidates(lines, mask):
+        cats[verdict].append(i + 1)
     return cats
 
 
@@ -187,7 +197,7 @@ def apply_fix(rel: str) -> int:
     if raw is None:
         return 0
     data = raw.decode("utf-8")
-    bom = data.startswith("﻿")
+    bom = data.startswith(_BOM)
     if bom:
         data = data[1:]
     eol = "\r\n" if "\r\n" in data else "\n"
@@ -201,7 +211,7 @@ def apply_fix(rel: str) -> int:
         if (i + 1) in offenders:
             out.append("")       # the blank line
         out.append(line)
-    new = ("﻿" if bom else "") + eol.join(out)
+    new = (_BOM if bom else "") + eol.join(out)
     with open(os.path.join(ROOT, rel), "wb") as f:
         f.write(new.encode("utf-8"))
     return len(offenders)
@@ -215,23 +225,30 @@ def _targets(argv: list[str]) -> list[str]:
 
 
 SELF_TEST_CASES = [
-    # (markdown, expected offender line numbers)
-    ("Intro text.\n| a | b |\n| - | - |\n| 1 | 2 |\n", [2]),            # text above: FAIL
-    ("Intro text.\n\n| a | b |\n| - | - |\n", []),                      # blank above: ok
-    ("## Heading\n| a | b |\n| - | - |\n", []),                         # heading above: ok
-    ("> quote\n| a | b |\n| - | - |\n", []),                           # blockquote above: ok
-    ("<summary>x</summary>\n| a | b |\n| - | - |\n", []),               # html above: ok
-    ("- a list item\n| a | b |\n| - | - |\n", []),                      # list above: ok (renders)
-    ("1. ordered item\n| a | b |\n| - | - |\n", []),                    # ordered list above: ok
-    ("```\nIntro.\n| a | b |\n| - | - |\n```\n", []),                   # inside fence: ok
-    ("```\nprose\n~~~\nIntro.\n| a | b |\n| - | - |\n```\n", []),        # ~~~ does not close a ``` block
-    ("````\n```\nIntro.\n| a | b |\n| - | - |\n````\n", []),            # shorter fence does not close a longer one
-    ("```\ncode\n```\nIntro.\n| a | b |\n| - | - |\n", [5]),             # real offender after a closed fence
-    ("```\ncode\n```\n| a | b |\n| - | - |\n", []),                      # table right after a closing fence: block boundary, ok
-    ("Intro.\n    | a | b |\n    | - | - |\n", []),                      # indented >= 4 cols: an indented code block, not a table
-    ("| a | b |\n| - | - |\n", []),                                     # table at file start: ok
-    ("Intro.\r\n| a | b |\r\n| - | - |\r\n", [2]),                      # CRLF, text above: FAIL
-    ("Not a table line.\n| just | pipes |\nmore prose\n", []),          # no delimiter row: ok
+    # (markdown, expected offenders) -- expected == docsify 4.13.1's verdict
+    ("Intro text.\n| a | b |\n| - | - |\n| 1 | 2 |\n", [2]),         # prose above: raw
+    ("Intro text.\n\n| a | b |\n| - | - |\n", []),                   # blank above: renders
+    ("## Heading\n| a | b |\n| - | - |\n", []),                      # ATX heading: renders
+    ("> quote\n| a | b |\n| - | - |\n", [2]),                        # blockquote text: raw (lazy continuation)
+    (">\n| a | b |\n| - | - |\n", []),                               # bare ">" empty blockquote: renders
+    ("<summary>x</summary>\n| a | b |\n| - | - |\n", [2]),           # HTML tag line: raw
+    ("<!-- note -->\n| a | b |\n| - | - |\n", []),                   # one-line HTML comment: renders
+    ("<https://example.com>\n| a | b |\n| - | - |\n", [2]),          # autolink line: raw
+    ("#tag\n| a | b |\n| - | - |\n", [2]),                           # "#tag" (no space): raw
+    ("#######\n| a | b |\n| - | - |\n", [2]),                        # seven "#": raw
+    ("- a list item\n| a | b |\n| - | - |\n", []),                   # list item: renders
+    ("1. ordered item\n| a | b |\n| - | - |\n", []),                 # ordered list: renders
+    ("```\nIntro.\n| a | b |\n| - | - |\n```\n", []),                # inside fence
+    ("```\nprose\n~~~\nIntro.\n| a | b |\n| - | - |\n```\n", []),     # ~~~ does not close a ``` block
+    ("````\n```\nIntro.\n| a | b |\n| - | - |\n````\n", []),         # shorter fence does not close a longer one
+    ("```\ncode\n```\nIntro.\n| a | b |\n| - | - |\n", [5]),          # prose after a closed fence: raw
+    ("```text\nexample\n```\n| a | b |\n| --- | --- |\n", []),        # table right after a closing fence: renders
+    ("Intro.\n    | a | b |\n    | - | - |\n", [2]),                  # indented under prose: raw (lazy continuation)
+    ("\n    | a | b |\n    | - | - |\n", []),                         # indented code block (blank above): code
+    ("text\n\n    code\n    | a | b |\n    | - | - |\n", []),         # indented code block (indented above): code
+    ("| a | b |\n| - | - |\n", []),                                  # table at file start: renders
+    ("Intro.\r\n| a | b |\r\n| - | - |\r\n", [2]),                   # CRLF, prose above: raw
+    ("Not a table line.\n| just | pipes |\nmore prose\n", []),       # no delimiter row
 ]
 
 
@@ -266,9 +283,8 @@ def main(argv: list[str]) -> int:
         return 0
 
     if "--scan" in argv:
-        grand = {k: 0 for k in ("text", "heading", "html", "blockquote", "pipe",
-                                "list", "fence", "start")}
-        per_file_text = []
+        grand = {k: 0 for k in _VERDICTS}
+        per_file = []
         for rel in targets:
             text = read_text(rel)
             if text is None:
@@ -276,17 +292,18 @@ def main(argv: list[str]) -> int:
             cats = categorize(text)
             for k in grand:
                 grand[k] += len(cats[k])
-            if cats["text"]:
-                per_file_text.append((rel, cats["text"]))
-        print("=== tables whose header sits directly under a TEXT line (the bug) ===")
-        for rel, lines in sorted(per_file_text):
+            if cats["flag"]:
+                per_file.append((rel, cats["flag"]))
+        print("=== tables whose header renders as raw pipes (the bug) ===")
+        for rel, lines in sorted(per_file):
             print(f"{rel}: {len(lines)} -> lines {lines}")
-        print(f"\nFiles with the bug: {len(per_file_text)}; "
-              f"offending tables: {grand['text']}")
-        print(f"Other categories (not flagged): heading={grand['heading']}, "
-              f"html={grand['html']}, blockquote={grand['blockquote']}, "
-              f"list-item={grand['list']}, after-fence={grand['fence']}, "
-              f"pipe-continuation={grand['pipe']}, file-start={grand['start']}")
+        print(f"\nFiles with the bug: {len(per_file)}; "
+              f"offending tables: {grand['flag']}")
+        print(f"Not flagged (renders): blank={grand['blank']}, "
+              f"heading={grand['heading']}, comment={grand['comment']}, "
+              f"list={grand['list']}, bare-blockquote={grand['bare-quote']}, "
+              f"after-fence={grand['fence']}, indented-code={grand['indented']}, "
+              f"file-start={grand['start']}, pipe-above={grand['pipe']} (lenient)")
         return 0
 
     # default: fail on offenders
@@ -305,7 +322,7 @@ def main(argv: list[str]) -> int:
         print(f"\n{len(offenders)} offending table(s) in "
               f"{len({r for r, _ in offenders})} file(s).")
         return 1
-    print("OK: no table header sits directly under a text line")
+    print("OK: no table header renders as raw pipes")
     return 0
 
 

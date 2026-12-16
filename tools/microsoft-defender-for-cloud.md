@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,395 words at 230 words a minute)
+About 10 min (2,401 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -65,7 +65,7 @@ No review recorded yet
 
 **Architecture & deployment.** SaaS control plane in Azure. Multicloud and hybrid resources are onboarded via Azure Arc (for servers/Kubernetes outside Azure) and native cloud connectors for AWS/GCP. Posture and agentless vulnerability scanning use snapshot-based agentless scanning plus the cloud security graph; deeper workload protection uses the Microsoft Defender for Endpoint (MDE) agent (or agentless where available) on servers. Azure Update Manager is agentless (no separate agent; uses the Azure/Arc platform) and manages updates in-place. Findings surface in the Defender for Cloud portal and flow to Microsoft Sentinel/Defender XDR.
 
-**Editions & licensing.** Foundational CSPM and access to Defender XDR are free. Paid plans are enabled individually and billed by resource/consumption: Defender CSPM per billable resource/month; Defender for Servers Plan 1 and Plan 2 per server/hour (Plan 2 includes integrated vulnerability management, 500MB/day free data, and bundles Azure Update Manager and guest configuration at no extra charge for Arc servers); Defender for Containers per vCPU/hour; Defender for Storage per storage account (malware scanning billed per GB scanned and excluded from the free trial). 30-day free trial for most plans. Azure Update Manager is free for native Azure VMs; for Arc-enabled (non-Azure) servers it is billed per server/day unless Defender for Servers Plan 2 is enabled (then included). Note: all Defender for Cloud features retire in the Azure China (21Vianet) region on August 18, 2026.
+**Editions & licensing.** Foundational CSPM and access to Defender XDR are free. Paid plans are enabled individually and billed by resource/consumption: Defender CSPM per billable resource/month; Defender for Servers Plan 1 and Plan 2 per server/hour (Plan 2 includes integrated vulnerability management, 500MB/day free data, and bundles Azure Update Manager and guest configuration at no extra charge for Arc servers); Defender for Containers per vCPU/hour; Defender for Storage per storage account (malware scanning billed per GB scanned and excluded from the free trial). 30-day free trial for most plans. Azure Update Manager is free for native Azure VMs; for Arc-enabled (non-Azure) servers it is billed per server/day unless Defender for Servers Plan 2 is enabled (then included). Note: Microsoft has set October 1, 2026 as the retirement date for all Defender for Cloud features in the Azure China (21Vianet) region.
 
 **Key integrations.** Microsoft Sentinel (SIEM) and Microsoft Defender XDR (native); Azure Arc for hybrid/multicloud onboarding; AWS and GCP connectors; GitHub Advanced Security and Azure DevOps (code-to-cloud); Microsoft Entra ID for CIEM/identity; ServiceNow and ticketing via connectors/Logic Apps; Azure Policy for guest configuration/governance; Event Hubs and Log Analytics for export.
 

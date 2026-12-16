@@ -18,7 +18,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,256 words at 230 words a minute)
+About 10 min (2,275 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -623,11 +623,11 @@ Add-ADGroupMember -Identity "Domain Admins Backup Shadow" -Members "svc-legacy-b
 
 | Platform | Deployment | Token Types | SIEM Integration | ATT&CK Coverage | Tier |
 |---|---|---|---|---|---|
-| SentinelOne Singularity Hologram (formerly Attivo) | On-prem / Cloud | AD, file, network, cloud, endpoint | Splunk, Sentinel, QRadar | TA0007-TA0008 | Enterprise |
-| Palo Alto Cortex (formerly Illusive Networks) | SaaS | AD objects, credentials, network | Cortex XSOAR native | Heavy AD/identity focus | Enterprise |
-| TrapX DeceptionGrid | On-prem appliance | Network decoys, endpoint, OT/ICS | Splunk, ArcSight | Broad OT coverage | Enterprise |
+| SentinelOne Singularity Hologram (formerly Attivo; end of sale 2025) | On-prem / Cloud | AD, file, network, cloud, endpoint | Splunk, Sentinel, QRadar | TA0007-TA0008 | Enterprise |
+| Proofpoint Identity Threat Defense (formerly Illusive Networks) | SaaS | AD objects, credentials, network | Cortex XSOAR; SIEM/SOAR/EDR | Heavy AD/identity focus | Enterprise |
+| Commvault Threatwise (formerly TrapX DeceptionGrid) | SaaS-delivered; in-network sensors | Network decoys, endpoint, OT/ICS | Splunk, ArcSight | Broad OT coverage | Enterprise |
 | Acalvio ShadowPlex | SaaS / hybrid | AD, cloud, network, file, OT | Splunk, Sentinel, XSOAR | High | Enterprise |
-| Zscaler Deception | SaaS (ZIA add-on) | Network, AD, credential | Zscaler ecosystem | Medium | Mid-market |
+| Zscaler Deception | SaaS (Zero Trust Exchange) | Network, AD, credential | Zscaler ecosystem | Medium | Mid-market |
 
 ### When to Use Each
 
@@ -635,10 +635,10 @@ Add-ADGroupMember -Identity "Domain Admins Backup Shadow" -Members "svc-legacy-b
 |---|---|
 | Budget constrained, starting out | CanaryTokens.org (free) |
 | Small team, physical office | Thinkst Canary devices |
-| Enterprise, AD-heavy environment | SentinelOne Hologram or Acalvio ShadowPlex |
+| Enterprise, AD-heavy environment | SentinelOne Singularity Identity or Acalvio ShadowPlex |
 | Cloud-native organization | AWS/Azure native honeytokens + CanaryTokens |
-| OT/ICS environment | TrapX DeceptionGrid |
-| Already in Palo Alto ecosystem | Cortex Deception |
+| OT/ICS environment | Commvault Threatwise |
+| Already in Palo Alto ecosystem | Cortex XDR/XSIAM honey users (Identity Threat Module) |
 
 ### Thinkst Canary Devices
 

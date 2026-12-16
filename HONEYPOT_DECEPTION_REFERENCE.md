@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 27 min (6,156 words at 230 words a minute)
+About 27 min (6,162 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -1522,7 +1522,7 @@ Database Server Decoy:
 
 ### 7.3 Commercial Deception Platforms
 
-Attivo Networks (now part of SentinelOne):
+Attivo Networks (now part of SentinelOne; Singularity Hologram, end of sale 2025):
 - Automated decoy deployment and management
 - Dynamic decoy refresh to prevent fingerprinting
 - Active Directory assessment and canary accounts

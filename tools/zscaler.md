@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 13 min (2,955 words at 230 words a minute)
+About 13 min (2,984 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -224,7 +224,7 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-Core platform remains the Zero Trust Exchange with ZIA, ZPA, and ZDX. Confirmed recent acquisitions: Avalor (closed March 2024, ~$350M, data fabric now powering Risk360 and Unified Vulnerability Management); Airgap Networks (2024, agentless segmentation / Zero Trust SD-WAN for IoT/OT); Red Canary (completed August 1 2025, ~$675M, MDR/SecOps now operating as 'Red Canary, a Zscaler company' for agentic AI-driven security operations). 2025-2026 direction set at Zenith Live 2025: 'Zero Trust Everywhere' across users, branches, workloads, and IoT/OT, plus an Agentic SecOps/exposure-management push - Asset Exposure Management (CAASM) launched to combine with UVM, EASM, and Risk360. Reported as an SSE Magic Quadrant Leader (verify current-year placement with Gartner directly). Specific module names/edition contents and ITDR/Zscaler Cellular/Breach Predictor details: verify against Zscaler's current product pages.
+Core platform remains the Zero Trust Exchange with ZIA, ZPA, and ZDX. Confirmed recent acquisitions: Avalor (closed March 2024, ~$350M, data fabric now powering Risk360 and Unified Vulnerability Management); Airgap Networks (2024, agentless segmentation / Zero Trust SD-WAN for IoT/OT); Red Canary (completed August 1 2025, ~$675M, MDR/SecOps now operating as 'Red Canary, a Zscaler company' for agentic AI-driven security operations). On 23 November 2026 CrowdStrike announced an agreement to acquire Zscaler; as of 16 December 2026 the deal has not closed, and the two operate independently until it does. 2025-2026 direction set at Zenith Live 2025: 'Zero Trust Everywhere' across users, branches, workloads, and IoT/OT, plus an Agentic SecOps/exposure-management push - Asset Exposure Management (CAASM) launched to combine with UVM, EASM, and Risk360. Reported as an SSE Magic Quadrant Leader (verify current-year placement with Gartner directly). Specific module names/edition contents and ITDR/Zscaler Cellular/Breach Predictor details: verify against Zscaler's current product pages.
 
 ## Related pages
 

@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 11 min (2,504 words at 230 words a minute)
+About 11 min (2,503 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -193,7 +193,7 @@ resource "azurerm_web_application_firewall_policy" "example" {
 }
 ```
 
-### Zscaler Cloud Firewall WAF (covered in Section 6)
+### Zscaler Cloud Firewall (covered in Section 6)
 
 ---
 
@@ -539,7 +539,7 @@ ZIA Bandwidth Control
 
 ZPA Architecture
 - App Connector: Lightweight VM deployed in data center/cloud; outbound-only connections to Zscaler cloud
-- Zscaler Enforcement Node: Zscaler cloud proxies user -> app (no VPN concentrator needed)
+- Public Service Edge: Zscaler cloud proxies user -> app (no VPN concentrator needed)
 - Access Policy: User/group + device posture -> specific application (not network-level access)
 
 ZPA Access Policies

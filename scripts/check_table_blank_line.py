@@ -26,8 +26,9 @@ is flagged.
 Shape B - a double-spaced table. When a blank line sits between the header, the
 delimiter and each body row, marked renders every row as its own paragraph. The
 check flags a delimiter row that contains a pipe and whose line above is not a
-header row (it has no pipe: a blank line or prose). A bare "---" rule has no
-pipe and is never treated as a delimiter here, and an indented delimiter that
+header row (it has no pipe: a blank line, prose, or a closing fence line - once
+the fence closes, a lone delimiter renders as raw pipes). A bare "---" rule has
+no pipe and is never treated as a delimiter here, and an indented delimiter that
 forms an indented code block (its run begins after a blank line or at the file
 start) renders as code and is not flagged.
 
@@ -55,8 +56,12 @@ Shape A); and a delimiter inside a multi-line HTML comment, or a table inside an
 unclosed comment (render nothing, flagged by Shape B / Shape A); a body row after
 a whitespace-only line inside a table (marked keeps the table going, but the
 whitespace-only line reads as blank, so Shape C sees the row as a block start
-with no delimiter and flags it); and a pipe line inside a multi-line HTML comment
-(renders nothing, flagged by Shape C as a block-starting raw-pipe line).
+with no delimiter and flags it); a pipe line inside a multi-line HTML comment
+(renders nothing, flagged by Shape C as a block-starting raw-pipe line); and a
+delimiter row _is_delimiter_row rejects though marked forms a table from it - a
+cell left empty ("| - |  |"), an internal space inside a cell ("| - - | - |"),
+or a pipeless colon-only row (":", ":::") matching a one-column header - so Shape
+C flags the header as a block-starting raw-pipe line.
 
 LIMITS, not flagged though they render raw (none occurs in the repo): a table
 inside a blockquote ("> | a | b |"); a pipeless header over a delimiter, whether
@@ -155,16 +160,23 @@ def _fence_mask(lines: list[str]) -> list[bool]:
 
 
 def _is_delimiter_row(line: str) -> bool:
-    """A GFM table delimiter row as docsify's bundled marked accepts it: cells
-    separated by pipes, each cell non-empty and made only of "-", ":" and spaces.
-    marked needs no dash - a cell of colons alone ("| : | : |", "| :: |") forms a
-    table - so only an empty cell (or a non-"-:" character) disqualifies the row.
-    A row with neither a dash nor a pipe (prose, a lone ":::") is never a
-    delimiter; a bare "---" rule (a dash, no pipe) still matches, so the Shape B
-    and Shape C rules add their own "|" check wherever a pipe is required."""
+    """A GFM table delimiter row, conservatively: pipe-separated cells, each cell
+    non-empty after trimming and made only of "-" and ":". A cell of colons alone
+    ("| : | : |", "| :: |") counts - marked needs no dash - and a bare "---" rule
+    (a dash, no pipe) matches too, so the Shape B and Shape C rules add their own
+    "|" check wherever a pipe is required.
+
+    This is deliberately STRICTER than marked in three ways (each renders as a
+    table but is rejected here, so Shape C can flag a rendering table); none
+    occurs in the repo, and all three are listed under STRICTER in the module
+    docstring: an empty cell ("| - |  |"); an internal space inside a cell
+    ("| - - | - |"); and a pipeless colon-only row (":", ":::") whose single cell
+    matches a one-column header. The no-dash-no-pipe guard below rejects that last
+    case (and drops ordinary prose early); it is kept because a pipeless
+    colon-only row under a MULTI-column header ("| a | b |" over ":::") does
+    render raw and must stay flagged. No "<" guard is needed: any "<" lands in a
+    cell and the "-:"-only check rejects it."""
     s = line.strip()
-    if s.startswith("<"):
-        return False
     if "-" not in s and "|" not in s:
         return False
     core = s.strip("|")
@@ -272,7 +284,9 @@ def find_orphan_delimiters(text: str) -> list[int]:
     header, e.g. a pipeless header over a pipe-leading delimiter); and an
     indented (>= 4 col) delimiter whose run begins after a blank line or at the
     file start is an indented code block (renders as code, not raw pipes), so it
-    is skipped too."""
+    is skipped too. A delimiter whose line above is a closing fence line is
+    flagged: that line has no pipe, and once the fence closes a lone delimiter on
+    its own renders as raw pipes."""
     lines = text.split("\n")
     mask = _fence_mask(lines)
     out = []
@@ -281,7 +295,7 @@ def find_orphan_delimiters(text: str) -> list[int]:
             continue
         if _indent_cols(line) >= 4 and _indent_run_is_code(lines, i):
             continue
-        if i > 0 and (mask[i - 1] or "|" in lines[i - 1]):
+        if i > 0 and "|" in lines[i - 1]:
             continue
         out.append(i + 1)
     return out
@@ -425,8 +439,8 @@ SELF_TEST_CASES = [
     ("Intro.\r\n| a | b |\r\n| - | - |\r\n", [2]),                   # CRLF, prose above: raw
     ("Not a table line.\n| just | pipes |\nmore prose\n", []),       # no delimiter row
     ("<!-- x\n| a | b |\n| - | - |\n", [2]),                         # unclosed one-line comment reads as text; renders nothing, flagged
-    ("```\ncode\n```bash\n| a | b |\n| - | - |\n", []),              # info string on the closing fence does not close it: stays code
-    ("```\n| a | b |\n    ```\n| c | d |\n| - | - |\n", []),         # a 4-space-indented ``` is not a fence line: block stays open, all code
+    ("```\ncode\n```bash\ntext\n| a | b |\n| - | - |\n", []),       # info string on the closing fence does not close it: table stays code (a text line sits between, so if the info string DID close the fence the table would be flagged under prose - which kills that mutant)
+    ("```\n| a | b |\n    ```\ntext\n| c | d |\n| - | - |\n", []),   # a 4-space-indented ``` is not a fence line: block stays open, all code (a text line sits between, so if the indent limit were ignored the table would be flagged under prose - which kills that mutant)
 ]
 
 # Shape B (find_orphan_delimiters): (markdown, expected delimiter line numbers)
@@ -438,8 +452,8 @@ SELF_TEST_ORPHAN = [
     ("---\n\nmore text\n", []),                                      # bare "---" rule: not a delimiter
     ("text\n\n    | --- | --- |\n", []),                             # indented code block (blank above): code
     ("text\n    | --- | --- |\n", [2]),                              # indented, col-0 prose above: lazy continuation renders raw
-    ("```\ncode\n```\n| --- | --- |\n", []),                         # delimiter directly under a closing fence: the fence-above exemption
-    ("```\n| --- | --- |\n```\n", []),                               # delimiter inside a fence: code
+    ("```\ncode\n```\n| --- | --- |\n", [4]),                        # delimiter directly under a closing fence: renders raw, so flagged
+    ("```\ncode\n| --- | --- |\n```\n", []),                         # delimiter inside a fence (a code line between it and the opening fence, so if fenced delimiters WERE checked it would be flagged - which kills that mutant): code
     ("| --- | --- |\n", [1]),                                        # orphan delimiter at the file start: raw
 ]
 
@@ -453,6 +467,7 @@ SELF_TEST_RAWBLOCK = [
     ("| a | b |\n| c | d |\n", [1]),                                        # two pipe rows at the file start, no delimiter: raw
     ("| --- | --- |\n| c | d |\n", []),                                     # a delimiter is Shape B's, not a Shape C candidate; the next row begins no block
     ("| a | b |\n| : | : |\n", []),                                         # colon-only delimiter: marked forms a table, so not an offender
+    ("| a |\n:::\n", [1]),                                                  # pipeless colon-only row: STRICTER - marked forms a 1-col table, but the no-dash-no-pipe guard rejects ":::", so Shape C flags the header (removing that guard makes this []; absent from the repo)
 ]
 
 

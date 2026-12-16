@@ -109,6 +109,7 @@ Bitcoin 51% attack cost estimates (2024):
 - Major exchanges require 6+ confirmations (~60 min)
 
 Historical 51% attacks:
+
 | Network | Date | Hashrate Rented | Blocks Reorged | Estimated Loss |
 |---|---|---|---|---|
 | Ethereum Classic | Jan 2019 | NiceHash GPU miners | 400 blocks | $1.1M |
@@ -201,6 +202,7 @@ Requires 2f+1 matching COMMIT messages to finalize
 ```
 
 Tendermint vs. PBFT differences:
+
 | Property | PBFT | Tendermint |
 |---|---|---|
 | Safety | Guaranteed with f < n/3 | Guaranteed with f < n/3 |
@@ -397,6 +399,7 @@ Hardened derivation: child private key CANNOT be derived from parent public key 
 ```
 
 BIP44 coin type registry (partial):
+
 | Coin Type | Symbol | Network |
 |---|---|---|
 | 0' | BTC | Bitcoin |
@@ -430,6 +433,7 @@ OLED display + buttons
 ```
 
 Security comparison:
+
 | Property | Ledger | Trezor |
 |---|---|---|
 | Secure Element | Yes (ST33, CC EAL5+) | No |
@@ -466,6 +470,7 @@ Protocols:
 ```
 
 MPC vs. Multisig:
+
 | Property | MPC/TSS | On-chain Multisig |
 |---|---|---|
 | On-chain footprint | Single signature | Multiple signatures on chain |
@@ -1486,6 +1491,7 @@ slither . --list-detectors
 ```
 
 Detector categories:
+
 | Category | Examples | Severity |
 |---|---|---|
 | Reentrancy | reentrancy-eth, reentrancy-no-eth, reentrancy-benign | High/Medium |
@@ -1975,6 +1981,7 @@ contract VaultV1 is UUPSUpgradeable, OwnableUpgradeable {
 ```
 
 UUPS vs. Transparent Proxy:
+
 | Property | Transparent Proxy | UUPS |
 |---|---|---|
 | Upgrade logic location | ProxyAdmin contract | Implementation contract |
@@ -2518,6 +2525,7 @@ Unhosted wallet (self-hosted wallet) challenges:
 ### 9.2 Blockchain Analytics for AML
 
 Leading platforms:
+
 | Platform | Owned By | Specialties |
 |---|---|---|
 | Chainalysis | Private | Investigations, compliance, KYT |

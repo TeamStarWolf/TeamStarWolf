@@ -1347,6 +1347,7 @@ TLS 1.2 cipher suite: `TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384`
 TLS 1.3 cipher suite: `TLS_AES_256_GCM_SHA384`
 
 TLS 1.3 decouples authentication from cipher suites (auth is in the certificate, not the cipher suite):
+
 | Component | Meaning |
 |-----------|---------|
 | TLS | Protocol |

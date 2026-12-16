@@ -540,6 +540,7 @@ Choosing epsilon: ε=0.1 (strong privacy), ε=1.0 (typical research use), ε=10 
 Replaces sensitive PII/payment data with a non-sensitive token. Token vault maps tokens to actual values; token itself has no exploitable value.
 
 Tokenization vs Encryption:
+
 | Aspect | Tokenization | Encryption |
 |--------|-------------|-----------|
 | Output | Random token (no mathematical relation to input) | Ciphertext (mathematical transformation) |

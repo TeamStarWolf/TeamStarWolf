@@ -836,6 +836,7 @@ Collection -> Validation -> Scoring -> Enrichment -> Distribution -> Review -> E
 ```
 
 Recommended TTLs by IOC Type:
+
 | IOC Type | Default TTL | Extended TTL | Notes |
 |----------|-------------|--------------|-------|
 | IPv4 Addresses | 7 days | 30 days | Rotate frequently; bulletproof hosting longer |
@@ -903,6 +904,7 @@ class IOCEnricher:
 The Admiralty Code (NATO standardized) provides a structured way to rate source reliability and information credibility:
 
 Source Reliability (A-F):
+
 | Rating | Description | Examples |
 |--------|-------------|----------|
 | A | Completely reliable | Own sensors, trusted government partner |
@@ -913,6 +915,7 @@ Source Reliability (A-F):
 | F | Reliability cannot be judged | New source, no track record |
 
 Information Credibility (1-6):
+
 | Rating | Description |
 |--------|-------------|
 | 1 | Confirmed by other sources |
@@ -1249,6 +1252,7 @@ Active leak sites (as of 2024) -- access via Tor:
 ```
 
 Commercial Dark Web Monitoring Platforms:
+
 | Platform | Strengths | Coverage |
 |----------|-----------|----------|
 | Flashpoint | Forum monitoring, threat actor profiles, marketplace data | Extensive deep/dark web |
@@ -2044,6 +2048,7 @@ A mature CTI team balances technical depth with analytical rigor and stakeholder
 | CTI Manager | Program strategy, stakeholder management, budget, personnel | Leadership, communication, program management |
 
 Team sizing by organization:
+
 | Org Size | Revenue / Users | Recommended CTI FTE |
 |----------|----------------|---------------------|
 | Small | <$100M / <500 employees | 0.5-1 FTE (hybrid SOC role) |

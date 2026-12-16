@@ -1049,6 +1049,7 @@ system_u:system_r:httpd_t:s0
 | level | MLS sensitivity level | s0, s0:c0.c1023 |
 
 Enforcement modes:
+
 | Mode | Description |
 |------|-------------|
 | Enforcing | Active enforcement: violations are blocked and logged |
@@ -1056,6 +1057,7 @@ Enforcement modes:
 | Disabled | SELinux completely off (requires reboot to change) |
 
 Policy types:
+
 | Policy | Description |
 |--------|-------------|
 | targeted | Default: enforces on specific targeted daemons |
@@ -1256,6 +1258,7 @@ runcon -t guest_t -r guest_r /bin/bash
 iptables is the traditional Linux packet filtering framework (still widely used, though nftables is the modern replacement).
 
 Tables and Chains:
+
 | Table | Chains | Purpose |
 |-------|--------|---------|
 | filter | INPUT, OUTPUT, FORWARD | Default: packet filtering |
@@ -2332,6 +2335,7 @@ The Center for Internet Security publishes free benchmarks (PDF) at https://www.
 | SUSE Linux 15 | 1.1+ | 260+ recommendations |
 
 CIS Level 1 vs Level 2 summary:
+
 | Area | Level 1 | Level 2 |
 |------|---------|---------|
 | Password policy | 14 char, complexity | 14 char + MFA |

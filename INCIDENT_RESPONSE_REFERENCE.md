@@ -1677,6 +1677,7 @@ def groups_using_technique(technique_stix_id):
 ```
 
 Common Actor-to-Technique Signatures:
+
 | Actor | Common Techniques | Targeted Sectors |
 |-------|------------------|-----------------|
 | APT29 (Cozy Bear, G0016) | T1566.001 Spearphishing Attachment, T1059.001 PowerShell, T1078 Valid Accounts | Government, Defense, Healthcare |
@@ -1996,6 +1997,7 @@ Communication Strategy:
 - Coordinate with business continuity team on manual process fallbacks
 
 System Priority Tiers for Recovery:
+
 | Tier | Systems | RTO Target |
 |------|---------|-----------|
 | 1 | Life-safety, emergency services, payment processing | 0-4 hours |

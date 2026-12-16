@@ -1234,6 +1234,7 @@ acl_file /etc/mosquitto/acl
 ```
 
 MQTT CVEs:
+
 | CVE | Affected | Description |
 |-----|---------|-------------|
 | CVE-2017-7650 | Mosquitto <1.4.15 | Pattern-based ACL bypass |
@@ -1298,6 +1299,7 @@ CVE-2017-7243: Eclipse tinydtls denial of service via a crafted ChangeCipherSpec
 OPC Unified Architecture is used in industrial IoT (IIoT) and SCADA systems.
 
 OPC-UA and industrial connectivity CVEs:
+
 | CVE | Description | Impact |
 |-----|-------------|--------|
 | CVE-2020-27263 | Kepware KEPServerEX OPC-UA heap-based buffer overflow | Server crash, potential data leak |

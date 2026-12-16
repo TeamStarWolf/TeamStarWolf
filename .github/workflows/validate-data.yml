@@ -363,6 +363,17 @@ jobs:
             python scripts/check_voice.py
           fi
 
+      # docsify (via its bundled marked) only renders a pipe table when its header
+      # row begins a block. A header row placed directly under a line of prose folds
+      # the whole table into that paragraph and the live page shows raw pipes. The
+      # self-test covers text-above (fail), fenced (pass), heading (pass), list (pass)
+      # and CRLF (same verdict); --check fails with file:line on any offender.
+      - name: Table-blank-line rule (planted cases)
+        run: python scripts/check_table_blank_line.py --self-test
+
+      - name: No table header sits directly under a text line (docsify renders it)
+        run: python scripts/check_table_blank_line.py
+
   doc-meta:
     name: Header cards match data/doc_meta.yaml; every takeaway quotes its page
     # The header card at the top of each root reference and learning path, the folds and the

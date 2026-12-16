@@ -510,6 +510,7 @@ stratus-red-team detonate aws.exfiltration.s3-backdoor-bucket-policy --auto-clea
 ```
 
 Key AWS techniques in Stratus:
+
 | Technique ID | ATT&CK Mapping | Description |
 |---|---|---|
 | aws.credential-access.ec2-steal-instance-credentials | T1552.005 | Steal EC2 instance metadata credentials |
@@ -1571,6 +1572,7 @@ Purple Team finding (not detected)
 ### 10.5 Training Resources
 
 Formal courses:
+
 | Course | Provider | Level | Focus |
 |---|---|---|---|
 | SEC599: Defeating Advanced Adversaries | SANS Institute | Advanced | Purple team end-to-end |
@@ -1579,6 +1581,7 @@ Formal courses:
 | Certified Purple Team Analyst (CPTA) | Cyberwarfare Labs | Intermediate | Hands-on purple team |
 
 Hands-on labs and ranges:
+
 | Platform | URL | Focus |
 |---|---|---|
 | Blue Team Labs Online | blueteamlabs.online | Blue team / detection |
@@ -1588,6 +1591,7 @@ Hands-on labs and ranges:
 | AttackIQ Academy | academy.attackiq.com | Free purple team + ATT&CK |
 
 Reference repositories:
+
 | Resource | URL | Use |
 |---|---|---|
 | Atomic Red Team | github.com/redcanaryco/atomic-red-team | Test execution |

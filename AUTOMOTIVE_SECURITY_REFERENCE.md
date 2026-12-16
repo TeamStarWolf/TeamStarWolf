@@ -810,6 +810,7 @@ DoIP Port Numbers:
 - UDP 13400: Vehicle announcement, entity discovery
 
 DoIP Message Types:
+
 | Message Type | Description |
 |-------------|-------------|
 | 0x0001 | Vehicle Identification Request |

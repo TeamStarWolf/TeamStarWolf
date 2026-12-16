@@ -73,6 +73,7 @@ Key Components:
 Platform Configuration Registers (PCRs) are hash accumulators. TPM 2.0 maintains multiple PCR banks (SHA-1, SHA-256, SHA-384, SHA-512). Each bank has 24 registers (PCR[0]-PCR[23]).
 
 Standard PCR Allocation (UEFI):
+
 | PCR | Content |
 |-----|---------|
 | 0   | SRTM, BIOS, Host Platform Extensions |

@@ -169,6 +169,7 @@ Rule of thumb: 1,000 EPS ~ 50-150 GB/day uncompressed
 ```
 
 Storage Tiering:
+
 | Tier | Duration | Storage Type | Use Case |
 |---|---|---|---|
 | Hot | 0-90 days | NVMe/SSD | Active investigation, real-time search |
@@ -226,6 +227,7 @@ KV Store replication: shared across members for lookups/collections
 ```
 
 Forwarder Types:
+
 | Type | Parsing | Port | Use Case |
 |---|---|---|---|
 | Universal Forwarder (UF) | None (raw forwarding) | 9997 | Endpoint log collection; minimal footprint |
@@ -575,6 +577,7 @@ Event Processor (EP)          Flow Collector (FC) -> Flow Processor (FP)
 ```
 
 Component Roles:
+
 | Component | Function |
 |---|---|
 | Event Collector | Receives raw events; DSM parsing; normalization |
@@ -937,6 +940,7 @@ Security Log (Microsoft-Windows-Security-Auditing):
 *Requires "Audit Process Creation" + "Include Command Line in Process Creation Events" GPO
 
 System Log:
+
 | Event ID | Description | Detection Value |
 |---|---|---|
 | 7036 | Service state changed | Service stopped/started; detect critical service kills |
@@ -968,6 +972,7 @@ Windows Remote Management -> Allow automatic configuration of listeners: Enabled
 ```
 
 WEC Subscription Types:
+
 | Type | Description | Use Case |
 |---|---|---|
 | Source-Initiated (Push) | Endpoints push events to WEC | Domain-joined; GPO-configured |
@@ -1141,6 +1146,7 @@ ATT&CK Navigator Workflow:
 4. Identify gaps: prioritize by threat actor TTPs targeting your sector
 
 Coverage by Data Source Priority:
+
 | Data Source | ATT&CK Techniques Covered | Collection Priority |
 |---|---|---|
 | Process creation (Sysmon 1 / EDR) | T1059, T1055, T1543, T1053, T1218 | CRITICAL |
@@ -1757,6 +1763,7 @@ acceleration.max_time = 3600
 ```
 
 Index-time vs Search-time Extractions:
+
 | Type | When | Performance | Use For |
 |---|---|---|---|
 | Index-time (SEDCMD/transforms) | At ingestion | Fastest search; increases index size | High-frequency, always-needed fields |

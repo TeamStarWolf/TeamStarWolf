@@ -108,6 +108,7 @@ Test Equipment
 - Oscilloscope: visualizes analog signals; critical for side-channel attacks (power analysis); entry-level: Rigol DS1054Z
 
 Development Platforms
+
 | Platform | Use Cases |
 |----------|-----------|
 | Arduino Uno/Nano | Learning embedded C, basic attack prototypes |
@@ -149,6 +150,7 @@ Modern infrastructure communicates wirelessly. RFID access cards, garage doors, 
 The [RTL-SDR Blog V4 dongle](https://www.rtl-sdr.com/buy-rtl-sdr-dvb-t-dongles/) (~$30) is the entry point. Originally designed as a cheap DVB-T TV tuner, a researcher discovered the chip could be put into a raw data streaming mode, birthing the RTL-SDR ecosystem. It covers approximately 500 kHz to 1.75 GHz.
 
 Software
+
 | Tool | Platform | Use Case |
 |------|----------|----------|
 | [GQRX](https://gqrx.dk/) | Linux/macOS | General-purpose SDR receiver, spectrum analyzer |

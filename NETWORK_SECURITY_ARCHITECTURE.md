@@ -105,6 +105,7 @@ Services placed in the DMZ:
 - SMTP, SFTP, and other partner-facing services
 
 Communication rules:
+
 | Source | Destination | Verdict | Notes |
 |---|---|---|---|
 | Internet | DMZ | Restricted ports only | TCP/443, TCP/25, etc.: deny all others |
@@ -344,6 +345,7 @@ detect:
 ```
 
 Key Suricata rule categories and deployment mode:
+
 | Category | Recommended Mode | Rationale |
 |---|---|---|
 | ET EXPLOIT | Block | High confidence, known CVE exploits |
@@ -532,6 +534,7 @@ Supplicant (endpoint)  →  Authenticator (switch/AP)  →  Authentication Serve
 ```
 
 EAP method comparison:
+
 | EAP Method | Auth Factor | Certificate Required | Security Level | Recommended Use |
 |---|---|---|---|---|
 | EAP-TLS | Certificate | Both sides | Highest | Corporate devices (PKI) |
@@ -721,6 +724,7 @@ VPN hardening checklist:
 ### Load Balancer Security
 
 TLS termination models:
+
 | Model | Description | Inspection | Backend Encryption |
 |---|---|---|---|
 | SSL Offloading | TLS terminated at LB, plaintext to backend | Full | No (trusted internal segment) |
@@ -850,6 +854,7 @@ IPFIX (NetFlow v10, IETF standard):
 - Supported by most modern routers/switches and cloud providers (VPC Flow Logs, Azure NSG Flow)
 
 Flow analysis tools:
+
 | Tool | Type | Strengths |
 |---|---|---|
 | ntopng | OSS | Real-time flow visualization, protocol analysis |
@@ -927,6 +932,7 @@ Full Packet Capture:
   - PCAP-based: enables retrospective analysis of alerts
 
 Network Detection and Response (NDR):
+
 | Tool | Detection Approach | Key Capability |
 |---|---|---|
 | Darktrace | Unsupervised ML (self-learning) | Detects novel threats without signatures |
@@ -970,6 +976,7 @@ event connection_state_remove(c: connection)
 ```
 
 SPAN ports vs hardware TAPs:
+
 | Characteristic | SPAN Port | Hardware TAP |
 |---|---|---|
 | Cost | Free (built into switch) | $500-$5,000 per link |

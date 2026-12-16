@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 6 min (1,487 words at 230 words a minute)
+About 7 min (1,521 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -138,7 +138,7 @@ In a mature program, InsightVM findings open tickets in ServiceNow Vulnerability
 - Rapid7 Agent documentation
 - Rapid7 Command Platform (Insight Platform) documentation
 - Rapid7 Scan Engine documentation
-- Rapid7: the InsightVM product page is titled "InsightVM Vulnerability Management | Rapid7 Exposure Command" and says InsightVM is now part of Exposure Command. Rapid7's documentation names the product "Vulnerability Management (InsightVM)", the agent the "Rapid7 Agent (Insight Agent)", the scanning component the "Scan Engine", and the cloud layer the "Command Platform (Insight Platform)". Its SIEM is documented as "SIEM (InsightIDR)" (docs.rapid7.com/insightidr/) while the marketing site presents it as Incident Command (/products/siem/); Rapid7's press release of 29 July 2025 announced the launch of Incident Command as its next-generation SIEM. Nexpose remains on sale as an on-premises scanner (rapid7.com/products/nexpose/). Active Risk is documented on a 0 to 1000 scale and the legacy Real Risk strategy was deprecated on 21 January 2026 (observed 15 December 2026)
+- Rapid7: the InsightVM product page is titled "InsightVM Vulnerability Management | Rapid7 Exposure Command" and says InsightVM is now part of Exposure Command. Rapid7's documentation names the product "Vulnerability Management (InsightVM)", the agent the "Rapid7 Agent (Insight Agent)", the scanning component the "Scan Engine", and the cloud layer the "Command Platform (Insight Platform)". Its SIEM is documented as "SIEM (InsightIDR)" (docs.rapid7.com/insightidr/) while the /products/insightidr/ address redirects in one hop to the Incident Command SIEM page at /products/siem/; Rapid7's press release of 29 July 2025 announced the launch of Incident Command as its next-generation SIEM. InsightConnect is documented as "Automation (InsightConnect)", a SOAR (security orchestration, automation, and response) solution (docs.rapid7.com/insightconnect/), and the /products/insightconnect/ address redirects to Rapid7's SOAR capabilities page. Nexpose remains on sale as an on-premises scanner (rapid7.com/products/nexpose/). Active Risk is documented on a 0 to 1000 scale and the legacy Real Risk strategy was deprecated on 21 January 2026 (observed 15 December 2026)
 
 ## Related pages
 

@@ -264,6 +264,20 @@ jobs:
           python scripts/check_theme_tokens.py --self-test
           python scripts/check_theme_tokens.py
 
+      # Value parity against the platform's canonical token set. scripts/tokens.css is the
+      # canonical tokens.css pinned by sha256; scripts/check-tokens.mjs is the platform
+      # reference build's script vendored unchanged; scripts/token-map.json ties the library's
+      # --tsw-* names back to the canonical tokens per theme (index.html is the library's
+      # only stylesheet). The consumer run checks that every mapped token still holds its
+      # canonical value (listed exceptions aside); the self-test exercises the vendored
+      # script's consumer-mode suite (the reference-build local-rule suite is skipped, as a
+      # consumer checkout has no public/). This runs beside check_theme_tokens.py above,
+      # which stays. A non-zero exit from either command fails the job.
+      - name: Token values match the platform canonical set (consumer parity)
+        run: |
+          node scripts/check-tokens.mjs --consumer scripts/token-map.json
+          node scripts/check-tokens.mjs --self-test
+
       # The sidebars, navbar, domain hubs, breadcrumbs, homepage domain cards and docsify
       # aliases are written by build_site_nav.py from docs/site_nav.json. Fails when any
       # of them is stale, when a root reference is in no hub or in two, or when a

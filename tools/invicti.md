@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,089 words at 230 words a minute)
+About 9 min (2,117 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -133,8 +133,8 @@ Knowing that coverage depends on crawl reach and valid authentication, and that 
 **Key events / fields / tables / APIs**
 - Issue status strings (seen raw via the ServiceNow integration mapping): Present, FixedConfirmed, FixedUnconfirmed, FixedCantRetest, AcceptedRisk, FalsePositive, Ignored, Revived/Rediscovered.
 - Per-issue: confirmed flag, severity, vulnerability type / CWE, proof/evidence content, retest scan status.
-- Scan REST API (scan create/status, API-definition import). Retest is driven from Scans > All scans in the UI.
-- The public docs don't state whether a retest can be triggered via the API (retest is driven from the UI, above); confirm that and the exact field names (e.g. LastSeenDate) in your host's Swagger.
+- Scan REST API (scan create/status, API-definition import). Retest is available from Scans > All scans in the UI and through the Platform API (POST /api/inventory/v1/retest).
+- The Platform API retests through POST /api/inventory/v1/retest (Invicti's IE-to-IP API upgrade reference maps the Enterprise POST /scans/retest to it, noted 'Retests vulnerabilities'); Invicti says the Swagger is the source of truth for request/response details, so confirm the request body and exact field names (e.g. LastSeenDate) in your host.
 
 **Example queries**
 
@@ -161,7 +161,7 @@ index=appsec sourcetype=invicti:issues (state="Revived" OR state="Rediscovered")
 **Logging gotchas**
 - Fixed (Unconfirmed) and Fixed (Can't Retest) are NOT verification - only Fixed (Confirmed) proves the control works. Auth-gated apps often fall into Can't Retest when login/logout isn't set for the retest profile.
 - A WAF that blocks only the specific probe can produce Fixed (Confirmed) while the underlying code is still vulnerable (virtual patch vs real fix) - DAST confirms the attack PATH is closed, not that the bug is gone.
-- Invicti publishes the Platform API sections (Inventory, DAST, Reports and more) and regional base URLs, but the full endpoint and field reference is the per-tenant Swagger from the API-key page, so the vulnerabilities schema, LastSeenDate, and whether a retest is API-triggerable are confirmed per host. A Platform webhook that fires specifically on 'confirmed issue' is not clearly documented; Invicti Standard's send-to webhook is a manual per-issue action.
+- Invicti publishes the Platform API sections (Inventory, DAST, Reports and more) and regional base URLs, but the full endpoint and field reference is the per-tenant Swagger from the API-key page, so the vulnerabilities schema and exact field names (e.g. LastSeenDate) are confirmed per host. A Platform webhook that fires specifically on 'confirmed issue' is not clearly documented; Invicti Standard's send-to webhook is a manual per-issue action.
 - The 'confirmed issues only' report export is PDF/HTML, not a JSON feed.
 
 ## Documentation & repositories

@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,412 words at 230 words a minute)
+About 11 min (2,436 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -124,7 +124,7 @@ A tester respects scope and safe harbor and treats report data as sensitive; a d
 **Control-presence check (present & configured?).** The 'control' is continuous adversarial validation over an asset. Confirm it is active by checking the program's structured_scopes: entries marked eligible_for_submission (URLs, domains, IPs, CIDR blocks) define what is actually under test. An asset NOT in a structured scope receives no validation (a coverage gap that can masquerade as 'no findings'). Confirm API access with a program token.
 
 **Validation signals (actually working?)**
-- Report state machine new -> triaged -> resolved (there is also a "retesting" state). The RETEST flow is the strong signal: the program requests a retest with POST /reports/{id}/retests; the researcher re-runs the actual exploit against production; the program then approves with POST /reports/{id}/retests/approve, which marks the retest resolved ("the bug has been fixed by the hacker") and closes the report, or rejects (POST .../retests/reject) or cancels (DELETE .../retests/cancel), either of which reverts the report to its previous state. An award is optional and applies only when the team's retest subscription allows: retest_award_amount on the request covers Bug Bounty Programs and Challenges, award_amount on approval covers Bug Bounty Programs. Resolved-after-approved-retest = human-verified that the fix actually stops the exploit.
+- Report state machine new -> triaged -> resolved (there is also a "retesting" state). The RETEST flow is the strong signal: the program requests a retest with POST /reports/{id}/retests; the researcher re-runs the actual exploit against production; the program then approves with POST /reports/{id}/retests/approve, which marks the retest resolved ("the bug has been fixed by the hacker") and closes the report, or rejects (POST .../retests/reject) or cancels (DELETE .../retests/cancel), either of which reverts the report to its previous state. The award field is a conditional requirement, not optional: retest_award_amount is required on the request for Bug Bounty Programs and Challenges whose retest subscription allows awarding, and award_amount likewise on approval for such Bug Bounty Programs; for VDPs, pentests and other engagements it must be omitted or left null (as the example below is). Resolved-after-approved-retest = human-verified that the fix actually stops the exploit.
 - The /reports/{id}/state_changes endpoint records the transition (e.g. auto-resolve when the linked internal ticket is resolved).
 - hai_priority_score / hai_prioritization_tier attributes (recent report-object additions) for triage context.
 - CONFIGURED vs VERIFIED: a team can set state=resolved WITHOUT an independent retest (auto-resolve on ticket close) - only the researcher-approved retest path is external validation.

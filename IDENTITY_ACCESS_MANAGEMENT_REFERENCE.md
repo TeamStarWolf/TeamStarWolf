@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 13 min (3,068 words at 230 words a minute)
+About 13 min (3,071 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -1232,7 +1232,7 @@ Emerging Tools:
 | Tool | Focus | Key Capabilities |
 |------|-------|----------------|
 | Silverfort | Agentless MFA extension | MFA for legacy protocols (NTLM, Kerberos, RADIUS, WMI) |
-| Ermetic / Tenable CIEM | Cloud identity risks | Unused permissions, privilege escalation paths, toxic combos |
+| Ermetic / Tenable One Cloud Exposure CIEM | Cloud identity risks | Unused permissions, privilege escalation paths, toxic combos |
 | CrowdStrike Falcon Identity | Identity threat detection | AD + ITDR; real-time attack detection |
 | Varonis | Data + identity | Data access governance; identity-based data exposure |
 | Oort (Cisco) | Identity posture | SaaS identity risk, MFA gap detection |

@@ -19,7 +19,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 13 min (3,082 words at 230 words a minute)
+About 13 min (3,085 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -134,7 +134,7 @@ Cloud security has the most dynamic commercial tool market of any security disci
 | Sysdig | Container and Kubernetes runtime security and compliance built on Falco open-source; strong for organizations wanting the runtime security layer with commercial support and threat intelligence |
 | CrowdStrike Falcon Cloud Security | Cloud workload protection and CSPM integrated with Falcon EDR; strong for organizations on the Falcon platform wanting unified cloud and endpoint coverage |
 | Microsoft Defender for Cloud | Native Azure CSPM and workload protection; free basic tier for Azure resources; strong value for Azure-first organizations with Microsoft licensing already in place |
-| Ermetic / Tenable CIEM | Cloud Infrastructure Entitlement Management specializing in discovering overprivileged identities and unused permissions across AWS, Azure, and GCP |
+| Ermetic / Tenable One Cloud Exposure CIEM | Cloud Infrastructure Entitlement Management specializing in discovering overprivileged identities and unused permissions across AWS, Azure, and GCP |
 | AWS Security Hub | Native AWS security posture aggregation; consolidates findings from GuardDuty, Inspector, Macie, and third-party integrations into a unified compliance and posture view |
 
 ---

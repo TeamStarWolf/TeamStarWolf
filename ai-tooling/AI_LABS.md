@@ -268,8 +268,8 @@ source .venv/bin/activate        # macOS and Linux
    NOTES_DIR = Path("notes")
    EMBED_MODEL = "embeddinggemma"
    MAX_CHARS = 1000
-
-
+   
+   
    def chunk_markdown(text: str, max_chars: int = MAX_CHARS) -> list[str]:
        """Split on blank lines, then pack paragraphs into chunks of up to max_chars."""
        chunks: list[str] = []
@@ -286,8 +286,8 @@ source .venv/bin/activate        # macOS and Linux
        if current:
            chunks.append(current)
        return chunks
-
-
+   
+   
    client = chromadb.PersistentClient(path="chroma_db")
    collection = client.get_or_create_collection(
        name="notes",
@@ -439,14 +439,14 @@ This lab uses version 2 of the MCP Python SDK, where the server class is `MCPSer
    NOTES_DIR = (Path(__file__).parent / "notes").resolve()
 
    mcp = MCPServer("Notes")
-
-
+   
+   
    @mcp.tool()
    def list_notes() -> list[str]:
        """List the Markdown notes that can be read."""
        return sorted(p.name for p in NOTES_DIR.glob("*.md"))
-
-
+   
+   
    @mcp.tool()
    def read_note(name: str) -> str:
        """Return the text of one note. Use a name returned by list_notes."""
@@ -455,8 +455,8 @@ This lab uses version 2 of the MCP Python SDK, where the server class is `MCPSer
            raise ToolError(f"No note named {name!r}. Call list_notes to see valid names.")
        logger.info("read_note %s", path.name)
        return path.read_text(encoding="utf-8")
-
-
+   
+   
    if __name__ == "__main__":
        mcp.run()
    ```
@@ -481,8 +481,8 @@ This lab uses version 2 of the MCP Python SDK, where the server class is `MCPSer
    from mcp import Client, StdioServerParameters
 
    server = StdioServerParameters(command="uv", args=["run", "server.py"])
-
-
+   
+   
    async def main() -> None:
        async with Client(server) as client:
            tools = await client.list_tools()
@@ -493,8 +493,8 @@ This lab uses version 2 of the MCP Python SDK, where the server class is `MCPSer
 
            blocked = await client.call_tool("read_note", {"name": "../pyproject.toml"})
            print("Traversal blocked:", blocked.is_error)
-
-
+   
+   
    if __name__ == "__main__":
        anyio.run(main)
    ```
@@ -732,8 +732,8 @@ This lab uses Llama Guard through Ollama because it needs no extra framework. [N
    CHAT_MODEL = "llama3.2:1b"
    GUARD_MODEL = "llama-guard3:1b"
    REFUSAL = "Sorry, I can't help with that request."
-
-
+   
+   
    def check(messages: list[dict]) -> tuple[bool, str]:
        """Classify the last message with Llama Guard. Returns (is_safe, raw verdict)."""
        try:
@@ -742,8 +742,8 @@ This lab uses Llama Guard through Ollama because it needs no extra framework. [N
            return False, f"guard error: {exc}"
        first_line = verdict.splitlines()[0].strip().lower() if verdict else ""
        return first_line == "safe", verdict
-
-
+   
+   
    def guarded_reply(user_text: str) -> str:
        user_msg = {"role": "user", "content": user_text}
 
@@ -760,8 +760,8 @@ This lab uses Llama Guard through Ollama because it needs no extra framework. [N
            return REFUSAL
 
        return answer
-
-
+   
+   
    if __name__ == "__main__":
        print(guarded_reply(" ".join(sys.argv[1:]) or "How do I rotate an SSH key?"))
    ```

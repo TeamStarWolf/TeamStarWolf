@@ -141,9 +141,10 @@ Knowing that coverage depends on crawl reach and valid authentication, and that 
 *List issues and keep those still in an exploitable state - State Present and confirmed - to show controls are NOT yet effective* (Invicti Enterprise REST API; paths and fields per the public API definition, read 2026-12-16)
 
 ```
-GET https://<enterprise-host>/api/1.0/issues/allissues
+GET https://<enterprise-host>/api/1.0/issues/allissues?page=1&pageSize=200
   (Authorization: Basic <base64 of USERID:API-TOKEN>)
-  then keep issues whose State is "Present" and
+  page through AllIssuesApiResult (increment page while HasNextPage is true)
+  and from each List keep issues whose State is "Present" and
   LatestVulnerabilityIsConfirmed is true
 ```
 

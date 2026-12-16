@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 11 min (2,478 words at 230 words a minute)
+About 11 min (2,504 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -58,11 +58,11 @@ No review recorded yet
 **Core capabilities**
 - Amazon Inspector: continuous, automated vulnerability scanning of EC2 instances, container images in Amazon ECR, Lambda functions and Lambda layers, and (expanded) code repositories; CVE matching against OS packages and programming-language dependencies; Inspector risk score (contextualized CVSS factoring network reachability and exploitability); agentless EC2 scanning option via EBS snapshots in addition to SSM-agent-based scanning
 - Amazon GuardDuty: agentless threat detection from VPC Flow Logs, DNS logs, CloudTrail management/data events; Malware Protection; S3 Protection; EKS/Kubernetes Protection; RDS Protection; Lambda Protection; Runtime Monitoring (agent-based) for EC2/ECS/EKS; GuardDuty Extended Threat Detection correlating multi-stage attack sequences (EKS extension GA June 2025)
-- AWS Security Hub: aggregation and normalization of findings (ASFF format) from Inspector, GuardDuty, Macie, IAM Access Analyzer, and partners; security standards/compliance checks (CIS AWS Foundations, AWS Foundational Security Best Practices, PCI DSS, NIST 800-53); the re-launched exposure-based Security Hub (GA announced re:Invent 2025) adding AI-assisted correlation of threats+vulnerabilities+misconfigurations, attack path visualization, and asset inventory (verify exact GA scope against AWS What's New)
+- AWS Security Hub: aggregation and normalization of findings (ASFF format) from Inspector, GuardDuty, Macie, IAM Access Analyzer, and partners; security standards/compliance checks (CIS AWS Foundations, AWS Foundational Security Best Practices, PCI DSS, NIST 800-53); the re-launched exposure-based Security Hub (generally available December 2, 2025, announced at re:Invent 2025) adding automated correlation of threats+vulnerabilities+misconfigurations, attack path visualization, and asset inventory
 - AWS Systems Manager Patch Manager: patch baselines (approval rules by classification/severity/age plus explicit approve/reject lists), patch groups (PatchGroup tag), maintenance windows for scheduling, AWS-RunPatchBaseline document in scan-only or scan-and-install modes, override lists in S3, patch compliance reporting, cross-platform (Windows/Linux/macOS) and hybrid/on-prem/multicloud via SSM Agent
 - AWS Macie (data security), IAM Access Analyzer, and AWS Config (configuration drift/compliance) feed Security Hub as adjacent posture signals
 
-**Architecture & deployment.** Cloud-native, account-resident AWS services enabled per-region and aggregated via AWS Organizations (delegated administrator model) for multi-account estates. GuardDuty is primarily agentless (log-based) with an optional runtime agent; Inspector uses the SSM Agent for EC2 or agentless EBS-snapshot scanning and scans ECR/Lambda from the control plane; Patch Manager requires the SSM Agent plus an instance profile with AmazonSSMManagedInstanceCore. Data stays within AWS; findings flow into Security Hub as the single pane. Security Hub has expanded to multicloud (native Azure resource monitoring reported mid-2026 - verify) and GovCloud (US) regions (March 2026).
+**Architecture & deployment.** Cloud-native, account-resident AWS services enabled per-region and aggregated via AWS Organizations (delegated administrator model) for multi-account estates. GuardDuty is primarily agentless (log-based) with an optional runtime agent; Inspector uses the SSM Agent for EC2 or agentless EBS-snapshot scanning and scans ECR/Lambda from the control plane; Patch Manager requires the SSM Agent plus an instance profile with AmazonSSMManagedInstanceCore. Data stays within AWS; findings flow into Security Hub as the single pane. Security Hub has expanded to multicloud (native Azure resource monitoring, announced July 7, 2026) and GovCloud (US) regions (US-East and US-West, March 30, 2026).
 
 **Editions & licensing.** Consumption/usage-based pricing per service, no seats. Inspector bills per instance-scan, per ECR image-scan, and per Lambda-function assessment per month. GuardDuty bills per GB of logs analyzed (CloudTrail events, VPC Flow/DNS log volume) plus per-resource runtime monitoring. Security Hub bills per security check and per finding ingested (the newer exposure-based tier has its own pricing; a consolidated 'Extended' billing option across AWS security services plus partners was described in 2026 - verify). Systems Manager Patch Manager itself has no additional charge for core patching on managed nodes (standard SSM); advanced-tier/hybrid activations and some automation incur cost. Free trials (typically 30 days for GuardDuty/Inspector).
 
@@ -76,7 +76,7 @@ No review recorded yet
 - Pay-as-you-go consumption model with no upfront licensing; tight IAM and Organizations governance
 
 **Limitations & considerations**
-- AWS-centric: native depth is for AWS workloads; multicloud/on-prem coverage is comparatively shallow despite recent Azure additions (verify maturity)
+- AWS-centric: native depth is for AWS workloads; multicloud/on-prem coverage is comparatively shallow despite the July 2026 addition of native Azure monitoring
 - Multiple services must be composed and governed individually; no single turnkey CNAPP experience out of the box compared to Wiz/Defender for Cloud
 - Consumption pricing can be unpredictable at scale (GuardDuty log-volume costs, Security Hub per-finding/per-check fees)
 - Inspector agentless EBS scanning and runtime coverage have gaps vs dedicated CWPP; container runtime depth weaker than specialist CNAPPs
@@ -212,7 +212,7 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-Security Hub was re-launched as an exposure-based risk management service with AI-assisted correlation, attack path visualization and asset inventory, announced GA around re:Invent 2025 (verify exact GA date/feature scope on AWS What's New). GuardDuty Extended Threat Detection EKS extension GA June 2025; new GuardDuty AI-workload protections reported 2026 (verify). Security Hub reached AWS GovCloud (US-East/US-West) on March 30 2026 and reportedly added native Azure resource monitoring for multicloud misconfiguration/vulnerability discovery in 2026 (verify on AWS primary sources). Inspector reported to add AI-generated remediation guidance (verify). No ownership change - all first-party AWS.
+Security Hub was re-launched as an exposure-based risk management service with automated correlation, attack path visualization and asset inventory, generally available December 2, 2025 (announced at re:Invent 2025). GuardDuty Extended Threat Detection EKS extension GA June 2025; GuardDuty AI Protection for AWS AI workloads (including Amazon Bedrock and Amazon SageMaker) launched July 14, 2026. Security Hub reached AWS GovCloud (US-East/US-West) on March 30 2026 and added native Azure resource monitoring for multicloud misconfiguration/vulnerability discovery on July 7, 2026. Inspector's generative-AI code remediation for Lambda code scanning dates from November 2023; Inspector Code Security added automatic fix pull requests for SAST findings in public preview in November 2026. No ownership change - all first-party AWS.
 
 ---
 *Generic reference. Confirm product facts, event IDs, fields and URLs against current vendor sources. Descriptive, not an endorsement.*

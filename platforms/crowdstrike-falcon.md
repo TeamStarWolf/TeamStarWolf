@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 6 min (1,368 words at 230 words a minute)
+About 6 min (1,369 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -138,6 +138,7 @@ A vulnerability management and security operations team uses Falcon as the endpo
 - [Incident Response Reference Library](/INCIDENT_RESPONSE_REFERENCE.md)
 - [Microsoft Defender for Endpoint](/platforms/microsoft-defender.md)
 - [Tanium](/platforms/tanium.md)
+- [Zscaler](/platforms/zscaler.md)
 
 <!-- hub-links:start (written by scripts/build_hub_links.py from data/hub/tag_counts.json; do not edit) -->
 

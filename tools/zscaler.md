@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 13 min (3,017 words at 230 words a minute)
+About 13 min (3,052 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -73,7 +73,7 @@ No review recorded yet
 **Differentiators**
 - Attack-surface elimination: ZPA hides private apps entirely (no inbound exposure), which mitigates exploitation of unpatched internal apps by removing reachability rather than just filtering
 - Massive inline TLS-inspection capacity in a proxy architecture built for full decryption at scale - something appliance stacks struggle with
-- No hardware, auto-scaling, and consistent policy for any user anywhere (true SSE/SASE delivery); recognized SSE Magic Quadrant Leader (verify current-year placement)
+- No hardware, auto-scaling, and consistent policy for any user anywhere (true SSE/SASE delivery); named a Leader in the 2026 Gartner Magic Quadrant for Security Service Edge (per Zscaler; see Current state)
 - UVM can automatically down-rank vulnerability severity when a Zscaler zero-trust control already mitigates the exposure, cutting remediation noise
 - Breadth now spanning users, workloads, IoT/OT, exposure management, and (via Red Canary) managed SecOps on one data fabric
 
@@ -224,7 +224,7 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-Core platform remains the Zero Trust Exchange with ZIA, ZPA, and ZDX. Confirmed recent acquisitions: Avalor (closed March 2024, $256.7M total purchase consideration per Zscaler's fiscal 2024 10-K; ~$350M was a press-reported figure, data fabric now powering Risk360 and Unified Vulnerability Management); Airgap Networks (2024, agentless segmentation / Zero Trust SD-WAN for IoT/OT); Red Canary (closed August 1 2025, $651.4M total cash purchase price consideration per Zscaler's fiscal 2026 first-quarter 10-Q; ~$675M was the announced figure, MDR/SecOps now operating as 'Red Canary, a Zscaler company' for agentic AI-driven security operations). On 23 November 2026 CrowdStrike announced an agreement to acquire Zscaler; as of 16 December 2026 the deal has not closed, and the two operate independently until it does. 2025-2026 direction set at Zenith Live 2025: 'Zero Trust Everywhere' across users, branches, workloads, and IoT/OT, plus an Agentic SecOps/exposure-management push - Asset Exposure Management (CAASM) launched to combine with UVM, EASM, and Risk360. Reported as an SSE Magic Quadrant Leader (verify current-year placement with Gartner directly). Specific module names/edition contents and ITDR/Zscaler Cellular/Breach Predictor details: verify against Zscaler's current product pages.
+Core platform remains the Zero Trust Exchange with ZIA, ZPA, and ZDX. Confirmed recent acquisitions: Avalor (closed March 2024, $256.7M total purchase consideration per Zscaler's fiscal 2024 10-K; ~$350M was a press-reported figure, data fabric now powering Risk360 and Unified Vulnerability Management); Airgap Networks (2024, agentless segmentation / Zero Trust SD-WAN for IoT/OT); Red Canary (closed August 1 2025, $651.4M total cash purchase price consideration per Zscaler's fiscal 2026 first-quarter 10-Q; ~$675M was the announced figure, MDR/SecOps now operating as 'Red Canary, a Zscaler company' for agentic AI-driven security operations). On 23 November 2026 CrowdStrike announced an agreement to acquire Zscaler; as of 16 December 2026 the deal has not closed, and the two operate independently until it does. 2025-2026 direction set at Zenith Live 2025: 'Zero Trust Everywhere' across users, branches, workloads, and IoT/OT, plus an Agentic SecOps/exposure-management push - Asset Exposure Management (CAASM) launched to combine with UVM, EASM, and Risk360. Zscaler says it was named a Leader in the 2026 Gartner Magic Quadrant for Security Service Edge (July 2026) and in the 2026 Gartner Magic Quadrant for SASE Platforms; the reports themselves sit behind Gartner's paywall. Zscaler ITDR, Zscaler Cellular and Breach Predictor are current products, each with its own page on zscaler.com (read December 2026).
 
 ## Related pages
 

@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,344 words at 230 words a minute)
+About 10 min (2,357 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -66,7 +66,7 @@ No review recorded yet
 
 **Architecture & deployment.** SaaS, agentless. Connects via API/read integrations to existing scanners, cloud providers, EDR/XDR, network and email security controls. It ingests findings and control configurations rather than deploying its own sensors, then builds the Exposure Graph in the cloud. For mitigation it can push policy changes to the customer's existing controls. No appliance, no inline proxy of its own.
 
-**Editions & licensing.** Enterprise SaaS subscription sold to large enterprises (multiple Fortune 500 customers). On AWS Marketplace (sold by Zafran) the core Zafran Exposure Management is custom-quoted ('Request a private offer'), while the add-ons carry list prices billed by Units under a contract - Zafran Autonomous Workflows at $10,000/month and Zafran Discover at $5,000/month (1-month terms, with 12/24/36-month contracts; Discover's longer terms 'save up to 17%'). Metering is by Units, not assets. zafran.io itself shows only a demo request, no pricing (checked 2026-12-16).
+**Editions & licensing.** Enterprise SaaS subscription sold to large enterprises (multiple Fortune 500 customers). On AWS Marketplace (sold by Zafran) the core Zafran Exposure Management is custom-quoted ('Request a private offer'), while the two add-ons are contract-priced - Zafran Autonomous Workflows at $10,000/month and Zafran Discover at $5,000/month (1-month terms, with discounted 12/24/36-month contracts). Zafran's listing says Discover is 'priced on scanned assets rather than total inventory', so pricing is asset-related; the exact per-unit entitlement is not stated and AWS leaves it to the vendor. zafran.io itself shows only a demo request, no pricing (checked 2026-12-16).
 
 **Key integrations.** Vulnerability scanners: Tenable, Qualys, Rapid7; CNAPP/cloud: Wiz and cloud-native services; EDR/XDR: CrowdStrike and others; Network/perimeter controls: WAF, firewall, IPS; Email security controls; Threat intel: Google Threat Intelligence (via the Attack Chain Killswitch collaboration); SIEM/SOAR and ticketing for remediation workflow.
 

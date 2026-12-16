@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,027 words at 230 words a minute)
+About 9 min (2,089 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -118,9 +118,9 @@ Knowing that coverage depends on crawl reach and valid authentication, and that 
 - Invicti Platform / Invicti Enterprise (cloud or on-prem) and Invicti Standard (desktop).
 - Invicti Enterprise REST API (API-key/token) for scans and issues; a documented Scan REST API accepts OpenAPI3/Swagger2/RAML/WADL/Postman definitions for API scanning.
 - Webhooks and send-to integrations (Jira, ServiceNow, etc.); report exports with a 'confirmed issues only' option (PDF/HTML, not JSON).
-- Third-party pull (e.g. Praetorian integration) reads scan results via the REST API and filters on issue STATE (processes 'new'/'confirmed', excludes 'fixed'/'ignored') - confirms a state filter exists even though the schema is not public.
+- Third-party pull (e.g. Praetorian integration) reads scan results via the REST API and filters on issue STATE (processes 'new'/'confirmed', excludes 'fixed'/'ignored') - which shows a state filter exists.
 
-**Telemetry format / transport.** JSON over REST API + webhook POST payloads; report exports (PDF/HTML/XML/JSON). Confirm the vulnerabilities endpoint path (e.g. /api/1.0/vulnerabilities) and its JSON field names against the API reference on your own Invicti host before coding against them.
+**Telemetry format / transport.** JSON over REST API + webhook POST payloads; report exports (PDF/HTML/XML/JSON). The /api/1.0/ paths are the older Invicti Enterprise API; the newer Invicti Platform API (base https://platform.invicti.com, with EU and CA regions) manages vulnerabilities through its Inventory API. Invicti documents the API sections publicly but keeps the full endpoint and field reference in the interactive Swagger opened from the API-key page, so confirm exact paths and field names there.
 
 **Control-presence check (present & configured?).** DAST confirms an app-layer control is present by actually exercising it. Invicti's Proof-Based Scanning issues a safe exploit and attaches PROOF (e.g. echoed command output / extracted data) when a finding is Confirmed. Issue statuses: Present (default on discovery), Accepted Risk, False Positive, Fixed (Unconfirmed), Fixed (Confirmed), Fixed (Can't Retest), Ignored. A WAF / input-validation / auth control being present and effective shows up as Invicti's attack being neutralized so the issue is NOT confirmed (or moves to Fixed (Confirmed) on retest).
 
@@ -134,7 +134,7 @@ Knowing that coverage depends on crawl reach and valid authentication, and that 
 - Issue status strings (seen raw via the ServiceNow integration mapping): Present, FixedConfirmed, FixedUnconfirmed, FixedCantRetest, AcceptedRisk, FalsePositive, Ignored, Revived/Rediscovered.
 - Per-issue: confirmed flag, severity, vulnerability type / CWE, proof/evidence content, retest scan status.
 - Scan REST API (scan create/status, API-definition import). Retest is driven from Scans > All scans in the UI.
-- Confirm the exact JSON field names (e.g. LastSeenDate), and whether a retest can be triggered via the API, against your host's Swagger/API reference before coding against them.
+- The public docs don't state whether a retest can be triggered via the API (retest is driven from the UI, above); confirm that and the exact field names (e.g. LastSeenDate) in your host's Swagger.
 
 **Example queries**
 
@@ -161,7 +161,7 @@ index=appsec sourcetype=invicti:issues (state="Revived" OR state="Rediscovered")
 **Logging gotchas**
 - Fixed (Unconfirmed) and Fixed (Can't Retest) are NOT verification - only Fixed (Confirmed) proves the control works. Auth-gated apps often fall into Can't Retest when login/logout isn't set for the retest profile.
 - A WAF that blocks only the specific probe can produce Fixed (Confirmed) while the underlying code is still vulnerable (virtual patch vs real fix) - DAST confirms the attack PATH is closed, not that the bug is gone.
-- Public API docs are thin: the vulnerabilities endpoint schema, LastSeenDate, and whether retest is API-triggerable are unconfirmed - verify in your instance. A Platform webhook that fires specifically on 'confirmed issue' is not clearly documented; Invicti Standard's send-to webhook is a manual per-issue action.
+- Invicti publishes the Platform API sections (Inventory, DAST, Reports and more) and regional base URLs, but the full endpoint and field reference is the per-tenant Swagger from the API-key page, so the vulnerabilities schema, LastSeenDate, and whether a retest is API-triggerable are confirmed per host. A Platform webhook that fires specifically on 'confirmed issue' is not clearly documented; Invicti Standard's send-to webhook is a manual per-issue action.
 - The 'confirmed issues only' report export is PDF/HTML, not a JSON feed.
 
 ## Documentation & repositories
@@ -199,7 +199,7 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-Invicti acquired Kondukto (announced Aug 14 2025, Istanbul-based ASPM pioneer) to deliver proof-based ASPM, and now markets a unified platform spanning DAST, SAST, IAST, SCA, API security, secrets, container security and ASPM. Ownership: Summit Partners majority (since Oct 2021 $625M growth investment), Turn/River Capital remains a shareholder - NOT Third Rock (that is an unrelated biotech VC). Netsparker->Invicti rebrand was March 2022; Acunetix remains a distinct SMB-oriented product line under Invicti.
+Invicti acquired Kondukto (announced August 14 2025), which Invicti calls the pioneer of the first ASPM solution, to deliver proof-based ASPM, and now markets a unified platform spanning DAST, SAST, IAST, SCA, API security, secrets, container security and ASPM. Ownership: Summit Partners majority (since Oct 2021 $625M growth investment), Turn/River Capital remains a shareholder - NOT Third Rock (that is an unrelated biotech VC). Netsparker->Invicti rebrand was March 2022; Acunetix remains a distinct SMB-oriented product line under Invicti.
 
 ## Related pages
 

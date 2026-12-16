@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 13 min (2,984 words at 230 words a minute)
+About 13 min (2,999 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -59,7 +59,7 @@ No review recorded yet
 - ZIA: cloud secure web gateway, Cloud Firewall/IPS, DNS security, inline sandbox (Cloud Sandbox), Data Protection (DLP + inline/out-of-band CASB), Browser Isolation, SSL/TLS inspection at scale
 - ZPA: identity- and context-aware Zero Trust Network Access to private apps via inside-out broker connections (App Connectors), app segmentation, app discovery, private-app protection, and privileged remote access
 - ZDX (Digital Experience): end-to-end performance/latency monitoring across device, network, and app
-- Zscaler for Workloads / Posture Control: cloud workload protection and CNAPP/DSPM for cloud-to-cloud and workload-to-internet segmentation
+- Workload Communications / Data Security Posture Management (DSPM): cloud workload protection with cloud-to-cloud and workload-to-internet segmentation, plus cloud data security posture management
 - Exposure Management suite: Asset Exposure Management (CAASM), Unified Vulnerability Management (UVM), External Attack Surface Management (EASM), and Risk360 risk quantification - all built on the Avalor data fabric
 - Zero Trust SD-WAN / Zero Trust Branch and agentless segmentation for IoT/OT (from the Airgap Networks acquisition); Deception; Breach Predictor
 - Agentic SecOps: Red Canary MDR/threat detection and response, AI Guardrails for GenAI app usage
@@ -93,7 +93,7 @@ Two complementary mitigation modes. (1) Attack-surface reduction: ZPA removes in
 
 **Framework mapping:** NIST CSF 2.0: IDENTIFY (ID.AM asset/exposure via AEM/EASM), PROTECT (PR.AA access control, PR.IR network protection), DETECT (DE.CM), RESPOND (via Red Canary SecOps); CIS Controls v8: 3 (Data Protection), 6 (Access Control Management), 9 (Email & Web Browser Protections), 12 (Network Infrastructure Management), 13 (Network Monitoring & Defense); MITRE ATT&CK mitigations: M1030 Network Segmentation, M1035 Limit Access to Resource Over Network, M1037 Filter Network Traffic, M1031 Network Intrusion Prevention, M1021 Restrict Web-Based Content
 
-**In a critical-CVE scenario.** Within 24-72h of a critical CVE in an internet-facing app and a cloud workload: (1) use Asset Exposure Management/EASM to find every instance of the affected service and confirm which are internet-reachable; (2) for internal/private instances, move them behind ZPA so they are no longer internet-exposed - immediate attack-surface removal; (3) in ZIA, enable/verify the relevant Cloud IPS and advanced threat-protection signatures, tighten URL/DNS and firewall rules to the exploited destinations, and route inbound content through Cloud Sandbox; (4) for the cloud workload, use Zscaler for Workloads/Posture Control to segment it so only required app-to-app flows are brokered and block egress C2; (5) in Unified Vulnerability Management, down-rank findings now mitigated by these controls and hand the still-exposed assets to the owners via ServiceNow for the real patch, keeping the compensating controls until remediation is validated.
+**In a critical-CVE scenario.** Within 24-72h of a critical CVE in an internet-facing app and a cloud workload: (1) use Asset Exposure Management/EASM to find every instance of the affected service and confirm which are internet-reachable; (2) for internal/private instances, move them behind ZPA so they are no longer internet-exposed - immediate attack-surface removal; (3) in ZIA, enable/verify the relevant Cloud IPS and advanced threat-protection signatures, tighten URL/DNS and firewall rules to the exploited destinations, and route inbound content through Cloud Sandbox; (4) for the cloud workload, use Workload Communications to segment it so only required app-to-app flows are brokered and block egress C2; (5) in Unified Vulnerability Management, down-rank findings now mitigated by these controls and hand the still-exposed assets to the owners via ServiceNow for the real patch, keeping the compensating controls until remediation is validated.
 
 ## Adversary perspective
 
@@ -224,7 +224,7 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-Core platform remains the Zero Trust Exchange with ZIA, ZPA, and ZDX. Confirmed recent acquisitions: Avalor (closed March 2024, ~$350M, data fabric now powering Risk360 and Unified Vulnerability Management); Airgap Networks (2024, agentless segmentation / Zero Trust SD-WAN for IoT/OT); Red Canary (completed August 1 2025, ~$675M, MDR/SecOps now operating as 'Red Canary, a Zscaler company' for agentic AI-driven security operations). On 23 November 2026 CrowdStrike announced an agreement to acquire Zscaler; as of 16 December 2026 the deal has not closed, and the two operate independently until it does. 2025-2026 direction set at Zenith Live 2025: 'Zero Trust Everywhere' across users, branches, workloads, and IoT/OT, plus an Agentic SecOps/exposure-management push - Asset Exposure Management (CAASM) launched to combine with UVM, EASM, and Risk360. Reported as an SSE Magic Quadrant Leader (verify current-year placement with Gartner directly). Specific module names/edition contents and ITDR/Zscaler Cellular/Breach Predictor details: verify against Zscaler's current product pages.
+Core platform remains the Zero Trust Exchange with ZIA, ZPA, and ZDX. Confirmed recent acquisitions: Avalor (closed March 2024, $256.7M total purchase consideration per Zscaler's fiscal 2024 10-K; ~$350M was a press-reported figure, data fabric now powering Risk360 and Unified Vulnerability Management); Airgap Networks (2024, agentless segmentation / Zero Trust SD-WAN for IoT/OT); Red Canary (completed August 1 2025, ~$675M, MDR/SecOps now operating as 'Red Canary, a Zscaler company' for agentic AI-driven security operations). On 23 November 2026 CrowdStrike announced an agreement to acquire Zscaler; as of 16 December 2026 the deal has not closed, and the two operate independently until it does. 2025-2026 direction set at Zenith Live 2025: 'Zero Trust Everywhere' across users, branches, workloads, and IoT/OT, plus an Agentic SecOps/exposure-management push - Asset Exposure Management (CAASM) launched to combine with UVM, EASM, and Risk360. Reported as an SSE Magic Quadrant Leader (verify current-year placement with Gartner directly). Specific module names/edition contents and ITDR/Zscaler Cellular/Breach Predictor details: verify against Zscaler's current product pages.
 
 ## Related pages
 

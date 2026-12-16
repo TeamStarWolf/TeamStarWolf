@@ -168,7 +168,7 @@ In practice, most enterprise deception programs stay at annoyance and attributio
 | [Illusive Networks (Crowdstrike)](https://web.archive.org/web/20210101010221/https://www.illusivenetworks.com/) | Deception grid | Lateral movement detection via deception |
 | [Acalvio ShadowPlex](https://www.acalvio.com/) | AI-driven deception | Autonomous deception deployment |
 | [Cymulate](https://cymulate.com/) | BAS + deception validation | Breach and attack simulation with deception |
-| [Smokescreen (Zscaler)](https://www.smokescreen.io/) | Enterprise deception grid | Full network deception; acquired by Zscaler, now Zscaler Deception |
+| [Smokescreen (Zscaler)](https://www.smokescreen.io/) | Enterprise deception grid | Full network deception; lateral movement tripwires; now Zscaler Deception |
 
 ---
 

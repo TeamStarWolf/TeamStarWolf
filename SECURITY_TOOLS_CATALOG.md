@@ -19,7 +19,7 @@ Beginner to intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 7 min (1,698 words at 230 words a minute)
+About 7 min (1,699 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -185,7 +185,7 @@ See [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md) and the detec
 
 | Group | Tools |
 |---|---|
-| OT, ICS, and SCADA | Dragos Platform, Claroty xDome, Nozomi Networks Guardian, Armis Centrix, Tenable OT Security, CISA Malcolm |
+| OT, ICS, and SCADA | Dragos Platform, Claroty xDome, Nozomi Networks Guardian, Armis Centrix, Tenable One OT Exposure, CISA Malcolm |
 | IoT and firmware | Binwalk, Firmwalker, EMBA, FACT, Ghidra, QEMU, Firmware Analysis Toolkit |
 | Mobile security | MobSF, Frida, Objection, JADX, apktool, Drozer, Burp Suite |
 | AI and LLM security | Garak, PyRIT, Giskard, promptfoo, NVIDIA NeMo Guardrails, Lakera Guard, Protect AI tools |

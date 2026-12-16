@@ -17,7 +17,7 @@ Beginner to intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Length</th><td>
 
-Lookup page: 3,266 words, 91% in tables; look entries up from Start at or the search (about 14 min end to end at 230 words a minute)
+Lookup page: 3,267 words, 91% in tables; look entries up from Start at or the search (about 14 min end to end at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -88,7 +88,7 @@ For deeper context on how tools map to NIST 800-53 controls and ATT&CK technique
 ### Vulnerability Scanning
 | Tool | Type | Primary Use |
 |---|---|---|
-| [Tenable Nessus / Tenable Vulnerability Management](https://www.tenable.com/) | COM | Network and host vulnerability scanning |
+| [Tenable Nessus / Tenable One Vulnerability Management](https://www.tenable.com/) | COM | Network and host vulnerability scanning |
 | [Qualys VMDR](https://www.qualys.com/apps/vulnerability-management-detection-response/) | COM | Cloud-based VM, patch orchestration |
 | [OpenVAS / Greenbone](https://www.greenbone.net/en/community-edition/) | OSS | Network vulnerability scanning |
 | [Trivy](https://github.com/aquasecurity/trivy) | OSS | Container, IaC, OS, language package scanning |

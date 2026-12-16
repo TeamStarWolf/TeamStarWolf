@@ -21,7 +21,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 11 min (2,544 words at 230 words a minute)
+About 11 min (2,545 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -248,7 +248,7 @@ Secure device identity is the foundation of IoT security; without it, any device
 | Armis | Agentless device security specializing in unmanaged and IoT devices; passive traffic analysis for device fingerprinting and behavioral monitoring |
 | Microsoft Defender for IoT | Agentless IoT and OT security integrated with Microsoft Sentinel; passive network monitoring for device discovery and threat detection |
 | Forescout | Network access control and device visibility; comprehensive IoT device profiling and policy enforcement for network segmentation |
-| Tenable OT Security | Vulnerability management extended to IoT and OT environments; combines Nessus capabilities with passive OT/IoT protocol analysis |
+| Tenable One OT Exposure | Vulnerability management extended to IoT and OT environments; combines Nessus capabilities with passive OT/IoT protocol analysis |
 
 ---
 

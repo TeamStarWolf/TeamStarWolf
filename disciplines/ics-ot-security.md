@@ -19,7 +19,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,414 words at 230 words a minute)
+About 10 min (2,415 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -172,7 +172,7 @@ Defensive implication: Because these protocols cannot be made inherently secure 
 | Armis | Agentless device visibility for unmanaged OT, IoT, and IoMT devices; strong in healthcare and industrial environments |
 | Fortinet OT Security | Network security adapted for OT environments; FortiGate with OT protocol awareness and integrated SOC capabilities |
 | Honeywell Forge | ICS security platform from an industrial automation vendor with deep protocol and safety system knowledge; strong in process industries |
-| Tenable OT Security | Industrial network monitoring and vulnerability management integrated with Tenable's broader platform |
+| Tenable One OT Exposure | Industrial network monitoring and vulnerability management integrated with Tenable's broader platform |
 | Microsoft Defender for IoT | OT/ICS network monitoring integrated with Microsoft Sentinel; passive protocol analysis across 60+ industrial protocols |
 
 ---

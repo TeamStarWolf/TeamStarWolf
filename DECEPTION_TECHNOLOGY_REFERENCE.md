@@ -18,7 +18,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,259 words at 230 words a minute)
+About 10 min (2,261 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -623,7 +623,7 @@ Add-ADGroupMember -Identity "Domain Admins Backup Shadow" -Members "svc-legacy-b
 
 | Platform | Deployment | Token Types | SIEM Integration | ATT&CK Coverage | Tier |
 |---|---|---|---|---|---|
-| SentinelOne Singularity Identity (formerly Attivo Networks) | On-prem / Cloud | AD, file, network, cloud, endpoint | Splunk, Sentinel, QRadar | TA0007-TA0008 | Enterprise |
+| SentinelOne Singularity Hologram (Attivo; end of sale, 2025) | On-prem / Cloud | AD, file, network, cloud, endpoint | Splunk, Sentinel, QRadar | TA0007-TA0008 | Enterprise |
 | Illusive Networks (Proofpoint) | SaaS | AD objects, credentials, network | Splunk, Cortex XSOAR | Heavy AD/identity focus | Enterprise |
 | Commvault ThreatWise (formerly TrapX DeceptionGrid) | On-prem appliance | Network decoys, endpoint, OT/ICS | Splunk, ArcSight | Broad OT coverage | Enterprise |
 | Acalvio ShadowPlex | SaaS / hybrid | AD, cloud, network, file, OT | Splunk, Sentinel, XSOAR | High | Enterprise |

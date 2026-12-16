@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 21 min (4,864 words at 230 words a minute)
+About 21 min (4,937 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -570,10 +570,10 @@ _Official documentation & manuals_
 - [Zafran resource library (whitepapers, briefs)](https://www.zafran.io/whitepaper)
 
 _API & developer docs_
-- [Zafran Security API profile (third-party index, API Evangelist): (no public first-party API reference located; API access is behind customer authentication)](https://providers.apievangelist.com/providers/zafran-security/)
+- [Zafran Security API profile (third-party index, API Evangelist)](https://providers.apievangelist.com/providers/zafran-security/) - no public first-party API reference: docs.zafran.io and api.zafran.io require a customer login (Descope, checked 2026-12-16)
 
 _GitHub (official)_
-- No official Zafran Security GitHub organization or public repositories were found.
+- [github.com/ZafranSecurity](https://github.com/ZafranSecurity): a public org (4 public repos as of 2026-12-16), not a GitHub-verified org, so provenance is content-based; the collector Helm chart repo is self-described as the official source. Treat as likely-official but unverified.
 
 _Community / integration / detection repos_
 - No notable community repositories specific to Zafran were found (product is closed/SaaS with marketplace-based integrations rather than open-source tooling).
@@ -583,7 +583,7 @@ _Learning & reference_
 - [AWS Marketplace listing](https://aws.amazon.com/marketplace/pp/prodview-3fcfd4kifsf7k)
 - CrowdStrike Marketplace / Trend Micro partner platform listings (integration references)
 
-> Note: Zafran is a newer (venture-backed) AI-native Continuous Threat Exposure Management (CTEM) / mitigation platform. There is NO public developer documentation site, no public API reference, and no official GitHub presence that could be verified: technical docs, API, and integration setup require a customer account and vendor engagement. Integrations (Cyera, CrowdStrike, Trend Micro, Jira, ServiceNow VR, SOAR) are configured in-product rather than via open-source repos. Treat vendor exploitability/mitigation claims (e.g. '90% of critical vulns not exploitable') as marketing until validated.
+> Note: Zafran is a newer (venture-backed) AI-native Continuous Threat Exposure Management (CTEM) / mitigation platform. There is no public developer documentation site and no public first-party API reference: docs.zafran.io and api.zafran.io load a customer login (Descope auth gate, checked 2026-12-16), and integration setup requires vendor engagement. The ZafranSecurity GitHub org is public but not GitHub-verified (4 repos as of 2026-12-16: the collector Helm chart, the Securing the Frontier site, a fork of Juice Shop and a copy of Chainlit); a public integration data-model repo that existed when this was first written now returns 404. Integrations (Cyera, CrowdStrike, Trend Micro, Jira, ServiceNow VR, SOAR) are configured in-product rather than via open-source repos. Treat vendor exploitability/mitigation claims (e.g. '90% of critical vulns not exploitable') as marketing until validated.
 
 
 ### Invicti (Invicti Platform / Acunetix / Netsparker)

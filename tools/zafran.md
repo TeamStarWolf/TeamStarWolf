@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,041 words at 230 words a minute)
+About 10 min (2,404 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -60,22 +60,22 @@ No review recorded yet
 - Exploitability analysis weighing runtime presence, internet reachability, exploitation-in-the-wild, asset criticality, and existing control mitigations
 - Mitigate module - uses already-deployed controls to reduce exploitability; maps exposures to compensating controls and can push/adjust mitigation policies to those controls
 - Aggregation of vuln/finding data from existing scanners (Tenable, Qualys, Rapid7, CrowdStrike, Wiz, etc.)
-- Threat intelligence enrichment (reported integration with Google Threat Intelligence - verify)
+- Threat intelligence enrichment via Google Threat Intelligence (Zafran's Attack Chain Killswitch, launched in collaboration with Google Threat Intelligence in August 2026)
 - Agentic Exposure Management (2025) - autonomous agents to identify vulnerabilities and take mitigation steps, reducing remediation from weeks to hours
 - Exposure-window shrinking / prioritization before patching begins
 
 **Architecture & deployment.** SaaS, agentless. Connects via API/read integrations to existing scanners, cloud providers, EDR/XDR, network and email security controls. It ingests findings and control configurations rather than deploying its own sensors, then builds the Exposure Graph in the cloud. For mitigation it can push policy changes to the customer's existing controls. No appliance, no inline proxy of its own.
 
-**Editions & licensing.** Enterprise SaaS subscription, not publicly itemized; sold to large enterprises (multiple Fortune 500 customers). Licensing is enterprise/consumption-style around assets/environment scope - verify exact metering with vendor.
+**Editions & licensing.** Enterprise SaaS subscription sold to large enterprises (multiple Fortune 500 customers). On AWS Marketplace (sold by Zafran) the core Zafran Exposure Management is custom-quoted ('Request a private offer'), while the two add-ons are contract-priced - Zafran Autonomous Workflows at $10,000/month and Zafran Discover at $5,000/month (1-month list prices). Discover's 12/24/36-month contracts are marked 'save up to 17%'; Autonomous Workflows' longer terms show no discount. Zafran's listing says Discover specifically is 'priced on scanned assets rather than total inventory'; the exact per-unit entitlement is not stated and AWS leaves it to the vendor. zafran.io itself shows only a demo request, no pricing (checked 2026-12-16).
 
-**Key integrations.** Vulnerability scanners: Tenable, Qualys, Rapid7; CNAPP/cloud: Wiz and cloud-native services; EDR/XDR: CrowdStrike and others; Network/perimeter controls: WAF, firewall, IPS; Email security controls; Threat intel: reportedly Google Threat Intelligence (verify); SIEM/SOAR and ticketing for remediation workflow.
+**Key integrations.** Vulnerability scanners: Tenable, Qualys, Rapid7; CNAPP/cloud: Wiz and cloud-native services; EDR/XDR: CrowdStrike and others; Network/perimeter controls: WAF, firewall, IPS; Email security controls; Threat intel: Google Threat Intelligence (via the Attack Chain Killswitch collaboration); SIEM/SOAR and ticketing for remediation workflow.
 
 **Differentiators**
 - Control-aware risk: explicitly factors in compensating controls the org already owns, so a 'critical' CVE already blocked by EDR/WAF is deprioritized
 - Mitigation-first rather than patch-first - actively mobilizes existing controls to close exposure windows
 - Exposure Graph choke-point analysis to break many attack paths with one mitigation
 - Agentless, fast time-to-value; no new sensors
-- Gartner reportedly cited it as covering the full exposure-management lifecycle (vendor-sourced claim)
+- Zafran positions itself as the only vendor covering the full exposure-management lifecycle in one platform and cites Gartner's 'Emerging Tech: Top Funded Startups for Preemptive Exposure Management' (April 2026); the 'full lifecycle' wording is Zafran's own, not Gartner's
 
 **Limitations & considerations**
 - Young company (emerged from stealth 2024) - smaller install base and less independent validation than incumbents
@@ -119,7 +119,7 @@ A tester goes after the platform's keys and the controls it trusts; a defender v
 - Outbound/consumption: Zafran REST API (requires a Zafran API key + active SaaS subscription), and the ServiceNow store app that matches Zafran Assets to the CMDB and imports Zafran findings as Vulnerable Items; plus ticketing/SOAR routing.
 - Primary analyst surface for control evidence = the Zafran console + Zafran API; secondary = ServiceNow VR fields it writes.
 
-**Telemetry format / transport.** JSON over REST API (API-key auth); ServiceNow records via the certified Zafran VR app. No publicly documented syslog/CEF/OCSF schema found - treat output as API/JSON pulled into ITSM/SOAR.
+**Telemetry format / transport.** JSON over REST API (API-key auth); ServiceNow records via the certified Zafran VR app (the ServiceNow Store shows a 'Certified App' badge, sold by Zafran Security Inc). Zafran publishes no syslog/CEF/OCSF schema - its docs are behind a customer login (docs.zafran.io, checked 2026-12-16) - so treat output as API/JSON pulled into ITSM/SOAR.
 
 **Control-presence check (present & configured?).** Zafran's entire purpose is answering 'is a compensating control present and covering this asset?'. Per asset/finding it exposes: Mitigative Factors (which deployed control mitigates the finding), security-control COVERAGE-GAP detection (assets missing an EDR agent or running an outdated/vulnerable agent), Internet-Facing Evidence (reachability), and identity misconfigurations (e.g. a root user without MFA, read from the connected IdP). Query the Zafran API (or the Zafran fields in ServiceNow) to see whether a given asset/CVE has a mapped mitigative control vs a coverage gap.
 
@@ -132,20 +132,28 @@ A tester goes after the platform's keys and the controls it trusts; a defender v
 **Key events / fields / tables / APIs**
 - ServiceNow-surfaced objects (documented): Zafran Assets (CMDB match), Zafran findings carrying 'Mitigative Factors', 'Internet-Facing Evidence', and a recalculated 'Applicable Risk Score'; Zafran Remediation Items (ZRIs) -> ServiceNow Vulnerable Items (VIT).
 - Auth: Zafran API key.
-- NOTE: Zafran does not publish its REST endpoint paths or exact JSON field names publicly (public sources are vendor one-pagers + the ServiceNow store listing); obtain the field-level schema from your tenant's API docs.
+- Zafran publishes no public REST API reference: docs.zafran.io and api.zafran.io require a customer login (Descope auth gate, checked 2026-12-16), so endpoint paths and JSON field names come from the tenant's authenticated API docs, not a public source.
 
 **Example queries**
 
-*Pull findings that have a mitigative control so you can report mitigated-by-control vs needs-patch* (API/REST (shape only - verify paths in tenant))
+*Pull findings that have a mitigative control so you can report mitigated-by-control vs needs-patch* (API/REST; illustrative shape only - Zafran publishes no public API reference, so paths and parameters are not canonical)
 
 ```
-GET https://<tenant>.zafran.io/api/.../findings?has_mitigative_factor=true&applicable_risk=lt:medium   (Authorization: Bearer <ZAFRAN_API_KEY>) -- NOTE: endpoint/param names NOT publicly documented; confirm in your tenant API reference
+GET https://<tenant>.zafran.io/api/.../findings
+  ?has_mitigative_factor=true&applicable_risk=lt:medium
+  (Authorization: Bearer <ZAFRAN_API_KEY>)
+  -- illustrative only: Zafran publishes no public API reference, so the
+  -- path and parameter names are not canonical
 ```
 
 *List Vulnerable Items whose applicable risk was reduced by a block-mode control* (ServiceNow (query the imported Zafran VR data))
 
 ```
-sn_vul_vulnerable_item: zafran_mitigative_factors ISNOTEMPTY ^ zafran_applicable_risk_score < zafran_base_risk_score   (field names depend on the Zafran app's import mapping - validate in your instance dictionary)
+sn_vul_vulnerable_item:
+  zafran_mitigative_factors ISNOTEMPTY
+  ^ zafran_applicable_risk_score < zafran_base_risk_score
+  -- field names are illustrative: the Zafran VR app's import mapping is
+  -- not publicly documented; confirm in the instance dictionary
 ```
 
 **How it mitigates (mechanism).** Zafran blocks nothing itself; it correlates your already-deployed controls to each exposure to prove reachability removal or compensating-control coverage. When a connected EDR/WAF is actively enforcing (block mode) against the CVE's exploitation technique, Zafran flags the finding as mitigated and lowers its applicable risk, so the observable is the mitigative-factor evidence + the risk delta, not a patch on the host.
@@ -153,7 +161,7 @@ sn_vul_vulnerable_item: zafran_mitigative_factors ISNOTEMPTY ^ zafran_applicable
 **Logging gotchas**
 - A control shown as 'present' in detect-only mode does NOT reduce applicable risk - the block/prevent mode check is exactly the 'configured != enforcing' line, so always verify the control's enforcement mode, not just its deployment.
 - Accuracy is entirely a function of integration depth; a missing or stale upstream connector creates a blind spot that can look like 'no mitigation available' or a false coverage gap.
-- No open API schema and no independent validation of the risk-scoring math exist publicly (vendor marketing + ServiceNow listing only) - do not hardcode field names; pull them from your tenant.
+- No public API schema and no independent validation of the risk-scoring math exist (public material is vendor marketing plus the ServiceNow app listing), so field names are not canonical in public and should come from the tenant.
 - Zafran reflects the state of the controls it ingests, so its 'mitigated' verdict is only as fresh as the last sync from the EDR/WAF/scanner it reads.
 
 ## Documentation & repositories
@@ -164,11 +172,11 @@ _Official documentation & manuals_
 - [Zafran resource library (whitepapers, briefs)](https://www.zafran.io/whitepaper)
 
 _API & developer docs_
-- [Zafran Security API profile (third-party index, API Evangelist): (no public first-party API reference located; API access is behind customer authentication)](https://providers.apievangelist.com/providers/zafran-security/)
+- [Zafran Security API profile (third-party index, API Evangelist)](https://providers.apievangelist.com/providers/zafran-security/) - no public first-party API reference: docs.zafran.io and api.zafran.io require a customer login (Descope, checked 2026-12-16)
 
 _GitHub_
-- [github.com/ZafranSecurity](https://github.com/ZafranSecurity): a public org (created 2022-11-20, 5 public repos). It is **not** a GitHub-verified org and is not linked from zafran.io, so its provenance is content-based (one repo describes itself as "the official source of Zafran Security's Collector Helm chart"); treat as likely-official but unverified.
-- [zafran-custom-integrations-public](https://github.com/ZafranSecurity/zafran-custom-integrations-public) (MIT): the Starlark runner for Zafran custom integrations. Its README and `genericimport.proto` are the closest thing to a public Zafran API/data-model reference: the `zafran` module (`collect_instance` / `collect_vulnerability` / `flush`, 100k and 1M per-flush limits), the `IdentifierType` enum (AWS_EC2_INSTANCE_ID, TENABLE_UUID, CROWDSTRIKE_AID, WIZ_GRAPH_ENTITY_ID, TANIUM_ID, ZSCALER_DEVICE_ID, DEFENDER_MACHINE_ID, QUALYS_ASSET_ID, …), and the `ScanType` taxonomy (INFRASTRUCTURE, SCA, EASM, CLOUD_MISCONFIGURATIONS, SAST, DAST_WAS, SECRETS, IAC, DSPM, COMPLIANCE, PENTEST_BUG_BOUNTY).
+- [github.com/ZafranSecurity](https://github.com/ZafranSecurity): a public org (created 2022-11-20, 4 public repos as of 2026-12-16). It is **not** a GitHub-verified org and is not linked from zafran.io, so its provenance is content-based (one repo describes itself as "the official source of Zafran Security's Collector Helm chart"); treat as likely-official but unverified.
+- zafran-custom-integrations-public (dated record): this repo was public on 2026-10-13 (when this library's commit e1b3cf90 recorded the details below) and returned 404 on 2026-12-16; no archived copy was found (the Wayback Machine's availability lookup has no snapshot for it), so the details below are a dated record that can no longer be checked. As read on 2026-10-13 the repo (MIT-licensed) held the Starlark runner for Zafran custom integrations, and its README and `genericimport.proto` were the closest thing to a public Zafran API/data-model reference - the `zafran` module (`collect_instance` / `collect_vulnerability` / `flush`, 100k and 1M per-flush limits), the `IdentifierType` enum (AWS_EC2_INSTANCE_ID, TENABLE_UUID, CROWDSTRIKE_AID, WIZ_GRAPH_ENTITY_ID, TANIUM_ID, ZSCALER_DEVICE_ID, DEFENDER_MACHINE_ID, QUALYS_ASSET_ID, …), and the `ScanType` taxonomy (INFRASTRUCTURE, SCA, EASM, CLOUD_MISCONFIGURATIONS, SAST, DAST_WAS, SECRETS, IAC, DSPM, COMPLIANCE, PENTEST_BUG_BOUNTY).
 - [zafran-collector-helm-chart](https://github.com/ZafranSecurity/zafran-collector-helm-chart) (MIT): the collector Helm chart (self-described as the official source).
 - [securingthefrontier](https://github.com/ZafranSecurity/securingthefrontier): a Zafran-run "Securing the Frontier" content site (GitHub Pages, served at securingthefrontier.com).
 - The org's other two repos are a fork of OWASP Juice Shop and a copy of Chainlit, not Zafran product.
@@ -181,11 +189,11 @@ _Learning & reference_
 - [AWS Marketplace listing](https://aws.amazon.com/marketplace/pp/prodview-3fcfd4kifsf7k)
 - CrowdStrike Marketplace / Trend Micro partner platform listings (integration references)
 
-> Note: Zafran is a newer (venture-backed) AI-native Continuous Threat Exposure Management (CTEM) / mitigation platform. There is NO public developer documentation site and no public first-party API reference: docs.zafran.io and api.zafran.io sit behind a customer account, and integration setup requires vendor engagement. The one public technical artifact is the integration data-model (schema + Starlark runner) in the ZafranSecurity GitHub org noted above, whose provenance is content-based/unverified. Integrations (Cyera, CrowdStrike, Trend Micro, Jira, ServiceNow VR, SOAR) are configured in-product rather than via open-source repos. Treat vendor exploitability/mitigation claims (e.g. '90% of critical vulns not exploitable') as marketing until validated.
+> Note: Zafran is a newer (venture-backed) AI-native Continuous Threat Exposure Management (CTEM) / mitigation platform. There is no public developer documentation site and no public first-party API reference: docs.zafran.io and api.zafran.io load a customer login (Descope auth gate, checked 2026-12-16), and integration setup requires vendor engagement. A public integration data-model repo (zafran-custom-integrations-public, with a schema and a Starlark runner) existed when this page was first written, but it now returns 404 and the ZafranSecurity org holds only four repos (the collector Helm chart, the Securing the Frontier site, a fork of Juice Shop and a copy of Chainlit), so that artifact is no longer public. Integrations (Cyera, CrowdStrike, Trend Micro, Jira, ServiceNow VR, SOAR) are configured in-product rather than via open-source repos. Treat vendor exploitability/mitigation claims (e.g. '90% of critical vulns not exploitable') as marketing until validated.
 
 ## Current state (2025-26)
 
-Series C of $60M led by Menlo Ventures announced Dec 2 2025, bringing total funding to $130M (existing investors Sequoia and Cyberstarts participated; prior ~$70M Series B Sep 2024). Cisco Investments and American Express Ventures made strategic investments. 2025 'State of Threat Exposure Management' report published. Platform now marketed as 'Agentic Exposure Management' built on the AI-native Exposure Graph. Reported to have doubled valuation and tripled ARR since prior round. Exposure Graph + Google Threat Intelligence tie-in is vendor/aggregator-sourced - verify.
+Series C of $60M led by Menlo Ventures announced Dec 2 2025 (Sequoia and Cyberstarts participated), bringing total funding to $130M. Zafran's own site carries no announcement for the September 2024 round, but it was reported as a $40M round led by Sequoia Capital's growth fund with all existing investors (CTech, 8 Sep 2024); with the March 2024 'emerges from stealth' round (over $30M, Sequoia and Cyberstarts) and this Series C, the three make up the $130M total. Cisco Investments (July 2026) and American Express Ventures (February 2026) later made separate strategic investments. A 2025 'State of Threat Exposure Management' report was published, and a 2026 edition, 'The 2026 State of Threat Exposure Management', followed. The platform is now marketed as 'Agentic Exposure Management' built on the AI-native Exposure Graph; the Series C release says Zafran doubled its valuation and more than tripled ARR since the prior round. Zafran's Attack Chains feature is enriched with Google Threat Intelligence (launched as the Attack Chain Killswitch in collaboration with Google Threat Intelligence, August 2026).
 
 ## Related pages
 

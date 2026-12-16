@@ -123,6 +123,8 @@ def find_offenders(text: str) -> list[int]:
             continue
         if i == 0:
             continue
+        if mask[i - 1]:
+            continue        # table right after a fenced block; the fence is a block boundary
         prev = lines[i - 1].strip()
         if _prev_starts_block(prev):
             continue
@@ -134,7 +136,7 @@ def categorize(text: str) -> dict:
     """Counts by predecessor kind, for the --scan report."""
     lines = text.split("\n")
     cats = {"text": [], "heading": [], "html": [], "blockquote": [], "pipe": [],
-            "list": [], "start": []}
+            "list": [], "fence": [], "start": []}
     mask = _fence_mask(lines)
     for i, line in enumerate(lines):
         if mask[i]:
@@ -145,6 +147,9 @@ def categorize(text: str) -> dict:
             continue
         if i == 0:
             cats["start"].append(i + 1)
+            continue
+        if mask[i - 1]:
+            cats["fence"].append(i + 1)     # after a fenced block: a block boundary
             continue
         prev = lines[i - 1].strip()
         if not prev:
@@ -205,6 +210,7 @@ SELF_TEST_CASES = [
     ("```\nprose\n~~~\nIntro.\n| a | b |\n| - | - |\n```\n", []),        # ~~~ does not close a ``` block
     ("````\n```\nIntro.\n| a | b |\n| - | - |\n````\n", []),            # shorter fence does not close a longer one
     ("```\ncode\n```\nIntro.\n| a | b |\n| - | - |\n", [5]),             # real offender after a closed fence
+    ("```\ncode\n```\n| a | b |\n| - | - |\n", []),                      # table right after a closing fence: block boundary, ok
     ("| a | b |\n| - | - |\n", []),                                     # table at file start: ok
     ("Intro.\r\n| a | b |\r\n| - | - |\r\n", [2]),                      # CRLF, text above: FAIL
     ("Not a table line.\n| just | pipes |\nmore prose\n", []),          # no delimiter row: ok
@@ -243,7 +249,7 @@ def main(argv: list[str]) -> int:
 
     if "--scan" in argv:
         grand = {k: 0 for k in ("text", "heading", "html", "blockquote", "pipe",
-                                "list", "start")}
+                                "list", "fence", "start")}
         per_file_text = []
         for rel in targets:
             text = read_text(rel)
@@ -261,8 +267,8 @@ def main(argv: list[str]) -> int:
               f"offending tables: {grand['text']}")
         print(f"Other categories (not flagged): heading={grand['heading']}, "
               f"html={grand['html']}, blockquote={grand['blockquote']}, "
-              f"list-item={grand['list']}, pipe-continuation={grand['pipe']}, "
-              f"file-start={grand['start']}")
+              f"list-item={grand['list']}, after-fence={grand['fence']}, "
+              f"pipe-continuation={grand['pipe']}, file-start={grand['start']}")
         return 0
 
     # default: fail on offenders

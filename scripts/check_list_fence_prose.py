@@ -197,6 +197,8 @@ def find_broken_list_fences(text: str) -> list[int]:
         if mk is not None:
             list_open = True
             item_cc = _marker_content_col(mk)
+        elif _THEMATIC_BREAK.match(line):
+            list_open = False              # a horizontal rule ends the list (any time)
         elif list_open and prev_empty and _indent_cols(line) == 0:
             list_open = False              # column-0 non-marker after a blank ends it
         empty_run = 0
@@ -269,6 +271,7 @@ SELF_TEST = [
     ("1. S\n\nText.\n\n```python\nq = 1\n\nr = 2\n```\n", []),                 # col0 text ended the list, fence is top-level: fine
     ("1. S\n\nText.\n\n   ```python\n   a=1\n\n\n   b=2\n   ```\n", []),        # col0 text ended the list, indented fence is top-level code: fine (mut: a col0 non-marker after a blank does not end the list -> flags)
     ("1. S\n\n```python\nq = 1\n\n\nr = 2\n```\n", []),                        # blank then col-0 fence: list ended, fine
+    ("1. S\n---\n\n   ```python\n   a=1\n\n\n   b=2\n   ```\n", []),            # a thematic break ("---") ends the list; the indented fence is standalone code: fine (mut: a thematic break mid-list does not end the list -> flags)
     # --- section 3: reported-but-fine must stay unreported ---
     ("* * *\n\n   ```python\n   a=1\n\n\n   b=2\n   ```\n", []),               # indented fence under a rule, no list: fine
     ("1. S\n\n   ```python\n   a = 1\n\n\n", []),                              # unclosed in-list fence then only blank lines to EOF: runs as code, fine (mut: (a) ignores the content-after check -> flags)

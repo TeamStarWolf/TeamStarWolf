@@ -45,7 +45,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from repo_files import ROOT, read_bytes, read_text, tracked_files  # noqa: E402
 
-_BOM = "﻿"
+_BOM = "\ufeff"
 _ATX_RE = re.compile(r"^#{1,6}(?:\s|$)")          # one to six "#" then space/eol
 _LIST_RE = re.compile(r"^(?:[-*+]|\d+[.)])\s")      # bullet or ordered list item
 
@@ -191,8 +191,10 @@ def categorize(text: str) -> dict:
 
 
 def apply_fix(rel: str) -> int:
-    """Insert one blank line before each offender, preserving the file's EOL and
-    trailing newline. Returns the number of blank lines inserted."""
+    """Insert one blank line before each non-indented offender, preserving the
+    file's EOL, BOM and trailing newline. An indented offender is NOT auto-fixed
+    (a blank line alone would make it a code block); it is reported for a manual
+    blank-line-and-dedent. Returns the number of blank lines inserted."""
     raw = read_bytes(rel)
     if raw is None:
         return 0
@@ -202,19 +204,33 @@ def apply_fix(rel: str) -> int:
         data = data[1:]
     eol = "\r\n" if "\r\n" in data else "\n"
     norm = data.replace("\r\n", "\n")
-    offenders = set(find_offenders(norm))
+    offenders = find_offenders(norm)
     if not offenders:
         return 0
     lines = norm.split("\n")
+    # A single blank line is the correct repair ONLY for a non-indented offender.
+    # For an indented (>= 4 col) offender under prose, a blank line above would
+    # turn it into an indented CODE block, not a table - it needs a blank line AND
+    # a dedent - so do not auto-fix it; report it for a manual fix instead.
+    blank_before = set()
+    for ln in offenders:
+        if _indent_cols(lines[ln - 1]) >= 4:
+            print(f"WARNING: {rel}:{ln} is an indented table under prose; fix by hand "
+                  "(add a blank line AND dedent it; a blank line alone makes it a "
+                  "code block)", file=sys.stderr)
+        else:
+            blank_before.add(ln)
+    if not blank_before:
+        return 0
     out: list[str] = []
     for i, line in enumerate(lines):
-        if (i + 1) in offenders:
+        if (i + 1) in blank_before:
             out.append("")       # the blank line
         out.append(line)
     new = (_BOM if bom else "") + eol.join(out)
     with open(os.path.join(ROOT, rel), "wb") as f:
         f.write(new.encode("utf-8"))
-    return len(offenders)
+    return len(blank_before)
 
 
 def _targets(argv: list[str]) -> list[str]:

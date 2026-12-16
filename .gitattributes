@@ -6,3 +6,9 @@
 # -text keeps it LF on every checkout so a byte comparison holds (the --check gate
 # also fails on CRLF). The Hub and ATT&CK-Navi mark their copy the same way.
 docs/platform-nav.json -text
+
+# The vendored canonical tokens.css is pinned by sha256; a CRLF checkout would fail
+# the pin. The vendored check-tokens.mjs is byte-for-byte the platform's reference
+# build script. eol=lf keeps both LF on every checkout.
+scripts/tokens.css text eol=lf
+scripts/check-tokens.mjs text eol=lf

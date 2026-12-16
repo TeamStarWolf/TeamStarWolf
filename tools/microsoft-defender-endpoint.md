@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 11 min (2,467 words at 230 words a minute)
+About 11 min (2,480 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -129,13 +129,13 @@ A tester probes for passive mode, audit-only rules and exclusions; a defender mo
 
 **Validation signals (actually working?)**
 - ASR actually BLOCKED (not just configured/audited): Windows Defender/Operational Event ID 1121 = rule blocked an operation; 1122 = audit-only (observed, NOT blocked); 1129 = user overrode a Warn-mode block; 5007 = ASR config changed. The 1121 vs 1122 split is the configured-vs-effective line. In Advanced Hunting: DeviceEvents | where ActionType startswith "Asr". Microsoft's [ASR rules reference](https://learn.microsoft.com/en-us/defender-endpoint/attack-surface-reduction-rules-reference) lists an Audited and a Blocked action type for each rule (for example AsrLsassCredentialTheftAudited and AsrLsassCredentialTheftBlocked). The rule GUID is in AdditionalFields.
-- Controlled Folder Access / Network Protection block events exist in the same Operational log (CFA commonly cited as 1123 block / 1124 audit; VERIFY the exact IDs against current Microsoft docs before alerting).
+- Controlled Folder Access and Network Protection events are in the same Operational log: CFA 1123 = blocked, 1124 = audited (1127/1128 = sector-write block, blocked/audited); Network Protection 1126 = block mode, 1125 = audit mode.
 - Secure config effective: DeviceTvmSecureConfigurationAssessment | where ConfigurationId == '<the setting that mitigates the CVE>' and IsApplicable == true and IsCompliant == true.
 - Vulnerability remediated: the CveId no longer appears for the DeviceId in DeviceTvmSoftwareVulnerabilities and DeviceTvmSoftwareInventory shows the fixed version (reachability removed).
 
 **Key events / fields / tables / APIs**
 - Tables/columns: DeviceTvmSecureConfigurationAssessment(ConfigurationId, IsApplicable, IsCompliant, ConfigurationCategory, ConfigurationImpact, Context) + DeviceTvmSecureConfigurationAssessmentKB(ConfigurationDescription); DeviceTvmSoftwareVulnerabilities(CveId, SoftwareName, SoftwareVersion, RecommendedSecurityUpdate, VulnerabilitySeverityLevel); DeviceTvmSoftwareInventory; DeviceTvmInfoGathering; DeviceEvents(ActionType, AdditionalFields); DeviceInfo(OnboardingStatus, OSPlatform).
-- Windows Defender/Operational Event IDs: 1121 ASR block, 1122 ASR audit, 1129 Warn override, 5007 config change. (1125/1126 are reported inconsistently across Splunk/Wazuh content, some under the Security channel: verify.) Onboarding: Application log 'WDATPOnboarding' event 15 (SENSE failed to start), event 35 (onboarding value not written to registry).
+- Windows Defender/Operational Event IDs: 1121 ASR block, 1122 ASR audit, 1129 Warn override, 5007 config change; 1123/1124 CFA block/audit; 1125/1126 Network Protection audit/block. Onboarding: Application log 'WDATPOnboarding' event 15 (SENSE failed to start), event 35 (onboarding value not written to registry).
 - Registry: ...\Windows Advanced Threat Protection\Status\OnboardingState; ...\Windows Defender Exploit Guard\ASR\Rules.
 - PowerShell: Get-MpComputerStatus, Get-MpPreference, Add-MpPreference (Tamper Protection silently blocks changes made this way).
 - APIs: Graph POST /security/runHuntingQuery; api.securitycenter.microsoft.com /api/machines, /machineSecureConfigurationAssessments, /vulnerabilities, /recommendations.
@@ -185,7 +185,7 @@ DeviceTvmSoftwareVulnerabilities
 - Registry OnboardingState and the portal can disagree (registry 0 while portal still shows onboarded); corroborate with DeviceInfo/API before declaring a device offboarded.
 - AMRunningMode = Passive/EDR-Block means MDE is reporting but Microsoft AV is NOT the active remediator: 'onboarded' is not the same as 'actively blocking'.
 - Tamper Protection silently blocks Add-MpPreference changes, so a config push can appear applied yet never take; verify with Get-MpPreference, not the deployment tool's success code.
-- TVM tables carry prerelease notices and several ActionType/CFA event IDs are reported inconsistently in third-party content; verify exact strings/IDs against the Defender portal schema reference and current Microsoft docs before building detections.
+- TVM tables carry prerelease notices. The Operational-log event IDs above match Microsoft's Attack surface reduction events reference; per-rule ASR ActionType strings are listed in Microsoft's ASR rules reference, and the Defender portal's built-in schema reference lists every ActionType value, so check a string there before building a detection on it.
 
 ## Documentation & repositories
 

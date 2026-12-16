@@ -19,7 +19,7 @@ Beginner to intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 7 min (1,699 words at 230 words a minute)
+About 7 min (1,700 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -162,7 +162,7 @@ See [Application Security Testing](/APPSEC_TESTING_REFERENCE.md), [API Security 
 | Cloud threat detection | Amazon GuardDuty, Google Security Command Center, Microsoft Defender for Cloud, AWS Detective |
 | IAM and SSO | [Microsoft Entra ID](/platforms/entra-id.md), Okta, Ping Identity, [CyberArk](/platforms/cyberark.md), Keycloak, Auth0, JumpCloud |
 | PAM | CyberArk PAM, BeyondTrust, Delinea, HashiCorp Vault, One Identity Safeguard |
-| Identity threat detection | Microsoft Defender for Identity, CrowdStrike Falcon Identity Protection, Semperis Directory Services Protector, Silverfort |
+| Identity threat detection | Microsoft Defender for Identity, CrowdStrike Falcon Next-Gen Identity Security, Semperis Directory Services Protector, Silverfort |
 | SaaS security | AppOmni, Adaptive Shield, Obsidian Security, Microsoft Defender for Cloud Apps |
 
 See [Cloud Security Reference](/CLOUD_SECURITY_REFERENCE.md), [Container Security Reference](/CONTAINER_SECURITY_REFERENCE.md), [kubectl](/commands/kubectl.md), and [Identity Security Reference](/IDENTITY_SECURITY_REFERENCE.md).

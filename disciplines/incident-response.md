@@ -19,7 +19,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 17 min (3,882 words at 230 words a minute)
+About 17 min (3,883 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -130,7 +130,7 @@ Incident response demands operating system internals knowledge before the forens
 
 | Platform | Role |
 |---|---|
-| CrowdStrike Falcon | Leading EDR with rapid response capability; Falcon Forensics for endpoint triage, Falcon OverWatch for 24/7 managed threat hunting, Falcon Complete for fully managed detection and response; widely used in enterprise IR engagements |
+| CrowdStrike Falcon | Leading EDR with rapid response capability; Falcon Forensics for endpoint triage, Falcon Adversary OverWatch for 24/7 managed threat hunting, Falcon Complete for fully managed detection and response; widely used in enterprise IR engagements |
 | SentinelOne Singularity | EDR and XDR with autonomous response; Storyline reconstructs full attack chains; strong for rapid containment with minimal analyst intervention; Remote Shell for live response |
 | Palo Alto Cortex XSOAR | Enterprise SOAR platform; playbook automation, case management, and 900+ prebuilt integration and automation packs (Palo Alto Networks, as of December 2026); widely used in mature SOC environments |
 | Splunk SOAR (formerly Phantom) | SOAR now offered as a native capability within Splunk Enterprise Security; powerful for organizations already in the Splunk ecosystem; extensive community playbook library |

@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 37 min (8,460 words at 230 words a minute)
+About 37 min (8,462 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -2102,7 +2102,7 @@ NIST Cybersecurity Framework (CSF) 2.0 alignment with ZTA:
 | Microsoft | Entra ID + Defender + Intune + Sentinel | Identity + Device + Data | Deepest Office 365 integration; E5 bundle economics |
 | Cisco | Duo (MFA) + Umbrella (DNS) + SSE | Identity + Network | Largest enterprise footprint |
 | Okta | Identity Cloud + Workforce Identity | Identity | IdP market leader; best SSO/MFA ecosystem |
-| CrowdStrike | Falcon Identity + Zero Trust Assessment | Identity + Device | XDR + identity combined; best EDR; behavioral AI |
+| CrowdStrike | Falcon Next-Gen Identity Security + Zero Trust Assessment | Identity + Device | XDR + identity combined; best EDR; behavioral AI |
 | Illumio | Illumio Core | Network (micro-seg) | Best-in-class micro-segmentation |
 | Teleport | Teleport Community/Enterprise | Infrastructure access | Open-source; certificate-based; best for DevOps/SRE |
 | HashiCorp (IBM) | Vault + Boundary | Data + Infrastructure | Secrets management + ZTNA; Terraform integration |

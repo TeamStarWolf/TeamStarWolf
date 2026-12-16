@@ -19,7 +19,9 @@ not inside a fenced block - until either of these ends it:
   * a truly empty line followed by a line that starts at column 0 and is not a
     list marker (a new top-level block).
 A whitespace-only line (spaces only) is never "empty": it is item content and
-does not end the list. One blank line does not end it either.
+does not end the list. One blank line does not end it either. An HTML comment
+(a line starting ``<!--`` through its ``-->``) is raw HTML: its body is skipped,
+so a list marker written inside a comment does not open a list.
 
 A fenced code block that opens while a list is open (at any indent - a column-0
 lazy continuation of the item, or a fence indented to or past the item) renders
@@ -158,9 +160,26 @@ def find_broken_list_fences(text: str) -> list[int]:
     item_cc = 0
     empty_run = 0          # consecutive truly-empty lines just seen
     prev_empty = False     # the immediately preceding line was truly empty
+    in_comment = False     # inside an HTML comment block (its body is raw HTML)
     i = 0
     while i < n:
         line = lines[i]
+        if in_comment:                         # skip comment body: no markers inside it
+            if "-->" in line:
+                in_comment = False
+            empty_run = 0
+            prev_empty = False
+            i += 1
+            continue
+        if line.lstrip().startswith("<!--"):   # HTML comment: not a marker, raw HTML body
+            if list_open and prev_empty and _indent_cols(line) == 0:
+                list_open = False              # a column-0 comment after a blank ends the list
+            if "-->" not in line[line.index("<!--") + 4:]:
+                in_comment = True              # multi-line comment; skip to its "-->"
+            empty_run = 0
+            prev_empty = False
+            i += 1
+            continue
         fo = _fence_open(line)
         if fo is not None and (fo[0] <= 3 or (list_open and fo[0] <= item_cc + 3)):
             indent, char, run = fo
@@ -272,6 +291,9 @@ SELF_TEST = [
     ("1. S\n\nText.\n\n   ```python\n   a=1\n\n\n   b=2\n   ```\n", []),        # col0 text ended the list, indented fence is top-level code: fine (mut: a col0 non-marker after a blank does not end the list -> flags)
     ("1. S\n\n```python\nq = 1\n\n\nr = 2\n```\n", []),                        # blank then col-0 fence: list ended, fine
     ("1. S\n---\n\n   ```python\n   a=1\n\n\n   b=2\n   ```\n", []),            # a thematic break ("---") ends the list; the indented fence is standalone code: fine (mut: a thematic break mid-list does not end the list -> flags)
+    ("<!--\n1. Internal note\n-->\n```python\nx = 1\n\ny = 2\n```\n", []),      # a list marker inside an HTML comment is raw HTML, not a list; the fence is standalone code: fine (mut: parse the comment body as markdown -> flags)
+    ("1. S\n<!-- note -->\n```python\nq=1\n\nr=2\n```\n", [3]),                # real list, an inline comment is lazy content (list stays open), col-0 fence (b): breaks
+    ("1. S\n\n<!-- note -->\n\n   ```python\n   a=1\n\n\n   b=2\n   ```\n", []),  # a column-0 comment after a blank ends the list; the indented fence is standalone code: fine
     # --- section 3: reported-but-fine must stay unreported ---
     ("* * *\n\n   ```python\n   a=1\n\n\n   b=2\n   ```\n", []),               # indented fence under a rule, no list: fine
     ("1. S\n\n   ```python\n   a = 1\n\n\n", []),                              # unclosed in-list fence then only blank lines to EOF: runs as code, fine (mut: (a) ignores the content-after check -> flags)

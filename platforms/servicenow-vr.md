@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 6 min (1,487 words at 230 words a minute)
+About 7 min (1,499 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -64,10 +64,10 @@ Because VR runs on the ServiceNow AI Platform, it inherits the same data model, 
 VR is built from platform tables, business rules, and scheduled jobs. The core tables matter to anyone working the queue.
 
 - `sn_vul_vulnerable_item`: a Vulnerable Item (VI) is one finding on one asset. It is auto-created when scanner data is imported. Each VI links a vulnerability entry to a configuration item.
-- `sn_vul_vulnerability_group`: a Vulnerability Group rolls many related Vulnerable Items into a single unit of work, for example all assets affected by the same vulnerability, or all findings on one host.
+- `sn_vul_vulnerability`: a Remediation Task (the record ServiceNow previously labeled a Vulnerability Group) rolls many related Vulnerable Items into a single unit of work, for example all assets affected by the same vulnerability, or all findings on one host.
 - `sn_vul_entry`: a vulnerability definition record, drawn from third-party vulnerability content and feeds such as the National Vulnerability Database.
 
-The flow runs in stages. Scanner integrations import results on a schedule. Each result row becomes or updates a Vulnerable Item. Grouping rules then assemble Vulnerability Groups by matching criteria an administrator defines. Assignment rules route each group or item to an assignment group based on the affected configuration item, its support group, or other field conditions.
+The flow runs in stages. Scanner integrations import results on a schedule. Each result row becomes or updates a Vulnerable Item. Remediation task rules then assemble Remediation Tasks by matching criteria an administrator defines. Assignment rules route each task or item to an assignment group based on the affected configuration item, its support group, or other field conditions.
 
 Configuration item matching connects findings to the Configuration Management Database (CMDB). A finding against a hostname or IP is reconciled to a CI record when a match is found. Good CMDB data quality is the single biggest factor in whether VR assigns work to the right owner.
 
@@ -75,7 +75,7 @@ Configuration item matching connects findings to the Configuration Management Da
 
 - Ingestion of findings from multiple scanners, including Tenable, Qualys, Rapid7, and others, through vendor integration packs.
 - Automatic creation and deduplication of Vulnerable Items so one finding on one asset is one record.
-- Vulnerability Groups that let a team work many related items as one effort and report progress at the group level.
+- Remediation Tasks (formerly Vulnerability Groups) that let a team work many related items as one effort and report progress at the task level.
 - CMDB reconciliation that maps findings to configuration items and their owning groups.
 - Assignment rules that route work without manual triage.
 - Remediation Tasks (`sn_vul_remediation_task`) that carry the fix work, link to change requests, and hold closure notes.

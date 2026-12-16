@@ -19,7 +19,7 @@ Beginner to intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 7 min (1,694 words at 230 words a minute)
+About 7 min (1,698 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -144,7 +144,7 @@ See [Offensive security](/hubs/offensive-security.md). These are documented for 
 | Group | Tools |
 |---|---|
 | SAST | Semgrep, Checkmarx, Fortify SCA, Veracode, SonarQube, CodeQL, [Snyk Code](/platforms/snyk.md), Bearer |
-| DAST | OWASP ZAP, Burp Suite, [Invicti](/platforms/invicti.md), Acunetix, HCL AppScan, StackHawk, Bright Security |
+| DAST | OWASP ZAP, Burp Suite, [Invicti](/platforms/invicti.md), Acunetix (now Invicti Web + API), HCL AppScan, StackHawk, Bright Security |
 | SCA | Snyk Open Source, Mend, Black Duck, OWASP Dependency-Check, Dependabot, Renovate, OSV-Scanner |
 | API security | 42Crunch, Salt Security, Traceable, Noname Security, Akamai API Security, Wallarm, Postman, Schemathesis, RESTler |
 | Secrets scanning | Gitleaks, TruffleHog, GitGuardian, detect-secrets, Talisman |

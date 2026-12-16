@@ -17,7 +17,7 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 20 min (4,530 words at 230 words a minute)
+About 20 min (4,534 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -449,7 +449,7 @@ Recommended certifications: [CompTIA Security+](CERTIFICATIONS.md), [GIAC GISF](
 
 Recommended HTB tracks: [Penetration Tester Path](research/HTB_TRACKS.md), [Defensive Security Track](research/HTB_TRACKS.md)
 
-Tools commonly used: Tenable.io, Qualys VMDR, Rapid7 InsightVM, Microsoft Defender Vulnerability Management, Wiz, Orca, CrowdStrike Spotlight, ServiceNow, Jira, Archer
+Tools commonly used: Tenable Vulnerability Management, Qualys VMDR, Rapid7 InsightVM, Microsoft Defender Vulnerability Management, Wiz, Orca, CrowdStrike Falcon Exposure Management, ServiceNow, Jira, Archer
 
 ---
 

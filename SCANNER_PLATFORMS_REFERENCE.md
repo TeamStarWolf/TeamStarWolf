@@ -24,7 +24,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,017 words at 230 words a minute)
+About 9 min (2,029 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -101,7 +101,7 @@ Qualys VMDR (Vulnerability Management, Detection and Response) uses scanner appl
 
 ### Rapid7 InsightVM
 
-Rapid7 Vulnerability Management (InsightVM), the successor to Nexpose, uses scan engines and the Rapid7 Agent (Insight Agent).
+Rapid7 Vulnerability Management (InsightVM) draws on Rapid7's vulnerability research from Nexpose, which Rapid7 still sells as an on-premises scanner, and uses scan engines and the Rapid7 Agent (Insight Agent).
 
 - Findings: vulnerability checks, reported against assets and asset groups.
 - Severity: CVSS plus Active Risk, Rapid7's built-in risk strategy on a 0 to 1000 scale that compounds the latest CVSS metrics with exploit and malware-exposure intelligence. Active Risk replaced the legacy Real Risk strategy, which Rapid7 deprecated on 21 January 2026 along with Temporal, TemporalPlus, Weighted, and PCI ASV 2.0.

@@ -50,9 +50,43 @@ def _prev_starts_block(prev: str) -> bool:
     return bool(_LIST_RE.match(prev))
 
 
-def _is_fence(line: str) -> bool:
-    s = line.lstrip()
-    return s.startswith("```") or s.startswith("~~~")
+def _fence_info(line: str):
+    """If the line is a fenced-code fence, return (char, run_length, info_string);
+    otherwise None. A fence is up to 3 spaces of indent then a run of >= 3 of the
+    same fence character (backtick or tilde)."""
+    stripped = line.lstrip(" ")
+    if len(line) - len(stripped) > 3:
+        return None
+    for ch in ("`", "~"):
+        if stripped.startswith(ch * 3):
+            run = len(stripped) - len(stripped.lstrip(ch))
+            return ch, run, stripped[run:]
+    return None
+
+
+def _fence_mask(lines: list[str]) -> list[bool]:
+    """True for every line that is a fence line or sits inside a fenced block.
+    Follows CommonMark: a block opened by a run of N of one fence character is
+    closed only by a later line that is a run of >= N of the same character with
+    no trailing info string. This keeps a ~~~ line inside a ``` block, or a
+    shorter fence inside a longer one, from closing it."""
+    mask = [False] * len(lines)
+    open_char = None
+    open_len = 0
+    for i, line in enumerate(lines):
+        info = _fence_info(line)
+        if open_char is None:
+            if info is not None:
+                open_char, open_len, _ = info
+                mask[i] = True
+        else:
+            mask[i] = True
+            if info is not None:
+                ch, run, tail = info
+                if ch == open_char and run >= open_len and tail.strip() == "":
+                    open_char = None
+                    open_len = 0
+    return mask
 
 
 def _is_delimiter_row(line: str) -> bool:
@@ -78,17 +112,14 @@ def _is_delimiter_row(line: str) -> bool:
 def find_offenders(text: str) -> list[int]:
     """Return 1-based line numbers of header rows that render as raw pipes."""
     lines = text.split("\n")
+    mask = _fence_mask(lines)
     offenders: list[int] = []
-    in_fence = False
     for i, line in enumerate(lines):
-        if _is_fence(line):
-            in_fence = not in_fence
-            continue
-        if in_fence:
+        if mask[i]:
             continue
         if not line.lstrip().startswith("|"):
             continue
-        if i + 1 >= len(lines) or not _is_delimiter_row(lines[i + 1]):
+        if i + 1 >= len(lines) or mask[i + 1] or not _is_delimiter_row(lines[i + 1]):
             continue
         if i == 0:
             continue
@@ -104,16 +135,13 @@ def categorize(text: str) -> dict:
     lines = text.split("\n")
     cats = {"text": [], "heading": [], "html": [], "blockquote": [], "pipe": [],
             "list": [], "start": []}
-    in_fence = False
+    mask = _fence_mask(lines)
     for i, line in enumerate(lines):
-        if _is_fence(line):
-            in_fence = not in_fence
-            continue
-        if in_fence:
+        if mask[i]:
             continue
         if not line.lstrip().startswith("|"):
             continue
-        if i + 1 >= len(lines) or not _is_delimiter_row(lines[i + 1]):
+        if i + 1 >= len(lines) or mask[i + 1] or not _is_delimiter_row(lines[i + 1]):
             continue
         if i == 0:
             cats["start"].append(i + 1)
@@ -174,6 +202,9 @@ SELF_TEST_CASES = [
     ("- a list item\n| a | b |\n| - | - |\n", []),                      # list above: ok (renders)
     ("1. ordered item\n| a | b |\n| - | - |\n", []),                    # ordered list above: ok
     ("```\nIntro.\n| a | b |\n| - | - |\n```\n", []),                   # inside fence: ok
+    ("```\nprose\n~~~\nIntro.\n| a | b |\n| - | - |\n```\n", []),        # ~~~ does not close a ``` block
+    ("````\n```\nIntro.\n| a | b |\n| - | - |\n````\n", []),            # shorter fence does not close a longer one
+    ("```\ncode\n```\nIntro.\n| a | b |\n| - | - |\n", [5]),             # real offender after a closed fence
     ("| a | b |\n| - | - |\n", []),                                     # table at file start: ok
     ("Intro.\r\n| a | b |\r\n| - | - |\r\n", [2]),                      # CRLF, text above: FAIL
     ("Not a table line.\n| just | pipes |\nmore prose\n", []),          # no delimiter row: ok

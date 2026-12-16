@@ -376,6 +376,18 @@ jobs:
       - name: No table renders as raw pipes (header under text, double-spaced, or no delimiter row)
         run: python scripts/check_table_blank_line.py
 
+      # docsify ends a list when a blank line breaks an item's content, and a fenced
+      # code block below then renders as prose. Two shapes: two blank lines inside an
+      # indented fence in a list item (Shape 1), and a column-0 fence directly under a
+      # list item whose body has a blank line then a column-0 line (Shape 2). The
+      # self-test runs planted inputs for both, each matched to the renderer; the check
+      # (no flag) fails with file:line and the one-line fix on any offender.
+      - name: List-fence prose rules (planted cases)
+        run: python scripts/check_list_fence_prose.py --self-test
+
+      - name: No fenced code in a list renders as prose (two blank lines, or a column-0 fence under a list item)
+        run: python scripts/check_list_fence_prose.py
+
   doc-meta:
     name: Header cards match data/doc_meta.yaml; every takeaway quotes its page
     # The header card at the top of each root reference and learning path, the folds and the

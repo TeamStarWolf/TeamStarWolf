@@ -50,9 +50,9 @@ github\.com/TeamStarWolf/TeamStarWolf/(blob|tree|raw)/
 ^https?://spdx\.dev/Document/?$
 
 # HackerOne REST API endpoints inside the example curl commands in tools/hackerone.md, not
-# web pages: every /v1/reports endpoint needs an API token and returns 401 Unauthorized to
-# lychee (verified in CI 2026-12-16), and lychee truncates each example URL at its <id> or
-# <handle> placeholder. The commands stay as HackerOne documents them; the endpoints are
-# skipped. The api.hackerone.com documentation pages (getting-started, customer-resources)
-# are real 200s and stay checked.
-^https?://api\.hackerone\.com/v1/reports([/:?#]|$)
+# web pages: a /v1/ endpoint needs an API token and returns 401 Unauthorized to lychee
+# (observed in CI 2026-12-16), which reads the added command lines without their fences. The
+# commands stay as HackerOne documents them; these endpoints are skipped. The
+# api.hackerone.com documentation pages (/getting-started/, /customer-resources/,
+# /customer-reference/) are not under /v1/ and stay checked.
+^https?://api\.hackerone\.com/v1/

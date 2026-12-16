@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 6 min (1,479 words at 230 words a minute)
+About 6 min (1,482 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -358,7 +358,7 @@ This maps security tools to pipeline stages across the full enterprise security 
 | SIEM/Detection | Elastic Security, Wazuh | Splunk, Microsoft Sentinel, Chronicle | Correlate and detect threats |
 | SOAR/Response | TheHive + Cortex, Shuffle | Splunk SOAR, XSOAR, Tines | Automate response workflows |
 | Threat Intelligence | MISP, OpenCTI | Recorded Future, Mandiant Advantage, ThreatConnect | Contextualize threats with intel |
-| Deception | OpenCanary, Cowrie, Canarytokens | Thinkst Canary, Attivo Networks | Detect attackers in environment |
+| Deception | OpenCanary, Cowrie, Canarytokens | Thinkst Canary, SentinelOne Singularity Identity (formerly Attivo) | Detect attackers in environment |
 | Pentest/Validation | Atomic Red Team, Caldera | AttackIQ, Cymulate, SCYTHE | Validate controls continuously |
 
 ---

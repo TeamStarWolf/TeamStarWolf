@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,400 words at 230 words a minute)
+About 10 min (2,393 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -135,10 +135,8 @@ Knowing that the platform can be disabled, onboarding can be partial, and findin
 **Key events / fields / tables / APIs**
 - securityresources: properties.status.code (Healthy|Unhealthy|NotApplicable), properties.displayName, properties.resourceDetails.Id, properties.metadata.severity.
 - sub-assessments: properties.id (CVE), properties.additionalData.cve, properties.status.code, properties.resourceDetails.
-- SecurityAlert (Log Analytics): AlertName, AlertType, AlertSeverity, CompromisedEntity, ProductName ('Microsoft Defender for Cloud'/'Azure Security Center'), Entities, ExtendedProperties, Intent, Status, RemediationSteps, Tactics.
+- SecurityAlert (Log Analytics): AlertName, AlertType, AlertSeverity, CompromisedEntity, ProductName ('Microsoft Defender for Cloud'/'Azure Security Center'), Entities, ExtendedProperties, Status, RemediationSteps, Tactics.
 - Advanced Hunting: AlertInfo (AlertId, Title, Severity, Category, ServiceSource, DetectionSource), AlertEvidence; DeviceTvmSecureConfigurationAssessment (ConfigurationId, IsCompliant, IsApplicable), DeviceTvmSoftwareVulnerabilities (CveId, RecommendedSecurityUpdate) for onboarded servers.
-- NOTE: SecurityAlert AlertType/CompromisedEntity column names are from general knowledge; verify against the live Log Analytics SecurityAlert table reference for your workspace.
-
 **Example queries**
 
 *Presence: resources where a control is Healthy (present & configured) vs Unhealthy* (KQL)
@@ -213,7 +211,7 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-Defender for Cloud is positioned and documented by Microsoft as a CNAPP (CSPM+CWPP); foundational CSPM and Defender XDR access are free, paid plans added on top. Naming has consolidated around 'Defender CSPM' (paid) vs 'Foundational CSPM' (free), with agentless vulnerability scanning in the paid tier. Azure Update Manager is bundled with Defender for Servers Plan 2 at no extra charge for Arc servers; billed per Arc server/day otherwise. All Defender for Cloud features will be retired in the Azure China (21Vianet) region on August 18, 2026. Verify exact per-unit 2026 pricing on the Azure pricing pages/cost calculator (figures not publicly fixed).
+Defender for Cloud is positioned and documented by Microsoft as a CNAPP (CSPM+CWPP); foundational CSPM and Defender XDR access are free, paid plans added on top. Naming has consolidated around 'Defender CSPM' (paid) vs 'Foundational CSPM' (free), with agentless vulnerability scanning in the paid tier. Azure Update Manager is bundled with Defender for Servers Plan 2 at no extra charge for Arc servers; billed per Arc server/day otherwise. Microsoft has set October 1, 2026 as the retirement date for all Defender for Cloud features in the Azure China (21Vianet) region (announced August 18, 2025); new Azure-in-China subscriptions can no longer be onboarded. Verify exact per-unit 2026 pricing on the Azure pricing pages/cost calculator (figures not publicly fixed).
 
 ## Related pages
 

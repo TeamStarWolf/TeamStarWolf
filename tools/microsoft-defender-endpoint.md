@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 11 min (2,467 words at 230 words a minute)
+About 11 min (2,471 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -185,7 +185,7 @@ DeviceTvmSoftwareVulnerabilities
 - Registry OnboardingState and the portal can disagree (registry 0 while portal still shows onboarded); corroborate with DeviceInfo/API before declaring a device offboarded.
 - AMRunningMode = Passive/EDR-Block means MDE is reporting but Microsoft AV is NOT the active remediator: 'onboarded' is not the same as 'actively blocking'.
 - Tamper Protection silently blocks Add-MpPreference changes, so a config push can appear applied yet never take; verify with Get-MpPreference, not the deployment tool's success code.
-- TVM tables carry prerelease notices and several ActionType/CFA event IDs are reported inconsistently in third-party content; verify exact strings/IDs against the Defender portal schema reference and current Microsoft docs before building detections.
+- TVM tables carry prerelease notices; the ASR event IDs used above (1121 block, 1122 audit) match Microsoft's Windows Defender Operational-log reference, but confirm the exact Advanced Hunting ActionType strings against the Defender portal schema reference before building detections.
 
 ## Documentation & repositories
 

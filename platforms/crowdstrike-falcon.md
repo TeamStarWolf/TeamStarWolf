@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 6 min (1,362 words at 230 words a minute)
+About 6 min (1,368 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -71,7 +71,7 @@ The platform groups its functions into modules on the shared sensor:
 
 - Next-generation antivirus: machine-learning and behavioral prevention that replaces signature-only antivirus.
 - Endpoint detection and response (EDR): continuous recording of endpoint activity, detections mapped to adversary behavior, and investigation timelines.
-- Falcon Exposure Management: the vulnerability-assessment module. CrowdStrike's current product pages present this capability under Falcon Exposure Management; the earlier Spotlight name is no longer a product-page name but survives as a Falcon API collection name, and CrowdStrike has published no formal rename. It produces host vulnerability findings from sensor-collected inventory, without a separate network scan, and prioritizes them by exploit and exposure context.
+- Falcon Exposure Management: the vulnerability-assessment module. CrowdStrike's current product pages present this capability under Falcon Exposure Management; the earlier Spotlight name is no longer a product-page name but survives as a Falcon API collection name, and no CrowdStrike statement of a rename was found (read 16 December 2026). It produces host vulnerability findings from sensor-collected inventory, without a separate network scan, and prioritizes them by exploit and exposure context.
 - CrowdStrike Falcon Next-Gen Identity Security (the capability the page earlier called Identity Threat Detection): monitoring of identity activity and credential-based attack patterns across directory services.
 - CrowdStrike Falcon Adversary OverWatch (earlier OverWatch): CrowdStrike analysts hunting across tenant telemetry for threats that automated detection may miss.
 - Falcon Firewall Management: central management of the host firewall policy through the same agent.

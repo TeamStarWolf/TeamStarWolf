@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,378 words at 230 words a minute)
+About 10 min (2,404 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -176,7 +176,7 @@ _API & developer docs_
 
 _GitHub_
 - [github.com/ZafranSecurity](https://github.com/ZafranSecurity): a public org (created 2022-11-20, 4 public repos as of 2026-12-16). It is **not** a GitHub-verified org and is not linked from zafran.io, so its provenance is content-based (one repo describes itself as "the official source of Zafran Security's Collector Helm chart"); treat as likely-official but unverified.
-- zafran-custom-integrations-public (dated record): this repo was public on 2026-10-13 (when this library's commit e1b3cf90 recorded the details below) and returned 404 on 2026-12-16; no archived copy was found (the Wayback Machine's availability lookup has no snapshot for it), so the details below are a dated record that can no longer be checked. As read on 2026-10-13 it was the closest thing to a public Zafran API/data-model reference - the Starlark `zafran` module (`collect_instance` / `collect_vulnerability` / `flush`, 100k and 1M per-flush limits), the `IdentifierType` enum (AWS_EC2_INSTANCE_ID, TENABLE_UUID, CROWDSTRIKE_AID, WIZ_GRAPH_ENTITY_ID, TANIUM_ID, ZSCALER_DEVICE_ID, DEFENDER_MACHINE_ID, QUALYS_ASSET_ID, …), and the `ScanType` taxonomy (INFRASTRUCTURE, SCA, EASM, CLOUD_MISCONFIGURATIONS, SAST, DAST_WAS, SECRETS, IAC, DSPM, COMPLIANCE, PENTEST_BUG_BOUNTY).
+- zafran-custom-integrations-public (dated record): this repo was public on 2026-10-13 (when this library's commit e1b3cf90 recorded the details below) and returned 404 on 2026-12-16; no archived copy was found (the Wayback Machine's availability lookup has no snapshot for it), so the details below are a dated record that can no longer be checked. As read on 2026-10-13 the repo (MIT-licensed) held the Starlark runner for Zafran custom integrations, and its README and `genericimport.proto` were the closest thing to a public Zafran API/data-model reference - the `zafran` module (`collect_instance` / `collect_vulnerability` / `flush`, 100k and 1M per-flush limits), the `IdentifierType` enum (AWS_EC2_INSTANCE_ID, TENABLE_UUID, CROWDSTRIKE_AID, WIZ_GRAPH_ENTITY_ID, TANIUM_ID, ZSCALER_DEVICE_ID, DEFENDER_MACHINE_ID, QUALYS_ASSET_ID, …), and the `ScanType` taxonomy (INFRASTRUCTURE, SCA, EASM, CLOUD_MISCONFIGURATIONS, SAST, DAST_WAS, SECRETS, IAC, DSPM, COMPLIANCE, PENTEST_BUG_BOUNTY).
 - [zafran-collector-helm-chart](https://github.com/ZafranSecurity/zafran-collector-helm-chart) (MIT): the collector Helm chart (self-described as the official source).
 - [securingthefrontier](https://github.com/ZafranSecurity/securingthefrontier): a Zafran-run "Securing the Frontier" content site (GitHub Pages, served at securingthefrontier.com).
 - The org's other two repos are a fork of OWASP Juice Shop and a copy of Chainlit, not Zafran product.
@@ -193,7 +193,7 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-Series C of $60M led by Menlo Ventures announced Dec 2 2025 (Sequoia and Cyberstarts participated), bringing total funding to $130M. Zafran's own site carries no announcement for the September 2024 round, but it was reported as a $40M round led by Sequoia Capital's growth fund with all existing investors (CTech, 8 Sep 2024); with the March 2024 'emerges from stealth' round (over $30M, Sequoia and Cyberstarts) and this Series C, the three make up the $130M total. Cisco Investments (July 2026) and American Express Ventures (February 2026) later made separate strategic investments. A 2025 'State of Threat Exposure Management' report was published. The platform is now marketed as 'Agentic Exposure Management' built on the AI-native Exposure Graph; the Series C release says Zafran doubled its valuation and more than tripled ARR since the prior round. Zafran's Attack Chains feature is enriched with Google Threat Intelligence (launched as the Attack Chain Killswitch in collaboration with Google Threat Intelligence, August 2026).
+Series C of $60M led by Menlo Ventures announced Dec 2 2025 (Sequoia and Cyberstarts participated), bringing total funding to $130M. Zafran's own site carries no announcement for the September 2024 round, but it was reported as a $40M round led by Sequoia Capital's growth fund with all existing investors (CTech, 8 Sep 2024); with the March 2024 'emerges from stealth' round (over $30M, Sequoia and Cyberstarts) and this Series C, the three make up the $130M total. Cisco Investments (July 2026) and American Express Ventures (February 2026) later made separate strategic investments. A 2025 'State of Threat Exposure Management' report was published, and a 2026 edition, 'The 2026 State of Threat Exposure Management', followed. The platform is now marketed as 'Agentic Exposure Management' built on the AI-native Exposure Graph; the Series C release says Zafran doubled its valuation and more than tripled ARR since the prior round. Zafran's Attack Chains feature is enriched with Google Threat Intelligence (launched as the Attack Chain Killswitch in collaboration with Google Threat Intelligence, August 2026).
 
 ## Related pages
 

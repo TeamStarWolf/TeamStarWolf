@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 8 min (1,918 words at 230 words a minute)
+About 9 min (2,013 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -66,7 +66,7 @@ No review recorded yet
 
 **Architecture & deployment.** SaaS platform. Customers define scope and policy; researchers/pentesters test the customer's internet-facing and internal (via VPN/agent) targets. Reports flow into the HackerOne platform for triage (Hai AI + human Triage analysts), dedup, severity rating and routing to the customer's dev/ticketing systems. It is an orchestration + human/AI-testing layer, not a scanner or inline control. Code security integrates with SCM for AI-native review.
 
-**Editions & licensing.** Subscription for platform access plus program-specific costs. Bug bounty = platform/subscription fee + variable bounty payouts set by the customer. PTaaS priced per pentest/engagement or subscription. Response/VDP and Code licensed as products. Enterprise, quote-based; also offered via AWS Marketplace.
+**Editions & licensing.** Subscription for platform access plus program-specific costs: a bug bounty program is a platform/subscription fee plus variable bounty payouts the customer sets, pentests are priced per engagement or by subscription, and Response/VDP and Code are licensed as products. As of December 2026 HackerOne's platform page prices by quote only - three H1 Platform tiers (Professional, Enterprise and Enterprise Plus), each "Talk to Sales", with no public figures. The one published list price is on AWS Marketplace, where the "HackerOne" listing (sold by HackerOne) sets a 12-month "HackerOne Platform" contract at $500,000 plus a $0.01-per-unit rewards-overage fee, with a request-private-offer option for a custom contract.
 
 **Key integrations.** Ticketing/dev: Jira, GitHub, GitLab, ServiceNow, Azure DevOps; SIEM/SOAR; Collaboration: Slack, Microsoft Teams; SCM for HackerOne Code; APIs for findings export; AWS Marketplace availability.
 
@@ -82,7 +82,7 @@ No review recorded yet
 - Public bug bounty/VDP programs can generate high submission volume and noise requiring triage effort
 - Finds vulnerabilities but does not patch or block them - remediation is entirely the customer's job
 - Bounty payout costs are variable and can be hard to budget
-- 'Hai' name ambiguity (AI layer vs human 'Hai Triage analysts') can confuse; some 2026 roadmap items (Agentic PTaaS GA) are aggregator-reported - verify
+- 'Hai' name ambiguity (AI layer vs human 'Hai Triage analysts') can confuse
 
 ## Vulnerability-mitigation role
 
@@ -119,7 +119,7 @@ A tester respects scope and safe harbor and treats report data as sensitive; a d
 - Integrations: Jira/ServiceNow, and SIEM/SOAR connectors (Elastic HackerOne integration, Tracecat, Mindflow).
 - Undocumented GraphQL at hackerone.com/graphql backs the public Hacktivity feed - it moves and is NOT authoritative; use REST for report/scope/bounty data.
 
-**Telemetry format / transport.** JSON:API over HTTPS REST (api.hackerone.com); integration-specific formats downstream (e.g. Elastic ECS). Token auth from program settings; available on Professional/Community/Enterprise editions.
+**Telemetry format / transport.** JSON:API over HTTPS REST (api.hackerone.com); integration-specific formats downstream (e.g. Elastic ECS). Token auth from program settings; API access is plan-gated (the HackerOne API docs say API access is included in the current plan, and return a plan-related access-denial otherwise).
 
 **Control-presence check (present & configured?).** The 'control' is continuous adversarial validation over an asset. Confirm it is active by checking the program's structured_scopes: entries marked eligible_for_submission (URLs, domains, IPs, CIDR blocks) define what is actually under test. An asset NOT in a structured scope receives no validation (a coverage gap that can masquerade as 'no findings'). Confirm API access with a program token.
 
@@ -159,7 +159,7 @@ curl -s -X POST -u $H1_USER:$H1_TOKEN 'https://api.hackerone.com/v1/reports/<id>
 **Logging gotchas**
 - 'Resolved' can be set by the team without an independent retest (e.g. auto-resolve on internal ticket close) - only the researcher-approved retest path is true external validation; distinguish a state_changes-set resolution from a completed retest.
 - The hackerone.com/graphql / Hacktivity endpoint is undocumented, moves, and is not authoritative - use REST for scope/state/bounty.
-- API is edition-gated (Professional/Community/Enterprise) and exact attribute names drift (hai_* recently added) - verify against the Core Resources reference, do not hardcode.
+- API access is plan-gated (included in the current plan per the API docs) and exact attribute names drift (hai_* recently added) - verify against the Core Resources reference, do not hardcode.
 - structured_scope eligible_for_submission defines what is actually under test; assets outside it get no validation - absence of reports there is a coverage gap, not assurance.
 
 ## Documentation & repositories
@@ -196,7 +196,7 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-Oct 15 2025: Hai evolved from copilot to an agentic AI system, and HackerOne Code (AI-native source-code security) reached GA; company previewed Agentic Pentest as a Service. 2025 Hacker-Powered Security Report cites 580,000+ validated vulnerabilities, ~1,950 active programs, ~$81M payouts. HackerOne Code traces to the 2022 PullRequest acquisition - no new 2025-2026 acquisition surfaced. Jan 2026 Agentic PTaaS launch is aggregator-reported - verify against HackerOne's newsroom. Market context for the group: Google closed its ~$32B acquisition of Wiz (Mar 11 2026); Cisco closed its ~$28B Splunk acquisition (Mar 2024); CrowdStrike Falcon Exposure Management is CrowdStrike-built (not an acquisition).
+Oct 15 2025: Hai evolved from copilot to an agentic AI system, and HackerOne Code (AI-native source-code security) reached GA; company previewed Agentic Pentest as a Service. 2025 Hacker-Powered Security Report cites 580,000+ validated vulnerabilities, ~1,950 active programs, ~$81M payouts. HackerOne Code traces to the 2022 PullRequest acquisition - no new 2025-2026 acquisition surfaced. HackerOne announced Agentic Pentest as a Service on 26 January 2026 (press release), and its platform page now lists H1 Agentic Pentest as a current product. Market context for the group: Google closed its ~$32B acquisition of Wiz (Mar 11 2026); Cisco closed its ~$28B Splunk acquisition (Mar 2024); CrowdStrike Falcon Exposure Management is CrowdStrike-built (not an acquisition).
 
 ## Related pages
 

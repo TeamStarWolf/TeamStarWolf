@@ -61,6 +61,21 @@ from repo_files import read_text, tracked_files  # noqa: E402
 from check_table_blank_line import _fence_info, _indent_cols  # noqa: E402
 
 _LIST_MARKER = re.compile(r"^(\s*)([-*+]|\d+[.)])(\s)")  # bullet or ordered item
+# A thematic break (horizontal rule): three or more -, * or _ with only spaces
+# between, indented <= 3. "- - -" and "* * *" also satisfy _LIST_MARKER, but the
+# renderer makes them an <hr>, not a list item, so they are not list markers.
+_THEMATIC_BREAK = re.compile(r"^ {0,3}([-*_])(?: *\1){2,} *$")
+
+
+def _is_list_marker(line: str):
+    """The _LIST_MARKER match for a real list item: a marker indented <= 3
+    columns that is not a thematic break. Returns the match, or None."""
+    if _THEMATIC_BREAK.match(line):
+        return None
+    m = _LIST_MARKER.match(line)
+    if m is None or len(m.group(1)) > 3:
+        return None
+    return m
 
 
 def _fenced_blocks(lines: list[str]):
@@ -113,11 +128,11 @@ def _fence_in_list(lines: list[str], open_idx: int, fence_indent: int) -> bool:
         if indent >= fence_indent:
             j -= 1              # the item's own continuation content; keep walking
             continue
-        m = _LIST_MARKER.match(line)
-        if m and len(m.group(1)) <= 3:
+        m = _is_list_marker(line)
+        if m:
             content_col = len(m.group(1)) + len(m.group(2)) + len(m.group(3))
             return fence_indent >= content_col
-        return False            # prose, or an indented (>= 4 col) code line: not a list
+        return False            # prose, thematic break, or indented code: not a list
     return False
 
 
@@ -148,15 +163,15 @@ def find_col0_fence_split(text: str) -> list[int]:
     """Shape 2: 1-based opening-fence line of every column-0 fenced block opened
     directly under a list marker (no blank line between) whose body holds a
     truly-empty line immediately followed by a column-0 (unindented) content
-    line. A "marker" indented >= 4 columns is an indented code line, not a list
-    item, so the fence below it is a standalone block that renders as code."""
+    line. The line above must be a real list marker: a thematic break ("- - -")
+    or a "marker" indented >= 4 columns (indented code) is not one, so the fence
+    below it is a standalone block that renders as code."""
     lines = text.split("\n")
     out = []
     for open_idx, close_idx, indent in _fenced_blocks(lines):
         if indent != 0 or open_idx == 0:
             continue
-        m = _LIST_MARKER.match(lines[open_idx - 1])
-        if not m or len(m.group(1)) > 3:
+        if _is_list_marker(lines[open_idx - 1]) is None:
             continue
         for j in range(open_idx + 1, close_idx - 1):
             if lines[j] == "" and lines[j + 1] != "" and _indent_cols(lines[j + 1]) == 0:
@@ -190,6 +205,8 @@ SELF_TEST_SHAPE2 = [
     ("Prose line\n```python\nq = 1\n\nr = 2\n```\n", []),                      # col-0 fence under prose, not a list: fine (mut: drop marker-above -> flags)
     ("    - Title\n```python\nq = 1\n\nr = 2\n```\n", []),                      # 4-space "marker" is indented code, not a list: fine (mut: accept a marker indented >= 4 -> flags)
     ("   - Title\n```python\nq = 1\n\nr = 2\n```\n", [2]),                      # 3-space marker is still a list item: breaks (pins the <= 3 indent boundary)
+    ("- - -\n```python\nq = 1\n\nr = 2\n```\n", []),                            # "- - -" is a thematic break (<hr>), not a list: fine (mut: treat a thematic break as a marker -> flags)
+    ("* * *\n```python\nq = 1\n\nr = 2\n```\n", []),                            # "* * *" thematic break: fine (mut: treat a thematic break as a marker -> flags)
 ]
 
 

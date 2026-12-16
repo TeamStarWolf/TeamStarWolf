@@ -1,38 +1,54 @@
 #!/usr/bin/env python3
-"""Fail when a GFM table's header row renders as raw pipes on the site.
+"""Fail when a GFM table renders as raw pipes on the site.
 
 docsify 4.13.1 (the site's renderer, via its bundled marked) parses a pipe
-table only when its header row begins a new block. When the header row instead
-continues the line above, marked folds the whole table into that line and the
-live page shows a run of raw pipes ("| a | b |") instead of a table.
+table only when its header row begins a new block and its delimiter row sits
+directly under the header. Two shapes break that and show raw pipes on the live
+page; each predicate below was checked against the renderer's window.marked.
 
-A candidate is a line (outside fenced code) whose stripped form starts with "|"
-and whose next line is a table delimiter row. It is FLAGGED unless the line
-above lets the table begin a block. Verified against the renderer, these
-predecessors let it render (not flagged): a blank line; a bare ">" (an empty
-blockquote); an ATX heading (one to six "#" then a space or end of line); a
-one-line HTML comment "<!-- ... -->"; a list item; another pipe row; the header
-being the file's first line; or a fenced-code line above (a block boundary). An
-indented (>= 4 columns) header is a genuine indented code block only when the
-line above is blank or also indented; under a column-0 prose line it is a lazy
-continuation and renders raw, so it is flagged.
+Shape A - a header row under a text line. A candidate is a line (outside fenced
+code) whose stripped form starts with "|" and whose next line is a delimiter
+row. It is flagged unless the line above lets the table begin a block. Render,
+not flagged: a blank line; a bare ">" (an empty blockquote); an ATX heading
+(one to six "#" then a space or end of line); a one-line HTML comment
+"<!-- ... -->"; a list item; another pipe row; the header being the file's
+first line; or a fenced-code line above. Render raw and ARE flagged: ordinary
+prose; blockquote text ("> x"); an HTML tag or autolink line ("<div>",
+"<https://...>"); prose beginning "<"; and a "#" run that is not a
+one-to-six-"#" heading ("#tag", seven "#"). An indented (>= 4 col) header is a
+genuine indented code block only when its contiguous indented run begins right
+after a blank line or at the file start; under a column-0 prose line the
+indented lines are lazy continuations of that paragraph, so it renders raw and
+is flagged.
 
-These DO render raw and ARE flagged: ordinary prose; blockquote text ("> x");
-an HTML tag or autolink line ("<div>", "<https://...>"); prose beginning "<";
-and a "#" run that is not a one-to-six-"#" heading ("#tag", seven "#").
+Shape B - a double-spaced table. When a blank line sits between the header, the
+delimiter and each body row, marked renders every row as its own paragraph. The
+check flags a delimiter row that contains a pipe and whose line above is not a
+header row (it has no pipe: a blank line or prose). A bare "---" rule has no
+pipe and is never treated as a delimiter here.
 
-The check is deliberately STRICTER than the renderer where it still flags a few
-inputs that render: a "---" rule, a setext underline, the closing "-->" line of
-a MULTI-line comment, and a list item's lazy continuation text. It is LENIENT
-for two pipe rows in a row (not flagged, though they render raw). Reading is via
-repo_files.read_text, which strips a BOM and normalises CRLF to LF; a file whose
-lines end with a lone CR is not split into lines and so passes unread, and a
-named file that cannot be read is skipped.
+STRICTER than the renderer (flagged though they render; none occurs in the
+repo): a "---" rule or a setext underline above a header; text after a comment
+on the line above ("<!-- a --> text") or the closing "-->" of a multi-line
+comment; an indented code line above a column-0 header; and an indented table
+under a list item (a nested table) or under a heading (code).
+
+LIMITS, not flagged though they render raw (none occurs in the repo): a table
+inside a blockquote ("> | a | b |"); a header row with no leading pipe under
+prose ("a | b" over "--- | ---"); and two pipe rows in a row.
+
+Reading is via repo_files.read_text, which strips a BOM and normalises CRLF to
+LF; a file whose lines end with a lone CR is not split into lines and passes
+unread, and a named file that cannot be read is skipped. --fix repairs Shape A
+only (a blank line before a non-indented offender); it does not auto-repair an
+indented offender (reported for a manual blank-and-dedent) or a Shape-B table
+(remove the interior blank lines by hand). --fix writes one line ending per
+file (CRLF if the file has any), so a mixed-ending file is normalised.
 
 Usage:
   python scripts/check_table_blank_line.py              # fail with file:line on each offender
-  python scripts/check_table_blank_line.py --scan       # report every category, no failure
-  python scripts/check_table_blank_line.py --fix        # insert one blank line before each offender
+  python scripts/check_table_blank_line.py --scan       # report both shapes, no failure
+  python scripts/check_table_blank_line.py --fix        # insert a blank before each Shape-A offender
   python scripts/check_table_blank_line.py --self-test  # planted cases, no repo scan
   python scripts/check_table_blank_line.py FILE.md ...  # restrict to these files
 """
@@ -137,12 +153,17 @@ def _candidate_verdict(lines: list[str], mask: list[bool], i: int) -> str:
         return "fence"
     prev_raw = lines[i - 1]
     if _indent_cols(lines[i]) >= 4:
-        # A table cannot be indented >= 4; this is either a genuine indented code
-        # block (blank or indented line above) or a lazy continuation of a
-        # column-0 paragraph (renders raw).
-        if not prev_raw.strip() or _indent_cols(prev_raw) >= 4:
-            return "indented"
-        return "flag"
+        # An indented (>= 4 col) header is a genuine indented code block only if
+        # its contiguous indented run begins right after a blank line or at the
+        # file start. Under a column-0 prose line the indented lines are lazy
+        # continuations of that paragraph, so the table renders raw. Walking back
+        # over the run (not just checking one line above) tells the two apart.
+        j = i - 1
+        while j >= 0 and lines[j].strip() and _indent_cols(lines[j]) >= 4:
+            j -= 1
+        if j < 0 or not lines[j].strip():
+            return "indented"      # code block
+        return "flag"              # lazy continuation under prose
     prev = prev_raw.strip()
     if not prev:
         return "blank"
@@ -170,10 +191,30 @@ def _candidates(lines: list[str], mask: list[bool]):
 
 
 def find_offenders(text: str) -> list[int]:
-    """Return 1-based line numbers of header rows that render as raw pipes."""
+    """Return 1-based line numbers of header rows that render as raw pipes
+    (Shape A: a header row directly under a text line)."""
     lines = text.split("\n")
     mask = _fence_mask(lines)
     return [i + 1 for i, verdict in _candidates(lines, mask) if verdict == "flag"]
+
+
+def find_orphan_delimiters(text: str) -> list[int]:
+    """Return 1-based line numbers of delimiter rows with no header row directly
+    above (Shape B: the double-spaced table, where a blank line sits between the
+    header, the delimiter and each body row, so marked renders every row as its
+    own paragraph). Only a delimiter that contains a pipe is considered, so a
+    bare "---" thematic break is never flagged; a header row (with or without a
+    leading pipe, so containing a pipe) directly above means it renders."""
+    lines = text.split("\n")
+    mask = _fence_mask(lines)
+    out = []
+    for i, line in enumerate(lines):
+        if mask[i] or "|" not in line or not _is_delimiter_row(line):
+            continue
+        if i > 0 and (mask[i - 1] or "|" in lines[i - 1]):
+            continue
+        out.append(i + 1)
+    return out
 
 
 _VERDICTS = ("flag", "start", "fence", "indented", "blank", "bare-quote",
@@ -261,25 +302,45 @@ SELF_TEST_CASES = [
     ("```text\nexample\n```\n| a | b |\n| --- | --- |\n", []),        # table right after a closing fence: renders
     ("Intro.\n    | a | b |\n    | - | - |\n", [2]),                  # indented under prose: raw (lazy continuation)
     ("\n    | a | b |\n    | - | - |\n", []),                         # indented code block (blank above): code
-    ("text\n\n    code\n    | a | b |\n    | - | - |\n", []),         # indented code block (indented above): code
+    ("text\n\n    code\n    | a | b |\n    | - | - |\n", []),         # indented code block (indented above a blank): code
+    ("Intro.\n    more\n    | a | b |\n    | - | - |\n", [3]),        # indented run continues a paragraph: raw
+    ("**Label:**\n| a | b |\n| - | - |\n", [2]),                     # bold label line above: raw
     ("| a | b |\n| - | - |\n", []),                                  # table at file start: renders
     ("Intro.\r\n| a | b |\r\n| - | - |\r\n", [2]),                   # CRLF, prose above: raw
     ("Not a table line.\n| just | pipes |\nmore prose\n", []),       # no delimiter row
 ]
 
+# Shape B (find_orphan_delimiters): (markdown, expected delimiter line numbers)
+SELF_TEST_ORPHAN = [
+    ("| H | X |\n\n| --- | --- |\n\n| r | y |\n", [3]),              # double-spaced: raw
+    ("| H | X |\n| --- | --- |\n| r | y |\n", []),                   # contiguous table: renders
+    ("a | b\n--- | ---\n", []),                                      # pipeless header above: renders
+    ("Some text\n\n| --- | --- |\n", [3]),                           # delimiter, no header above: raw
+    ("---\n\nmore text\n", []),                                      # bare "---" rule: not a delimiter
+]
+
 
 def self_test() -> int:
     bad = 0
+    total = 0
     for md, expected in SELF_TEST_CASES:
         got = find_offenders(md.replace("\r\n", "\n"))
         status = "ok" if got == expected else "FAIL"
         if got != expected:
             bad += 1
-        print(f"[{status}] expected {expected} got {got}  :: {md!r}")
+        total += 1
+        print(f"[A {status}] expected {expected} got {got}  :: {md!r}")
+    for md, expected in SELF_TEST_ORPHAN:
+        got = find_orphan_delimiters(md.replace("\r\n", "\n"))
+        status = "ok" if got == expected else "FAIL"
+        if got != expected:
+            bad += 1
+        total += 1
+        print(f"[B {status}] expected {expected} got {got}  :: {md!r}")
     if bad:
-        print(f"self-test: {bad} case(s) failed")
+        print(f"self-test: {bad} of {total} case(s) failed")
         return 1
-    print(f"self-test: all {len(SELF_TEST_CASES)} cases passed")
+    print(f"self-test: all {total} cases passed")
     return 0
 
 
@@ -300,6 +361,7 @@ def main(argv: list[str]) -> int:
 
     if "--scan" in argv:
         grand = {k: 0 for k in _VERDICTS}
+        orphan_total = 0
         per_file = []
         for rel in targets:
             text = read_text(rel)
@@ -308,13 +370,15 @@ def main(argv: list[str]) -> int:
             cats = categorize(text)
             for k in grand:
                 grand[k] += len(cats[k])
-            if cats["flag"]:
-                per_file.append((rel, cats["flag"]))
-        print("=== tables whose header renders as raw pipes (the bug) ===")
-        for rel, lines in sorted(per_file):
-            print(f"{rel}: {len(lines)} -> lines {lines}")
-        print(f"\nFiles with the bug: {len(per_file)}; "
-              f"offending tables: {grand['flag']}")
+            orphans = find_orphan_delimiters(text)
+            orphan_total += len(orphans)
+            if cats["flag"] or orphans:
+                per_file.append((rel, cats["flag"], orphans))
+        print("=== tables that render as raw pipes (the bug) ===")
+        for rel, flagged, orphans in sorted(per_file):
+            print(f"{rel}: header-under-text {flagged}; double-spaced {orphans}")
+        print(f"\nFiles with the bug: {len(per_file)}; header-under-text: "
+              f"{grand['flag']}; double-spaced delimiters: {orphan_total}")
         print(f"Not flagged (renders): blank={grand['blank']}, "
               f"heading={grand['heading']}, comment={grand['comment']}, "
               f"list={grand['list']}, bare-blockquote={grand['bare-quote']}, "
@@ -322,23 +386,25 @@ def main(argv: list[str]) -> int:
               f"file-start={grand['start']}, pipe-above={grand['pipe']} (lenient)")
         return 0
 
-    # default: fail on offenders
+    # default: fail on offenders (Shape A header-under-text, Shape B double-spaced)
     offenders = []
     for rel in targets:
         text = read_text(rel)
         if text is None:
             continue
         for ln in find_offenders(text):
-            offenders.append((rel, ln))
+            offenders.append((rel, ln, "header row under a text line"))
+        for ln in find_orphan_delimiters(text):
+            offenders.append((rel, ln, "delimiter with no header row above (double-spaced table)"))
     if offenders:
-        print("Tables whose header row sits directly under a text line (add a blank "
-              "line before the table so docsify renders it):")
-        for rel, ln in offenders:
-            print(f"  {rel}:{ln}")
+        print("Tables that render as raw pipes on the site (Shape A: add a blank line "
+              "before the header; Shape B: remove the blank lines inside the table):")
+        for rel, ln, kind in sorted(offenders):
+            print(f"  {rel}:{ln}  ({kind})")
         print(f"\n{len(offenders)} offending table(s) in "
-              f"{len({r for r, _ in offenders})} file(s).")
+              f"{len({r for r, _, _ in offenders})} file(s).")
         return 1
-    print("OK: no table header renders as raw pipes")
+    print("OK: no table renders as raw pipes")
     return 0
 
 

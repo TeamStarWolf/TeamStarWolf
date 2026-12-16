@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 12 min (2,763 words at 230 words a minute)
+About 12 min (2,769 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -217,7 +217,7 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-VERIFIED 2025-2026: Falcon Exposure Management (FEM) is the current umbrella for exposure/vulnerability, built on scanless vulnerability management plus the capabilities CrowdStrike's current pages title "CrowdStrike EASM" (External Attack Surface Management) and "Comprehensive CAASM" (Cyber Asset Attack Surface Management), read 16 December 2026. The product names Falcon Spotlight, Falcon Surface and Falcon Discover are no longer the product-page names for these capabilities; Spotlight and Discover remain live Developer Center API collection names and Falcon Surface survives in CrowdStrike data sheets. Spotlight remains the scanless vuln engine (no confirmed formal rename: treat Spotlight as the component inside FEM). AI-powered Network Vulnerability Assessment reached GA in March 2025 (free for existing FEM customers up to 10% of licensed managed assets, capped at 10,000 assets). Falcon Flex consumption licensing is the current commercial model, extended to services as 'Flex for Services' in 2026. CrowdStrike was named a Leader in the 2025 IDC MarketScape: Worldwide Exposure Management. Charlotte AI (agentic AI) and Falcon Next-Gen SIEM are current. Verify exact tier contents and per-asset pricing with CrowdStrike/reseller, as bundle composition and Flex entitlements vary by contract.
+VERIFIED 2025-2026: Falcon Exposure Management (FEM) is the current umbrella for exposure/vulnerability, built on scanless vulnerability management plus the capabilities CrowdStrike's current pages present as External Attack Surface Management (EASM) and Cyber Asset Attack Surface Management (CAASM), read 16 December 2026 (the CrowdStrike EASM and CAASM capability pages). The product names Falcon Spotlight, Falcon Surface and Falcon Discover are no longer the product-page names for these capabilities; Spotlight and Discover remain live Developer Center API collection names and Falcon Surface survives in CrowdStrike data sheets. Spotlight remains the scanless vuln engine (no confirmed formal rename: treat Spotlight as the component inside FEM). AI-powered Network Vulnerability Assessment reached GA in March 2025 (free for existing FEM customers up to 10% of licensed managed assets, capped at 10,000 assets). Falcon Flex consumption licensing is the current commercial model, extended to services as 'Flex for Services' in 2026. CrowdStrike was named a Leader in the 2025 IDC MarketScape: Worldwide Exposure Management. Charlotte AI (agentic AI) and Falcon Next-Gen SIEM are current. Verify exact tier contents and per-asset pricing with CrowdStrike/reseller, as bundle composition and Flex entitlements vary by contract.
 
 ## Related pages
 

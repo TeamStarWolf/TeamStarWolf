@@ -208,7 +208,7 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-App & API Protector is the current flagship name; Kona Site Defender and Web Application Protector still exist as the customizable-enterprise and entry tiers respectively. Akamai acquired API-security vendor Noname Security for ~$450M (announced May 7, 2024, expected close Q2 2024) and folded it into Akamai API Security. Akamai also acquired browser-security vendor LayerX (2025, per Akamai newsroom) and previously Guardicore (microsegmentation). 2025 AAP updates emphasized WAAP simplicity/automation, AI-powered dashboards, edge malware scanning, and App & API Protector Hybrid for off-platform enforcement. Exact edition packaging and current datasheet specifics: verify against Akamai documentation.
+App & API Protector is the current flagship name; Kona Site Defender and Web Application Protector still exist as the customizable-enterprise and entry tiers respectively. Akamai acquired API-security vendor Noname Security for ~$450M (announced May 7, 2024; completed June 25, 2024) and folded it into Akamai API Security. Akamai also acquired browser-security vendor LayerX (2025, per Akamai newsroom) and previously Guardicore (microsegmentation). 2025 AAP updates emphasized WAAP simplicity/automation, AI-powered dashboards, edge malware scanning, and App & API Protector Hybrid for off-platform enforcement. Exact edition packaging and current datasheet specifics: verify against Akamai documentation.
 
 ## Related pages
 

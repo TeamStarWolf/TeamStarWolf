@@ -24,7 +24,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 6 min (1,348 words at 230 words a minute)
+About 6 min (1,355 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -107,7 +107,7 @@ DAST sends requests to a running application and reads the responses, with no ac
 - Strengths: catches server and framework misconfiguration, authentication and session flaws, and injection that actually responds; it is language-agnostic.
 - Weaknesses: only reaches what it can crawl or is told about, so coverage depends on authentication and API definitions, and it cannot name the vulnerable code.
 - Finding identity: weakness class mapped to `CWE` and the OWASP Top 10; severity from the tool.
-- Common tools: `Invicti` (which includes the former Acunetix), Burp Suite, OWASP ZAP, and `Nuclei`. For APIs, point the scanner at an OpenAPI definition so it exercises every endpoint, not just what it can crawl.
+- Common tools: `Invicti` (which renamed its Acunetix product to Invicti Web + API in August 2026), Burp Suite, OWASP ZAP, and `Nuclei`. For APIs, point the scanner at an OpenAPI definition so it exercises every endpoint, not just what it can crawl.
 - Proof-based scanning: some DAST tools safely confirm a finding by demonstrating it, which removes most false positives from the queue.
 
 ## Interactive analysis (IAST)

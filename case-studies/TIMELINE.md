@@ -14,10 +14,11 @@ On GitHub, or without JavaScript, the timeline does not load; this list holds th
 
 ### 2026 <!-- {docsify-ignore} -->
 
-- [Oracle24Shell: A Pre-Authentication RCE in Oracle Database XML DB (CVE-2026-127507)](/case-studies/ORACLE24SHELL_2026.md). Vulnerability, December 2026. Sectors: technology. CVEs: CVE-2026-127507, CVE-2020-1938, CVE-2026-142748, CVE-2026-145705, CVE-2021-44228. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/Oracle24Shell_2026_Case_Study.pdf), [Slides (PowerPoint)](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/slides/Oracle24Shell_2026_Case_Study.pptx).
+- [Oracle24Shell: A Pre-Authentication RCE in Oracle Database XML DB (CVE-2026-127507)](/case-studies/ORACLE24SHELL_2026.md). Vulnerability, December 2026. Sectors: technology. CVEs: CVE-2026-127507, CVE-2026-127506, CVE-2020-1938, CVE-2026-142748, CVE-2026-145705, CVE-2021-44228. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/Oracle24Shell_2026_Case_Study.pdf), [Slides (PowerPoint)](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/slides/Oracle24Shell_2026_Case_Study.pptx).
   - 2002: The underflow is introduced in Oracle 9.2.0.1 and persists through 23.26.3, per Xint's code analysis
-  - 15 December 2026: Oracle fixes CVE-2026-127507 in its December 2026 Critical Security Patch Update (CVE record published 20:25:27Z)
-  - 16 December 2026: Xint discloses Oracle24Shell with a demo; vendors publish analyses; the CVE is not in CISA KEV; unverified exploit code appears
+  - 28 October 2026: Taisic Yun reports the flaw to Oracle through the Trend Micro Zero Day Initiative (ZDI-26-1268)
+  - 15 December 2026: Oracle publishes the fix and CVE record (20:25:27Z); ZDI publishes ZDI-26-1268; CISA KEV 2026.12.15 does not list the CVE
+  - 16 December 2026: Xint publishes its write-up and the Oracle24Shell name; Tenable publishes its FAQ; unverified third-party exploit code has appeared
 - [NemesIIS and IIS2Bleed: The December 2026 IIS and HTTP.sys Flaws (CVE-2026-142748 and CVE-2026-145705)](/case-studies/NEMESIIS_IIS2BLEED_2026.md). Vulnerability, December 2026. Sectors: technology. CVEs: CVE-2026-142748, CVE-2026-145705, CVE-2015-1635. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/NemesIIS_IIS2Bleed_2026_Case_Study.pdf).
   - 21 November 2026: IIS2Bleed reported to Microsoft (Equixly); Microsoft later closes the report as a duplicate of an earlier one
   - 2 December 2026: NemesIIS reported to Microsoft; Searchlight Cyber says it and OpenAI reported jointly, Microsoft credits Adam Kues with AssetNote

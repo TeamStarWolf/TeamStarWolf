@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 27 min (6,150 words at 230 words a minute)
+About 27 min (6,152 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -1551,7 +1551,7 @@ Acalvio ShadowPlex:
 - Threat dossier generation for each attacker session
 - Integration with SOAR platforms
 
-Cymmetria MazeRunner (acquired by CrowdStrike):
+Cymmetria MazeRunner (acquired by Stage Fund, 2019):
 - Breadcrumb planting for attacker misdirection
 - Deception grid deployment
 - Trail analysis for attacker path reconstruction

@@ -17,7 +17,7 @@ Intermediate to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 36 min (8,184 words at 230 words a minute)
+About 36 min (8,186 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -1713,7 +1713,7 @@ CNAPP Platforms (commercial):
 | Aqua Security | Container/serverless focus, supply chain |
 | Sysdig | Falco-based runtime, eBPF agent |
 | Tenable One Cloud Exposure (Ermetic) | CIEM focus, net-effective permissions |
-| CrowdStrike Falcon Cloud | EDR + cloud workload combined |
+| CrowdStrike Falcon Cloud Security | EDR + cloud workload combined |
 
 ---
 
@@ -1976,7 +1976,7 @@ Cloud Infrastructure Entitlement Management tools analyze net-effective permissi
 |---|---|
 | Tenable One Cloud Exposure (Ermetic) | Net-effective permissions graph; human + machine identities |
 | Authomize | Identity security platform; cross-cloud |
-| CrowdStrike Falcon CIEM | Integrated with EDR platform |
+| CrowdStrike Falcon Cloud Security | Integrated with EDR platform |
 | Wiz CIEM | Part of CNAPP; attack path + entitlement analysis |
 | Prisma Cloud CIEM | Permission queries, remediation playbooks |
 | AWS IAM Access Analyzer | Native AWS; external access + unused access |

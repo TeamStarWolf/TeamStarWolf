@@ -19,7 +19,7 @@ Beginner to advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 8 min (1,918 words at 230 words a minute)
+About 8 min (1,919 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -137,7 +137,7 @@ No review recorded yet
 | [Lookout](https://www.lookout.com/) | Mobile Threat Defense | iOS + Android MTD; phishing and network threat protection |
 | [Zimperium](https://www.zimperium.com/) | MTD + MAPS (Mobile App Protection Suite) | zIPS for device MTD; zScan for app security testing |
 | SentinelOne Mobile | Mobile EDR | Behavioral detection for iOS and Android |
-| CrowdStrike Falcon Go | Mobile endpoint protection | Lightweight mobile protection for iOS and Android |
+| CrowdStrike Falcon for Mobile | Mobile endpoint protection | Lightweight mobile protection for iOS and Android |
 
 ---
 

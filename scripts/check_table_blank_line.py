@@ -42,10 +42,17 @@ _LIST_RE = re.compile(r"^(?:[-*+]|\d+[.)])\s")
 
 
 def _prev_starts_block(prev: str) -> bool:
-    """True when the previous line begins a block, so the table still renders."""
+    """True when the previous line begins a block, so the table still renders.
+    A blank line, a heading (#), a blockquote (>), an HTML line (<), another pipe
+    row (|), a code fence (``` or ~~~), or a list item all begin a block. The
+    fence case covers a table placed directly under a closing code fence (the
+    fenced block is a block boundary); find_offenders also guards this via the
+    fence mask, and this keeps the predecessor test correct on its own."""
     if not prev:
         return True      # blank: correctly separated
     if prev[0] in "|#><":
+        return True
+    if prev.startswith("```") or prev.startswith("~~~"):
         return True
     return bool(_LIST_RE.match(prev))
 

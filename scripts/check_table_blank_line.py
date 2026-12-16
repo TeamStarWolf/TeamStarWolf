@@ -25,7 +25,9 @@ Shape B - a double-spaced table. When a blank line sits between the header, the
 delimiter and each body row, marked renders every row as its own paragraph. The
 check flags a delimiter row that contains a pipe and whose line above is not a
 header row (it has no pipe: a blank line or prose). A bare "---" rule has no
-pipe and is never treated as a delimiter here.
+pipe and is never treated as a delimiter here, and an indented delimiter that
+forms an indented code block (its run begins after a blank line or at the file
+start) renders as code and is not flagged.
 
 STRICTER than the renderer (flagged though they render; none occurs in the
 repo): a "---" rule or a setext underline above a header; text after a comment
@@ -131,6 +133,18 @@ def _indent_cols(line: str) -> int:
     return len(expanded) - len(expanded.lstrip(" "))
 
 
+def _indent_run_is_code(lines: list[str], i: int) -> bool:
+    """For a line indented >= 4 columns, True when it is a genuine indented code
+    block: its contiguous indented run begins right after a blank line or at the
+    file start. Under a column-0 line the run is a lazy continuation of that
+    paragraph, which renders raw. Walking back over the whole run (not just the
+    line above) tells the two apart."""
+    j = i - 1
+    while j >= 0 and lines[j].strip() and _indent_cols(lines[j]) >= 4:
+        j -= 1
+    return j < 0 or not lines[j].strip()
+
+
 # Verdict for a candidate (a pipe line whose next line is a delimiter row),
 # against docsify 4.13.1's bundled marked:
 #   "flag"       - renders raw; the header folds into the line above. THE BUG.
@@ -153,17 +167,10 @@ def _candidate_verdict(lines: list[str], mask: list[bool], i: int) -> str:
         return "fence"
     prev_raw = lines[i - 1]
     if _indent_cols(lines[i]) >= 4:
-        # An indented (>= 4 col) header is a genuine indented code block only if
-        # its contiguous indented run begins right after a blank line or at the
-        # file start. Under a column-0 prose line the indented lines are lazy
-        # continuations of that paragraph, so the table renders raw. Walking back
-        # over the run (not just checking one line above) tells the two apart.
-        j = i - 1
-        while j >= 0 and lines[j].strip() and _indent_cols(lines[j]) >= 4:
-            j -= 1
-        if j < 0 or not lines[j].strip():
-            return "indented"      # code block
-        return "flag"              # lazy continuation under prose
+        # An indented (>= 4 col) header is a genuine indented code block only when
+        # its indented run begins after a blank line or at the file start; under a
+        # column-0 prose line it is a lazy continuation and renders raw.
+        return "indented" if _indent_run_is_code(lines, i) else "flag"
     prev = prev_raw.strip()
     if not prev:
         return "blank"
@@ -204,12 +211,17 @@ def find_orphan_delimiters(text: str) -> list[int]:
     header, the delimiter and each body row, so marked renders every row as its
     own paragraph). Only a delimiter that contains a pipe is considered, so a
     bare "---" thematic break is never flagged; a header row (with or without a
-    leading pipe, so containing a pipe) directly above means it renders."""
+    leading pipe, so containing a pipe) directly above means it renders; and an
+    indented (>= 4 col) delimiter whose run begins after a blank line or at the
+    file start is an indented code block (renders as code, not raw pipes), so it
+    is skipped too."""
     lines = text.split("\n")
     mask = _fence_mask(lines)
     out = []
     for i, line in enumerate(lines):
         if mask[i] or "|" not in line or not _is_delimiter_row(line):
+            continue
+        if _indent_cols(line) >= 4 and _indent_run_is_code(lines, i):
             continue
         if i > 0 and (mask[i - 1] or "|" in lines[i - 1]):
             continue
@@ -317,6 +329,8 @@ SELF_TEST_ORPHAN = [
     ("a | b\n--- | ---\n", []),                                      # pipeless header above: renders
     ("Some text\n\n| --- | --- |\n", [3]),                           # delimiter, no header above: raw
     ("---\n\nmore text\n", []),                                      # bare "---" rule: not a delimiter
+    ("text\n\n    | --- | --- |\n", []),                             # indented code block (blank above): code
+    ("text\n    | --- | --- |\n", [2]),                              # indented, col-0 prose above: lazy continuation renders raw
 ]
 
 

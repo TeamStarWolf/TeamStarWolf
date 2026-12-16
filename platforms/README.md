@@ -28,7 +28,7 @@ Related: [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.m
 | [Tenable](/platforms/tenable.md) | Exposure management on Tenable One, with Nessus, VPR, and Identity Exposure |
 | [Qualys](/platforms/qualys.md) | The Qualys Cloud Platform with VMDR and TruRisk |
 | [Wiz](/platforms/wiz.md) | Agentless cloud-native application protection and the Security Graph |
-| [Rapid7 InsightVM](/platforms/rapid7-insightvm.md) | Vulnerability management with Active Risk scoring on the Insight platform |
+| [Rapid7 InsightVM](/platforms/rapid7-insightvm.md) | Vulnerability management with Active Risk scoring on Rapid7's Command Platform |
 | [Zafran](/platforms/zafran.md) | Threat exposure management that prioritizes by exploitability and existing control coverage, and drives mitigations |
 
 ## Vulnerability workflow, SIEM, and SOAR

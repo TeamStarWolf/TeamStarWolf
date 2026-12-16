@@ -1,6 +1,6 @@
 # Zscaler
 
-Zscaler delivers security as a cloud service that sits between users and the destinations they reach. The platform is branded the Zscaler Zero Trust Exchange. It inspects traffic inline in the cloud rather than on appliances at each site. In November 2026 CrowdStrike announced an agreement to acquire Zscaler; as of 25 November 2026 the deal has not closed, and the two operate independently until it does.
+Zscaler delivers security as a cloud service that sits between users and the destinations they reach. The platform is branded the Zscaler Zero Trust Exchange. It inspects traffic inline in the cloud rather than on appliances at each site. On 23 November 2026 CrowdStrike announced an agreement to acquire Zscaler; as of 16 December 2026 the deal has not closed, and the two operate independently until it does.
 
 <!-- meta:start (written by scripts/build_doc_meta.py from data/doc_meta.yaml; do not edit) -->
 
@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 7 min (1,514 words at 230 words a minute)
+About 7 min (1,588 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -117,7 +117,7 @@ Day-to-day operations include reviewing blocked and allowed traffic, tuning cate
 
 Zscaler integrates with identity providers through `SAML` and `SCIM` so that policy can reference real user and group identity. Device posture can draw on signals from endpoint tools to gate access.
 
-Logging to a SIEM uses the Nanolog Streaming Service. This streams web, firewall, and access logs from the Zscaler cloud to a collector, which forwards them to the SIEM. The stream lets a security operations team correlate Zscaler events with endpoint and identity data, and build detections on blocked destinations, sandbox verdicts, and anomalous access.
+Logging to a SIEM uses two services, one for each access product. Internet Access logs are held in the Zscaler cloud and streamed out by the Nanolog Streaming Service (NSS): either a VM-based NSS server in the organization's network or Cloud NSS, a cloud HTTPS feed, delivers them to the SIEM. Private Access logs, such as user activity and connector status, are streamed by the Log Streaming Service (LSS): an App Connector in the organization's environment receives the stream and forwards it to a log receiver, the destination that captures the log types for the SIEM. Either stream lets a security operations team correlate Zscaler events with endpoint and identity data, and build detections on blocked destinations, sandbox verdicts, and anomalous access.
 
 APIs allow configuration and reporting to be automated. Administrators can pull policy, read logs, and manage objects programmatically, which supports version control and change review.
 
@@ -161,6 +161,7 @@ Its logs support incident response by showing what a compromised account or devi
 - Zscaler Internet Access Administration documentation
 - Zscaler Private Access Administration documentation
 - Nanolog Streaming Service documentation
+- Log Streaming Service documentation
 - Zscaler API reference
 - Zscaler newsroom: CrowdStrike to acquire Zscaler (announced 23 November 2026, not yet closed)
 
@@ -171,3 +172,4 @@ Its logs support incident response by showing what a compromised account or devi
 - [Incident Response Reference Library](/INCIDENT_RESPONSE_REFERENCE.md)
 - [Cisco Secure Access](/platforms/cisco-secure-access.md)
 - [Forcepoint](/platforms/forcepoint.md)
+- [CrowdStrike Falcon](/platforms/crowdstrike-falcon.md)

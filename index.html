@@ -43,21 +43,23 @@
   <style>
     /* ===================== Brand tokens =====================
        The Radar design system: dark-first ink with a violet cast, the wolf insignia's purple
-       as the one signal colour. The values follow assets/design/tokens.css, a copy of the
-       TeamStarWolf.com site package, which is the source of truth (a token change lands there
-       first, then here). Dark is the default; the light theme is chosen by the toggle (stored
-       per browser) or, until a reader picks one, by prefers-color-scheme. Every
+       as the one signal colour. The pinned canonical copy of the palette is
+       scripts/tokens.css, and CI holds the mapped tokens equal to it through
+       scripts/check-tokens.mjs and scripts/token-map.json (a token change lands in the
+       canonical set first, then here). Dark is the default; the light theme is chosen by the
+       toggle (stored per browser) or, until a reader picks one, by prefers-color-scheme. Every
        text/background pair below is measured by scripts/check_contrast.py (WCAG 2.x ratios;
        CI fails under AA). Components use these tokens only: no colour literals below this
        block, except the cover banners. */
     :root, :root[data-theme="dark"] {
       color-scheme: dark;
 
-      /* --- Theme tokens: an exact copy of the reference build's token block (its
-         tokens.css, dark values, commit d72746b). The reference is the single source
-         of truth for the palette and the type scale; this copy mirrors it and must not
-         diverge. The library's own --tsw-* names below point at these tokens instead of
-         repeating hex, so the whole page draws from one palette. --- */
+      /* --- Theme tokens: the library's inline copy of the platform's canonical
+         token set (dark values). CI holds these equal to scripts/tokens.css through
+         scripts/check-tokens.mjs and scripts/token-map.json, so the copy cannot
+         diverge. Some of the library's own --tsw-* names below point at these tokens with
+         var(); others repeat a canonical value. The check holds every mapped name to its
+         canonical token, so the whole page draws from one palette. --- */
       --bg:     #0a0a12;
       --bg-2:   #11111c;
       --bg-3:   #181827;
@@ -151,7 +153,8 @@
     :root[data-theme="light"] {
       color-scheme: light;
 
-      /* Theme tokens: the reference build's token block, light values (commit d72746b).
+      /* Theme tokens: the library's inline copy of the platform's canonical token set
+         (light values), held equal to scripts/tokens.css by the same CI check.
          The scale and stage tokens are theme-independent and stay as defined in the dark
          block above; only the palette changes here. */
       --bg:     #f4f3fa;
@@ -183,7 +186,7 @@
 
       --tsw-red:           #c0392b;
       --tsw-red-text:      #c0392b;
-      --tsw-green:         #1f783b;   /* Radar #1f7a3c, one step darker for AA on #e9e7f3 */
+      --tsw-green:         #1f783b;   /* Radar #1f7a3c, one step darker for AA on #e9e7f3; recorded as the exception in scripts/token-map.json */
       --tsw-focus:         var(--accent);
       --tsw-btn-bg:        #6d28d9;
       --tsw-btn-bg-hover:  #5b21b6;

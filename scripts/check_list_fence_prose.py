@@ -19,9 +19,12 @@ not inside a fenced block - until either of these ends it:
   * a truly empty line followed by a line that starts at column 0 and is not a
     list marker (a new top-level block).
 A whitespace-only line (spaces only) is never "empty": it is item content and
-does not end the list. One blank line does not end it either. An HTML comment
-(a line starting ``<!--`` through its ``-->``) is raw HTML: its body is skipped,
-so a list marker written inside a comment does not open a list.
+does not end the list. One blank line does not end it either. A raw HTML block -
+an HTML comment (``<!--`` through ``-->``) or a ``<pre>``, ``<script>``,
+``<style>`` or ``<textarea>`` block - has a raw-HTML body that is skipped, so a
+list marker written inside one does not open a list. A closing fence may be
+indented at most three columns beyond its opening fence; a fence-like line
+indented further is literal code inside the block, not its closer.
 
 A fenced code block that opens while a list is open (at any indent - a column-0
 lazy continuation of the item, or a fence indented to or past the item) renders
@@ -80,6 +83,10 @@ _THEMATIC_BREAK = re.compile(r"^ {0,3}([-*_])(?: *\1){2,} *$")
 # A fence opener: >= 3 backticks or tildes, optionally indented, then an info
 # string. A backtick fence's info string may not contain a backtick.
 _FENCE_RE = re.compile(r"^(\s*)(`{3,}|~{3,})(.*)$")
+# A raw HTML block (CommonMark type 1): <pre>, <script>, <style> or <textarea>
+# opens it; the body is raw HTML (not markdown) until the matching close tag.
+_RAWBLOCK_OPEN = re.compile(r"^ {0,3}<(pre|script|style|textarea)(\s|>|$)", re.I)
+_RAWBLOCK_CLOSE = re.compile(r"</(pre|script|style|textarea)>", re.I)
 
 
 def _is_list_marker(line: str):
@@ -110,12 +117,16 @@ def _fence_open(line: str):
     return len(indent), fence[0], len(fence)
 
 
-def _fence_closes(line: str, char: str, run: int) -> bool:
-    """CommonMark closing fence: >= the opening run of the same character, only
-    whitespace after, indented up to three columns (we accept any indent here -
-    the opener's own indent context has already been applied)."""
+def _fence_closes(line: str, char: str, run: int, open_indent: int) -> bool:
+    """CommonMark closing fence: the same fence character, a run at least as long
+    as the opener, only whitespace after it, and indented no more than three
+    columns beyond the opening fence. A fence-like line indented further than
+    that is literal code inside the block, not its closer."""
     s = line.strip()
-    return bool(s) and set(s) == {char} and len(s) >= run
+    if not s or set(s) != {char} or len(s) < run:
+        return False
+    close_indent = len(line) - len(line.lstrip())
+    return close_indent - open_indent <= 3
 
 
 def _fence_cut(lines: list[str], open_idx: int, close_idx: int,
@@ -160,22 +171,27 @@ def find_broken_list_fences(text: str) -> list[int]:
     item_cc = 0
     empty_run = 0          # consecutive truly-empty lines just seen
     prev_empty = False     # the immediately preceding line was truly empty
-    in_comment = False     # inside an HTML comment block (its body is raw HTML)
+    raw_end = None         # inside a raw HTML block: "-->" (comment) or "tag" (block)
     i = 0
     while i < n:
         line = lines[i]
-        if in_comment:                         # skip comment body: no markers inside it
-            if "-->" in line:
-                in_comment = False
+        if raw_end is not None:                # skip raw HTML body: no markdown inside it
+            done = ("-->" in line) if raw_end == "-->" else bool(_RAWBLOCK_CLOSE.search(line))
+            if done:
+                raw_end = None
             empty_run = 0
             prev_empty = False
             i += 1
             continue
-        if line.lstrip().startswith("<!--"):   # HTML comment: not a marker, raw HTML body
+        is_comment = line.lstrip().startswith("<!--")
+        if is_comment or _RAWBLOCK_OPEN.match(line):   # raw HTML: not a marker, raw body
             if list_open and prev_empty and _indent_cols(line) == 0:
-                list_open = False              # a column-0 comment after a blank ends the list
-            if "-->" not in line[line.index("<!--") + 4:]:
-                in_comment = True              # multi-line comment; skip to its "-->"
+                list_open = False              # a column-0 raw block after a blank ends the list
+            if is_comment:
+                if "-->" not in line[line.index("<!--") + 4:]:
+                    raw_end = "-->"            # multi-line comment; skip to its "-->"
+            elif not _RAWBLOCK_CLOSE.search(line):
+                raw_end = "tag"                # multi-line block; skip to its close tag
             empty_run = 0
             prev_empty = False
             i += 1
@@ -190,7 +206,7 @@ def find_broken_list_fences(text: str) -> list[int]:
             j = i + 1
             closed = False
             while j < n:
-                if _fence_closes(lines[j], char, run):
+                if _fence_closes(lines[j], char, run, indent):
                     closed = True
                     break
                 j += 1
@@ -294,6 +310,9 @@ SELF_TEST = [
     ("<!--\n1. Internal note\n-->\n```python\nx = 1\n\ny = 2\n```\n", []),      # a list marker inside an HTML comment is raw HTML, not a list; the fence is standalone code: fine (mut: parse the comment body as markdown -> flags)
     ("1. S\n<!-- note -->\n```python\nq=1\n\nr=2\n```\n", [3]),                # real list, an inline comment is lazy content (list stays open), col-0 fence (b): breaks
     ("1. S\n\n<!-- note -->\n\n   ```python\n   a=1\n\n\n   b=2\n   ```\n", []),  # a column-0 comment after a blank ends the list; the indented fence is standalone code: fine
+    ("<pre>\n1. Internal note\n</pre>\n```python\nx = 1\n\ny = 2\n```\n", []),   # a marker inside a <pre> raw-HTML block is not a list; the fence is standalone code: fine (mut: do not skip raw HTML blocks -> flags)
+    ("<script>\n1. x\n</script>\n```js\na\n\nb\n```\n", []),                     # a <script> raw-HTML block likewise does not open a list: fine
+    ("```text\n    ```\n1. S\n```\n```python\nx = 1\n\ny = 2\n```\n", [], True),  # a 4-space ```-line is literal code (a closing fence may be indented <= 3 beyond its opener), so this is two standalone code blocks and no list: fine (mut: a closing fence may be indented any amount -> the first block closes early, "1. S" opens a list, flags). renderCheck skipped: the JS harness's own fence split does not model the indent rule; verified by hand in window.marked (two <pre> blocks, zero <li>)
     # --- section 3: reported-but-fine must stay unreported ---
     ("* * *\n\n   ```python\n   a=1\n\n\n   b=2\n   ```\n", []),               # indented fence under a rule, no list: fine
     ("1. S\n\n   ```python\n   a = 1\n\n\n", []),                              # unclosed in-list fence then only blank lines to EOF: runs as code, fine (mut: (a) ignores the content-after check -> flags)
@@ -304,7 +323,8 @@ SELF_TEST = [
 def self_test() -> int:
     bad = 0
     total = 0
-    for md, expected in SELF_TEST:
+    for case in SELF_TEST:
+        md, expected = case[0], case[1]
         got = find_broken_list_fences(md.replace("\r\n", "\n"))
         ok = got == expected
         bad += not ok

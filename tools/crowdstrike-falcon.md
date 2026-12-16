@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 11 min (2,623 words at 230 words a minute)
+About 11 min (2,624 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -57,7 +57,7 @@ No review recorded yet
 
 **Core capabilities**
 - Falcon Prevent: next-gen antivirus (NGAV) / EPP
-- Falcon Insight: EDR/XDR with real-time detection, threat graph and response
+- Falcon Insight XDR: EDR/XDR with real-time detection, threat graph and response
 - Falcon Spotlight: scanless, real-time vulnerability management with CVE-to-endpoint mapping and ExPRT.AI exploit-prediction prioritization
 - Falcon Exposure Management (FEM): unified exposure platform consolidating Spotlight (vuln), Surface (EASM) and Discover (asset/app/account discovery)
 - Falcon Surface: external attack surface management (internet-facing exposure)
@@ -121,7 +121,7 @@ For a tester, the agent's tamper protection and RFM state are the first things t
 ## Validation & telemetry
 
 **Log sources**
-- Spotlight (Falcon Exposure Management) vulnerability data via the Spotlight Vulnerabilities API: combined endpoint /spotlight/combined/vulnerabilities/v1 (combinedQueryVulnerabilities, returns full entities), ID query /spotlight/queries/vulnerabilities/v1 (queryVulnerabilities), entities /spotlight/entities/vulnerabilities/v1. A filter is MANDATORY on these endpoints.
+- Spotlight (Falcon Exposure Management) vulnerability data via the Spotlight Vulnerabilities API: combined endpoint /spotlight/combined/vulnerabilities/v1 (combinedQueryVulnerabilities, returns full entities), ID query /spotlight/queries/vulnerabilities/v1 (queryVulnerabilities), entities /spotlight/entities/vulnerabilities/v2. A filter is MANDATORY on these endpoints.
 - EDR/sensor telemetry: bulk via Falcon Data Replicator (FDR, gzipped NDJSON to an S3 bucket, keyed on event_simpleName/aid/cid: must be enabled by CrowdStrike support); real-time via the Event Streams API; queried in Falcon Next-Gen SIEM / Falcon LogScale using CQL. Third-party SIEM via the CrowdStrike FDR technical add-on (Splunk/Humio).
 - Host/sensor inventory: Hosts (Devices) API /devices/queries/devices-scroll/v1 + /devices/entities/devices/v2 (fields agent_version, last_seen, status, reduced_functionality_mode, device_policies).
 - Detections/policy: alerts API alerts/aggregates/alerts/v2 (the older detects endpoints were deprecated ~Sep 2025); prevention-policy API.

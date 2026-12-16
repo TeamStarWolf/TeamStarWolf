@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 19 min (4,398 words at 230 words a minute)
+About 19 min (4,399 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -743,7 +743,7 @@ Endpoint DLP:
 - Block USB drive copy of sensitive files
 - Screenshot/screen-capture restrictions for sensitive applications
 - Clipboard monitoring: prevent copy-paste of PII to non-approved apps
-- Tools: Microsoft Purview Endpoint DLP, CrowdStrike Falcon DLP, Digital Guardian
+- Tools: Microsoft Purview Endpoint DLP, CrowdStrike Falcon Data Security, Digital Guardian
 
 Cloud DLP:
 - Google Cloud DLP: Scan Cloud Storage, BigQuery, Datastore for 150+ predefined infoTypes; de-identify (redact, mask, tokenize, pseudonymize) in pipeline; API for custom scanning

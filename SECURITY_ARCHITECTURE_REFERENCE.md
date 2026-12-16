@@ -1171,7 +1171,7 @@ CWPP (Cloud Workload Protection Platform):
   ├─ Agent or eBPF-based; deployed on VMs, containers, serverless
   ├─ Runtime threat detection: process execution, network connections
   ├─ Vulnerability scanning: OS and application packages
-  ├─ Tools: CrowdStrike Falcon Cloud, Sysdig Secure, Aqua, Lacework FortiCNAPP
+  ├─ Tools: CrowdStrike Falcon Cloud Security, Sysdig Secure, Aqua, Lacework FortiCNAPP
   └─ Placement: All compute workloads via agent or DaemonSet
 
 CNAPP = CSPM + CWPP + CIEM (Cloud Infrastructure Entitlement Management)

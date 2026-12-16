@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 21 min (4,934 words at 230 words a minute)
+About 21 min (4,937 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -583,7 +583,7 @@ _Learning & reference_
 - [AWS Marketplace listing](https://aws.amazon.com/marketplace/pp/prodview-3fcfd4kifsf7k)
 - CrowdStrike Marketplace / Trend Micro partner platform listings (integration references)
 
-> Note: Zafran is a newer (venture-backed) AI-native Continuous Threat Exposure Management (CTEM) / mitigation platform. There is no public developer documentation site and no public first-party API reference: docs.zafran.io and api.zafran.io load a customer login (Descope auth gate, checked 2026-12-16), and integration setup requires vendor engagement. The ZafranSecurity GitHub org is public but not GitHub-verified (4 repos as of 2026-12-16: the collector Helm chart, the Securing the Frontier site, and forks of Juice Shop and Chainlit); a public integration data-model repo that existed when this was first written now returns 404. Integrations (Cyera, CrowdStrike, Trend Micro, Jira, ServiceNow VR, SOAR) are configured in-product rather than via open-source repos. Treat vendor exploitability/mitigation claims (e.g. '90% of critical vulns not exploitable') as marketing until validated.
+> Note: Zafran is a newer (venture-backed) AI-native Continuous Threat Exposure Management (CTEM) / mitigation platform. There is no public developer documentation site and no public first-party API reference: docs.zafran.io and api.zafran.io load a customer login (Descope auth gate, checked 2026-12-16), and integration setup requires vendor engagement. The ZafranSecurity GitHub org is public but not GitHub-verified (4 repos as of 2026-12-16: the collector Helm chart, the Securing the Frontier site, a fork of Juice Shop and a copy of Chainlit); a public integration data-model repo that existed when this was first written now returns 404. Integrations (Cyera, CrowdStrike, Trend Micro, Jira, ServiceNow VR, SOAR) are configured in-product rather than via open-source repos. Treat vendor exploitability/mitigation claims (e.g. '90% of critical vulns not exploitable') as marketing until validated.
 
 
 ### Invicti (Invicti Platform / Acunetix / Netsparker)

@@ -116,6 +116,12 @@ def _is_delimiter_row(line: str) -> bool:
     return True
 
 
+def _indent_cols(line: str) -> int:
+    """Leading-whitespace width in columns, tabs expanded to 4."""
+    expanded = line.expandtabs(4)
+    return len(expanded) - len(expanded.lstrip(" "))
+
+
 def find_offenders(text: str) -> list[int]:
     """Return 1-based line numbers of header rows that render as raw pipes."""
     lines = text.split("\n")
@@ -126,6 +132,8 @@ def find_offenders(text: str) -> list[int]:
             continue
         if not line.lstrip().startswith("|"):
             continue
+        if _indent_cols(line) >= 4:
+            continue        # indented >= 4 cols is an indented code block, not a table
         if i + 1 >= len(lines) or mask[i + 1] or not _is_delimiter_row(lines[i + 1]):
             continue
         if i == 0:
@@ -150,6 +158,8 @@ def categorize(text: str) -> dict:
             continue
         if not line.lstrip().startswith("|"):
             continue
+        if _indent_cols(line) >= 4:
+            continue        # indented code block, not a table
         if i + 1 >= len(lines) or mask[i + 1] or not _is_delimiter_row(lines[i + 1]):
             continue
         if i == 0:
@@ -218,6 +228,7 @@ SELF_TEST_CASES = [
     ("````\n```\nIntro.\n| a | b |\n| - | - |\n````\n", []),            # shorter fence does not close a longer one
     ("```\ncode\n```\nIntro.\n| a | b |\n| - | - |\n", [5]),             # real offender after a closed fence
     ("```\ncode\n```\n| a | b |\n| - | - |\n", []),                      # table right after a closing fence: block boundary, ok
+    ("Intro.\n    | a | b |\n    | - | - |\n", []),                      # indented >= 4 cols: an indented code block, not a table
     ("| a | b |\n| - | - |\n", []),                                     # table at file start: ok
     ("Intro.\r\n| a | b |\r\n| - | - |\r\n", [2]),                      # CRLF, text above: FAIL
     ("Not a table line.\n| just | pipes |\nmore prose\n", []),          # no delimiter row: ok

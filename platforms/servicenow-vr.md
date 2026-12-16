@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 7 min (1,552 words at 230 words a minute)
+About 7 min (1,561 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -75,10 +75,10 @@ Configuration item matching connects findings to the Configuration Management Da
 
 - Ingestion of findings from multiple scanners, including Tenable, Qualys, Rapid7, and others, through vendor integration packs.
 - Automatic creation and deduplication of Vulnerable Items so one finding on one asset is one record.
-- Remediation Tasks (`sn_vul_vulnerability`, formerly Vulnerability Groups): a collection of related Vulnerable Items organized for remediation, carrying the fix work, linking to change requests, and holding closure notes, so a team works many items as one effort and reports progress at the task level.
+- Remediation Tasks (`sn_vul_vulnerability`, formerly Vulnerability Groups): one record that pulls many Vulnerable Items together into a single remediation effort, carrying the fix work, linking to change requests, and holding closure notes, so a team handles the related items at once and reports progress at the task level.
 - CMDB reconciliation that maps findings to configuration items and their owning groups.
 - Assignment rules that route work without manual triage.
-- A separate Remediation Task table (`sn_vul_remediation_task`, added in version 18.0) that collects the remediation tasks across Vulnerability Response and its application, container, and test-result variants, and gives users who lack access to the `sn_vul_vulnerability` records a list view of the same work.
+- A separate Remediation Task table (`sn_vul_remediation_task`, added in version 18.0) that collects the remediation tasks from Vulnerability Response, Application Vulnerability Response, Container Vulnerability Response, and Configuration Compliance test result groups, and gives users who lack access to the `sn_vul_vulnerability` records a list view of the same work.
 - Service-level agreements that set time-to-remediate targets by severity and track breaches.
 - Risk scoring and calculators that combine vulnerability severity, asset importance, and exposure signals into a prioritized order.
 - Dashboards and reporting built on platform reporting, with drill-down from program metrics to individual items.

@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 11 min (2,504 words at 230 words a minute)
+About 11 min (2,543 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -193,7 +193,7 @@ resource "azurerm_web_application_firewall_policy" "example" {
 }
 ```
 
-### Zscaler Cloud Firewall WAF (covered in Section 6)
+### Zscaler Cloud Firewall (covered in Section 6)
 
 ---
 
@@ -539,7 +539,7 @@ ZIA Bandwidth Control
 
 ZPA Architecture
 - App Connector: Lightweight VM deployed in data center/cloud; outbound-only connections to Zscaler cloud
-- Zscaler Enforcement Node: Zscaler cloud proxies user -> app (no VPN concentrator needed)
+- Public Service Edge: Zscaler cloud proxies user -> app (no VPN concentrator needed)
 - Access Policy: User/group + device posture -> specific application (not network-level access)
 
 ZPA Access Policies
@@ -576,6 +576,9 @@ ZPA Integration with IdP
 - User risk: Entra ID Identity Protection risk signal -> ZPA auto-block high-risk users
 
 ### Zscaler Posture Control (CNAPP)
+
+Zscaler set Posture Control to end of sale on 15 March 2025 and end of life on 15 March 2026, and points customers to Zscaler Data Security Posture Management (DSPM); the capabilities below describe the product as it was sold.
+
 - Cloud Security Posture Management (CSPM): Continuous AWS/Azure/GCP misconfiguration detection
 - Cloud Infrastructure Entitlement Management (CIEM): Overpermissive IAM analysis
 - Kubernetes Security Posture Management (KSPM): K8s misconfiguration scanning

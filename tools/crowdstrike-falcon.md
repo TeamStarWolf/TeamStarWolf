@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 13 min (3,075 words at 230 words a minute)
+About 13 min (3,076 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -74,7 +74,7 @@ No review recorded yet
 
 **Architecture & deployment.** 100% cloud-native SaaS with a single lightweight Falcon sensor (agent) per endpoint; all modules are activated on that one agent (no additional agent per capability). Telemetry streams to the CrowdStrike Security Cloud / Threat Graph for correlation and analytics. Vulnerability assessment is 'scanless': derived continuously from sensor telemetry, so there are no scan jobs, scan windows or credentialed scan infrastructure for covered endpoints. Network Vulnerability Assessment extends coverage to network devices without additional scanners, agents or hardware. Covers Windows, macOS, Linux, cloud workloads/containers and, via agentless methods, cloud and network assets.
 
-**Editions & licensing.** CrowdStrike has historically sold five tiered bundles (Falcon Go, Pro, Enterprise, Elite and Complete). Its pricing page now lists four (read December 2026): Go, Pro, Enterprise and Complete, with Elite named only in the Express Support FAQ answer (the old /products/bundles/falcon-elite/ address redirects to the pricing page). Go, Pro and Enterprise are self-serve with published per-device list prices: $59.99, $99.99 and $184.99 per device billed annually, or $7.99, $14.99 and $19.99 billed monthly, with Go capped at 100 devices; Complete's price cell reads "Contact sales". Licensing is largely per-endpoint or per-asset with module entitlements, plus separately-priced optional bundle add-ons that cost extra and vary by bundle (pricing FAQ).
+**Editions & licensing.** CrowdStrike has historically sold five tiered bundles (Falcon Go, Pro, Enterprise, Elite and Complete). Its pricing page now lists four (read December 2026): Go, Pro, Enterprise and Complete, with Elite named only in the Express Support FAQ answer (the old /products/bundles/falcon-elite/ address redirects to the pricing page). Go, Pro and Enterprise are self-serve with published per-device list prices: $59.99, $99.99 and $184.99 per device billed annually, or $7.99, $14.99 and $19.99 billed monthly, with Go capped at 100 devices; Complete's price cell reads "Contact sales". Licensing is largely per-endpoint or per-asset with module entitlements, plus separately-priced optional bundle add-ons that vary by bundle type (pricing FAQ).
 
 Spotlight vulnerability management has typically sat in the Enterprise tier and higher (unverified as of December 2026: neither the pricing page's Enterprise card nor the Falcon Enterprise page names Spotlight or Exposure Management in what is included; the Falcon Enterprise page lists next-gen antivirus, device control, mobile device protection, firewall management, Adversary OverWatch threat intelligence and hunting, Insight XDR and Express Support). CrowdStrike also offers Falcon Flex, a consumption/commit model that lets customers draw down against a committed spend and adopt, expand or swap modules without new procurement cycles; Flex for Services (launched March 2026) extends this to its managed and expert services. Complete and Flex are not self-serve: Complete is bought via "Contact sales" and Flex through sales or channel.
 
@@ -226,7 +226,7 @@ Falcon Exposure Management (FEM) is CrowdStrike's current umbrella for exposure 
 
 AI-powered Network Vulnerability Assessment reached general availability in March 2025, free for existing FEM customers for up to 10% of licensed managed assets and capped at 10,000 assets (CrowdStrike press release, March 24, 2025). Charlotte AI (agentic AI) and Falcon Next-Gen SIEM are current platform components, and CrowdStrike was named a Leader in the 2025 IDC MarketScape: Worldwide Exposure Management (CrowdStrike press release, August 25, 2025).
 
-Falcon Flex consumption licensing is the current commercial model, extended to CrowdStrike's managed and expert services as Flex for Services in March 2026. The Go, Pro and Enterprise bundles carry published per-device list prices (see the Editions and licensing note); Complete is quote-based ("Contact sales") and per-asset or Flex entitlements are sold through sales or channel and vary by contract. Confirm exact tier contents and pricing with CrowdStrike or a reseller.
+Falcon Flex consumption licensing is the current commercial model, extended to CrowdStrike's managed and expert services as Flex for Services in March 2026. The Go, Pro and Enterprise bundles carry published per-device list prices (see the Editions and licensing note); Complete is quote-based ("Contact sales") and Flex is arranged through sales or channel. Confirm exact tier contents and per-asset pricing with CrowdStrike or a reseller, as bundle composition and Flex entitlements vary by contract.
 
 ## Related pages
 

@@ -3686,6 +3686,7 @@ studies:
     actors: []
     tags: ["Oracle", "Oracle Database", "XML DB", "XDB", "Oracle24Shell", "pre-auth RCE", "listener", "default configuration"]
     pdf: "Oracle24Shell_2026_Case_Study.pdf"
+    pptx: "Oracle24Shell_2026_Case_Study.pptx"
     events:
       - {"date": "2002", "label": "The underflow is introduced in Oracle 9.2.0.1 and persists through 23.26.3, per Xint's code analysis"}
       - {"date": "2026-12-15", "label": "Oracle fixes CVE-2026-127507 in its December 2026 Critical Security Patch Update (CVE record published 20:25:27Z)"}

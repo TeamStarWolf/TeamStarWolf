@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,393 words at 230 words a minute)
+About 10 min (2,395 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -128,7 +128,7 @@ Knowing that the platform can be disabled, onboarding can be partial, and findin
 **Validation signals (actually working?)**
 - CONFIGURED: assessment/recommendation status.code == Healthy and Defender plan pricingTier == Standard.
 - EFFECTIVE: a CVE sub-assessment transitions Unhealthy->Healthy / stops returning after patch: vulnerability remediated.
-- EFFECTIVE: a SecurityAlert row for an exploitation attempt against the asset (with Intent/kill-chain stage) proves the plan is actively detecting.
+- EFFECTIVE: a SecurityAlert row for an exploitation attempt against the asset (with its Tactics, the kill-chain stage) proves the plan is actively detecting.
 - EFFECTIVE (inline): Defender for Containers admission denial, or an upstream Azure WAF (Front Door/App Gateway) action=Block: note WAF block logs live in that resource's diagnostic logs, NOT in SecurityAlert.
 - Distinguish: a Healthy assessment proves the control is PRESENT; a disappearing CVE sub-assessment + an alert showing a blocked/contained action prove it MITIGATED something.
 
@@ -137,6 +137,7 @@ Knowing that the platform can be disabled, onboarding can be partial, and findin
 - sub-assessments: properties.id (CVE), properties.additionalData.cve, properties.status.code, properties.resourceDetails.
 - SecurityAlert (Log Analytics): AlertName, AlertType, AlertSeverity, CompromisedEntity, ProductName ('Microsoft Defender for Cloud'/'Azure Security Center'), Entities, ExtendedProperties, Status, RemediationSteps, Tactics.
 - Advanced Hunting: AlertInfo (AlertId, Title, Severity, Category, ServiceSource, DetectionSource), AlertEvidence; DeviceTvmSecureConfigurationAssessment (ConfigurationId, IsCompliant, IsApplicable), DeviceTvmSoftwareVulnerabilities (CveId, RecommendedSecurityUpdate) for onboarded servers.
+
 **Example queries**
 
 *Presence: resources where a control is Healthy (present & configured) vs Unhealthy* (KQL)

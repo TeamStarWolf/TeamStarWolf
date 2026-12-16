@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,018 words at 230 words a minute)
+About 9 min (2,030 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -919,7 +919,7 @@ Default indicators (operators should change these):
 
 | Platform | Key Strength | Query Language | License Model |
 |----------|-------------|----------------|---------------|
-| CrowdStrike Falcon | Market leader, RTR, OverWatch hunting | Falcon LogScale (Humio) | Per-endpoint SaaS |
+| CrowdStrike Falcon | Market leader, RTR, OverWatch hunting | Falcon LogScale (earlier Humio; not restated on CrowdStrike's current LogScale page, read 16 Dec 2026) | Per-endpoint SaaS |
 | SentinelOne | Storyline, rollback, Deep Visibility | S1QL | Per-endpoint SaaS |
 | Microsoft Defender for Endpoint | Native Windows, free with E5 | KQL (Sentinel/MDE) | M365 E5 / standalone |
 | Carbon Black (VMware) | Process tree depth, binary reputation | CBC Query Language | Per-endpoint SaaS |

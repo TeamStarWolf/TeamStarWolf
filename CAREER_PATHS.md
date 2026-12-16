@@ -17,7 +17,7 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 20 min (4,537 words at 230 words a minute)
+About 20 min (4,538 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -183,7 +183,7 @@ Recommended certifications: [GIAC GCTI](CERTIFICATIONS.md), [GIAC GDAT](CERTIFIC
 
 Recommended HTB tracks: [Threat Hunting Path](research/HTB_TRACKS.md), [SOC Analyst Path](research/HTB_TRACKS.md)
 
-Tools commonly used: Splunk, Microsoft Sentinel, Elastic Stack, CrowdStrike Humio, Tanium, Velociraptor, Jupyter Notebooks, MISP, YARA, OpenCTI
+Tools commonly used: Splunk, Microsoft Sentinel, Elastic Stack, CrowdStrike Falcon LogScale, Tanium, Velociraptor, Jupyter Notebooks, MISP, YARA, OpenCTI
 
 ---
 

@@ -24,7 +24,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,030 words at 230 words a minute)
+About 9 min (2,058 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -117,7 +117,7 @@ Defender Vulnerability Management (MDVM) is built on the Microsoft Defender for 
 
 ### CrowdStrike Falcon Exposure Management
 
-Falcon Exposure Management (the evolution of Falcon Spotlight) is cloud-only and draws from the Falcon sensor already installed on the host, so it needs no separate scan.
+Falcon Exposure Management is CrowdStrike's current product-page name for this capability; the earlier Spotlight name survives as a Falcon API collection name, and no CrowdStrike statement of a rename was found (read 16 December 2026). It is cloud-only and draws from the Falcon sensor already installed on the host, so it needs no separate scan.
 
 - Findings: vulnerabilities on managed hosts, with asset and network reach from the same sensor data.
 - Severity: CVSS plus the ExPRT rating (ExPRT.AI), which predicts exploitation likelihood.

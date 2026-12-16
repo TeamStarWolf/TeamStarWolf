@@ -1959,7 +1959,7 @@ Modern XDR platforms are consolidating capabilities that previously required sep
 | Platform | Vendor | Key Strengths |
 |---|---|---|
 | Microsoft Defender XDR | Microsoft | Native M365/Azure integration; Fusion ML correlation; KQL hunting |
-| CrowdStrike Falcon | CrowdStrike | NG-SIEM with Humio; EDR-first; Threat Graph; Charlotte AI |
+| CrowdStrike Falcon | CrowdStrike | NG-SIEM with LogScale; EDR-first; Threat Graph; Charlotte AI |
 | Palo Alto Cortex XDR | Palo Alto Networks | Causality-based analysis; XSIAM for SOAR+SIEM+TIP; ML analytics |
 | SentinelOne Singularity | SentinelOne | eBPF-based endpoint telemetry; Purple AI; autonomous response |
 | Trend Micro Vision One | Trend Micro | Multi-layer XDR; Attack Surface Risk Management; threat intelligence |

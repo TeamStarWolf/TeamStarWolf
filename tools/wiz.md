@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,340 words at 230 words a minute)
+About 10 min (2,343 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -204,7 +204,7 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-Google completed its ~$32B all-cash acquisition of Wiz on March 11, 2026, per Google's own announcement, after US and EU regulatory clearance; Wiz joined Google Cloud and retains the Wiz brand, with products continuing to work across AWS, Azure, and Oracle Cloud. Module set spans CSPM, CWPP, CIEM, DSPM, KSPM, AI-SPM, Wiz Code (IaC/code), and Wiz Defend (CDR, built on the Gem Security acquisition). Pricing remains per-workload/negotiated with no public list; third-party benchmarks only. Catalog '2,000+' and tier specifics should be confirmed directly with Wiz.
+Google/Alphabet completed its ~$32B all-cash acquisition of Wiz on March 11, 2026 (Google's own announcement), after US DOJ and EU clearance; Wiz joined Google Cloud and retains the Wiz brand, with products continuing to work across major clouds, including AWS, Azure, and Oracle Cloud. Module set spans CSPM, CWPP, CIEM, DSPM, KSPM, AI-SPM, Wiz Code (IaC/code), and Wiz Defend (CDR, built on the Gem Security acquisition). Pricing remains per-workload/negotiated with no public list; third-party benchmarks only. Catalog '2,000+' and tier specifics should be confirmed directly with Wiz.
 
 ## Related pages
 

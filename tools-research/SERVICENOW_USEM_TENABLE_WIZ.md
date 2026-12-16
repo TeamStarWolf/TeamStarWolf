@@ -17,7 +17,7 @@ Advanced
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 47 min (10,834 words at 230 words a minute)
+About 47 min (10,839 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -599,7 +599,7 @@ Strategy is the larger concern. Every vendor in this stack has moved to own the 
 
 - Tenable closed Vulcan Cyber in February 2025 ([Tenable](https://www.tenable.com/press-releases/tenable-completes-acquisition-of-vulcan-cyber)).
 - Wiz now markets Unified Vulnerability Management that ingests third-party findings onto its Security Graph ([Wiz](https://www.wiz.io/blog/introducing-wiz-for-exposure-management)).
-- Google closed its **$32B acquisition of Wiz on March 11, 2026** ([Google Cloud](https://cloud.google.com/blog/products/identity-security/google-completes-acquisition-of-wiz)); $32B all-cash is Google's announced figure, as its closing post states no price.
+- Google closed its **$32B acquisition of Wiz on March 11, 2026** ([Google Cloud](https://cloud.google.com/blog/products/identity-security/google-completes-acquisition-of-wiz); [Cleary Gottlieb](https://www.clearygottlieb.com/news-and-insights/news-listing/google-completes-32-billion-acquisition-of-wiz)); the $32B all-cash price is from [Google's March 2025 announcement](https://blog.google/company-news/inside-google/company-announcements/google-agreement-acquire-wiz/), as its closing post states none.
 - ServiceNow closed Veza on March 2 and **Armis for about $7.75B on April 20, 2026** ([SEC 10-Q](https://www.sec.gov/Archives/edgar/data/0001373715/000137371526000076/now-20260630.htm); [ServiceNow IR](https://investor.servicenow.com/news/news-details/2026/ServiceNow-completes-Armis-acquisition-closing-the-gap-between-asset-visibility-and-cyber-risk/default.aspx)).
 
 The pattern inside USEM is telling. Armis already powers Early Warning (pre-KEV exploit intelligence) and Fix Intelligence, the one documented consolidation that spans Tenable.io and Wiz, and both are tied to Armis assets or entitlements. ServiceNow's ownership of the Wiz connector and its continued releases after the Google close protect that integration from Wiz's roadmap. Still, expect ServiceNow to keep moving cross-scanner intelligence onto its own assets, and plan for third-party connectors to trail the Armis-native experience.

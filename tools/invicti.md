@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,232 words at 230 words a minute)
+About 10 min (2,241 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -118,7 +118,7 @@ Knowing that coverage depends on crawl reach and valid authentication, and that 
 - Invicti Platform / Invicti Enterprise (cloud or on-prem) and Invicti Standard (desktop).
 - Invicti Enterprise REST API (HTTP Basic auth: user ID and API token) for scans and issues; a documented Scan REST API accepts OpenAPI3/Swagger2/RAML/WADL/Postman definitions for API scanning.
 - Webhooks and send-to integrations (Jira, ServiceNow, etc.); report exports with a 'confirmed issues only' option (PDF/HTML, not JSON).
-- Third-party pull (e.g. the Praetorian integration) reads scan results via the REST API; Praetorian's integration article and changelog require a sign-in, and the issue states it filters on are not publicly documented.
+- Third-party pull (e.g. the Praetorian integration) reads scan results via the REST API and filters on issue state, processing 'new'/'confirmed' and excluding 'fixed'/'ignored'. These four state names are unverified: Praetorian's integration article and changelog require a sign-in (checked 2026-12-16).
 
 **Telemetry format / transport.** JSON over REST API + webhook POST payloads; report exports (PDF/HTML/XML/JSON). The /api/1.0/ paths are the Invicti Enterprise API, whose definition is public (netsparkercloud.com/swagger/docs/v1, HTTP Basic auth). The newer Invicti Platform API (base platform.invicti.com, with EU and CA regions, X-Auth header) manages vulnerabilities through its Inventory API (GET /api/inventory/v1/vulnerabilities, filtered by status). For the Platform API, Invicti keeps request and response details in the interactive Swagger opened from the API-key page.
 

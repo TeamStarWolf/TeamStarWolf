@@ -3,8 +3,10 @@
 
 docsify 4.13.1 (the site's renderer, via its bundled marked) parses a pipe
 table only when its header row begins a new block and its delimiter row sits
-directly under the header. Two shapes break that and show raw pipes on the live
-page; each predicate below was checked against the renderer's window.marked.
+directly under the header. Three shapes break that and show raw pipes on the
+live page; each predicate below was checked against the renderer's
+window.marked, and every "does not occur in the repo" note below was measured
+by rendering all tracked .md files with that same window.marked.
 
 Shape A - a header row under a text line. A candidate is a line (outside fenced
 code) whose stripped form starts with "|" and whose next line is a delimiter
@@ -29,36 +31,59 @@ pipe and is never treated as a delimiter here, and an indented delimiter that
 forms an indented code block (its run begins after a blank line or at the file
 start) renders as code and is not flagged.
 
-STRICTER than the renderer (flagged though they render; none occurs in the
-repo): a "---" rule or a setext underline above a header; text after a comment
-on the line above ("<!-- a --> text") or the closing "-->" of a multi-line
-comment; an indented code line above a column-0 header; and an indented table
-under a list item (a nested table) or under a heading (code).
+Shape C - a pipe block with no delimiter row. A pipe-leading line that begins a
+block (a blank line above, or the file start), is not itself a delimiter, and is
+not followed by a delimiter row forms no table: marked renders it (and the pipe
+rows after it) as one paragraph of raw pipes. This is the shape of a table
+fragment separated from its header by a blank line, or of rows whose column
+count does not match a nearby table. Fenced-code and indented-code lines are
+skipped, and only the block-starting line is reported.
+
+STRICTER than the renderer (flagged though they render, or render nothing; none
+occurs in the repo): a "---" rule or a setext underline above a header; text
+after a comment on the line above ("<!-- a --> text") or the closing "-->" of a
+multi-line comment; an indented code line above a column-0 header; an indented
+table under a list item (a nested table) or under a heading (code); a header
+under list-continuation text or a lazy continuation line (renders, flagged by
+Shape A); and a delimiter inside a multi-line HTML comment, or a table inside an
+unclosed comment (render nothing, flagged by Shape B / Shape A).
 
 LIMITS, not flagged though they render raw (none occurs in the repo): a table
-inside a blockquote ("> | a | b |"); a header row with no leading pipe under
-prose ("a | b" over "--- | ---"); and two pipe rows in a row.
+inside a blockquote ("> | a | b |"); a pipeless header over a delimiter, whether
+the delimiter has no leading pipe under prose ("a | b" over "--- | ---") or has
+a leading pipe ("left | right" over "| --- | --- |", raw even at a block start);
+a header and delimiter with different cell counts ("| a | b | c |" over
+"| --- | --- |", in either direction); a delimiter under a line whose only pipe
+is escaped (a backslash before it) or inside inline code ("`a | b`"), which
+Shape B mistakes for a header; an indented delimiter under a list item after a
+blank line (raw inside the item, but Shape B treats the indent as code); and two
+pipe rows in a row.
 
 Reading is via repo_files.read_text, which strips a BOM and normalises CRLF to
 LF; a file whose lines end with a lone CR is not split into lines and passes
 unread, and a named file that cannot be read is skipped. --fix repairs Shape A
 only (a blank line before a non-indented offender); it does not auto-repair an
-indented offender (reported for a manual blank-and-dedent) or a Shape-B table
-(remove the interior blank lines by hand). --fix writes one line ending per
-file (CRLF if the file has any), so a mixed-ending file is normalised.
+indented offender (reported for a manual blank-and-dedent), a Shape-B table
+(remove the interior blank lines by hand), or a Shape-C fragment (give it a
+header and delimiter, or rejoin its table, by hand). --fix writes one line
+ending per file (CRLF if the file has any), so a mixed-ending file is
+normalised.
 
 Usage:
   python scripts/check_table_blank_line.py              # fail with file:line on each offender
-  python scripts/check_table_blank_line.py --scan       # report both shapes, no failure
+  python scripts/check_table_blank_line.py --scan       # report all three shapes, no failure
   python scripts/check_table_blank_line.py --fix        # insert a blank before each Shape-A offender
   python scripts/check_table_blank_line.py --self-test  # planted cases, no repo scan
   python scripts/check_table_blank_line.py FILE.md ...  # restrict to these files
 """
 from __future__ import annotations
 
+import contextlib
+import io
 import os
 import re
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from repo_files import ROOT, read_bytes, read_text, tracked_files  # noqa: E402
@@ -210,8 +235,10 @@ def find_orphan_delimiters(text: str) -> list[int]:
     above (Shape B: the double-spaced table, where a blank line sits between the
     header, the delimiter and each body row, so marked renders every row as its
     own paragraph). Only a delimiter that contains a pipe is considered, so a
-    bare "---" thematic break is never flagged; a header row (with or without a
-    leading pipe, so containing a pipe) directly above means it renders; and an
+    bare "---" thematic break is never flagged; a line directly above that
+    contains a pipe is taken to be the header row and makes it skip (imperfect:
+    see the module LIMITS for the cases where a pipe above is not a usable
+    header, e.g. a pipeless header over a pipe-leading delimiter); and an
     indented (>= 4 col) delimiter whose run begins after a blank line or at the
     file start is an indented code block (renders as code, not raw pipes), so it
     is skipped too."""
@@ -225,6 +252,34 @@ def find_orphan_delimiters(text: str) -> list[int]:
             continue
         if i > 0 and (mask[i - 1] or "|" in lines[i - 1]):
             continue
+        out.append(i + 1)
+    return out
+
+
+def find_raw_pipe_blocks(text: str) -> list[int]:
+    """Return 1-based line numbers of pipe lines that render as a raw-pipe
+    paragraph (Shape C). A candidate begins a block (a blank line above, or the
+    file start), starts with a pipe, is not itself a delimiter row, and its next
+    line is not a delimiter row - so no table forms and marked renders the pipe
+    line (and any pipe lines that follow it) as one paragraph of raw pipes. This
+    is the shape of a table fragment separated from its header by a blank line,
+    or of rows whose column count does not match a nearby table. Fenced-code and
+    indented-code lines are skipped, and only the block-starting line is
+    reported (the rows after it do not themselves begin a block)."""
+    lines = text.split("\n")
+    mask = _fence_mask(lines)
+    out = []
+    for i, line in enumerate(lines):
+        if mask[i] or not line.lstrip().startswith("|"):
+            continue
+        if _is_delimiter_row(line):
+            continue                       # an orphan delimiter is Shape B
+        if _indent_cols(line) >= 4 and _indent_run_is_code(lines, i):
+            continue                       # indented code block
+        if i > 0 and lines[i - 1].strip():
+            continue                       # does not begin a block
+        if i + 1 < len(lines) and not mask[i + 1] and _is_delimiter_row(lines[i + 1]):
+            continue                       # a delimiter follows: a table forms
         out.append(i + 1)
     return out
 
@@ -293,6 +348,24 @@ def _targets(argv: list[str]) -> list[str]:
     return [f for f in tracked_files() if f.endswith(".md")]
 
 
+def _collect_offenders(targets: list[str]) -> list[tuple]:
+    """(rel, 1-based line, kind) for every raw-pipe render across the three
+    shapes, over the given targets. The single place the default run applies all
+    rules, so the main()-path self-test exercises exactly this wiring."""
+    offenders = []
+    for rel in targets:
+        text = read_text(rel)
+        if text is None:
+            continue
+        for ln in find_offenders(text):
+            offenders.append((rel, ln, "header row under a text line"))
+        for ln in find_orphan_delimiters(text):
+            offenders.append((rel, ln, "delimiter with no header row above (double-spaced table)"))
+        for ln in find_raw_pipe_blocks(text):
+            offenders.append((rel, ln, "pipe line with no delimiter row (renders as raw pipes)"))
+    return offenders
+
+
 SELF_TEST_CASES = [
     # (markdown, expected offenders) -- expected == docsify 4.13.1's verdict
     ("Intro text.\n| a | b |\n| - | - |\n| 1 | 2 |\n", [2]),         # prose above: raw
@@ -333,6 +406,15 @@ SELF_TEST_ORPHAN = [
     ("text\n    | --- | --- |\n", [2]),                              # indented, col-0 prose above: lazy continuation renders raw
 ]
 
+# Shape C (find_raw_pipe_blocks): (markdown, expected block-start line numbers)
+SELF_TEST_RAWBLOCK = [
+    ("| H | X |\n| --- | --- |\n| a | b |\n\n| c | d |\n| e | f |\n", [5]),  # fragment after a table: raw
+    ("| H |\n| --- |\n| a |\n\n| H2 |\n| --- |\n| b |\n", []),               # second table with its own header: renders
+    ("text\n\n| just one |\n", [3]),                                        # lone pipe line, no delimiter: raw
+    ("```\n| a | b |\n```\n", []),                                          # fenced: code
+    ("\n    | a | b |\n    | c | d |\n", []),                               # indented code block: code
+]
+
 
 def self_test() -> int:
     bad = 0
@@ -351,6 +433,44 @@ def self_test() -> int:
             bad += 1
         total += 1
         print(f"[B {status}] expected {expected} got {got}  :: {md!r}")
+    for md, expected in SELF_TEST_RAWBLOCK:
+        got = find_raw_pipe_blocks(md.replace("\r\n", "\n"))
+        status = "ok" if got == expected else "FAIL"
+        if got != expected:
+            bad += 1
+        total += 1
+        print(f"[C {status}] expected {expected} got {got}  :: {md!r}")
+    # main() path: the default run must apply every rule and set the exit code.
+    # The rule functions are tested directly above; this proves main() wires
+    # them in (a mutation that stops applying a rule, or exits 0 on offenders,
+    # fails here even when the direct tests still pass).
+    off_md = ("Para.\n| a | b |\n| - | - |\n\n## H\n| x | y |\n\n"
+              "| --- | --- |\n\nstuff\n\n| p | q |\n| r | s |\n")
+    clean_md = "## Title\n\n| a | b |\n| - | - |\n| 1 | 2 |\n"
+    for content, want_rc, want_kinds in [
+        (off_md, 1, ("header row under a text line",
+                     "double-spaced table", "no delimiter row")),
+        (clean_md, 0, ()),
+    ]:
+        with tempfile.NamedTemporaryFile("w", suffix=".md", delete=False,
+                                         encoding="utf-8", newline="") as tf:
+            tf.write(content)
+            path = tf.name
+        buf = io.StringIO()
+        with contextlib.redirect_stdout(buf):
+            rc = main([path])
+        try:
+            os.unlink(path)
+        except OSError:
+            pass
+        out = buf.getvalue()
+        kinds_ok = all(k in out for k in want_kinds)
+        ok = rc == want_rc and kinds_ok
+        total += 1
+        if not ok:
+            bad += 1
+        print(f"[main {'ok' if ok else 'FAIL'}] rc={rc} (want {want_rc}) "
+              f"kinds_present={kinds_ok}")
     if bad:
         print(f"self-test: {bad} of {total} case(s) failed")
         return 1
@@ -376,6 +496,7 @@ def main(argv: list[str]) -> int:
     if "--scan" in argv:
         grand = {k: 0 for k in _VERDICTS}
         orphan_total = 0
+        block_total = 0
         per_file = []
         for rel in targets:
             text = read_text(rel)
@@ -385,14 +506,18 @@ def main(argv: list[str]) -> int:
             for k in grand:
                 grand[k] += len(cats[k])
             orphans = find_orphan_delimiters(text)
+            blocks = find_raw_pipe_blocks(text)
             orphan_total += len(orphans)
-            if cats["flag"] or orphans:
-                per_file.append((rel, cats["flag"], orphans))
+            block_total += len(blocks)
+            if cats["flag"] or orphans or blocks:
+                per_file.append((rel, cats["flag"], orphans, blocks))
         print("=== tables that render as raw pipes (the bug) ===")
-        for rel, flagged, orphans in sorted(per_file):
-            print(f"{rel}: header-under-text {flagged}; double-spaced {orphans}")
+        for rel, flagged, orphans, blocks in sorted(per_file):
+            print(f"{rel}: header-under-text {flagged}; double-spaced {orphans}; "
+                  f"pipe-block {blocks}")
         print(f"\nFiles with the bug: {len(per_file)}; header-under-text: "
-              f"{grand['flag']}; double-spaced delimiters: {orphan_total}")
+              f"{grand['flag']}; double-spaced delimiters: {orphan_total}; "
+              f"pipe blocks: {block_total}")
         print(f"Not flagged (renders): blank={grand['blank']}, "
               f"heading={grand['heading']}, comment={grand['comment']}, "
               f"list={grand['list']}, bare-blockquote={grand['bare-quote']}, "
@@ -400,19 +525,13 @@ def main(argv: list[str]) -> int:
               f"file-start={grand['start']}, pipe-above={grand['pipe']} (lenient)")
         return 0
 
-    # default: fail on offenders (Shape A header-under-text, Shape B double-spaced)
-    offenders = []
-    for rel in targets:
-        text = read_text(rel)
-        if text is None:
-            continue
-        for ln in find_offenders(text):
-            offenders.append((rel, ln, "header row under a text line"))
-        for ln in find_orphan_delimiters(text):
-            offenders.append((rel, ln, "delimiter with no header row above (double-spaced table)"))
+    # default: fail on offenders (Shape A header-under-text, Shape B double-spaced,
+    # Shape C pipe block with no delimiter row)
+    offenders = _collect_offenders(targets)
     if offenders:
         print("Tables that render as raw pipes on the site (Shape A: add a blank line "
-              "before the header; Shape B: remove the blank lines inside the table):")
+              "before the header; Shape B: remove the blank lines inside the table; "
+              "Shape C: give the rows a header and delimiter, or rejoin their table):")
         for rel, ln, kind in sorted(offenders):
             print(f"  {rel}:{ln}  ({kind})")
         print(f"\n{len(offenders)} offending table(s) in "

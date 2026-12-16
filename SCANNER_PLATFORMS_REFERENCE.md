@@ -7,7 +7,7 @@ This reference maps the vulnerability and exposure scanners common in an enterpr
 | Scope | Network, agent, agentless, cloud-connector, and application scanners |
 | Platforms | Tenable, Qualys, Rapid7, Microsoft, CrowdStrike, Wiz, Snyk, Invicti, Nessus, OpenVAS |
 | Finding identity | CVE, CPE, plugin or QID, CWE, plus vendor-specific risk scores |
-| Workflow target | ServiceNow Vulnerability Response (Vulnerable Items, Vulnerability Groups) |
+| Workflow target | ServiceNow Vulnerability Response (Vulnerable Items, Remediation Tasks) |
 
 <!-- meta:start (written by scripts/build_doc_meta.py from data/doc_meta.yaml; do not edit) -->
 
@@ -24,7 +24,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 8 min (1,779 words at 230 words a minute)
+About 9 min (2,017 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -85,10 +85,10 @@ A single real-world weakness can appear under several identifiers, and deduplica
 
 ### Tenable
 
-Tenable runs from the Nessus engine, through Tenable Vulnerability Management (formerly Tenable.io) and Tenable Security Center (on-premises), up to the Tenable One exposure platform that unifies vulnerability, cloud, identity, and operational-technology findings. Deployment covers network scanners, Nessus Agents, and cloud connectors.
+Tenable runs from the Nessus engine, through Tenable Vulnerability Management (formerly Tenable.io) and Tenable Security Center (on-premises), up to the Tenable One exposure platform that unifies vulnerability, cloud, identity, and operational-technology findings. Deployment covers network scanners, Tenable Agents (the renamed Nessus Agent), and cloud connectors.
 
 - Findings: `plugins`, grouped into plugin families (for example Windows, Web Servers, SSL, Databases). A plugin encodes the detection logic and the CVEs it covers.
-- Severity: CVSS plus the Vulnerability Priority Rating (VPR), a dynamic score that folds in exploitation and threat context.
+- Severity: CVSS plus the Vulnerability Priority Rating (VPR), a dynamic 0.1 to 10.0 rating from Tenable's Predictive Prioritization that combines a technical-impact component (which Tenable equates to the CVSSv3 impact subscore) with a threat component reflecting recent and likely near-term exploitation activity.
 - ServiceNow: the Tenable connector creates Vulnerable Items keyed to the plugin and asset.
 
 ### Qualys
@@ -96,15 +96,15 @@ Tenable runs from the Nessus engine, through Tenable Vulnerability Management (f
 Qualys VMDR (Vulnerability Management, Detection and Response) uses scanner appliances (physical, virtual, or cloud) and the Qualys Cloud Agent.
 
 - Findings: `QIDs` (Qualys IDs), each a detection with a type (Confirmed, Potential, or Information Gathered) and a category.
-- Severity: a 1 to 5 severity level, with the TruRisk score as the prioritization layer.
+- Severity: a 1 to 5 severity level per QID, with the Qualys TruRisk framework as the prioritization layer: a Qualys Detection Score (QDS) from 1 to 100 per detection and an asset-level TruRisk score capped at 1000.
 - ServiceNow: the Qualys integration maps QIDs to Vulnerable Items, and a single item can carry multiple detections.
 
 ### Rapid7 InsightVM
 
-InsightVM (the successor to Nexpose) uses scan engines and the Insight Agent.
+Rapid7 Vulnerability Management (InsightVM), the successor to Nexpose, uses scan engines and the Rapid7 Agent (Insight Agent).
 
 - Findings: vulnerability checks, reported against assets and asset groups.
-- Severity: CVSS plus the Real Risk Score, a 1 to 1000 scale weighted by exploit and malware exposure.
+- Severity: CVSS plus Active Risk, Rapid7's built-in risk strategy on a 0 to 1000 scale that compounds the latest CVSS metrics with exploit and malware-exposure intelligence. Active Risk replaced the legacy Real Risk strategy, which Rapid7 deprecated on 21 January 2026 along with Temporal, TemporalPlus, Weighted, and PCI ASV 2.0.
 - ServiceNow: the Rapid7 connector feeds Vulnerable Items and supports remediation projects.
 
 ### Microsoft Defender Vulnerability Management
@@ -113,19 +113,19 @@ Defender Vulnerability Management (MDVM) is built on the Microsoft Defender for 
 
 - Findings: security recommendations and weaknesses tied to software inventory, plus configuration findings against baselines.
 - Severity: CVSS, surfaced through the organization and device exposure score and the Microsoft Secure Score for Devices.
-- ServiceNow: exported through Microsoft Graph security APIs or the Defender connector.
+- ServiceNow: brought in by the "Microsoft Defender Integration for Security Exposure Management" app, which bundles ServiceNow's Microsoft Threat and Vulnerability Management (MS TVM) integration; that integration imports vulnerability, recommendation, and asset data and matches it to assets to create Vulnerable Items.
 
 ### CrowdStrike Falcon Exposure Management
 
 Falcon Exposure Management (the evolution of Falcon Spotlight) is cloud-only and draws from the Falcon sensor already installed on the host, so it needs no separate scan.
 
 - Findings: vulnerabilities on managed hosts, with asset and network reach from the same sensor data.
-- Severity: CVSS plus the ExPRT.AI rating, which predicts exploitation likelihood.
+- Severity: CVSS plus the ExPRT rating (ExPRT.AI), which predicts exploitation likelihood.
 - ServiceNow: delivered through the CrowdStrike integration and the Falcon API.
 
 ### Wiz
 
-Wiz is a cloud-native application protection platform (CNAPP) that scans cloud workloads agentlessly by reading disk snapshots through the cloud provider API, and ingests control-plane posture through a cloud connector.
+Wiz, which Google acquired in March 2026 and which now sits inside Google Cloud, is a cloud-native application protection platform (CNAPP) that scans cloud workloads agentlessly by reading disk snapshots through the cloud provider API, and ingests control-plane posture through a cloud connector. It keeps its own brand and continues to run across AWS, Azure, Google Cloud, and Oracle Cloud.
 
 - Findings: Issues, which combine a detection with context; the platform highlights toxic combinations where several findings together create an attack path (for example a public workload with a critical CVE and a high-privilege role).
 - Severity: Critical through Low, driven by the Wiz risk model rather than CVSS alone.
@@ -141,7 +141,7 @@ Snyk is a developer-first platform for software composition analysis, static ana
 
 ### Invicti
 
-Invicti (which includes the former Acunetix) is a dynamic application security testing (DAST) platform that scans running web applications and APIs.
+Invicti, which renamed its Acunetix product to Invicti Web + API in August 2026, is a dynamic application security testing (DAST) platform that scans running web applications and APIs.
 
 - Findings: web vulnerabilities by class (for example SQL injection, cross-site scripting, broken access control), mapped to `CWE` and the OWASP Top 10.
 - Severity: Critical through Informational, with proof-based scanning that confirms many findings by safe exploitation to cut false positives.
@@ -149,7 +149,7 @@ Invicti (which includes the former Acunetix) is a dynamic application security t
 
 ### Nessus and OpenVAS
 
-Nessus is the widely deployed standalone scanner underneath Tenable's platforms. OpenVAS, maintained by Greenbone, is the open-source network scanner; its detections are Network Vulnerability Tests (NVTs). Both are the baseline for network and credentialed scanning and are covered with install and command detail in the [Vulnerability Management Reference](/VULNERABILITY_MANAGEMENT_REFERENCE.md).
+Nessus is the widely deployed standalone scanner underneath Tenable's platforms. OpenVAS, maintained by Greenbone, is the open-source network scanner; its detections are called Vulnerability Tests (VTs), historically Network Vulnerability Tests (NVTs), delivered through the Greenbone Community Feed. Both are the baseline for network and credentialed scanning and are covered with install and command detail in the [Vulnerability Management Reference](/VULNERABILITY_MANAGEMENT_REFERENCE.md).
 
 ## A cross-scanner findings catalog
 
@@ -172,16 +172,16 @@ Regardless of platform, findings fall into a small set of classes. Reading the c
 Most enterprises route scanner output into ServiceNow Vulnerability Response (VR) so that remediation runs through the same change and task process as the rest of IT.
 
 - Vulnerable Items (`sn_vul_vulnerable_item`): one record per vulnerability on one asset, created automatically when a third-party integration imports results. Carries a risk rating, a risk score, and a state that starts at Open and moves through Under Investigation to a closed state. A single Vulnerable Item can hold multiple detections when more than one scan or scanner reports the same vulnerability on the same asset.
-- Vulnerability Groups (`sn_vul_vulnerability_group`): a rollup that gathers many Vulnerable Items under a rule, for example all items for one CVE or one assignment group, so remediation and reporting happen in bulk rather than item by item.
+- Remediation Tasks (`sn_vul_vulnerability`), the rollup ServiceNow previously labeled Vulnerability Groups: gathers many Vulnerable Items under a remediation task rule, for example all items for one CVE or one assignment group, so remediation and reporting happen in bulk rather than item by item.
 - CMDB and configuration items: Vulnerable Items reconcile to configuration items, which drive asset ownership, assignment groups, and business-criticality context.
-- Remediation Tasks and change: a remediation task tracks the fix and connects to change management; some integrations open vendor tickets as related records.
-- Integrations: Tenable, Qualys, Rapid7, Wiz, and others ship certified connectors that create and update these records on a schedule. Access to imported data needs at least the `sn_vul.read_all` role.
+- Change management: a Remediation Task connects to the change process, and some integrations open vendor tickets as related records.
+- Integrations: Tenable, Qualys, Rapid7, Wiz, and others ship certified connectors that create and update these records on a schedule. `sn_vul.read_all` is the role ServiceNow names for viewing the imported data across all records; a remediation owner without it sees only the items assigned to them or their group.
 
-The practical implication for an analyst: deduplicate at the Vulnerable Item and Vulnerability Group level, not at the raw-finding level, and let the group rule and CI ownership decide who gets the work.
+The practical implication for an analyst: deduplicate at the Vulnerable Item and Remediation Task level, not at the raw-finding level, and let the remediation task rule and CI ownership decide who gets the work.
 
 ## Operational notes
 
-- Credentialed and agent findings outrank unauthenticated findings for accuracy; when they disagree, trust the authenticated result.
+- Credentialed and agent findings outrank unauthenticated findings for missing-patch and configuration accuracy, because they read local state directly; when they disagree on that state, trust the authenticated result. A network check can still confirm exposure the host view misses, such as a service actually reachable or a certificate presented on the wire, so reconcile by finding type rather than overriding the network result in every case.
 - Reconcile overlap: the same host scanned by Tenable, an agent, and a CNAPP will produce three finding sets. Map them to one asset and one CVE before counting.
 - Overlay exploitation signals (KEV, then EPSS, then environment) on top of every platform's native score to set remediation order, rather than fixing by raw severity. See [Vulnerability Prioritization Reference](/VULNERABILITY_PRIORITIZATION_REFERENCE.md).
 - Watch scan coverage, not just scan results: an asset that no model reaches is a silent gap, which is what continuous exposure management is meant to close. See [CTEM Reference](/CTEM_REFERENCE.md).

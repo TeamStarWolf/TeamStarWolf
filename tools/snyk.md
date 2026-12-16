@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,048 words at 230 words a minute)
+About 10 min (2,256 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -67,7 +67,7 @@ No review recorded yet
 
 **Architecture & deployment.** SaaS-first. Scanning runs via IDE plugins, Git/SCM integrations (scanning repos and raising fix PRs), CLI, and CI/CD pipeline steps; results aggregate in the Snyk cloud console. Container scanning hooks into registries and Kubernetes; IaC scans templates in repos/pipelines. Largely agentless for code/SCA/IaC (source and manifest analysis); runtime/cloud monitoring (Snyk Cloud) adds posture context. On-prem broker available for private-repo connectivity.
 
-**Editions & licensing.** Per-contributing-developer model (a contributing developer = made a commit to a private Snyk-monitored repo in the last 90 days; public/OSS contributions excluded). Tiers: Free ($0), Team (from ~$25/dev/mo, adds higher test limits + Jira), Ignite (~$1,260/dev/year for orgs under 50 devs, unlocks higher/unlimited tests), Enterprise (custom). Products can be purchased individually but must sit in the same plan; AppRisk is an Enterprise add-on. Sources disagree on exact free-tier test limits - verify.
+**Editions & licensing.** Billing is consumption-based on the Active Contributor: any unique contributor, human or non-human, that has committed to a private Snyk-monitored repository in a rolling 90-day period (Snyk-native bots such as snyk-bot, and public/OSS contributions, are excluded). As of December 2026 Snyk's plans page lists two small-team flat-rate plans and a credit-based enterprise platform. Small teams: Free ($0/month - 5 projects, 100 Snyk Code (SAST) tests/month, with Open Source, IaC and Container included) and Team (marked most popular; from $25/month for development teams of up to 10 developers - 100 projects, 1,000 Snyk Code tests/month, Jira integration, next-business-day support). Enterprise is the Snyk Platform Subscription: pre-purchase credits (1 credit = $1) and spend them across any capability at a published rate card - Code and Open Source at 1.0 credit per Active Contributor per day, IaC 0.33, Secrets and AI-SPM 0.66, Container 0.33 per monitored image per day, API and Web 3.0 per provisioned target per day, Coding Agent Security 1.0 per active machine per day, AI Pentesting 4,000 credits per assessment; exhausted credits bill as on-demand overage and the dollar price of a credit bundle is by quote (Contact Sales). The earlier Ignite tier (around $1,260 per developer per year for organizations under 50 developers) is no longer listed. AppRisk is an Enterprise add-on. On AWS Marketplace the "Snyk Developer Security Platform" listing is sold by Snyk but carries no list price: it is a free subscription with a request-private-offer option.
 
 **Key integrations.** SCM: GitHub, GitLab, Bitbucket, Azure Repos; IDEs: VS Code, JetBrains, Visual Studio, Eclipse; CI/CD: Jenkins, GitHub Actions, GitLab CI, CircleCI; Container registries + Kubernetes; Ticketing: Jira, ServiceNow; SIEM and cloud providers (AWS, Azure, GCP); Extensive API/CLI.
 
@@ -201,11 +201,11 @@ _Learning & reference_
 - [Snyk Vulnerability Database](https://security.snyk.io)
 - [Snyk Tutorials & product training: (learning series within docs)](https://docs.snyk.io)
 
-> Note: Snyk REST API is OpenAPI + JSON:API and requires a date-based ?version= query parameter on every request; the older V1 API is being sunset in favor of REST. API availability can depend on plan tier (historically Business/Enterprise, with some token access on lower tiers): check the current plans page. Core open-source tooling (CLI, actions, IDE plugins, driftctl, snyk-ls language server) lives under github.com/snyk; demos/experiments under github.com/snyk-labs.
+> Note: Snyk REST API is OpenAPI + JSON:API and requires a date-based ?version= query parameter on every request; the older V1 API is being sunset in favor of REST. API availability can depend on plan tier (historically restricted on lower tiers): check the current plans page. Core open-source tooling (CLI, actions, IDE plugins, driftctl, snyk-ls language server) lives under github.com/snyk; demos/experiments under github.com/snyk-labs.
 
 ## Current state (2025-26)
 
-Acquired Probely (Nov 2024, developer-first DAST) and Invariant Labs (June 2025, AI/agentic security Guardrails - now part of the Snyk AI Trust Platform); earlier DeepCode (2020 -> Snyk Code). Platform positioned around securing AI-generated code and agentic applications. Pricing remains per-contributing-developer with Free/Team/Ignite/Enterprise tiers; AppRisk is an Enterprise add-on. Exact free-tier test limits and Enterprise pricing vary by source - verify at snyk.io.
+Acquired Probely (Nov 2024, developer-first DAST) and Invariant Labs (June 2025, AI/agentic security Guardrails - now part of the Snyk AI Trust Platform); earlier DeepCode (2020 -> Snyk Code). Platform positioned around securing AI-generated code and agentic applications. As of December 2026 Snyk's plans page shows two small-team flat-rate plans - Free ($0/month) and Team (from $25/month for teams of up to 10 developers) - and a credit-based enterprise Snyk Platform Subscription (pre-purchased credits at 1 credit = $1, spent across capabilities at a published rate card, measured per Active Contributor per day for most capabilities); the earlier Ignite tier is no longer listed, and AppRisk remains an Enterprise add-on.
 
 ## Related pages
 

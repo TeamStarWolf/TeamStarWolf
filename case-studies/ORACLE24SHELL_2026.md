@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 20 min (4,509 words at 230 words a minute)
+About 21 min (4,754 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -39,7 +39,7 @@ You run Oracle Database or a product that embeds it, you need the facts of Oracl
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
-[Database Security Reference](/DATABASE_SECURITY_REFERENCE.md), [Vulnerability Prioritization Reference](/VULNERABILITY_PRIORITIZATION_REFERENCE.md), [CVE Reference](/CVE_REFERENCE.md), [GhostCat (CVE-2020-1938)](/case-studies/GHOSTCAT_CVE_2020_1938.md)
+[Database Security Reference](/DATABASE_SECURITY_REFERENCE.md), [Vulnerability Prioritization Reference](/VULNERABILITY_PRIORITIZATION_REFERENCE.md), [CVE Reference](/CVE_REFERENCE.md), [Ghostcat (CVE-2020-1938)](/case-studies/GHOSTCAT_CVE_2020_1938.md)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
@@ -74,7 +74,7 @@ Evidence grade: **Confirmed** for the CVE, the CVSS score and vector, the affect
 | Reach | Pre-auth, over the network; Oracle says "via HTTPS", Xint reaches XDB's HTTP path through the default Oracle Net listener (TCP/1521), and on old releases through XDB HTTP on TCP/8080. The attacker must know the target database name (the service name is `<database>XDB`) |
 | Impact | Oracle: "takeover of XML Database". ZDI: code execution "in the context of the service account". Xint: a reverse shell as the `oracle` account, demonstrated on a default Oracle Database Free 23.26.3 for Linux x86-64 |
 | Affected (Oracle) | Oracle Database Server 19.3 to 19.32, 21.3 to 21.24, and 23.4.0 to 23.26.3 |
-| Fixed | This CVE: 19.33 or later and 23.26.4 or later, and 21.x via the December 2026 CSPU (**Reported**: Xint). Apply the full December update: the companion CVE-2026-127506 reaches 19.33 and 23.26.4 (**Reported**: Tenable) |
+| Fixed | This CVE: 19.33 or later and 23.26.4 or later, and 21.x via the December 2026 CSPU (**Reported**: Xint). Apply the full December update: the companion CVE-2026-127506 reaches 19.33 and 23.26.4 (**Confirmed**: Oracle's matrix for the range; **Reported**: Tenable for the advice) |
 | Origin | Present since Oracle 9.2.0.1 (2002) per Xint's code analysis (**Reported**) |
 | Discovery | Taisic Yun (@taisic_), reported to Oracle through the Trend Micro Zero Day Initiative (ZDI-26-1268) on 28 October 2026 |
 | In-the-wild (as of 16 Dec) | None confirmed; not in CISA KEV (2026.12.15); CISA SSVC Exploitation "none"; unverified third-party exploit code posted by 16 December |
@@ -128,7 +128,7 @@ Oracle, ZDI and Xint describe one bug but bound its impact differently, and the 
 
 | Date (2026 unless noted, UTC where given) | Event | Grade |
 |---|---|---|
-| 2001 | Oracle 9.0.1 has no special handling for an empty quoted user name in the XDB Authorization parser (Xint, from code analysis) | Reported |
+| 2001 | Oracle 9.0.1 predates the XDB Authorization handling that later introduces the flaw (Xint, from code analysis) | Reported |
 | 2002 | Oracle 9.2.0.1 adds that handling and introduces the underflow; the flaw is present from then through 23.26.3 (Xint; Tenable repeats this origin) | Reported |
 | 28 October | Taisic Yun reports the flaw to Oracle through the Trend Micro Zero Day Initiative (ZDI-26-1268, ZDI-CAN-36322) | Confirmed (ZDI) |
 | 15 December | Oracle publishes the fix in its December 2026 CSPU; the CVE record is published at 20:25:27Z; ZDI publishes ZDI-26-1268 as the coordinated public release | Confirmed (Oracle, ZDI) |
@@ -141,9 +141,9 @@ The ZDI advisory dates the report to Oracle to 28 October 2026 and the coordinat
 
 What makes Oracle24Shell notable is less the single-byte write than where the vulnerable code sits. XDB, the XML Database component, is installed with the database and its HTTP handler is present in a default configuration. On a modern release the handler is reachable through the Oracle Net listener itself, so an organization that exposes TCP/1521 for ordinary database clients may also be exposing the XDB HTTP path to the same unauthenticated callers, without having stood up a separate web server (**Reported**: Xint). On older releases the exposure was even plainer, with XDB HTTP and WebDAV listening on TCP/8080 by default (**Reported**: Xint).
 
-This is a familiar shape. A protocol endpoint that an operator thinks of as internal plumbing turns out to be a pre-authentication code path reachable from the network. The 2020 GhostCat flaw in Apache Tomcat was the same lesson on a different stack: the AJP connector, meant for a front-end web server to talk to Tomcat, was reachable and abusable before authentication where it was left exposed. The defensive move is the same in both cases: treat every listening port as attack surface, not only the ones that speak HTTP on the usual web ports, and reduce the set of callers that can reach them. See [the GhostCat study](/case-studies/GHOSTCAT_CVE_2020_1938.md) for the Tomcat case and [the Database Security Reference](/DATABASE_SECURITY_REFERENCE.md) for listener and network controls on Oracle and other database engines.
+This is a familiar shape. A protocol endpoint that an operator thinks of as internal plumbing turns out to be a pre-authentication code path reachable from the network. The 2020 Ghostcat flaw in Apache Tomcat was the same lesson on a different stack: the AJP connector, meant for a front-end web server to talk to Tomcat, was reachable and abusable before authentication where it was left exposed. The defensive move is the same in both cases: treat every listening port as attack surface, not only the ones that speak HTTP on the usual web ports, and reduce the set of callers that can reach them. See [the Ghostcat study](/case-studies/GHOSTCAT_CVE_2020_1938.md) for the Tomcat case and [the Database Security Reference](/DATABASE_SECURITY_REFERENCE.md) for listener and network controls on Oracle and other database engines.
 
-Because the listener is reachable on internal networks as well as from the internet, Tenable warns that a scan limited to public web servers will miss affected databases, and that affected databases reachable through the Oracle Net listener should be prioritized wherever they sit (**Reported**: Tenable). An internal-only database is not out of scope: it is in scope for any attacker who has already reached the internal network.
+Because the listener is reachable on internal networks as well as from the internet, Tenable warns that a review limited to public web servers could miss affected databases, and that affected databases reachable through the Oracle Net listener should be prioritized wherever they sit (**Reported**: Tenable). An internal-only database is not out of scope: it is in scope for any attacker who has already reached the internal network.
 
 ## Part 3: who found it, and how it was disclosed
 
@@ -157,7 +157,7 @@ On the name: Xint says it named the flaw Oracle24Shell, in its own words "hidden
 
 ### Patch, and where you cannot patch, reduce the surface
 
-Patching is the full remediation. Oracle publishes the fix in its December 2026 Critical Security Patch Update advisory of 15 December; Xint lists the fixed releases as 19.33 or later and 23.26.4 or later, with 21.x fixed through the December update (**Reported**: Xint). Apply the full December update, not only those releases: the companion CVE-2026-127506 (CVSS 9.9) affects through 19.33 and 23.26.4, so stopping at the releases that fix this one CVE leaves it exposed (**Reported**: Tenable). Because a single Oracle home can carry out-of-cycle patches, verify the applied patch id rather than reading only the base version (**Reported**: Tenable). For software and appliances that embed Oracle Database, the fix has to come from the supplier's updated image, so raise it with them rather than waiting for a local patch window (**Reported**: Tenable).
+Patching is the full remediation. Oracle publishes the fix in its December 2026 Critical Security Patch Update advisory of 15 December; Xint lists the fixed releases as 19.33 or later and 23.26.4 or later, with 21.x fixed through the December update (**Reported**: Xint). Apply the full December update, not only those releases: the companion CVE-2026-127506 (CVSS 9.9) affects through 19.33 and 23.26.4 (**Confirmed**: Oracle's matrix), so stopping at the releases that fix this one CVE leaves it exposed (**Reported**: Tenable for applying the full update). Verify the applied patch id in each Oracle home, not only the base version (**Reported**: Tenable); because a home can carry out-of-cycle patches, the base version alone can mislead (this study's reasoning). For software and appliances that embed Oracle Database, the fix has to come from the supplier's updated image, so raise it with them rather than waiting for a local patch window (**Reported**: Tenable).
 
 Where an emergency patch is not yet possible, the surface can be narrowed. Xint's guidance, in this study's words, is to allow the Oracle Net listener only from trusted clients and to disable or block the unused XDB HTTP presentation path (**Reported**: Xint). Tenable adds that you should check which applications use XDB before blocking it, so the change does not break them (**Reported**: Tenable). These are stop-gaps that shrink who can reach the vulnerable parser; they are not a substitute for the patch.
 
@@ -178,7 +178,7 @@ Because no post-exploitation activity has been observed in the wild, this study 
 
 ### The vulnerability-management lens
 
-CVE-2026-127507 is not in CISA's Known Exploited Vulnerabilities catalog (version 2026.12.15, read 16 December 2026), and the CVE record's CISA SSVC assessment records Exploitation "none" while marking the flaw Automatable "yes" with Technical Impact "total" (**Confirmed**: CISA), so the KEV remediation clock that **BOD 26-04, "Prioritizing Security Updates Based on Risk,"** sets for US federal agencies does not yet apply to it. That absence should not be read as permission to wait, and the SSVC signals point the other way: a CVSS 9.8 pre-authentication remote code execution in a default component of a widely deployed database, with a public technical write-up and unverified exploit code circulating by 16 December, is an emergency-patch candidate on its own merits. KEV listing, if it comes, would confirm what the severity and reachability already indicate rather than change the decision.
+CVE-2026-127507 is not in CISA's Known Exploited Vulnerabilities catalog (version 2026.12.15, read 16 December 2026), and the CVE record's CISA SSVC assessment records Exploitation "none" (**Confirmed**: CISA). That absence is not permission to wait. For US federal civilian agencies, **BOD 26-04, "Prioritizing Security Updates Based on Risk,"** sets a remediation deadline from four inputs, not from KEV status alone: asset exposure, KEV status, exploit automation and technical impact. The CVE record marks this flaw Automatable "yes" with Technical Impact "total" (**Confirmed**: CISA), and on those values the directive's Table 1 requires remediation within 3 calendar days on a publicly exposed asset (one reachable from outside the agency network at a routable IP) and within 60 days on one that is not, the clock starting at whichever comes first: CISA adding the CVE to KEV, or the agency identifying it on an asset. A later KEV listing shortens the 60-day case to 3 days and adds a forensic triage (**Confirmed**: CISA's directive, with Table 1 as published by CERT/CC). The directive's Phase III obligations, these timelines included, took effect 180 days after its 10 June 2026 issuance, so they bind now (**Confirmed**: CISA). The practical reading is the opposite of waiting: for a federal agency the deadline runs from the day the database is found, KEV listing or not, and the severity and reachability make an emergency patch the right call for everyone else. See [the Vulnerability Management Reference](/VULNERABILITY_MANAGEMENT_REFERENCE.md).
 
 Two program points follow. First, measure exposure by network reachability rather than internet exposure alone: the affected surface is the Oracle Net listener, which is routinely reachable inside the perimeter, so an external-only scan understates the risk. Second, track remediation by applied patch id per Oracle home, not by the base release, since a home can be patched out of cycle. See [the Vulnerability Prioritization Reference](/VULNERABILITY_PRIORITIZATION_REFERENCE.md) and [the Vulnerability Management Reference](/VULNERABILITY_MANAGEMENT_REFERENCE.md).
 
@@ -194,7 +194,7 @@ Two program points follow. First, measure exposure by network reachability rathe
 
 - **Default-on components are attack surface.** XDB's HTTP handler was present and reachable without anyone choosing to deploy a web service. Inventory what each listener actually exposes, not only the services you meant to run.
 - **Latent bugs outlive their authors.** A one-byte write introduced in 2002 survived 24 years of releases. Old code paths in widely deployed software repay systematic re-analysis; Xint says it "works systematically, analyzing a wide range of code paths", which is how it describes finding this one.
-- **Patch cadence meets disclosure timing.** Oracle's Critical Security Patch Updates ship monthly, on the third Tuesday, alongside the quarterly Critical Patch Updates; the fix, the CVE record and the ZDI advisory were public on 15 December and the finders' write-up the next day, before any exploit had been proven to work. The window to patch ahead of a working public exploit is real but short.
+- **Patch cadence meets disclosure timing.** Oracle now ships a security update every month on the third Tuesday, a Critical Security Patch Update in the months between its quarterly Critical Patch Updates; the fix, the CVE record and the ZDI advisory were public on 15 December and the finders' write-up the next day, before any exploit had been proven to work. The window to patch ahead of a working public exploit is real but short.
 - **Read each record's words and keep them apart.** Oracle records "takeover of XML Database"; ZDI records code execution "in the context of the service account"; the finders demonstrate a reverse shell as the `oracle` account. All three belong in the record, each with its grade.
 
 ## Sources
@@ -207,12 +207,13 @@ Each source is cited at the page read, with the title as the page shows it. The 
 - Trend Micro Zero Day Initiative, advisory ZDI-26-1268 (ZDI-CAN-36322), "Oracle Database XML DB Authorization Parsing Integer Underflow Remote Code Execution Vulnerability" (15 December 2026; CVSS 9.8; "execute code in the context of the service account"; disclosure timeline 2026-10-28 reported to vendor, 2026-12-15 coordinated public release; credit "Taisic Yun (@taisic_) of Theori, with Xint"), https://www.zerodayinitiative.com/advisories/ZDI-26-1268/; read 16 December 2026.
 - Tenable, "Oracle24Shell (CVE-2026-127507): Frequently asked questions about remote code execution vulnerability in Oracle Database" (by Satnam Narang and Alexis Clark, 16 December 2026), for the exploitation status (quoting Xint), the "apply the full December update" guidance and the companion CVE-2026-127506 range, the check-which-apps-use-XDB step, the Linux x86-64 demonstration platform, and the unverified third-party exploit claim, https://www.tenable.com/blog/oracle24shell-cve-2026-127507-frequently-asked-questions-about-remote-code-execution; read 16 December 2026.
 - CISA, Known Exploited Vulnerabilities catalog, checked for CVE-2026-127507 and not found, https://www.cisa.gov/known-exploited-vulnerabilities-catalog (feed: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json); read 16 December 2026.
-- CISA, Binding Operational Directive BOD 26-04, "Prioritizing Security Updates Based on Risk," https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk; read 16 December 2026.
+- CISA, Binding Operational Directive BOD 26-04, "Prioritizing Security Updates Based on Risk," for the four Table 1 inputs (asset exposure, KEV status, exploit automation, technical impact), the clock that starts at whichever comes first of a KEV listing or the agency identifying the vulnerability on an asset, the "& forensic triage" meaning, and the Phase III start 180 days after the 10 June 2026 issuance, https://www.cisa.gov/news-events/directives/bod-26-04-prioritizing-security-updates-based-risk; read 16 December 2026.
+- CERT Coordination Center (CERT/CC), SSVC project, `data/csv/cisa/cisa_bod_26_04_1_0_0.csv` at commit 396ade55, for BOD 26-04 Table 1 as data (with Automatable "yes" and Technical Impact "total": 3 days if publicly exposed and 60 days if not when the CVE is not in KEV, and 3 days with forensic triage once it is in KEV), https://github.com/CERTCC/SSVC/blob/396ade559cb90a52b4af5b4887a1db06b81dd5e4/data/csv/cisa/cisa_bod_26_04_1_0_0.csv; read 16 December 2026.
 - MITRE ATT&CK v20.0, as shipped in the library, for the technique identifiers.
 
 ## Related references
 
-- [GhostCat (CVE-2020-1938)](/case-studies/GHOSTCAT_CVE_2020_1938.md), the Apache Tomcat AJP connector flaw: another default listener reachable before authentication
+- [Ghostcat (CVE-2020-1938)](/case-studies/GHOSTCAT_CVE_2020_1938.md), the Apache Tomcat AJP connector flaw: another default listener reachable before authentication
 - [NemesIIS and IIS2Bleed (CVE-2026-142748 and CVE-2026-145705)](/case-studies/NEMESIIS_IIS2BLEED_2026.md), the same-month pre-authentication flaws in Microsoft's web stack
 - [Log4Shell (CVE-2021-44228)](/case-studies/LOG4SHELL.md), a latent flaw in a ubiquitous component that became universal exposure overnight
 - [Database Security Reference](/DATABASE_SECURITY_REFERENCE.md), [Vulnerability Prioritization Reference](/VULNERABILITY_PRIORITIZATION_REFERENCE.md), [Vulnerability Management Reference](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [CVE Reference](/CVE_REFERENCE.md)

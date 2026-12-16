@@ -68,7 +68,7 @@ Notes: Origin (Xint). Report and channel (ZDI). Fix and record publication (Orac
 - On current releases it is reached through the Oracle Net listener on TCP/1521, the same port ordinary clients use.
 - On the 9.2 and 10.2 releases the XDB HTTP service listened on TCP/8080 by default.
 - The listener is reachable on internal networks too, so an external web scan could miss an affected database.
-Caption: Treat every listening port as attack surface, not only the web ports; GhostCat taught the same lesson on Tomcat's AJP.
+Caption: Treat every listening port as attack surface, not only the web ports; Ghostcat taught the same lesson on Tomcat's AJP.
 Notes: Default XDB handler and listener reach (Xint). Legacy 8080 (Xint). Internal reachability and the scan caution (Tenable).
 
 ## PART 3 | A named researcher, reported through the Zero Day Initiative
@@ -98,9 +98,9 @@ Notes: Full-update guidance and the patch-id check (Tenable). Fixed versions (Xi
 - Little flaw-specific detection content exists one day after disclosure; this deck invents no signatures.
 - A database host spawning an operating-system shell under the oracle account is anomalous and worth alerting on.
 - Unexpected HTTP-presentation connections to XDB service names from untrusted sources are worth logging at the listener.
-- Not in KEV and SSVC Exploitation none, so no BOD 26-04 clock yet, but a 9.8 pre-auth RCE in a default component warrants emergency patching.
+- Not in KEV, but BOD 26-04 already binds federal agencies on these values (automatable, total impact): 3 days if the asset is publicly exposed, 60 if not, from when it is found; a KEV listing cuts 60 to 3 and adds forensic triage.
 Caption: Measure exposure by network reachability, not internet exposure alone, and track remediation by patch id.
-Notes: Detection lines are this deck's own reasoning (Inferred), to be baselined per environment. KEV absence, SSVC and BOD 26-04 (CISA). Reachability and patch-id tracking (Tenable).
+Notes: Detection lines are this deck's own reasoning (Inferred), to be baselined per environment. KEV absence and SSVC (CISA). BOD 26-04 Table 1 timelines (CISA's directive; CERT/CC's published Table 1); Phase III in effect since 180 days after the 10 June 2026 issuance. Reachability and patch-id tracking (Tenable).
 
 ## MITRE MAPPINGS | Two techniques shown in the lab, and nothing observed beyond them
 
@@ -124,6 +124,6 @@ Notes: Exploitation status (CISA; Tenable; Xint). Fixed-release dates and legacy
 
 - **Default-on components are attack surface.** XDB's HTTP handler was reachable without anyone choosing to deploy a web service.
 - **Latent bugs outlive their authors.** A one-byte write from 2002 survived 24 years of releases.
-- **Patch cadence meets disclosure timing.** Oracle's CSPUs ship monthly on the third Tuesday; the records were public 15 December, the write-up the next day, before any exploit was proven.
+- **Patch cadence meets disclosure timing.** Oracle ships a security update every third Tuesday (a CSPU between the quarterly CPUs); the records were public 15 December, the write-up the next day, before any exploit was proven.
 - **Keep each record's words apart.** Oracle records XDB takeover; ZDI records service-account code execution; the finders demonstrate a reverse shell.
 Notes: Default surface and reach (Xint). Origin (Xint). Monthly CSPU cadence and records-before-write-up (Oracle advisory; ZDI; Xint). The three records (Oracle; ZDI; Xint).

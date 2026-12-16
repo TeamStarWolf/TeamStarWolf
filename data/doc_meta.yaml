@@ -3260,7 +3260,7 @@ pages:
     level: "Intermediate"
     read_when: "You run Oracle Database or a product that embeds it, you need the facts of Oracle24Shell (CVE-2026-127507) one day after disclosure, or you want to decide how to patch, restrict the listener, and tell Oracle's advisory language apart from the finders' demonstrated impact"
     start_at: "[Executive summary](#executive-summary), [Part 4: the defender view](#part-4-the-defender-view), [MITRE mappings](#mitre-mappings)"
-    pairs_with: "[Database Security Reference](/DATABASE_SECURITY_REFERENCE.md), [Vulnerability Prioritization Reference](/VULNERABILITY_PRIORITIZATION_REFERENCE.md), [CVE Reference](/CVE_REFERENCE.md), [GhostCat (CVE-2020-1938)](/case-studies/GHOSTCAT_CVE_2020_1938.md)"
+    pairs_with: "[Database Security Reference](/DATABASE_SECURITY_REFERENCE.md), [Vulnerability Prioritization Reference](/VULNERABILITY_PRIORITIZATION_REFERENCE.md), [CVE Reference](/CVE_REFERENCE.md), [Ghostcat (CVE-2020-1938)](/case-studies/GHOSTCAT_CVE_2020_1938.md)"
     reviewed: null
   case-studies/ORACLE_PEOPLESOFT_SHINYHUNTERS_2026.md:
     audience: "Higher education and public-sector IT and security leaders, ERP and PeopleSoft administrators, vulnerability management leads, detection engineers and incident responders"

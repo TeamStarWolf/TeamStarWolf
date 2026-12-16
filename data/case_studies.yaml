@@ -3676,6 +3676,20 @@ studies:
       - {"date": "2017-08-03", "label": "GAO-17-614 assesses the response to 19 US-CERT recommendations"}
       - {"date": "2018-11-13", "label": "GAO-19-143R follow-up: 51 of 80 recommendations implemented"}
       - {"date": "2020-07-07", "label": "The FBI publicly attributes the theft to China"}
+  case-studies/ORACLE24SHELL_2026.md:
+    kind: "vulnerability"
+    title: "Oracle24Shell: A Pre-Authentication RCE in Oracle Database XML DB (CVE-2026-127507)"
+    start: "2026-12"
+    end: "2026-12"
+    sectors: ["technology"]
+    cves: ["CVE-2026-127507", "CVE-2020-1938", "CVE-2026-142748", "CVE-2026-145705", "CVE-2021-44228"]
+    actors: []
+    tags: ["Oracle", "Oracle Database", "XML DB", "XDB", "Oracle24Shell", "pre-auth RCE", "listener", "default configuration"]
+    pdf: "Oracle24Shell_2026_Case_Study.pdf"
+    events:
+      - {"date": "2002", "label": "The underflow is introduced in Oracle 9.2.0.1 and persists through 23.26.3, per Xint's code analysis"}
+      - {"date": "2026-12-15", "label": "Oracle fixes CVE-2026-127507 in its December 2026 Critical Security Patch Update (CVE record published 20:25:27Z)"}
+      - {"date": "2026-12-16", "label": "Xint discloses Oracle24Shell with a demo; vendors publish analyses; the CVE is not in CISA KEV; unverified exploit code appears"}
   case-studies/ORACLE_PEOPLESOFT_SHINYHUNTERS_2026.md:
     kind: "campaign"
     title: "Oracle PeopleSoft CVE-2026-35273 and the ShinyHunters Mass Exploitation of 2026: A Case Study"

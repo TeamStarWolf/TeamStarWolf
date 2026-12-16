@@ -1864,6 +1864,7 @@ Implementing Zero Trust is a multi-year journey. A phased approach reduces risk,
 Objectives: Know what you have; enforce MFA everywhere; centralise identity
 
 Key Activities:
+
 | Activity | Tool/Standard |
 |---------|-------------|
 | Complete device inventory | CMDB + MDM discovery + network scanning |
@@ -1882,6 +1883,7 @@ Success Criteria: 100% MFA adoption; complete device and app inventory; SSO for 
 Objectives: Establish device trust; connect device compliance to access decisions; begin ZTNA pilot
 
 Key Activities:
+
 | Activity | Tool/Standard |
 |---------|-------------|
 | Deploy MDM and enroll all devices | Microsoft Intune / Jamf Pro / VMware Workspace ONE |
@@ -1899,6 +1901,7 @@ Success Criteria: 90%+ device MDM enrollment; CA policies in enforcement mode; V
 Objectives: Eliminate flat network zones; enforce micro-segmentation; deploy service mesh
 
 Key Activities:
+
 | Activity | Tool/Standard |
 |---------|-------------|
 | Map all network flows (passive observation) | Network flow tools: Illumio, Guardicore, AWS VPC Flow Logs |
@@ -1917,6 +1920,7 @@ Success Criteria: No flat /8 or /16 segments for critical apps; east-west traffi
 Objectives: Implement continuous posture monitoring; automate policy enforcement
 
 Key Activities:
+
 | Activity | Tool/Standard |
 |---------|-------------|
 | Deploy UEBA for insider threat detection | Microsoft Sentinel UEBA / Securonix / Exabeam |
@@ -1935,6 +1939,7 @@ Success Criteria: MTTD < 1 hour; automated playbooks handling 50%+ of alerts; ac
 Objectives: Achieve CISA ZTMM Optimal rating; implement ML-driven risk scoring
 
 Key Activities:
+
 | Activity | Tool/Standard |
 |---------|-------------|
 | Deploy ML-based risk scoring | Azure AD Identity Protection / Okta ThreatInsight |

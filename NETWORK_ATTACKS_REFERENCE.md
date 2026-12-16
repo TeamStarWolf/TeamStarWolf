@@ -1462,6 +1462,7 @@ smbclient -N //192.168.1.10/C$  # attempt anonymous admin share access
 Zeek (formerly Bro) generates structured logs from network traffic. Each protocol has a corresponding log file.
 
 Key log files:
+
 | Log | Contents | Key Fields |
 |---|---|---|
 | conn.log | All connections | orig_h, resp_h, proto, service, duration, orig_bytes, resp_bytes, conn_state |

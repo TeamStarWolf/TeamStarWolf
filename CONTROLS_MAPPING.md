@@ -247,6 +247,7 @@ See [COVERAGE_SCHEMA.md](COVERAGE_SCHEMA.md) for the full data model and scoring
 ### Vendor to NIST 800-53 Control Mapping Reference
 
 Identity and Access Management
+
 | Vendor / Solution | NIST 800-53 Controls | Description |
 |---|---|---|
 | Okta / Azure AD / Ping | AC-2, AC-3, IA-2, IA-5, IA-8 | Identity providers mapping access to controls |
@@ -257,6 +258,7 @@ Identity and Access Management
 | Duo Security | IA-2(1), IA-2(2), IA-2(8), IA-2(12) | MFA enforcement |
 
 Endpoint Security
+
 | Vendor / Solution | NIST 800-53 Controls | Description |
 |---|---|---|
 | CrowdStrike Falcon | SI-3, SI-7, SI-16, AU-12, IR-4 | EDR/AV, IOA detection, threat hunting |
@@ -266,6 +268,7 @@ Endpoint Security
 | Tanium | CM-1, CM-2, CM-6, SI-2, SI-3 | Endpoint management + vulnerability scanning |
 
 Network Security
+
 | Vendor / Solution | NIST 800-53 Controls | Description |
 |---|---|---|
 | Palo Alto Networks NGFW | SC-7, SC-8, SI-3, AC-17 | Next-gen firewall with app-ID and threat prevention |
@@ -276,6 +279,7 @@ Network Security
 | Akamai Enterprise App Access | AC-17, SC-7, IA-8 | ZTNA platform |
 
 Security Operations / SIEM
+
 | Vendor / Solution | NIST 800-53 Controls | Description |
 |---|---|---|
 | Splunk Enterprise Security | AU-2, AU-3, AU-6, IR-4, IR-5, SI-4 | SIEM with UBA and SOAR |
@@ -285,6 +289,7 @@ Security Operations / SIEM
 | Palo Alto Cortex XSIAM | AU-2, AU-6, IR-4, SI-4 | AI-driven SOC platform |
 
 Vulnerability and Compliance
+
 | Vendor / Solution | NIST 800-53 Controls | Description |
 |---|---|---|
 | Tenable.io / Nessus | RA-3, RA-5, SI-2, CA-7 | Vulnerability scanning and assessment |
@@ -295,6 +300,7 @@ Vulnerability and Compliance
 | Lacework FortiCNAPP | AU-2, RA-5, CM-6, IR-4 | Cloud security + behavioral detection |
 
 Email Security
+
 | Vendor / Solution | NIST 800-53 Controls | Description |
 |---|---|---|
 | Proofpoint | SI-3, SC-8, SC-28, SC-7 | Advanced threat protection for email |

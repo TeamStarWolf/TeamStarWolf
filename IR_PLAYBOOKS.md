@@ -578,6 +578,7 @@ ALWAYS check before paying:
 - Europol No More Ransom partners: law enforcement regularly seizes keys during group takedowns
 
 Payment Decision Framework
+
 | Scenario | Recommended Decision |
 |---|---|
 | Clean offline backups available, RTO acceptable | Do not pay: restore from backup |

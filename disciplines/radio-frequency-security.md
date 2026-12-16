@@ -147,6 +147,7 @@ Z-Wave attack surface:
 RFID (Radio Frequency Identification) and NFC (Near Field Communication) are contact-less identification technologies widely deployed in physical access control, transit cards, payment systems, and asset tracking.
 
 Frequency bands and common systems:
+
 | Frequency | Technology | Common Systems |
 |-----------|-----------|----------------|
 | 125 kHz LF | EM4100, HID Prox, AWID | Older building access cards (extremely common, no encryption) |

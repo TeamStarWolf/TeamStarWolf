@@ -169,6 +169,7 @@ XPath Injection
 ### A04 Insecure Design
 
 STRIDE Threat Modeling
+
 | Threat | Property Violated | Example |
 |--------|------------------|---------|
 | Spoofing | Authentication | Fake login as another user |
@@ -351,6 +352,7 @@ sqlmap -r request.txt --level=3 --risk=2
 ```
 
 Common Tamper Scripts
+
 | Tamper | Purpose |
 |--------|---------|
 | `space2comment` | Replace spaces with `/**/` |
@@ -661,6 +663,7 @@ hashcat -m 16500 jwt.txt -a 3 ?a?a?a?a?a?a
 ```
 
 JWT Vulnerabilities
+
 | Vulnerability | Description | Test |
 |--------------|-------------|------|
 | alg: none | No signature validation | Change alg to none, remove signature |
@@ -725,6 +728,7 @@ Burp Sequencer Analysis
 ### Password Hashing
 
 Secure Algorithms
+
 | Algorithm | Recommended Parameters | Notes |
 |-----------|----------------------|-------|
 | Argon2id | m=65536, t=3, p=4 | OWASP first choice |
@@ -764,6 +768,7 @@ Core Workflow Setup
 ```
 
 Intruder Attack Types
+
 | Mode | Use Case | Example |
 |------|----------|---------|
 | Sniper | Single position, one wordlist | Password bruteforce |
@@ -772,6 +777,7 @@ Intruder Attack Types
 | Cluster Bomb | Multiple positions, all combinations | Full username x password bruteforce |
 
 Essential Burp Extensions
+
 | Extension | Purpose |
 |-----------|---------|
 | Autorize | Automatic access control testing with low-priv session |
@@ -858,6 +864,7 @@ testssl.sh --headers https://target.com
 ```
 
 Header Reference
+
 | Header | Recommended Value | Protects Against |
 |--------|------------------|-----------------|
 | `Strict-Transport-Security` | `max-age=31536000; includeSubDomains; preload` | SSL stripping, downgrade |
@@ -1339,6 +1346,7 @@ go-ftw run -d /path/to/CRS/tests/regression/
 ### AWS WAF v2
 
 Key Managed Rule Groups
+
 | Rule Group | Protects Against |
 |-----------|-----------------|
 | `AWSManagedRulesCommonRuleSet` | OWASP Top 10 common attacks |
@@ -1638,6 +1646,7 @@ Data Flow Diagram Process
 5. Rate risks: OWASP Risk Rating = Likelihood x Impact
 
 OWASP ASVS Verification Framework
+
 | Level | Use Case |
 |-------|---------|
 | L1 (Opportunistic) | All software; automated testing sufficient |
@@ -1739,6 +1748,7 @@ Phase 5 Manual Deep Testing
 ### Complete Tool Reference
 
 Reconnaissance
+
 | Tool | Command | Purpose |
 |------|---------|---------|
 | amass | `amass enum -d target.com` | Subdomain enumeration |
@@ -1750,6 +1760,7 @@ Reconnaissance
 | crt.sh | `curl crt.sh/?q=%.target.com&output=json` | CT log search |
 
 Scanning
+
 | Tool | Command | Purpose |
 |------|---------|---------|
 | nuclei | `nuclei -u target -t cves/ -t exposures/` | Template-based scanning |
@@ -1778,6 +1789,7 @@ ffuf -w /opt/SecLists/Discovery/DNS/subdomains-top1million-5000.txt \
 ```
 
 Exploitation Tools
+
 | Tool | Use Case |
 |------|---------|
 | Burp Suite Pro | Full web app pentest platform |

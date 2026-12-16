@@ -1067,6 +1067,7 @@ Prohibited uses:
 - Creating deepfakes or AI-generated disinformation.
 
 Data classification rules for AI inputs:
+
 | Data Classification | External AI (ChatGPT/Claude.ai) | Enterprise AI (self-hosted/contracted) | Notes |
 |--------------------|--------------------------------|----------------------------------------|-------|
 | Public | Permitted | Permitted | |
@@ -1188,6 +1189,7 @@ Red Team Cadence:
 ### AI Incident Response
 
 Incident Categories:
+
 | Category | Examples | Severity |
 |----------|----------|----------|
 | Prompt injection / manipulation | AI manipulated into taking unauthorized actions | High |

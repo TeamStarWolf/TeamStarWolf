@@ -317,6 +317,7 @@ suricata -q 0 -c /etc/suricata/suricata.yaml -l /var/log/suricata/
 ```
 
 Action Semantics in IPS Mode
+
 | Action | IDS Mode | IPS Mode |
 |--------|----------|----------|
 | `alert` | Log event | Log event, pass packet |
@@ -1246,6 +1247,7 @@ JA3 hash:    a0e9f5d64349fb13191bc781f81f42e1  ← Cobalt Strike default
 ```
 
 Notable JA3 Hashes (Malware):
+
 | Hash | Malware / Tool |
 |------|----------------|
 | `a0e9f5d64349fb13191bc781f81f42e1` | Cobalt Strike default beacon |
@@ -1417,6 +1419,7 @@ IEEE 802.1X is the port-based network access control standard. It uses the Exten
 ```
 
 EAP Methods:
+
 | Method | Auth Type | Security | Use Case |
 |--------|-----------|---------|---------|
 | EAP-TLS | Client certificate | Highest | Corp devices with PKI |
@@ -1675,6 +1678,7 @@ routing-options {
 For volumetric DDoS, the only effective mitigation is scrubbing at or near the source:
 
 Commercial Cloud Scrubbing:
+
 | Provider | Capacity | Method |
 |----------|---------|--------|
 | Cloudflare Magic Transit | 100+ Tbps | Anycast BGP; automatic mitigation |

@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 13 min (2,910 words at 230 words a minute)
+About 13 min (2,911 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -72,7 +72,7 @@ No review recorded yet
 
 **Editions & licensing.** Per-user, per-month subscription priced on Duo's editions page (read December 2026): Free ($0, up to 10 users, for pilots), Essentials ($3), Advantage ($6, marked most popular) and Premier ($9) per user per month. Licenses are self-service in increments of 10 under 100 users and 25 over 100; enterprise rates are negotiated and typically below list. On that page's comparison table, Essentials and higher add Duo Directory, phishing-resistant MFA, complete passwordless, an AI assistant, single sign-on, unlimited applications and Trusted Endpoints. Advantage and higher add Cisco Identity Intelligence (cross-identity visibility and analytics, ISPM and ITDR), Duo Passport, session theft protection, device health checks, Active Directory Defense and Risk-Based Authentication. Premier adds privileged session controls (Privileged Infrastructure Access), VPN-less remote access to private resources (Duo Network Gateway), security agent verification and agent governance, plus the fullest Passport experience (unverified as of December 2026: the table ticks Duo Passport identically for Advantage and Premier and names no Premier-only Passport feature).
 
-Duo is also bundled into Cisco's User Protection Suite, which currently includes Duo Advantage (Cisco User Protection Suite At-a-Glance, read December 2026). Per Cisco's User Protection Suite Offer Description, customers who bought the suite before December 4, 2024 keep Duo Premier; that specific cutover wording was not re-read directly this pass (December 2026).
+Duo is also bundled into Cisco's User Protection Suite, which currently includes Duo Advantage (Cisco User Protection Suite At-a-Glance, read December 2026). Customers who bought the suite before December 4, 2024 keep Duo Premier, according to Cisco's User Protection Suite Offer Description (unverified as of December 2026: the cutover sentence could not be read in the published document).
 
 Three Cisco-sold AWS Marketplace listings (sold by Cisco Systems, Inc., read December 2026) price the editions directly: Duo Essentials at $1,800, Duo Advantage at $3,600 and Duo Premier at $5,400, each per 50 users on a 12-month contract ($36, $72 and $108 per user per year, matching the $3, $6 and $9 per-user-per-month list rates), with 24- and 36-month and custom private-offer options.
 
@@ -135,7 +135,7 @@ A tester looks for the SMS fallback, the remembered-device skip and the app left
 
 **Validation signals (actually working?)**
 - /admin/v2/logs/authentication records with result == 'success' AND a real factor (duo_push, passcode, sms_passcode, phone_call, yubikey_passcode, u2f_token): proves a second factor was genuinely completed for that login.
-- result == 'denied' with a policy-driven reason (denied_by_policy, locked_out, location_restricted, factor_restricted, out_of_date, no_duo_certificate_present for Trusted Endpoints, deny_unenrolled_user, all in the Admin API reference as read December 2026; the reason anomalous_push is not in that reference and is left unverified as of December 2026): proves active blocking, not just configuration.
+- result == 'denied' with a policy-driven reason (denied_by_policy, locked_out, location_restricted, factor_restricted, out_of_date, no_duo_certificate_present for Trusted Endpoints, deny_unenrolled_user, all in the Admin API reference as read December 2026; the reason anomalous_push is not in that reference (unverified as of December 2026)): proves active blocking, not just configuration.
 - result == 'fraud' (user hit 'report fraud' on a push): proves push-phishing/MFA-fatigue resistance is operating.
 - Distinguish configured-vs-effective: result == 'success' with factor == 'remembered_device' or 'trusted_network' means the policy let the user SKIP a live factor: it counts as success but is NOT proof a fresh second factor ran.
 
@@ -216,7 +216,7 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-Duo remains a Cisco Security product and is positioned inside Cisco's identity-centric Secure Access (SSE) and ITDR strategy. Cisco Identity Intelligence (ITDR and identity security posture) is delivered via Cisco Security Cloud Control and feeds context to Duo, Cisco Secure Access, and Cisco XDR; on Duo's editions page (read December 2026) it is part of Duo Advantage and higher. Whether it is also included with Cisco Secure Access subscriptions, with the standalone CII dashboard sold separately, is unverified as of December 2026 (the editions page does not state it). Duo Passport (re-authentication without a new prompt on trusted devices) and Risk-Based Authentication are recent capabilities, both in Advantage and higher on that page. Tier list pricing is Free $0, Essentials $3, Advantage $6 and Premier $9 per user per month (Duo editions page, read December 2026), with Trusted Endpoints in Essentials and Passport in Advantage. Cisco completed its roughly $28B acquisition of Splunk on March 18, 2024, strengthening Duo and identity telemetry into Splunk-based SIEM. Confirm the current edition matrix before relying on tier specifics.
+Duo remains a Cisco Security product and is positioned inside Cisco's identity-centric Secure Access (SSE) and ITDR strategy. Cisco Identity Intelligence (ITDR and identity security posture) is delivered via Cisco Security Cloud Control and feeds context to Duo, Cisco Secure Access, and Cisco XDR; on Duo's editions page (read December 2026) it is part of Duo Advantage and higher. Whether it is also included with Cisco Secure Access subscriptions, with the standalone CII dashboard separate, is unverified as of December 2026 (the editions page does not state it). Duo Passport (re-authentication without a new prompt on trusted devices) and Risk-Based Authentication are recent capabilities, both in Advantage and higher on that page. Tier list pricing is Free $0, Essentials $3, Advantage $6 and Premier $9 per user per month (Duo editions page, read December 2026), with Trusted Endpoints in Essentials and Passport in Advantage. Cisco completed its roughly $28B acquisition of Splunk on March 18, 2024, strengthening Duo and identity telemetry into Splunk-based SIEM. Confirm the current edition matrix before relying on tier specifics.
 
 ## Related pages
 

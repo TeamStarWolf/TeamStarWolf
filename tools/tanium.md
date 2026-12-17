@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 11 min (2,428 words at 230 words a minute)
+About 13 min (3,035 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -67,15 +67,19 @@ No review recorded yet
 - Tanium Reveal: sensitive-data discovery (DLP-style)
 - Tanium Integrity Monitor, Benchmark, Certificate Manager, SBOM: file integrity, config scoring, cert and software-bill-of-materials visibility
 - Tanium Automate: no-code orchestration/workflow automation
-- Tanium Ask: agentic AI assistant (launched Converge 2025) for natural-language troubleshooting and remediation
+- Tanium Ask: agentic AI assistant for natural-language troubleshooting and remediation (announced 15 October 2025 as Tanium Ask Agent, available to eligible Tanium Cloud customers in the U.S. Commercial and UK regions; presented at Converge 2025 in November 2025 as Tanium Ask)
 - Tanium Performance: digital employee experience / endpoint performance monitoring
 - Autonomous Endpoint Management (AEM) engine: AI recommendations, peer-success benchmarking and automated/zero-touch actions driven by customer risk thresholds
 
 **Architecture & deployment.** Agent-based. A lightweight Tanium Client on each endpoint forms a dynamic 'linear chain' peer-to-peer ring per network segment, so queries and actions propagate endpoint-to-endpoint rather than each agent calling home: this is what delivers 15-second-scale answers across very large estates with minimal bandwidth and few collectors. Delivered as Tanium Cloud (vendor-hosted SaaS, now the default) or as a customer-managed on-prem/private-cloud Core Platform server. Modules are activated on the same agent/console (no per-capability agent). Zones/edge servers relay to endpoints that cannot reach the core directly.
 
-**Editions & licensing.** Licensed per endpoint (seat) with modules packaged into solution bundles (e.g. Client Management = Discover, Patch, Deploy, Asset, Performance, Enforce, Provision; plus security bundles for Comply, Threat Response, Reveal, Impact, etc.). Bundles and included modules vary heavily by contract; AEM is the overarching subscription framing. New customers typically require a mandatory onboarding/deployment service. Pricing is quote-based via sales/channel.
+**Editions & licensing.** Licensed per endpoint (seat), with modules grouped into solution bundles; included modules vary heavily by contract. Tanium's documentation publishes the current packaging (docs.tanium.com, "Tanium Solutions & Bundles (as of November 2025)", read 16 December 2026): the solutions are Core, Endpoint Management, Exposure Management, Security Operations and Endpoint Expansion, several with Standard/Plus tiers (Exposure Management also has an EASM tier, Endpoint Expansion covers Mobile and Operational Technology). For example, Endpoint Management Standard covers Patch, Deploy, Performance and the Connector for Microsoft Intune, and Plus adds Provision, Enforce and Investigate; Exposure Management Standard covers Comply and SBOM, and Plus adds Integrity Monitor and Reveal; Security Operations covers Threat Response and Impact. The "Client Management" bundle (Discover, Patch, Deploy, Asset, Performance, Enforce and Provision) is Tanium's pre-September 2023 packaging (docs.tanium.com, "Tanium Suites & Bundles (prior to September 2023)"). AEM / Autonomous IT is the overarching subscription framing, and new customers typically require a mandatory onboarding/deployment service.
 
-**Key integrations.** ServiceNow (deep bi-directional ITSM/CMDB; 2024 integration enables end-to-end and zero-touch patch workflows and the Tanium AI Agent for ServiceNow); Microsoft: Intune connector (added 2025), Sentinel, Defender, Entra; SIEM/SOAR: Splunk, Microsoft Sentinel, Palo Alto Cortex XSOAR; Cloud: AWS, Azure, GCP asset/data flows; Identity: Active Directory / Entra ID; Flexera, Qualys and other vuln/asset tools via connect/feed.
+Pricing is usually quote-based via sales/channel, but Tanium publishes list prices on AWS Marketplace (sold by Tanium Inc, as SaaS; read 16 December 2026). Two listings are priced per unit (the pricing tables give no unit size; AWS's generated listing summaries say a unit maps to a managed endpoint - confirm the unit with Tanium) on 1-, 12-, 24- or 36-month contracts, with longer terms billed as exact multiples of the monthly rate: "Tanium Inc Cloud" lists Tanium Core $5,250, Endpoint Management $3,000, Risk & Compliance $1,875 and Incident Response $1,875 per month, and "Tanium Inc On-Prem" lists $4,750, $2,750, $1,687.50 and $1,687.50 for the same four dimensions. A third listing, "Tanium Inc Atlas - Cloud - 0 to 1k EPs" (for organizations with 1,000 endpoints or fewer), is offered on 1- or 12-month terms at one set price for up to 1,000 endpoints with no per-device fees; its dimension cells show only token amounts (for example $0.001 per month), so the set price is not given on the listing. These marketplace dimension names (Core, Endpoint Management, Risk & Compliance, Incident Response) predate the current solution families above.
+
+On the Microsoft Azure Marketplace, Tanium's 6 April 2022 announcement said customers could purchase and provision Tanium there and apply the spend to a Microsoft Azure Consumption Commitment (MACC). As of 16 December 2026 the marketplace's search on marketplace.microsoft.com lists several Tanium offerings - for example Tanium UK Cloud, Tanium Inc Cloud Appliance and Tanium Inc Cloud for Security - marked Azure-benefit (MACC) eligible.
+
+**Key integrations.** ServiceNow (deep bi-directional ITSM/CMDB; Tanium Patch Management for ServiceNow IT Operations, announced 26 September 2024, enables end-to-end patch workflows - plan, schedule, approve and deploy patches directly from ServiceNow change records - and patches assets recorded in the ServiceNow CMDB, reporting through ServiceNow; the Tanium AI Agent for ServiceNow embedded in ServiceNow Now Assist, and zero-touch patching, were announced at Converge 2025, November 2025); Microsoft: Intune connector (added at Converge 2025, November 2025), Sentinel, Defender, Entra; SIEM/SOAR: Splunk, Microsoft Sentinel, Palo Alto Cortex XSOAR; Cloud: AWS, Azure, GCP asset/data flows; Identity: Active Directory / Entra ID; Flexera, Qualys and other vuln/asset tools via connect/feed.
 
 **Differentiators**
 - Real-time data at scale: seconds-fresh answers and actions across 100k+ endpoints via the linear-chain architecture, versus the stale snapshots of poll-and-aggregate tools
@@ -88,7 +92,7 @@ No review recorded yet
 - Cost and packaging complexity: premium pricing and module bundling make it hard to know exactly what you are entitled to
 - Not a dedicated best-of-breed vuln scanner: Comply covers CVE/config assessment but lacks the depth, breadth of signatures and app-level/DAST coverage of Tenable/Qualys/Rapid7 for some use cases
 - EDR (Threat Response) is capable but generally rated behind CrowdStrike/Defender as a standalone best-of-breed EDR
-- Agent-only: unmanaged/unagentable devices (many IoT/OT, appliances) need Discover plus other tooling; OT/PLC coverage is newer (2025)
+- Agent-only: unmanaged/unagentable devices (many IoT/OT, appliances) need Discover plus other tooling; OT/PLC coverage (HMIs and PLCs seen through existing Tanium-managed endpoints, with no new hardware) is newer, added at Converge 2025 (November 2025)
 
 ## Vulnerability-mitigation role
 
@@ -178,7 +182,7 @@ Get Patch - Needed Patches matching "KB5040000" from all machines   // empty res
 _Official documentation & manuals_
 - [Tanium Documentation Portal (current product docs)](https://docs.tanium.com)
 - [Tanium Patch module guide](https://docs.tanium.com/patch/patch/index.html)
-- [Tanium Knowledge Base (legacy; being decommissioned ~2026, content moving to docs.tanium.com)](https://kb.tanium.com)
+- [Tanium Knowledge Base (now hosts release notes, which are also available on docs.tanium.com; a site notice read 16 December 2026 states it will be decommissioned at the end of 2026)](https://kb.tanium.com)
 
 _API & developer docs_
 - [Tanium Developer Hub](https://developer.tanium.com)
@@ -194,11 +198,13 @@ _Learning & reference_
 - [Tanium blog and Tech Talks series](https://www.tanium.com/blog)
 - [Tanium company / product overview](https://www.tanium.com/about)
 
-> Note: Docs consolidated onto docs.tanium.com; the old kb.tanium.com Knowledge Base is slated for retirement around 2026 and redirects to the Resource Center. Tanium now positions the GraphQL API Gateway as the preferred integration path over the older Platform REST API; module-specific REST docs are reached via help links inside the Tanium Console (auth required). Console and most API docs require a customer login. The pytan3 documentation links to github.com/tanium/pytan3, which is no longer a public repository; the tanium GitHub organization lists four public repositories.
+> Note: Product documentation and user guides are consolidated on docs.tanium.com; kb.tanium.com is still live (read 16 December 2026), now hosting release notes, and carries a notice that both it and the release-notes link on the Tanium Resource Center (help.tanium.com) will be decommissioned at the end of 2026. Tanium now positions the GraphQL API Gateway as the preferred integration path over the older Platform REST API; module-specific REST docs are reached via help links inside the Tanium Console (auth required). Console and most API docs require a customer login. The pytan3 documentation links to github.com/tanium/pytan3, which is no longer a public repository; the tanium GitHub organization lists four public repositories.
 
 ## Current state (2025-26)
 
-VERIFIED 2025-2026: Tanium's current brand framing is Autonomous Endpoint Management (AEM) / Autonomous IT, evolving the prior Converged Endpoint Management (XEM) category. At Converge 2025 Tanium launched Tanium Ask (agentic AI for troubleshooting/remediation), added zero-touch patching and self-healing via the Tanium AI Agent for ServiceNow, added a Microsoft Intune connector, expanded Apple mobile device coverage, and added PLC/OT ICS management. Tanium Cloud (SaaS) is the default delivery. Company remains privately held (Orion Hindawi, CEO). Exact per-contract module bundles still vary; verify specific entitlements against the customer's order form.
+Tanium's current brand framing is Autonomous Endpoint Management (AEM), which it now extends as "Autonomous IT"; both evolve the prior Converged Endpoint Management (XEM) category. Tanium introduced the AEM category at its Converge conference (roadmap in November 2023, platform unveiled at Converge 2024 in November 2024) and reached general availability in early 2025. At Converge 2025 (November 17-20, 2025) Tanium debuted Tanium Ask (agentic AI for troubleshooting and remediation; first announced 15 October 2025 as Tanium Ask Agent); introduced the Tanium AI Agent for ServiceNow embedded in ServiceNow Now Assist; added, in a separate Tanium-ServiceNow partnership announcement, zero-touch patching and self-healing; added a Microsoft Intune connector; expanded Apple device coverage (Macs, iPhones and iPads); and added PLC/OT ICS management.
+
+In 2026 Tanium introduced Tanium Atlas, its agentic "autonomous operating system" (first introduced May 2026; generally available 22 June 2026 for all commercial cloud and US Government customers), and its AWS Marketplace listing now describes the platform as "powered by Tanium Atlas"; Tanium's Atlas announcement does not state whether the Tanium Ask name continues within Atlas. Tanium Cloud (SaaS) is the default delivery. The company remains privately held, with co-founder Orion Hindawi reappointed CEO in August 2026. Exact per-contract module bundles still vary; verify specific entitlements against the customer's order form.
 
 ## Related pages
 

@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,343 words at 230 words a minute)
+About 11 min (2,601 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -68,7 +68,9 @@ No review recorded yet
 
 **Architecture & deployment.** Primarily agentless SaaS. Wiz connects to cloud accounts via API/role with read permissions and performs snapshot-based scanning of workloads (no agent on each VM for baseline coverage), building the Security Graph in the Wiz tenant. An optional lightweight eBPF-based runtime sensor can be deployed for real-time detection and response where deeper runtime telemetry is needed. Deploys in minutes to hours across multicloud; data is analyzed in Wiz's SaaS with configurable scanning scope.
 
-**Editions & licensing.** Subscription priced per cloud workload (resource), typically billed in 100-workload increments; no public list price, contracts negotiated. Tiers commonly structured as Essential and Advanced (Advanced adds broader modules such as CIEM/DSPM/AI-SPM and runtime coverage - exact tier contents vary and should be confirmed), with the runtime sensor (Wiz Defend) as an add-on priced per sensor. Third-party benchmarks cite roughly $24k/yr per 100 workloads (Essential) to $38k/yr (Advanced) with a runtime-sensor add-on ~$28k/yr per 100, median enterprise contracts ~$149k-$154k/yr and ~22% average discount off list; enterprise 1,000-5,000-workload deals commonly $100k-$200k+/yr (all third-party estimates - confirm with a quote).
+**Editions & licensing.** Subscription priced per cloud workload (resource), sold in blocks of 100. Wiz's own pricing page lists no prices (a custom-quote request, read December 2026) and packages the platform as Wiz One (the full product suite), Wiz Go (an all-in-one bundle for smaller teams), and À la Carte; Wiz is also available on Google Cloud Marketplace (a Marketplace Seller with a Transactable Offer). On AWS Marketplace, where Wiz is the seller, its WIZ Cloud Infrastructure Security Platform listing publishes per-unit list prices (12-month contract; the 24- and 36-month contracts list 2x and 3x these totals): two base tiers, Wiz Essential at $24,000 and Wiz Advanced at $38,000 per 100 cloud workloads, plus three add-ons - Wiz Sensor $28,000 per 100 sensors and Wiz Defend $18,000 per 300 GB of logs a month (both add to Wiz Advanced), and Wiz Code $58,500 per 100 licenses (adds to Wiz Cloud). A packaged Wiz Go Bundle lists at $222,000 for a 36-month contract. Custom pricing is "via Private Offer."
+
+Those listing figures are Wiz's own AWS list prices, not estimates; what the Advanced tier adds over Essential by module (e.g. CIEM/DSPM/AI-SPM and runtime) is not stated on the listing and is unverified as of December 2026. Third-party benchmarks add context for larger deals: median enterprise contracts ~$149k-$154k/yr, ~22% average discount off list, and 1,000-5,000-workload deals commonly $100k-$200k+/yr (third-party estimates - confirm with a quote).
 
 **Key integrations.** SIEM/SOAR (Splunk, Microsoft Sentinel, Google Chronicle/SecOps, Sumo Logic); Ticketing (Jira, ServiceNow); Clouds (AWS, Azure, GCP, OCI, Alibaba) and Kubernetes; Identity (Entra ID, Okta, AWS IAM); CI/CD and code (GitHub, GitLab, Azure DevOps); Ingests AWS Inspector/GuardDuty and other scanner findings; Validates/consumes hardened images (Chainguard integration); Messaging (Slack, Teams); deep Google Cloud Security alignment post-acquisition.
 
@@ -80,10 +82,10 @@ No review recorded yet
 - Strong usability and prioritization that security and dev teams both adopt
 
 **Limitations & considerations**
-- Premium pricing; per-workload model gets expensive at scale and tier/module contents are opaque (negotiated, no list price)
+- Premium pricing; the per-workload model gets expensive at scale, and what each tier adds by module is not publicly itemised (enterprise pricing is via Private Offer; wiz.io shows no list price, though Wiz's AWS Marketplace listings publish per-unit and bundle list prices)
 - Baseline agentless snapshot scanning is periodic, not continuous real-time - true runtime detection requires the add-on sensor (extra cost/ops)
 - Depth of runtime/CDR historically behind agent-based EDR-style tools (improving via Gem acquisition/Wiz Defend)
-- Google ownership raises neutrality/roadmap questions for customers standardized on AWS/Azure (Wiz pledged to remain multicloud - monitor over time)
+- Google ownership raises neutrality/roadmap questions for customers standardized on AWS/Azure (Wiz says it "remains a multi-cloud platform" in its closing post, and Google likewise committed to keep Wiz supporting multiple clouds - monitor over time)
 - As SaaS with broad cloud read access, it concentrates sensitive posture data and requires trust/compliance review
 - It detects and prioritizes but does not itself patch or virtual-patch - remediation hand-off to other tools/processes
 
@@ -204,7 +206,9 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-Google/Alphabet completed its ~$32B all-cash acquisition of Wiz on March 11, 2026 (Google's own announcement), after US DOJ and EU clearance; Wiz joined Google Cloud and retains the Wiz brand, with products continuing to work across major clouds, including AWS, Azure, and Oracle Cloud. Module set spans CSPM, CWPP, CIEM, DSPM, KSPM, AI-SPM, Wiz Code (IaC/code), and Wiz Defend (CDR, built on the Gem Security acquisition). Pricing remains per-workload/negotiated with no public list; third-party benchmarks only. Catalog '2,000+' and tier specifics should be confirmed directly with Wiz.
+Google (Alphabet) agreed to acquire Wiz for $32 billion in an all-cash transaction (Google's announcement of 18 March 2025) and completed the deal on 11 March 2026 (Google Cloud's "Welcoming Wiz to Google Cloud" post). It cleared antitrust review first: the US Department of Justice ended its review by early termination (announced early November 2025), and the European Commission granted unconditional approval under the EU Merger Regulation on 10 February 2026. Per Google's announcements, Wiz joined Google Cloud, retains the Wiz brand, and its products continue to work across all major clouds, including Amazon Web Services, Microsoft Azure, and Oracle Cloud.
+
+Module set spans CSPM, CWPP, CIEM, DSPM, KSPM, AI-SPM, Wiz Code (IaC/code), and Wiz Defend (CDR, built on the Gem Security acquisition). Pricing remains per-workload and is quoted via Private Offer; Wiz's pricing page shows no list price, but its AWS Marketplace listings publish per-unit and bundle list prices (Essential/Advanced per 100 workloads plus add-ons - see Editions & licensing above). Catalog '2,000+' and tier specifics should be confirmed directly with Wiz.
 
 ## Related pages
 

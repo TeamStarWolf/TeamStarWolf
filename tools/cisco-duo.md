@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 11 min (2,627 words at 230 words a minute)
+About 13 min (2,911 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -70,7 +70,11 @@ No review recorded yet
 
 **Architecture & deployment.** Primarily SaaS: the Duo cloud service handles policy evaluation and the second factor. Applications integrate via a lightweight Duo Authentication Proxy (on-prem connector for RADIUS/LDAP, AD sync), native app integrations/SDKs, or standards-based SSO (SAML/OIDC). A user authenticates to the app/IdP (primary factor) and Duo performs the second factor and device/policy check out-of-band via the cloud. Device trust uses the Duo Desktop agent and/or MDM integration; Trusted Endpoints can also key off management certificates. Duo Network Gateway is a customer-deployed reverse proxy for VPN-less access. Cisco Identity Intelligence is delivered as a shared cloud service via Cisco Security Cloud Control, consuming identity-provider data and feeding context to Duo, Cisco Secure Access (SSE), and Cisco XDR. Agentless options exist for many web/SSO flows.
 
-**Editions & licensing.** Per-user, per-month subscription (list, verify): Free (up to 10 users, pilots), Essentials (~$3), Advantage (~$6), Premier (~$9). Sold in user increments; enterprise negotiated rates typically below list. Essentials provides core phishing-resistant MFA, SSO, Duo Directory, and unlimited app integrations (Trusted Endpoints placement varies by current packaging; verify on duo.com). Advantage adds Risk-Based Authentication, Trusted Endpoints/device trust depth, Cisco Identity Intelligence (ITDR/ISPM), Duo Passport, and Duo Network Gateway capabilities. Premier adds VPN-less remote access via Duo Network Gateway and privileged session controls, and the fullest Passport experience. Duo is also bundled into Cisco suites (e.g., Secure User Protection Suite; entitlement differs by purchase date: Premier before 4 Dec 2024, Advantage after).
+**Editions & licensing.** Per-user, per-month subscription priced on Duo's editions page (read December 2026): Free ($0, up to 10 users, for pilots), Essentials ($3), Advantage ($6, marked most popular) and Premier ($9) per user per month. Licenses are self-service in increments of 10 under 100 users and 25 over 100; enterprise rates are negotiated and typically below list. On that page's comparison table, Essentials and higher add Duo Directory, phishing-resistant MFA, complete passwordless, an AI assistant, single sign-on, unlimited applications and Trusted Endpoints. Advantage and higher add Cisco Identity Intelligence (cross-identity visibility and analytics, ISPM and ITDR), Duo Passport, session theft protection, device health checks, Active Directory Defense and Risk-Based Authentication. Premier adds privileged session controls (Privileged Infrastructure Access), VPN-less remote access to private resources (Duo Network Gateway), security agent verification and agent governance, plus the fullest Passport experience (unverified as of December 2026: the table ticks Duo Passport identically for Advantage and Premier and names no Premier-only Passport feature).
+
+Duo is also bundled into Cisco's User Protection Suite, which currently includes Duo Advantage (Cisco User Protection Suite At-a-Glance, read December 2026). Customers who bought the suite before December 4, 2024 keep Duo Premier, according to Cisco's User Protection Suite Offer Description (unverified as of December 2026: the cutover sentence could not be read in the published document).
+
+Three Cisco-sold AWS Marketplace listings (sold by Cisco Systems, Inc., read December 2026) price the editions directly: Duo Essentials at $1,800, Duo Advantage at $3,600 and Duo Premier at $5,400, each per 50 users on a 12-month contract ($36, $72 and $108 per user per year, matching the $3, $6 and $9 per-user-per-month list rates), with 24- and 36-month and custom private-offer options.
 
 **Key integrations.** Identity providers: Microsoft Entra ID, Okta, Ping, on-prem Active Directory (as external MFA or federated); MDM/UEM for device trust: Microsoft Intune, Jamf, VMware Workspace ONE, and generic MDM; VPN / network: Cisco AnyConnect/Secure Client, Palo Alto, Fortinet, F5, Citrix, and RADIUS/LDAP apps via Authentication Proxy; Cisco ecosystem: Cisco Secure Access (SSE), Cisco XDR, Cisco Identity Intelligence, Cisco Security Cloud Control; SIEM/log: log export / Admin API to Splunk and other SIEMs; SaaS and on-prem web apps via SAML/OIDC and Duo SSO; Unix/Linux PAM and Windows logon.
 
@@ -84,7 +88,7 @@ No review recorded yet
 **Limitations & considerations**
 - Not a full IdP/directory replacement for large enterprises, typically overlays Entra/Okta/AD rather than replacing them; Duo Directory/SSO is lighter-weight
 - Not an IGA or PAM solution: no entitlement governance, no credential vaulting or privileged-session recording at CyberArk depth (privileged session controls are limited and tier-gated)
-- Feature/tier packaging shifts (Trusted Endpoints, Passport, Identity Intelligence placement has moved between Essentials/Advantage/Premier): must verify current editions
+- Feature/tier packaging has shifted over time; on Duo's editions page (read December 2026) Trusted Endpoints is in Essentials, while Duo Passport and Cisco Identity Intelligence first appear in Advantage, so confirm the current edition for a capability before relying on tier placement
 - Device health depends on the Duo Desktop agent or MDM integration; unmanaged/BYOD coverage can be partial
 - Authentication Proxy and Duo Network Gateway are customer-run components that need sizing, HA, and patching themselves
 - Risk-Based Authentication and Identity Intelligence require higher tiers; lower tiers are MFA-centric only
@@ -121,17 +125,17 @@ A tester looks for the SMS fallback, the remembered-device skip and the app left
 
 **Log sources**
 - Duo Admin Panel > Reports (Authentication Log, Administrator Actions, Telephony).
-- Admin API pull endpoints: /admin/v2/logs/authentication, /admin/v2/logs/activity, /admin/v1/logs/administrator, /admin/v1|v2/logs/telephony. Requires a Duo Admin API application (created only by an Owner) with log read permission.
+- Admin API pull endpoints: /admin/v2/logs/authentication, /admin/v2/logs/activity, /admin/v1/logs/administrator, /admin/v2/logs/telephony (v1 telephony lives on the separate Admin API v1 legacy page). Requires a Duo Admin API application (created only by an Owner) with log read permission.
 - SIEM connectors that poll the Admin API: Splunk Duo add-on (sourcetypes cisco:duo / duo:authentication), Microsoft Sentinel Cisco Duo connector (custom *_CL table), Elastic cisco_duo integration, Panther/Sekoia parsers.
 - On-prem component health: the Duo Authentication Proxy service and its authproxy.cfg (for RADIUS/LDAP-proxied apps).
 
-**Telemetry format / transport.** JSON over HTTPS REST (Admin API, HMAC-SHA1 signed requests). Timestamps are Unix seconds plus an ISO-8601 isotimestamp. SIEM add-ons (Splunk, Sentinel, Elastic, Panther) re-emit as JSON and map to Splunk CIM Authentication.
+**Telemetry format / transport.** JSON over HTTPS REST (Admin API; the reference documents an HMAC-SHA512 request signature, with the older HMAC-SHA1 form also shown). Timestamps are Unix seconds plus an ISO-8601 isotimestamp. SIEM add-ons (Splunk, Sentinel, Elastic, Panther) re-emit as JSON and map to Splunk CIM Authentication.
 
 **Control-presence check (present & configured?).** Duo is a cloud 2FA service, so 'control present' is verified through the Admin API/console, not device keys. (1) MFA is actually required for an app: the integration exists (GET /admin/v1/integrations) and its assigned policy requires two-factor (console: policy shows 'Require two-factor authentication'; check via policy API/summary). (2) Users can satisfy MFA: GET /admin/v1/users → status == 'active' with enrolled phones/tokens (so 2FA cannot be silently skipped as bypass). (3) For proxied apps, confirm the Duo Authentication Proxy Windows/Linux service is running and authproxy.cfg points at the right app. There is no registry/sensor on the endpoint: enforcement lives at the Duo integration + policy.
 
 **Validation signals (actually working?)**
 - /admin/v2/logs/authentication records with result == 'success' AND a real factor (duo_push, passcode, sms_passcode, phone_call, yubikey_passcode, u2f_token): proves a second factor was genuinely completed for that login.
-- result == 'denied' with a policy-driven reason (e.g. denied_by_policy, locked_out, anomalous_push, location_restricted, factor_restricted, out_of_date / no_duo_certificate for Trusted Endpoints, deny_unenrolled_user): proves active blocking, not just configuration.
+- result == 'denied' with a policy-driven reason (denied_by_policy, locked_out, location_restricted, factor_restricted, out_of_date, no_duo_certificate_present for Trusted Endpoints, deny_unenrolled_user, all in the Admin API reference as read December 2026; the reason anomalous_push is not in that reference (unverified as of December 2026)): proves active blocking, not just configuration.
 - result == 'fraud' (user hit 'report fraud' on a push): proves push-phishing/MFA-fatigue resistance is operating.
 - Distinguish configured-vs-effective: result == 'success' with factor == 'remembered_device' or 'trusted_network' means the policy let the user SKIP a live factor: it counts as success but is NOT proof a fresh second factor ran.
 
@@ -147,7 +151,7 @@ A tester looks for the SMS fallback, the remembered-device skip and the app left
 *Collect + validate: pull the auth log window, then filter to active policy denials.* (Duo Admin API (REST))
 
 ```
-GET /admin/v2/logs/authentication?mintime=<epoch_ms>&maxtime=<epoch_ms>&limit=1000   (HMAC-SHA1 signed; iterate using the returned next_offset=[timestamp_ms,txid]). Then keep records where result=="denied" and reason indicates a policy (e.g. denied_by_policy, location_restricted, out_of_date).
+GET /admin/v2/logs/authentication?mintime=<epoch_ms>&maxtime=<epoch_ms>&limit=1000   (HMAC-SHA512 signed; iterate using the returned next_offset=[timestamp_ms,txid]). Then keep records where result=="denied" and reason indicates a policy (e.g. denied_by_policy, location_restricted, out_of_date).
 ```
 
 *Validation: confirm a live second factor is actually completing per application (not remembered-device skips).* (Splunk SPL)
@@ -212,7 +216,7 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-Duo remains a Cisco Security product and is increasingly positioned inside Cisco's identity-centric Secure Access (SSE) and ITDR strategy. Cisco Identity Intelligence (ITDR/identity security posture) is delivered via Cisco Security Cloud Control and feeds context to Duo, Cisco Secure Access, and Cisco XDR; it is included with Secure Access subscriptions (standalone CII dashboard separate). Duo Passport (re-auth without a new prompt on trusted devices) and Risk-Based Authentication are the notable recent capabilities, concentrated in Advantage/Premier. Current tier list pricing circa Free/$3/$6/$9 per user/mo; edition feature placement for Trusted Endpoints and Passport has shifted; verify on duo.com/pricing. Note Cisco's 2024 Splunk acquisition strengthens Duo/identity telemetry into Splunk-based SIEM. Confirm current edition matrix before relying on tier specifics.
+Duo remains a Cisco Security product and is positioned inside Cisco's identity-centric Secure Access (SSE) and ITDR strategy. Cisco Identity Intelligence (ITDR and identity security posture) is delivered via Cisco Security Cloud Control and feeds context to Duo, Cisco Secure Access, and Cisco XDR; on Duo's editions page (read December 2026) it is part of Duo Advantage and higher. Whether it is also included with Cisco Secure Access subscriptions, with the standalone CII dashboard separate, is unverified as of December 2026 (the editions page does not state it). Duo Passport (re-authentication without a new prompt on trusted devices) and Risk-Based Authentication are recent capabilities, both in Advantage and higher on that page. Tier list pricing is Free $0, Essentials $3, Advantage $6 and Premier $9 per user per month (Duo editions page, read December 2026), with Trusted Endpoints in Essentials and Passport in Advantage. Cisco completed its roughly $28B acquisition of Splunk on March 18, 2024, strengthening Duo and identity telemetry into Splunk-based SIEM. Confirm the current edition matrix before relying on tier specifics.
 
 ## Related pages
 

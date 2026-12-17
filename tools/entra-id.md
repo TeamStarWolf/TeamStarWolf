@@ -2,7 +2,7 @@
 
 *Microsoft · Cloud identity & access management (IDaaS) / identity governance / Zero Trust identity control plane*
 
-Microsoft Entra ID is Microsoft's cloud identity and access management service and the identity control plane for Microsoft 365, Azure, and tens of thousands of integrated SaaS and on-prem apps. It solves the problem of authenticating and authorizing human, workload, and device identities while enforcing adaptive, risk-aware access policy at sign-in. It is the former Azure Active Directory (renamed to Entra ID on 15 July 2023) and sits at the center of the broader Microsoft Entra product family. For vulnerability mitigation it is a front-line compensating control: Conditional Access and risk-based policy can block or step up access to an exposed app or identity faster than any patch can ship.
+Microsoft Entra ID is Microsoft's cloud identity and access management service and the identity control plane for Microsoft 365, Azure, and tens of thousands of integrated SaaS and on-prem apps. It solves the problem of authenticating and authorizing human, workload, and device identities while enforcing adaptive, risk-aware access policy at sign-in. It is the former Azure Active Directory (the rename was announced on 11 July 2023) and sits at the center of the broader Microsoft Entra product family. For vulnerability mitigation it is a front-line compensating control: Conditional Access and risk-based policy can block or step up access to an exposed app or identity faster than any patch can ship.
 
 <!-- meta:start (written by scripts/build_doc_meta.py from data/doc_meta.yaml; do not edit) -->
 
@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 12 min (2,766 words at 230 words a minute)
+About 12 min (2,852 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -72,7 +72,7 @@ No review recorded yet
 
 **Architecture & deployment.** Delivered as a multi-tenant global SaaS identity provider; no customer-run servers for the core directory. Hybrid identity is bridged from on-prem Active Directory via Entra Connect Sync (or Cloud Sync), with options for password hash sync, pass-through authentication, or AD FS federation. Authentication is cloud-terminated at Microsoft's global network; apps redirect users to Entra for token issuance (OIDC/SAML). Conditional Access evaluates signals inline at token issuance. Device signal flows from Intune/Entra-registered devices; on-prem app publishing uses the lightweight Application Proxy connector (outbound-only). Global Secure Access adds a client agent plus cloud edge for SWG/ZTNA. Logs flow to the Entra admin center and can stream to Log Analytics, Event Hub, or a SIEM.
 
-**Editions & licensing.** Per-user subscription. Free tier (basic directory, SSO, security defaults) included with Azure/M365 subscriptions. Entra ID P1 (adds Conditional Access, dynamic groups, SSPR with on-prem writeback, Application Proxy, Entra Connect Health, basic access reviews) is bundled in Microsoft 365 E3 / Business Premium. Entra ID P2 (adds Identity Protection risk-based policy, PIM, full access reviews) is bundled in Microsoft 365 E5; standalone P2 commonly listed around USD 9/user/mo (verify). Entra ID Governance is a separate per-user add-on. The Entra Suite (GA Sept 2024) bundles ID Protection, ID Governance, Verified ID, Internet Access, and Private Access on top of a required P1 foundation. Global Secure Access components and Verified ID also licensed separately. Common pattern: P1 for all users, P2 scoped to admins/privileged and high-risk users.
+**Editions & licensing.** Per-user subscription. Free tier (basic directory, SSO, security defaults) included with Azure/M365 subscriptions. On Microsoft's Entra pricing page (read December 2026) Entra ID P1 lists at USD 7, P2 at USD 10, Entra ID Governance at USD 7, and the Entra Suite at USD 12, each per user per month billed annually. Entra ID P1 (adds Conditional Access, dynamic groups, SSPR with on-prem writeback, Application Proxy, Entra Connect Health) is sold standalone or with Microsoft 365 E3 / Business Premium. Entra ID P2 (adds Identity Protection risk-based Conditional Access, PIM, and access reviews, which the Microsoft Entra licensing feature table shows at P2 and higher) is sold standalone or with Microsoft 365 E5. Entra ID Governance is a separate per-user add-on for P1 and P2 customers. The Entra Suite (GA 11 July 2024) bundles ID Protection, ID Governance, Verified ID, Internet Access, and Private Access on a required P1 foundation. Global Secure Access components and Verified ID are also licensed separately. Common pattern: P1 for all users, P2 scoped to admins/privileged and high-risk users.
 
 **Key integrations.** Microsoft Sentinel and any SIEM (Splunk, QRadar, Chronicle) via diagnostic log streaming to Event Hub / Log Analytics; Microsoft Intune (device compliance signal for Conditional Access) and Microsoft Defender XDR / Defender for Cloud Apps (risk signal, session control); ServiceNow and other ITSM/ticketing for access requests, access package fulfillment, and lifecycle workflows; Thousands of SaaS apps via SAML/OIDC app gallery (Salesforce, ServiceNow, AWS, GCP, Workday, SAP, etc.); Cross-cloud federation to AWS IAM Identity Center and Google Cloud via SAML/OIDC; On-prem AD via Entra Connect; SCIM provisioning to downstream apps; Partner MFA/identity tools and FIDO2 security keys; works alongside Cisco Duo as an external MFA or as a federated IdP in some topologies.
 
@@ -84,7 +84,7 @@ No review recorded yet
 - Breadth: AuthN/AuthZ, governance (IGA), PAM-lite (PIM), CIAM (External ID), and SSE (Global Secure Access) under one license family
 
 **Limitations & considerations**
-- Licensing complexity: key controls (risk-based CA, PIM, full access reviews) are gated behind P2/E5 or add-ons; easy to under-license and lose protections
+- Licensing complexity: key controls (risk-based CA, PIM, access reviews) are gated behind P2/E5 or add-ons; easy to under-license and lose protections
 - PIM is time-bound elevation, not full PAM: no credential vaulting, session recording/isolation, or secrets management; not a replacement for CyberArk for infrastructure/privileged-session control
 - Strongest when the estate is Microsoft-centric; governing non-Microsoft and multi-cloud identities well often needs add-ons or third-party IGA
 - Conditional Access policy sprawl is a real operational risk: misconfiguration can lock out admins or create gaps; requires disciplined change control, report-only mode, and break-glass accounts
@@ -142,7 +142,7 @@ A tester hunts for the non-phishing-resistant factor, the stealable token and th
 **Key events / fields / tables / APIs**
 - Tables: SigninLogs, AADNonInteractiveUserSignInLogs, AuditLogs, AADRiskyUsers, AADUserRiskEvents.
 - SigninLogs fields: ConditionalAccessStatus; ConditionalAccessPolicies / AppliedConditionalAccessPolicies (dynamic array of {id, displayName, result, enforcedGrantControls, enforcedSessionControls}); AuthenticationRequirement; AuthenticationDetails; MfaDetail; ResultType; ResultDescription; Status; RiskLevelDuringSignIn; RiskState; ClientAppUsed; IPAddress; UserPrincipalName; AppDisplayName.
-- AuditLogs fields: OperationName (e.g. 'Update Conditional Access policy'), Category ('Policy'), ActivityDisplayName 'User registered security info' (LoggedByService 'Azure MFA', per a community-observed record; verify in-tenant), InitiatedBy, TargetResources[].modifiedProperties (oldValue/newValue JSON).
+- AuditLogs fields: OperationName (e.g. 'Update Conditional Access policy'), Category ('Policy'), ActivityDisplayName 'User registered security info' (LoggedByService 'Azure MFA'; this value is community-observed and unverified in Microsoft's audit activities reference as of December 2026), InitiatedBy, TargetResources[].modifiedProperties (oldValue/newValue JSON).
 - AADUserRiskEvents fields: RiskEventType, RiskLevel (low/medium/high/none), RiskState (atRisk/confirmedCompromised/remediated/dismissed), RiskDetail, Source, UserPrincipalName, CorrelationId.
 - Graph endpoints for the same data: /auditLogs/signIns, /auditLogs/directoryAudits, /identityProtection/riskDetections, /identityProtection/riskyUsers, /identity/conditionalAccess/policies, /policies/authenticationMethodsPolicy, /reports/authenticationMethods/userRegistrationDetails.
 - ResultType reference values: 0 success, 50074/50076/50079 MFA, 53003 blocked-by-CA, 530031 blocked, 50158 external challenge.
@@ -183,7 +183,7 @@ AuditLogs
 - Entra portal retains sign-in/audit logs ~30 days and Identity Protection risk data 30 days (P1) / 90 days (P2); only data exported via Diagnostic Settings persists longer. Enable retention before you need it.
 - Report-only policies (state 'enabledForReportingButNotEnforced') log appliedConditionalAccessPolicies with result 'reportOnly*' and DO NOT block: presence of a policy object or an applied entry is NOT proof of enforcement.
 - Non-interactive and service-principal sign-ins live in SEPARATE, high-volume tables (AADNonInteractiveUserSignInLogs, AADServicePrincipalSignInLogs) that must be enabled explicitly; token-theft/replay on service principals is missed if only SigninLogs is collected.
-- Column naming drifts: AppliedConditionalAccessPolicies vs ConditionalAccessPolicies differs across ingestion paths: use column_ifexists(); and KQL '==' is case-sensitive, so match the documented casing 'Update Conditional Access policy' or use =~/in~.
+- Column naming drifts: AppliedConditionalAccessPolicies vs ConditionalAccessPolicies differs across ingestion paths: use column_ifexists(); and KQL '==' is case-sensitive, so match the documented casing 'Update Conditional Access policy' or use `=~`/`in~`.
 - Legacy/basic auth (ClientAppUsed == 'Other clients') bypasses most grant controls unless a policy explicitly blocks legacy auth; those sign-ins can show MFA 'notApplied' while still succeeding.
 
 ## Documentation & repositories
@@ -228,7 +228,7 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-Azure AD was renamed Microsoft Entra ID (effective 15 July 2023); naming is stable in 2025-2026 with no new rebrand. Entra Suite reached GA in September 2024 bundling ID Protection, ID Governance, Verified ID, Internet Access, and Private Access over a P1 base. Global Secure Access (Entra Internet Access SWG + Entra Private Access ZTNA) continued maturing through 2025-2026 with ongoing client updates (e.g., v2.3x releases in 2026) and Purview DLP extended to network/web traffic via GSA integration; from November 2026 the GSA client is slated to update via Windows Update. Verify exact current standalone P2 pricing and Entra Suite pricing on Microsoft's site. Passkey/phishing-resistant MFA and passwordless remain the push direction.
+Azure AD was renamed Microsoft Entra ID (announced 11 July 2023); naming is stable in 2025-2026 with no new rebrand. The Entra Suite reached GA on 11 July 2024, bundling ID Protection, ID Governance, Verified ID, Internet Access, and Private Access over a P1 base. Global Secure Access (Entra Internet Access SWG + Entra Private Access ZTNA) continued maturing through 2025-2026; Microsoft's release notes list the current Windows client as v2.35.136 (released 16 November 2026) and say the client will begin receiving upgrades through Windows Update starting January 2027. Microsoft Purview's network data security (public preview) extends DLP and classifiers to network and web traffic through Global Secure Access. Standalone P2 lists at USD 10 and the Entra Suite at USD 12 per user per month, billed annually (Microsoft Entra pricing page, read December 2026). Passkey/phishing-resistant MFA and passwordless remain the push direction.
 
 ## Related pages
 

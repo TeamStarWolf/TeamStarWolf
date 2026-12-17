@@ -1,6 +1,6 @@
 # Citrix NetScaler Web App Firewall
 
-*NetScaler (a business unit of Cloud Software Group; formerly Citrix / Citrix ADC) · Integrated WAF module on the NetScaler ADC (application delivery controller): appliance/virtual/containerized, deployable inline*
+*NetScaler (part of the Citrix business unit of Cloud Software Group; formerly Citrix / Citrix ADC) · Integrated WAF module on the NetScaler ADC (application delivery controller): appliance/virtual/containerized, deployable inline*
 
 NetScaler Web App Firewall is the WAF capability built into the NetScaler ADC platform (formerly Citrix ADC / NetScaler AppFirewall). It provides hybrid positive + negative security-model protection against the OWASP Top 10 and other application attacks, inspecting bi-directional HTTP/HTTPS/XML traffic (including SSL-terminated) as part of the same device that already handles load balancing, SSL offload, and traffic management. It solves app protection for enterprises that want WAF co-located with their ADC/reverse proxy rather than a separate edge SaaS, across on-prem data centers, private cloud, and public cloud.
 
@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 11 min (2,509 words at 230 words a minute)
+About 12 min (2,829 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -61,16 +61,16 @@ No review recorded yet
 - Adaptive learning engine that profiles legitimate traffic to auto-build relaxation rules and tune the positive model
 - Signatures with CVE-mapped rules and error-page/responder handling
 - JSON and XML payload inspection; content inspection; data loss prevention (credit-card/sensitive-data masking)
-- API protection with API schema validation (from NetScaler 14.1 build 21.57, released April 2024, WAF can protect Gateway, traffic-management, and authentication vServers, validating requests against the API schema before authentication)
+- API protection with API schema validation (from NetScaler 14.1 build 21.57, whose release notes are dated 23 April 2024, WAF can protect Gateway, traffic-management, and authentication vServers, validating requests against the API schema before authentication; this AAA/Gateway protection is not supported on Linux-based CPX and BLX deployments)
 - Integrated bot management, rate limiting, IP reputation, and AppQoE on the same platform
 - DoS/HTTP protection and PCI-DSS compliance reporting/signatures
 - Centralized visibility, security insight, and WAF config via NetScaler Console (formerly ADM)
 
 **Architecture & deployment.** A software feature of the NetScaler ADC, deployed inline as a reverse proxy in front of applications. Form factors: MPX (hardware appliance), SDX (multi-tenant hardware), VPX (virtual appliance for VMware/Hyper-V/KVM/XenServer and AWS/Azure/GCP marketplace), CPX (containerized for Kubernetes/microservices), and BLX (bare-metal software). Sits in the customer's own data path (data center or cloud VPC), terminates/inspects SSL, and applies WAF profiles/policies bound to virtual servers. Managed and monitored centrally through NetScaler Console (on-prem or as a cloud service). Not a CDN/SaaS edge: the customer owns the enforcement point.
 
-**Editions & licensing.** WAF is a Premium-edition feature of the NetScaler ADC. Editions: Standard (End-of-Sale since March 22, 2023, renewal only), Advanced, and Premium: WAF/security and advanced features require Premium (some security features in Advanced). Licensing models include per-appliance/perpetual and, increasingly, Pooled Capacity and Flexed Capacity subscription licensing managed through NetScaler Console, letting bandwidth/instance entitlements be shared across a fleet. Note: file-based (manually managed) licensing reached End-of-Life April 15, 2026; the License Activation Service (LAS) is now the activation path.
+**Editions & licensing.** WAF is a Premium-edition feature of the NetScaler ADC. Editions: Standard (End-of-Sale since March 22, 2023, renewal only), Advanced, and Premium: WAF/security and advanced features require Premium (some security features in Advanced). Licensing has moved to subscription: NetScaler Flexed is the current framework and Pooled is now described as legacy, while fixed-bandwidth perpetual licenses are End-of-Sale; entitlements can be shared across a fleet through NetScaler Console. NetScaler's pricing page lists software entitlements as included in the Citrix subscriptions (read 16 December 2026; no prices shown). Note: file-based (manually managed) licensing is scheduled to reach End-of-Life on 15 April 2026 (the vendor's licensing pages still word this as upcoming as of December 2026); the License Activation Service (LAS) is the activation path.
 
-**Key integrations.** NetScaler Console (ADM) for central config, security insight, and analytics; SIEM/log export via syslog, and analytics to Splunk/ELK and NetScaler Console dashboards; Public cloud marketplaces: AWS, Azure, Google Cloud (VPX); Kubernetes ingress via CPX and the NetScaler ingress controller; Citrix/Cloud Software Group ecosystem (Gateway, Secure Private Access); works with existing IdP/auth (nFactor) for pre-auth WAF protection; Hypervisors: VMware vSphere, Hyper-V, KVM, XenServer/Citrix Hypervisor.
+**Key integrations.** NetScaler Console (formerly ADM) for central config, security insight, and analytics; SIEM/log export via syslog, and analytics to Splunk/ELK and NetScaler Console dashboards; public cloud marketplaces: VPX is available as an AWS Marketplace AMI (BYOL licensing on AWS), an Azure Marketplace image (Marketplace subscription licensing is no longer supported on Azure), and from the Google Cloud Marketplace; Kubernetes ingress via CPX and the NetScaler ingress controller; Citrix/Cloud Software Group ecosystem (Gateway, Secure Private Access); works with existing IdP/auth (nFactor) for pre-auth WAF protection; Hypervisors: VMware vSphere, Hyper-V, KVM, XenServer/Citrix Hypervisor.
 
 **Differentiators**
 - WAF co-located on the ADC the enterprise already runs for LB/SSL/traffic management: no separate inspection hop and full control of the data path
@@ -120,7 +120,7 @@ Knowing what the WAF cannot see, namely oversized bodies, unfiltered back-end pa
 **Log sources**
 - On-box ns.log (native NetScaler format by default); module APPFW, event names prefixed APPFW_ (e.g. APPFW_SQL, APPFW_cross-site scripting, APPFW_FIELDCONSISTENCY, APPFW_STARTURL, APPFW_SIGNATURE_MATCH). Fields: timestamp, severity, module, event type, event ID, client IP, transaction ID, session ID, message.
 - CEF format (enable with `set appfw settings -CEFLogging ON`): header CEF:0|Citrix|NetScaler|NS<version>|APPFW|APPFW_<check>|<severity>| plus extension.
-- External syslog server (recommended: the only way to segregate AppFw logs from System logs), NetScaler Application Delivery Management (ADM) for central security insight, and SIEM ingestion: Splunk (syslog/CEF), Microsoft Sentinel via CEF/AMA -> CommonSecurityLog table, Sekoia Citrix NetScaler ADC integration.
+- External syslog server (recommended: the only way to segregate AppFw logs from System logs), NetScaler Console (formerly ADM) for central security insight, and SIEM ingestion: Splunk (syslog/CEF), Microsoft Sentinel via CEF/AMA -> CommonSecurityLog table, Sekoia Citrix NetScaler ADC integration.
 - NITRO REST API for config/state: GET /nitro/v1/config/appfwprofile, /appfwpolicy, /appfwsettings, /appfwsignatures; `stat appfw profile` for counters.
 
 **Telemetry format / transport.** Two on-box formats: NetScaler native format (default) and CEF (Common Event Format, must be enabled). Written to /var/log/ns.log and forwarded via syslog. CEF is pipe-delimited header + key=value extension; downstream SIEMs map CEF to columns (e.g. Sentinel CommonSecurityLog).
@@ -169,7 +169,7 @@ index=netscaler (DeviceVendor=Citrix DeviceProduct=NetScaler) OR sourcetype=cef:
 - Without an external syslog server, AppFw entries are interleaved with all other System logs in ns.log, making extraction/retention harder.
 - cs4 (severity ALERT/INFO) is a different field from act: alerting on severity will over-count; always gate on act=blocked.
 - act=transformed (e.g. safe-commerce/cross-site transform) neither cleanly blocks nor passes: treat as its own state, not a block.
-- ADM/auto-updated signature versions can change which rules are active between audits; capture signature object version alongside the log.
+- NetScaler Console- or auto-updated signature versions can change which rules are active between audits; capture signature object version alongside the log.
 
 ## Documentation & repositories
 
@@ -209,7 +209,13 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-Now branded NetScaler (reverted from Citrix ADC) under NetScaler, a business unit of Cloud Software Group. Cloud Software Group was formed when Vista Equity Partners and Evergreen Coast Capital (Elliott) completed the $16.5B take-private acquisition of Citrix (a figure that includes assumed debt) on September 30, 2022 and combined it with TIBCO. Current release line is NetScaler 14.1 (VPX/Console v14.1; as of December 2026 the current line is still 14.1, with builds in the 14.1-73.x series); from 14.1 build 21.57 (April 2024), WAF can protect Gateway, traffic-management, and authentication virtual servers with pre-auth API-schema validation. Editions: Standard is End-of-Sale (renewal only, since March 22, 2023); Advanced and Premium are current, with WAF gated to Premium. Licensing shifting to Pooled/Flexed Capacity subscriptions via NetScaler Console; file-based licensing reached EOL April 15, 2026, leaving the License Activation Service (LAS) as the activation path. Specific 2025-2026 WAF feature launches beyond 14.1: verify against NetScaler release notes.
+Now branded NetScaler (the brand reverted from Citrix ADC when Cloud Software Group was formed). NetScaler's about page describes it today (read 16 December 2026) as part of the Citrix business unit of Cloud Software Group; the 2023 notices used "NetScaler, a business unit of Cloud Software Group", so that earlier wording is now dated (the vendor has not published a dated announcement of the change). Cloud Software Group was formed when Vista Equity Partners and Evergreen Coast Capital (Elliott) completed the take-private of Citrix (about $16.5B including assumed debt) on September 30, 2022 and combined it with TIBCO.
+
+The current release line is NetScaler 14.1; as of December 2026 the current line is still 14.1, with builds through 14.1-73.66 (release-notes index last published 11 December 2026). WAF protection for Gateway, traffic-management and authentication virtual servers, using pre-auth API-schema validation, was introduced in 14.1 build 21.57 (release notes dated 23 April 2024); build 43.x added portal-endpoint protection, and from 14.1-72.61 the Default setting also protects portal endpoints. This AAA/Gateway WAF protection is not supported on Linux-based CPX and BLX deployments. Other per-build Web App Firewall changes across the 2025-2026 14.1 builds (43.56 through 73.66) are in each build's release notes and are not individually enumerated here.
+
+Editions: Standard is End-of-Sale (renewal only, effective 22 March 2023); Advanced and Premium are current, with WAF gated to Premium. Fixed-bandwidth perpetual licenses are End-of-Sale (perpetual MPX/SDX hardware and VPX/BLX software reached end of sale effective 5 March 2023), and from release 14.1-51.x perpetual licensing carries added subscription-advantage and burn-in date checks; perpetual licenses are not supported by the License Activation Service (LAS).
+
+NetScaler Flexed is the vendor's current licensing framework and Pooled is now described as legacy; LAS supports Flexed (CPL/UHMC), legacy Pooled, and Fixed-term Bandwidth licenses. NetScaler's pricing page (read 16 December 2026) lists three subscriptions - Citrix Universal Hybrid Multi-Cloud License, Citrix Platform License, and NetScaler Fixed-Capacity License - says NetScaler software entitlements are now included in a Citrix subscription, shows no prices, and bundles Premium application and API protection in the top two. File-based (manually managed) licensing is scheduled to reach End-of-Life on 15 April 2026, after which LAS is the only activation path; NetScaler's licensing pages (last published 11 December 2026) still word this as upcoming as of the read date.
 
 ## Related pages
 

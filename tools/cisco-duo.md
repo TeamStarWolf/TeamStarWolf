@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 11 min (2,627 words at 230 words a minute)
+About 12 min (2,741 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -70,7 +70,9 @@ No review recorded yet
 
 **Architecture & deployment.** Primarily SaaS: the Duo cloud service handles policy evaluation and the second factor. Applications integrate via a lightweight Duo Authentication Proxy (on-prem connector for RADIUS/LDAP, AD sync), native app integrations/SDKs, or standards-based SSO (SAML/OIDC). A user authenticates to the app/IdP (primary factor) and Duo performs the second factor and device/policy check out-of-band via the cloud. Device trust uses the Duo Desktop agent and/or MDM integration; Trusted Endpoints can also key off management certificates. Duo Network Gateway is a customer-deployed reverse proxy for VPN-less access. Cisco Identity Intelligence is delivered as a shared cloud service via Cisco Security Cloud Control, consuming identity-provider data and feeding context to Duo, Cisco Secure Access (SSE), and Cisco XDR. Agentless options exist for many web/SSO flows.
 
-**Editions & licensing.** Per-user, per-month subscription (list, verify): Free (up to 10 users, pilots), Essentials (~$3), Advantage (~$6), Premier (~$9). Sold in user increments; enterprise negotiated rates typically below list. Essentials provides core phishing-resistant MFA, SSO, Duo Directory, and unlimited app integrations (Trusted Endpoints placement varies by current packaging; verify on duo.com). Advantage adds Risk-Based Authentication, Trusted Endpoints/device trust depth, Cisco Identity Intelligence (ITDR/ISPM), Duo Passport, and Duo Network Gateway capabilities. Premier adds VPN-less remote access via Duo Network Gateway and privileged session controls, and the fullest Passport experience. Duo is also bundled into Cisco suites (e.g., Secure User Protection Suite; entitlement differs by purchase date: Premier before 4 Dec 2024, Advantage after).
+**Editions & licensing.** Per-user, per-month subscription priced on Duo's editions page (read December 2026): Free ($0, up to 10 users), Essentials ($3), Advantage ($6, marked most popular) and Premier ($9) per user per month. Licenses are self-service in increments of 10 under 100 users and 25 over 100; enterprise rates are negotiated. On that page Essentials includes Duo Directory, phishing-resistant MFA, complete passwordless, single sign-on, Trusted Endpoints and unlimited applications. Advantage adds Cisco Identity Intelligence (cross-identity visibility, ISPM and ITDR), Duo Passport, session theft protection, Active Directory Defense and Risk-Based Authentication. Premier adds VPN-less remote access to private resources (Duo Network Gateway), complete device trust with an endpoint-protection check, and agentic governance. Duo is also bundled into Cisco suites (e.g., the Secure User Protection Suite; entitlement differs by purchase date: Premier before 4 Dec 2024, Advantage after).
+
+One Cisco-sold AWS Marketplace listing, "Cisco Duo - Essentials Edition" (sold by Cisco Systems, Inc., read December 2026), lists Duo Essentials at $1,800 per 50 users for a 12-month contract ($36 per user per year, the $3 per-user-per-month list rate), with 24- and 36-month and custom private-offer options.
 
 **Key integrations.** Identity providers: Microsoft Entra ID, Okta, Ping, on-prem Active Directory (as external MFA or federated); MDM/UEM for device trust: Microsoft Intune, Jamf, VMware Workspace ONE, and generic MDM; VPN / network: Cisco AnyConnect/Secure Client, Palo Alto, Fortinet, F5, Citrix, and RADIUS/LDAP apps via Authentication Proxy; Cisco ecosystem: Cisco Secure Access (SSE), Cisco XDR, Cisco Identity Intelligence, Cisco Security Cloud Control; SIEM/log: log export / Admin API to Splunk and other SIEMs; SaaS and on-prem web apps via SAML/OIDC and Duo SSO; Unix/Linux PAM and Windows logon.
 
@@ -84,7 +86,7 @@ No review recorded yet
 **Limitations & considerations**
 - Not a full IdP/directory replacement for large enterprises, typically overlays Entra/Okta/AD rather than replacing them; Duo Directory/SSO is lighter-weight
 - Not an IGA or PAM solution: no entitlement governance, no credential vaulting or privileged-session recording at CyberArk depth (privileged session controls are limited and tier-gated)
-- Feature/tier packaging shifts (Trusted Endpoints, Passport, Identity Intelligence placement has moved between Essentials/Advantage/Premier): must verify current editions
+- Feature/tier packaging has shifted over time; on Duo's editions page (read December 2026) Trusted Endpoints is in Essentials, while Duo Passport and Cisco Identity Intelligence first appear in Advantage, so confirm the current edition for a capability before relying on tier placement
 - Device health depends on the Duo Desktop agent or MDM integration; unmanaged/BYOD coverage can be partial
 - Authentication Proxy and Duo Network Gateway are customer-run components that need sizing, HA, and patching themselves
 - Risk-Based Authentication and Identity Intelligence require higher tiers; lower tiers are MFA-centric only
@@ -212,7 +214,7 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-Duo remains a Cisco Security product and is increasingly positioned inside Cisco's identity-centric Secure Access (SSE) and ITDR strategy. Cisco Identity Intelligence (ITDR/identity security posture) is delivered via Cisco Security Cloud Control and feeds context to Duo, Cisco Secure Access, and Cisco XDR; it is included with Secure Access subscriptions (standalone CII dashboard separate). Duo Passport (re-auth without a new prompt on trusted devices) and Risk-Based Authentication are the notable recent capabilities, concentrated in Advantage/Premier. Current tier list pricing circa Free/$3/$6/$9 per user/mo; edition feature placement for Trusted Endpoints and Passport has shifted; verify on duo.com/pricing. Note Cisco's 2024 Splunk acquisition strengthens Duo/identity telemetry into Splunk-based SIEM. Confirm current edition matrix before relying on tier specifics.
+Duo remains a Cisco Security product and is positioned inside Cisco's identity-centric Secure Access (SSE) and ITDR strategy. Cisco Identity Intelligence (ITDR and identity security posture) is delivered via Cisco Security Cloud Control and feeds context to Duo, Cisco Secure Access, and Cisco XDR; on Duo's editions page (read December 2026) it is part of Duo Advantage and higher. Duo Passport (re-authentication without a new prompt on trusted devices) and Risk-Based Authentication are recent capabilities, both in Advantage and higher on that page. Tier list pricing is Free $0, Essentials $3, Advantage $6 and Premier $9 per user per month (Duo editions page, read December 2026), with Trusted Endpoints in Essentials and Passport in Advantage. Cisco completed its roughly $28B acquisition of Splunk on March 18, 2024, strengthening Duo and identity telemetry into Splunk-based SIEM. Confirm the current edition matrix before relying on tier specifics.
 
 ## Related pages
 

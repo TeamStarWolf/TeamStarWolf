@@ -3695,6 +3695,30 @@ studies:
       - {"date": "2026-10-28", "label": "Taisic Yun reports the flaw to Oracle through the Trend Micro Zero Day Initiative (ZDI-26-1268)"}
       - {"date": "2026-12-15", "label": "Oracle publishes the fix and CVE record (20:25:27Z); ZDI publishes ZDI-26-1268; CISA KEV 2026.12.15 does not list the CVE"}
       - {"date": "2026-12-16", "label": "Xint publishes its write-up and the Oracle24Shell name; Tenable publishes its FAQ; unverified third-party exploit code has appeared"}
+  case-studies/KEV_ADDITIONS_2026_12_22.md:
+    kind: "vulnerability"
+    title: "CISA KEV Additions of 22 December 2026: The ServiceNow AI Platform Sandbox Escape and the iOS MobileBackup Zero-Day"
+    start: "2026-12"
+    end: "2026-12"
+    sectors: ["technology", "cross-sector"]
+    cves: ["CVE-2026-138442", "CVE-2026-145459"]
+    cves_ruled_out:
+      - {"id": "CVE-2026-133518", "why": "a lower-severity ServiceNow flaw in the same December advisory batch; named only as context, not the study's subject"}
+      - {"id": "CVE-2026-129922", "why": "a ServiceNow cross-site scripting flaw in the same December advisory batch; named only as context, not the study's subject"}
+      - {"id": "CVE-2026-114015", "why": "a BoringSSL certificate validation flaw fixed in the same Apple release; named only to keep it apart from the MobileBackup flaw"}
+      - {"id": "CVE-2026-145443", "why": "a WebKit Private Relay flaw fixed in the same Apple release; named only to keep it apart from the MobileBackup flaw"}
+      - {"id": "CVE-2026-6875", "why": "an earlier ServiceNow sandbox escape; named only as context"}
+      - {"id": "CVE-2026-6876", "why": "an earlier ServiceNow sandbox escape; named only as context"}
+      - {"id": "CVE-2026-103093", "why": "an earlier ServiceNow sandbox escape; named only as context"}
+      - {"id": "CVE-2024-4879", "why": "an earlier ServiceNow KEV entry; named only to show the platform's KEV history"}
+      - {"id": "CVE-2024-5217", "why": "an earlier ServiceNow KEV entry; named only to show the platform's KEV history"}
+    actors: []
+    tags: ["CISA KEV", "ServiceNow", "sandbox escape", "Apple", "iOS", "MobileBackup", "zero-day", "BOD 26-04"]
+    pdf: "KEV_Additions_2026_12_22_Case_Study.pdf"
+    events:
+      - {"date": "2026-12-17", "label": "ServiceNow publishes the CVE record for CVE-2026-138442 and states that it detected limited exploitation before remediation"}
+      - {"date": "2026-12-21", "label": "Apple releases iOS 27.3.1 and iPadOS 27.3.1, fixing CVE-2026-145459 and stating it may have been exploited in an attack against specific targeted individuals"}
+      - {"date": "2026-12-22", "label": "CISA adds CVE-2026-138442 and CVE-2026-145459 to the KEV catalog, due 25 December"}
   case-studies/ORACLE_PEOPLESOFT_SHINYHUNTERS_2026.md:
     kind: "campaign"
     title: "Oracle PeopleSoft CVE-2026-35273 and the ShinyHunters Mass Exploitation of 2026: A Case Study"

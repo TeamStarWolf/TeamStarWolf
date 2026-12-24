@@ -2970,6 +2970,13 @@ pages:
     start_at: "[Executive summary](#executive-summary), [Part 1: GeoServer, CVE-2026-120705 and CVE-2026-129243](#part-1-geoserver-cve-2026-120705-and-cve-2026-129243), [Part 4: Find and fix it](#part-4-find-and-fix-it)"
     pairs_with: "[CVE Reference](/CVE_REFERENCE.md), [Vulnerability Prioritization Reference](/VULNERABILITY_PRIORITIZATION_REFERENCE.md), [Internet-Facing Services Reference](/INTERNET_FACING_SERVICES_REFERENCE.md), [CWE Reference](/CWE_REFERENCE.md)"
     reviewed: null
+  case-studies/KEV_ADDITIONS_2026_12_22.md:
+    audience: "Vulnerability management leads, ServiceNow platform owners, mobile device administrators, incident responders, and security engineers"
+    level: "Intermediate"
+    read_when: "You run ServiceNow, you manage iPhones or iPads, or you need the facts behind CISA's 22 December 2026 KEV additions CVE-2026-138442 and CVE-2026-145459"
+    start_at: "[Executive summary](#executive-summary), [Part 1: ServiceNow AI Platform, CVE-2026-138442](#part-1-servicenow-ai-platform-cve-2026-138442), [Part 4: Find and fix it](#part-4-find-and-fix-it)"
+    pairs_with: "[CVE Reference](/CVE_REFERENCE.md), [Vulnerability Prioritization Reference](/VULNERABILITY_PRIORITIZATION_REFERENCE.md), [Internet-Facing Services Reference](/INTERNET_FACING_SERVICES_REFERENCE.md), [CWE Reference](/CWE_REFERENCE.md)"
+    reviewed: null
   case-studies/AI_ASSISTANT_PROMPT_INJECTION.md:
     audience: "Security engineers, application and platform owners who have added an AI assistant, incident responders, and anyone deciding what an assistant may read and do"
     level: "Intermediate"

@@ -26,6 +26,10 @@ On GitHub, or without JavaScript, the timeline does not load; this list holds th
   - 9 December 2026: Huntress and Rapid7 report widespread activity (own telemetry); Searchlight publishes its write-up; CERT-EU advisory 2026-024 v1.0 (09:16Z)
   - 9 December 2026: CISA adds CVE-2026-142748 to the KEV catalog (version 2026.12.09), due 12 December, under BOD 26-04; CVE-2026-145705 is not listed
   - 10 December 2026: Cisco Talos publishes its advisory (00:22Z / 9 December 19:22 US Eastern)
+- [CISA KEV Additions of 22 December 2026: The ServiceNow AI Platform Sandbox Escape and the iOS MobileBackup Zero-Day](/case-studies/KEV_ADDITIONS_2026_12_22.md). Vulnerability, December 2026. Sectors: technology, cross-sector. CVEs: CVE-2026-138442, CVE-2026-145459. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/KEV_Additions_2026_12_22_Case_Study.pdf).
+  - 17 December 2026: ServiceNow publishes the CVE record for CVE-2026-138442 and states that it detected limited exploitation before remediation
+  - 21 December 2026: Apple releases iOS 27.3.1 and iPadOS 27.3.1, fixing CVE-2026-145459 and stating it may have been exploited in an attack against specific targeted individuals
+  - 22 December 2026: CISA adds CVE-2026-138442 and CVE-2026-145459 to the KEV catalog, due 25 December
 - [SSHole: The OpenSSH Authentication Bypass of November 2026 (CVE-2026-123158)](/case-studies/SSHOLE_CVE_2026_123158.md). Vulnerability, November 2026. Sectors: technology. CVEs: CVE-2026-123158, CVE-2016-6210, CVE-2016-10009, CVE-2019-5021, CVE-2023-38408, CVE-2024-6387 and 4 more. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/SSHole_CVE_2026_123158_Case_Study.pdf), [Slides (PowerPoint)](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/slides/SSHole_CVE_2026_123158_Case_Study.pptx).
   - 1 August 2016: OpenSSH 7.3 fixes CVE-2016-6210, the long-password timing flaw whose fake-salt handling the researcher and press trace SSHole to
   - 4 November 2026: OpenSSH learns of the bypass; fix commit 4353fdc, "avoid password authn bypass", authored at 21:18 UTC

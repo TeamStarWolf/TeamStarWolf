@@ -2,7 +2,7 @@
 
 *Check Point Software Technologies Ltd. · Network firewall, IPS & consolidated security platform*
 
-Check Point's network-security line - now branded Check Point Network Security Services (formerly Quantum) - runs on the Check Point Infinity Platform: a line of next-generation firewalls (now branded Check Point Force, formerly Quantum Force) that combine stateful firewalling, VPN, and a software-blade stack including IPS, Application Control, URL Filtering, Anti-Bot, Antivirus, and Threat Emulation/Extraction (sandboxing), all driven by the ThreatCloud AI intelligence layer. The problem it solves is consolidated, prevention-first perimeter and data-center defense with centralized policy management. In vulnerability-management terms it is a textbook virtual-patching control: its IPS blade blocks exploit traffic for known CVEs at the wire before the host is patched.
+Check Point's network-security line - now branded Check Point Network Security Services (formerly Quantum) - runs on the Check Point Platform (formerly Infinity Platform): a line of next-generation firewalls (now branded Check Point Force, formerly Quantum Force) that combine stateful firewalling, VPN, and a software-blade stack including IPS, Application Control, URL Filtering, Anti-Bot, Antivirus, and Threat Emulation/Extraction (sandboxing), all driven by the ThreatCloud AI intelligence layer. The problem it solves is consolidated, prevention-first perimeter and data-center defense with centralized policy management. In vulnerability-management terms it is a textbook virtual-patching control: its IPS blade blocks exploit traffic for known CVEs at the wire before the host is patched.
 
 <!-- meta:start (written by scripts/build_doc_meta.py from data/doc_meta.yaml; do not edit) -->
 
@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 14 min (3,254 words at 230 words a minute)
+About 14 min (3,275 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -74,7 +74,7 @@ Appliance and ELA list pricing is not published (quote-based; quotes are typical
 
 **Differentiators**
 - Prevention-first philosophy: inline blocking (not just detection) with consistently high third-party block rates, making it a strong compensating control
-- Single unified management plane and policy across network, cloud, endpoint, and email via the Infinity Platform, reducing tool sprawl
+- Single unified management plane and policy across network, cloud, endpoint, and email via the Check Point Platform, reducing tool sprawl
 - ThreatCloud AI shared intelligence turns one detection anywhere into prevention everywhere, with automatic IPS signature delivery
 - Maestro hyperscale orchestration lets throughput scale elastically without forklift upgrades
 - Mature, granular IPS with per-CVE protections and the ability to run in Detect vs Prevent mode per signature for safe rollout
@@ -188,7 +188,7 @@ _Official documentation & manuals_
 - [Check Point Support Center: documentation, admin guides and SK articles](https://support.checkpoint.com/)
 - [Check Point Portal (formerly Infinity Portal) Administration Guide](https://sc1.checkpoint.com/documents/Portal/CHKP_Portal/EN/Check_Point_Portal_AdminGuide.pdf)
 - [Quantum product page / resources](https://www.checkpoint.com/quantum/)
-- [Check Point Infinity Platform overview](https://www.checkpoint.com/infinity/)
+- [Check Point Platform overview (formerly Infinity Platform)](https://www.checkpoint.com/infinity/)
 
 _API & developer docs_
 - [Check Point Management API Reference (R8x/latest, web services + CLI)](https://sc1.checkpoint.com/documents/latest/APIs/)
@@ -216,7 +216,7 @@ _Learning & reference_
 - [Check Point MIND / learning & cyber education hub](https://www.checkpoint.com/mind/)
 - [Check Point Research (threat intel blog)](https://research.checkpoint.com/)
 
-> Note: Product docs are split across two domains: the Support Center (support.checkpoint.com, for SK knowledge-base articles and downloads) and the documents hub (sc1.checkpoint.com/documents, for the HTML/PDF admin guides). In March 2026 Check Point realigned its portfolio around four pillars (Hybrid Mesh Network Security, Workspace Security, Exposure Management, AI Security) and renamed several products: the network-security line formerly called Quantum is now Check Point Network Security Services, Harmony is now presented as the Workspace Security Platform, CloudGuard Network Security is now Check Point Cloud Firewall, and the SaaS management console formerly called Infinity Portal is now Check Point Portal. Many product docs, SK articles, GAiA/SmartConsole screens and GitHub repositories still use the older names (Quantum, Harmony, CloudGuard, Infinity Portal). Some login-gated SKs require a free UserCenter/PartnerMap account. The CloudGuardIaaS repo's AWS/Azure subfolders are deprecated in favor of the dedicated terraform-*-cloudguard-network-security repos. GitHub org handle is CheckPointSW; Terraform Registry namespace is CheckPointSW.
+> Note: Product docs are split across two domains: the Support Center (support.checkpoint.com, for SK knowledge-base articles and downloads) and the documents hub (sc1.checkpoint.com/documents, for the HTML/PDF admin guides). In March 2026 Check Point realigned its portfolio around four pillars (Hybrid Mesh Network Security, Workspace Security, Exposure Management, AI Security) and renamed several products: the overarching platform formerly called Infinity Platform is now the Check Point Platform, the network-security line formerly called Quantum is now Check Point Network Security Services, Harmony is now presented as the Workspace Security Platform, CloudGuard Network Security is now Check Point Cloud Firewall, and the SaaS management console formerly called Infinity Portal is now Check Point Portal. Many product docs, SK articles, GAiA/SmartConsole screens and GitHub repositories still use the older names (Infinity Platform, Quantum, Harmony, CloudGuard, Infinity Portal). Some login-gated SKs require a free UserCenter/PartnerMap account. The CloudGuardIaaS repo's AWS/Azure subfolders are deprecated in favor of the dedicated terraform-*-cloudguard-network-security repos. GitHub org handle is CheckPointSW; Terraform Registry namespace is CheckPointSW.
 
 ## Current state (2025-26)
 
@@ -224,7 +224,7 @@ CEO Nadav Zafrir (ex-Unit 8200/Team8) took over in December 2024; founder Gil Sh
 
 The current software is the R82 line: R82 launched in November 2024 and R82.10 reached general availability on 29 December 2025; R82.10 is Check Point's recommended release as of December 2026.
 
-Check Point markets its portfolio on the Infinity Platform. In March 2026 it realigned that portfolio around four strategic pillars - Hybrid Mesh Network Security, Workspace Security, Exposure Management, and AI Security (Check Point blog, 17 March 2026) - which regroup the former product families: Quantum (network; now branded Check Point Network Security Services), Harmony (workspace/SASE/endpoint/email; now presented as the Workspace Security Platform), CloudGuard (cloud), and Infinity Core Services (XDR/XPR, Playblocks, Events, AI Copilot, MPR, ThreatCloud AI). Check Point's own CloudGuard CNAPP is being retired in favor of Wiz: under a strategic partnership announced 11 February 2025 (integration GA 29 September 2025), Check Point migrates CloudGuard CNAPP customers to Wiz and refocuses CloudGuard on cloud network security and web application firewalling.
+Check Point markets its portfolio on the Check Point Platform. In March 2026 it realigned that portfolio around four strategic pillars - Hybrid Mesh Network Security, Workspace Security, Exposure Management, and AI Security (Check Point blog, 17 March 2026) - which regroup the former product families: Quantum (network; now branded Check Point Network Security Services), Harmony (workspace/SASE/endpoint/email; now presented as the Workspace Security Platform), CloudGuard (cloud), and Infinity Core Services (XDR/XPR, Playblocks, Events, AI Copilot, MPR, ThreatCloud AI). Check Point's own CloudGuard CNAPP is being retired in favor of Wiz: under a strategic partnership announced 11 February 2025 (integration GA 29 September 2025), Check Point migrates CloudGuard CNAPP customers to Wiz and refocuses CloudGuard on cloud network security and web application firewalling.
 
 Recent acquisitions: Perimeter 81 (2023, SASE/ZTNA, ~$490-503M), Cyberint (2024, external risk management), Veriti (announced May 2025, automated multi-vendor pre-emptive exposure and mitigation), and Lakera (announced 16 September 2025, AI-native/agentic-AI security; Check Point's Q4/FY2025 results report completing the acquisition in Q4 2025 for ~$190M net cash, while a specific 22 October 2025 close date is unverified as of December 2026). Cyata, Cyclops and Rotate were announced on 12 February 2026 alongside Q4/FY2025 results; Check Point did not disclose terms, which press reports (Calcalist, via SecurityWeek and SiliconANGLE) estimated at ~$150M in total with ~$85M for Cyclops. Deepchecks was announced 19 May 2026 (team and IP; AI evaluation/monitoring for agentic security; terms not disclosed, estimated at $10-20M). Infinity Playblocks was formerly branded Horizon Playblocks. Exact current blade-bundle contents and ELA pricing: verify with a Check Point quote.
 

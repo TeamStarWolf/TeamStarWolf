@@ -2,7 +2,7 @@
 
 *Check Point Software Technologies Ltd. · Network firewall, IPS & consolidated security platform*
 
-Check Point Quantum is the network-security pillar of Check Point's Infinity Platform: a line of next-generation firewalls (now branded Quantum Force) that combine stateful firewalling, VPN, and a software-blade stack including IPS, Application Control, URL Filtering, Anti-Bot, Antivirus, and Threat Emulation/Extraction (sandboxing), all driven by the ThreatCloud AI intelligence layer. The problem it solves is consolidated, prevention-first perimeter and data-center defense with centralized policy management. In vulnerability-management terms it is a textbook virtual-patching control: its IPS blade blocks exploit traffic for known CVEs at the wire before the host is patched.
+Check Point Quantum is the network-security pillar of Check Point's Infinity Platform: a line of next-generation firewalls (now branded Check Point Force, formerly Quantum Force) that combine stateful firewalling, VPN, and a software-blade stack including IPS, Application Control, URL Filtering, Anti-Bot, Antivirus, and Threat Emulation/Extraction (sandboxing), all driven by the ThreatCloud AI intelligence layer. The problem it solves is consolidated, prevention-first perimeter and data-center defense with centralized policy management. In vulnerability-management terms it is a textbook virtual-patching control: its IPS blade blocks exploit traffic for known CVEs at the wire before the host is patched.
 
 <!-- meta:start (written by scripts/build_doc_meta.py from data/doc_meta.yaml; do not edit) -->
 
@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 12 min (2,736 words at 230 words a minute)
+About 13 min (2,908 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -56,7 +56,7 @@ No review recorded yet
 ## Capabilities & architecture
 
 **Core capabilities**
-- Quantum Force NGFW appliances: AI-powered gateways spanning branch/SMB to hyperscale data center (flagship Quantum Force 19200 ~800 Gbps firewall / ~36.9 Gbps threat-prevention throughput); plus Quantum Spark for SMB/branch and Maestro hyperscale orchestration to cluster many gateways into one logical system
+- Check Point Force (formerly Quantum Force) NGFW appliances: AI-powered gateways from branch/SMB to hyperscale data center (for example the Force 19200 at up to ~800 Gbps firewall and ~44 Gbps threat-prevention throughput, with the 29200 topping the line at ~75 Gbps threat prevention and ~1.4 Tbps firewalling); plus Quantum Spark for SMB/branch and Maestro hyperscale orchestration to cluster many gateways into one logical system
 - IPS software blade: signature- and anomaly-based intrusion prevention with CVE-mapped protections, automatic signature updates from ThreatCloud AI, and virtual-patching for unpatched hosts
 - Threat-prevention blade stack: Application Control, URL Filtering, Anti-Bot (post-infection C2 detection), Antivirus, DNS security, and Threat Emulation + Threat Extraction (zero-day sandboxing and content disarm, formerly SandBlast)
 - Identity Awareness, Remote Access VPN, IoT security, and SD-WAN delivered on the same gateway
@@ -64,9 +64,9 @@ No review recorded yet
 - ThreatCloud AI: shared global threat-intel and ML engine feeding real-time IPS/AV/anti-bot protections across all enforcement points
 - Infinity Core Services: Infinity XDR/XPR, Infinity Playblocks (automated, cross-product response; GenAI playbook creation; ServiceNow/Jira integration), Infinity Events, and managed prevention & response (MPR)
 
-**Architecture & deployment.** Primarily on-premises physical or virtual appliances (Quantum gateways) deployed inline at the perimeter, data-center core, internal segments, and branch. Also available as CloudGuard Network Security virtual gateways in AWS/Azure/GCP and as Maestro scaled clusters. Management is either on-prem (Smart-1 / Security Management Server) or cloud-hosted (Infinity Portal SaaS). Traffic flows through the gateway where blades inspect it in a single pass (SecureXL/CoreXL acceleration); ThreatCloud AI is queried in the cloud for reputation and emulation verdicts. It sits as an inline enforcement chokepoint rather than an agent or agentless scanner.
+**Architecture & deployment.** Primarily on-premises physical or virtual appliances (Quantum gateways) deployed inline at the perimeter, data-center core, internal segments, and branch. Also available as Check Point Cloud Firewall (formerly CloudGuard Network Security) virtual gateways in AWS/Azure/GCP and as Maestro scaled clusters. Management is either on-prem (Smart-1 / Security Management Server) or cloud-hosted (Infinity Portal SaaS). Traffic flows through the gateway where blades inspect it in a single pass (SecureXL/CoreXL acceleration); ThreatCloud AI is queried in the cloud for reputation and emulation verdicts. It sits as an inline enforcement chokepoint rather than an agent or agentless scanner.
 
-**Editions & licensing.** Per-gateway hardware/VM purchase plus annual software-blade subscriptions. Common pre-packaged bundles: NGFW (firewall, IPS, App Control) and NGTP/NGTX (adds Anti-Bot, AV, and Threat Emulation/Extraction sandboxing). Enterprise consolidation is sold via the Infinity Platform Agreement / Infinity ELA: a single multi-year SKU granting access to the full Quantum + Harmony + CloudGuard + Core Services portfolio with commitment-based discounting. Public list pricing is not published; quotes are per user/device and term.
+**Editions & licensing.** Per-gateway hardware/VM purchase plus annual software-blade subscriptions. The pre-packaged bundles are NGFW (firewall, IPS, Application Control, Identity Awareness, VPN), NGTP (adds Anti-Bot, Antivirus, URL Filtering and DNS security), and SNBT (SandBlast; the former NGTX, which some SKUs still show; adds Threat Emulation/Extraction sandboxing and zero-phishing). Enterprise consolidation is sold via the Infinity Platform Agreement / Infinity ELA: a single multi-year SKU granting access to the full Quantum + Harmony + CloudGuard + Core Services portfolio with commitment-based discounting. Appliance and ELA list pricing is not published (quote-based), but the cloud gateway (Check Point Cloud Firewall) is sold on AWS and Azure Marketplace with published usage-based (hourly) and bring-your-own-license options.
 
 **Key integrations.** SIEM/SOAR: Splunk, Microsoft Sentinel, QRadar, and generic syslog/LEA log export; ITSM/ticketing: ServiceNow and Jira (natively via Infinity Playblocks); Identity: Microsoft Entra ID/AD, Okta, and other IdPs via Identity Awareness; Cloud: AWS, Azure, GCP (CloudGuard), plus Kubernetes/container environments; Vulnerability & exposure: Veriti (acquired 2025) for multi-vendor pre-emptive exposure mitigation and safe config remediation; third-party scanners feed context; MITRE ATT&CK mapping surfaced in logs/XDR and ThreatCloud research.
 
@@ -171,7 +171,7 @@ ips stat ; enabled_blades ; cp_log_export status
 **How it mitigates (mechanism).** The IPS engine pattern-matches / protocol-anomaly-inspects traffic inline on the gateway and, when a protection in Prevent mode matches, drops/rejects the packet or connection before it reaches the vulnerable host, which is why the observable evidence is an IPS log record carrying act=Prevent with the matching Protection Name (and its CVE reference).
 
 **Logging gotchas**
-- Community-reported bug: on some versions IPS records with action=Prevent have been observed MISSING the protection_name/Attack Name field (present on Reject/Drop) - verify on your R-version by comparing a test Prevent vs Drop CEF line before building detections that key on cs4.
+- Community-reported bug (not tied to a specific Check Point SK as of December 2026): on some versions IPS records with action=Prevent have been observed MISSING the protection_name/Attack Name field (present on Reject/Drop) - verify on your R-version by comparing a test Prevent vs Drop CEF line before building detections that key on cs4.
 - Forensics/'Advanced Forensics' detail fields frequently arrive empty for IPS events forwarded as CEF (reported on R81.10) - the richer forensic payload may not export; don't assume it is there.
 - CEF field mapping is version-dependent (community mappings are based on R80.20); the authoritative source is CefFieldsMapping.xml on YOUR Log Exporter host - grep it rather than trusting a blog.
 - 'ips stat'=Enabled with profile Activation=Detect means the control is present but only logging, NOT blocking - this is the classic 'configured but not effective' trap; the only proof of enforcement is a log with act=Prevent.
@@ -184,7 +184,7 @@ ips stat ; enabled_blades ; cp_log_export status
 _Official documentation & manuals_
 - [Check Point Support Center (home for all product docs, SK articles, downloads)](https://support.checkpoint.com)
 - [Check Point Support Center: documentation, admin guides and SK articles](https://support.checkpoint.com/)
-- [Check Point Portal (formerly Infinity Portal) Administration Guide](https://sc1.checkpoint.com/documents/Infinity_Portal/WebAdminGuides/EN/Infinity-Portal-Admin-Guide/Content/Topics-Infinity-Portal/Introduction-to-CP-Portal.htm)
+- [Check Point Portal (formerly Infinity Portal) Administration Guide](https://sc1.checkpoint.com/documents/Portal/CHKP_Portal/EN/Check_Point_Portal_AdminGuide.pdf)
 - [Quantum product page / resources](https://www.checkpoint.com/quantum/)
 - [Check Point Infinity Platform overview](https://www.checkpoint.com/infinity/)
 
@@ -214,11 +214,13 @@ _Learning & reference_
 - [Check Point MIND / learning & cyber education hub](https://www.checkpoint.com/mind/)
 - [Check Point Research (threat intel blog)](https://research.checkpoint.com/)
 
-> Note: Product docs are split across two domains: the Support Center (support.checkpoint.com, for SK knowledge-base articles and downloads) and the documents hub (sc1.checkpoint.com/documents, for the HTML/PDF admin guides). 'Infinity' is the overarching platform brand and 'Infinity Portal' is the SaaS management console; 'Quantum' is the network-security line (gateways, SmartConsole, Maestro). Some login-gated SKs require a free UserCenter/PartnerMap account. The CloudGuardIaaS repo's AWS/Azure subfolders are deprecated in favor of the dedicated terraform-*-cloudguard-network-security repos. GitHub org handle is CheckPointSW; Terraform Registry namespace is CheckPointSW.
+> Note: Product docs are split across two domains: the Support Center (support.checkpoint.com, for SK knowledge-base articles and downloads) and the documents hub (sc1.checkpoint.com/documents, for the HTML/PDF admin guides). 'Infinity' is the overarching platform brand and the SaaS management console is now Check Point Portal (formerly Infinity Portal); 'Quantum' is the network-security line (gateways, SmartConsole, Maestro). Some login-gated SKs require a free UserCenter/PartnerMap account. The CloudGuardIaaS repo's AWS/Azure subfolders are deprecated in favor of the dedicated terraform-*-cloudguard-network-security repos. GitHub org handle is CheckPointSW; Terraform Registry namespace is CheckPointSW.
 
 ## Current state (2025-26)
 
-CEO Nadav Zafrir (ex-Unit 8200/Team8) took over in December 2024; founder Gil Shwed is Executive Chairman. Current firewall generation is Quantum Force (AI-powered; ~10 new gateways launched, flagship 19200; AI-powered Quantum Force Branch Office gateways announced May 2025, with a 15-25% automatic threat-prevention throughput boost to existing perimeter/DC gateways). Infinity Platform is the umbrella brand with four pillars: Quantum (network), Harmony (workspace/SASE/endpoint/email), CloudGuard (cloud/CNAPP), and Infinity Core Services (XDR/XPR, Playblocks, Events, AI Copilot, MPR, ThreatCloud AI). Recent acquisitions: Perimeter 81 (2023, SASE/ZTNA ~ $490-503M), Cyberint (2024, external risk management), Veriti (announced May 2025, automated multi-vendor pre-emptive exposure & mitigation), Lakera (closed Oct 22 2025, AI-native/agentic-AI security), and Cyata + Cyclops + Rotate (announced with Q4/FY2025 results, ~$150M total, ~$85M for Cyclops). Infinity Playblocks was formerly branded Horizon Playblocks. Exact current blade-bundle contents and ELA pricing: verify with a Check Point quote.
+CEO Nadav Zafrir (ex-Unit 8200/Team8) took over in December 2024; founder Gil Shwed is Executive Chairman. The current firewall generation is Check Point Force (formerly Quantum Force) - around ten new AI-powered data-center, enterprise and perimeter gateway models spanning the 9100 to 29200 range, plus four new Quantum Force Branch Office gateways launched 28 May 2025 (up to 4x faster threat prevention on the new branch models, and an automatic 15-25% threat-prevention throughput boost to existing perimeter and data-center gateways via software update). CloudGuard Network Security, the cloud virtual gateway, is now sold as Check Point Cloud Firewall. The current software is the R82 line: R82 launched in November 2024 and R82.10 reached general availability on 29 December 2025, now Check Point's recommended release.
+
+Infinity Platform is the umbrella brand with four pillars: Quantum (network), Harmony (workspace/SASE/endpoint/email), CloudGuard (cloud/CNAPP), and Infinity Core Services (XDR/XPR, Playblocks, Events, AI Copilot, MPR, ThreatCloud AI). Recent acquisitions: Perimeter 81 (2023, SASE/ZTNA ~ $490-503M), Cyberint (2024, external risk management), Veriti (announced May 2025, automated multi-vendor pre-emptive exposure & mitigation), Lakera (announced September 2025, AI-native/agentic-AI security), Cyata + Cyclops + Rotate (announced February 2026 alongside Q4/FY2025 results, ~$150M total, ~$85M for Cyclops), and Deepchecks (announced May 2026, AI evaluation/monitoring for agentic security). Infinity Playblocks was formerly branded Horizon Playblocks. Exact current blade-bundle contents and ELA pricing: verify with a Check Point quote.
 
 ## Related pages
 

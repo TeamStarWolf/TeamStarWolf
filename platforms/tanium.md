@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,141 words at 230 words a minute)
+About 9 min (2,159 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -127,7 +127,7 @@ Treat API tokens as privileged secrets: issue tokens with the least scope, rotat
 
 Place the Zone Server correctly in the DMZ and lock down its exposure so external clients connect without reaching the core server directly.
 
-Enable and review the audit trail, which records questions, actions, approvals and configuration changes; Tanium documents exporting the Tanium Server audit log through Connect (Reference: Tanium Audit Source data, read December 2026). Enforce strong sign-in at the identity layer rather than generically. In Tanium Cloud, authentication assurance is set at the identity provider configured for the Tanium Account, such as Entra ID, Okta or AD FS (Configuring your identity provider for Tanium Account docs, read December 2026). On-premises deployments support SAML SSO, LDAP and smart-card authentication for the Console (Enabling SSO through SAML docs, read December 2026).
+Enable and review the audit trail, which records questions, actions, approvals and configuration changes; Tanium documents exporting the Tanium Server audit log through Connect (Reference: Tanium Audit Source data, read December 2026). Require multi-factor authentication for Console access, and enforce it at the identity layer, since SAML or LDAP support alone does not guarantee it. In Tanium Cloud, set that policy at the identity provider configured for the Tanium Account, such as Entra ID, Okta or AD FS (Configuring your identity provider for Tanium Account docs, read December 2026). On-premises deployments authenticate the Console through SAML SSO, LDAP and smart-card, where the identity provider enforces multi-factor authentication (Enabling SSO through SAML docs, read December 2026).
 
 ## Where it fits in the program
 

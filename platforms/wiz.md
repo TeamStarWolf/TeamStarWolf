@@ -59,7 +59,7 @@ A CNAPP combines several cloud security functions that were once separate tools.
 
 Wiz fits alongside ticketing and SIEM systems. It is the source of cloud risk findings, and those findings flow out to where remediation and correlation happen.
 
-Wiz's pricing page gives no price and takes quote requests (read December 2026). It sets out three ways to buy the platform. Wiz Go is a bundle for smaller teams, sized for up to 300 workloads. Wiz One is one agreement that covers the whole platform. À la carte licensing, which the page's plan comparison calls the Custom Plan, is licensed by line item.
+Wiz's pricing page gives no price and takes quote requests (read December 2026). It sets out three ways to buy the platform. Wiz Go is a bundle for smaller teams, sized for up to 300 workloads. Wiz One is one agreement that covers the whole platform. The à la carte option, which the page's plan comparison calls the Custom Plan, is licensed by line item.
 
 In that comparison, agentless workload scanning, CIEM, and DSPM are included in every plan. Wiz Code, Wiz Defend, and the Wiz Runtime Sensor come with Wiz Go, up to set limits, and with Wiz One. In the Custom Plan each is an add-on with its own unit: developer seats, gigabytes of logs a month, and sensor units (read December 2026). Because licence tier and module entitlement set what is switched on, confirm the plan and the modules in a deployment before assuming a capability is present.
 
@@ -67,7 +67,7 @@ In that comparison, agentless workload scanning, CIEM, and DSPM are included in 
 
 Wiz connects to cloud providers through their APIs using a connector with a scoped read role. It reads configuration, inventory, identities, and workload metadata. Because collection is API-based, no agent runs on the scanned workloads.
 
-Agentless vulnerability scanning reads workload disk snapshots through the cloud provider rather than running code inside each instance. This finds operating system and package vulnerabilities without an install on the host. It covers running, stopped, and short-lived workloads. Wiz's Academy articles say agentless scanning can scan virtual machines even when they are stopped, and that Wiz's agentless architecture covers ephemeral resources such as containers and serverless (read December 2026). A separate Academy article on scan reports still advises watching for blind spots such as containers that live under five minutes; that is general guidance, not a statement about Wiz's own scanner.
+Agentless vulnerability scanning reads workload disk snapshots through the cloud provider rather than running code inside each instance. This finds operating system and package vulnerabilities without an install on the host. It covers running, stopped, and short-lived workloads. Wiz's Academy articles say agentless scanning reaches virtual machines even when they are stopped, and that Wiz's agentless architecture covers ephemeral resources such as containers and serverless (read December 2026). A separate Academy article on scan reports still advises watching for blind spots such as containers that live under five minutes; that is general guidance, not a statement about Wiz's own scanner.
 
 Agentless collection does not run on the workload, so for real-time detection Wiz offers the Wiz Sensor, an optional lightweight eBPF-based sensor deployed on the host (Wiz Sensor, Wiz Defend and Wiz Academy pages, read December 2026).
 

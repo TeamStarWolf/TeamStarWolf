@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 15 min (3,479 words at 230 words a minute)
+About 15 min (3,468 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -230,7 +230,7 @@ Check Point uses the Check Point Platform as the umbrella brand over its product
 
 In cloud security, a strategic partnership with Wiz announced 11 February 2025 helps Check Point's CNAPP customers move to Wiz, with Check Point saying it expects to reallocate resources toward Cloud Network Security, web application firewall (WAF), GenAI and other cloud technologies.
 
-Recent acquisitions: Perimeter 81 (2023, SASE/ZTNA, ~$490-503M), Cyberint (2024, external risk management), Veriti (announced May 2025, automated multi-vendor pre-emptive exposure and mitigation), and Lakera (announced 16 September 2025, AI-native/agentic-AI security; Check Point's Q4/FY2025 results report completing the acquisition in Q4 2025 for ~$190M net cash, while a specific 22 October 2025 close date is unverified as of December 2026). Cyata, Cyclops and Rotate were announced on 12 February 2026 alongside Q4/FY2025 results; Check Point did not disclose terms, which press reports (Calcalist, via SecurityWeek and SiliconANGLE) estimated at ~$150M in total with ~$85M for Cyclops. Deepchecks was announced 19 May 2026 (team and IP; AI evaluation/monitoring for agentic security; terms not disclosed). Infinity Playblocks was formerly branded Horizon Playblocks. Exact current blade-bundle contents and ELA pricing: verify with a Check Point quote.
+Recent acquisitions: Perimeter 81 (2023, SASE/ZTNA, ~$490-503M), Cyberint (2024, external risk management), Veriti (announced May 2025, automated multi-vendor pre-emptive exposure and mitigation), and Lakera (announced 16 September 2025, closed 22 October 2025 per Check Point's Q3 2025 results release; AI-native/agentic-AI security; ~$190M net cash per its Q4/FY2025 results). Cyata, Cyclops and Rotate were announced on 12 February 2026 alongside Q4/FY2025 results; Check Point did not disclose terms, which press reports (Calcalist, via SecurityWeek and SiliconANGLE) estimated at ~$150M in total with ~$85M for Cyclops. Deepchecks was announced 19 May 2026 (team and IP; AI evaluation/monitoring for agentic security; terms not disclosed). Infinity Playblocks was formerly branded Horizon Playblocks. Exact current blade-bundle contents and ELA pricing: verify with a Check Point quote.
 
 ## Related pages
 

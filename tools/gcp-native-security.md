@@ -2,7 +2,7 @@
 
 *Google Cloud · Native posture, threat detection, vulnerability findings, perimeter, and edge controls*
 
-Google Cloud splits the same jobs AWS and Azure split. Security Command Center (SCC) is the organization-level finding store. Cloud Audit Logs are the control-plane record. Organization Policy is the preventive guardrail. VPC Service Controls are the API perimeter. Cloud Armor is the edge WAF and DDoS control. VM Manager and Artifact Analysis feed vulnerability findings. Google Security Operations (formerly Chronicle) is the SIEM, and it is a separate product from SCC. Confirm tier names on the product page before you buy: Google has sold SCC as a free tier and as paid tiers (Premium, and an Enterprise tier that adds Mandiant intelligence and a closer tie to Security Operations). Detector coverage is not the same in every tier.
+Google Cloud splits the same jobs AWS and Azure split. Security Command Center (SCC) is the organization-level finding store. Cloud Audit Logs are the control-plane record. Organization Policy is the preventive guardrail. VPC Service Controls are the API perimeter. Cloud Armor is the edge WAF and DDoS control. VM Manager and Artifact Analysis feed vulnerability findings. Google Security Operations (formerly Chronicle) is the SIEM, and it is a separate product from SCC. Confirm tier names on the product page before you buy: Google has sold SCC as a free tier (now the Standard tier, replacing an earlier Standard-legacy tier it still lists) and as paid tiers (Premium, and an Enterprise tier that adds Mandiant intelligence and a closer tie to Security Operations). Detector coverage is not the same in every tier.
 
 <!-- meta:start (written by scripts/build_doc_meta.py from data/doc_meta.yaml; do not edit) -->
 
@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,285 words at 230 words a minute)
+About 12 min (2,753 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -62,7 +62,7 @@ No review recorded yet
 | Security Command Center | Assets, Security Health Analytics misconfigurations, threat detectors, vulnerability and compliance findings, attack exposure on paid tiers | A SIEM with a long hot store |
 | Event Threat Detection | Rules over Cloud Logging and other telemetry (compromised credentials, cryptomining, malware on a VM) | A packet broker |
 | Container Threat Detection and VM Threat Detection | Runtime signals on GKE and Compute Engine, on the tiers that include them | A host EDR you deploy yourself |
-| Web Security Scanner | Managed scans of App Engine, GKE, and Compute Engine web apps for XSS, outdated libraries, and similar classes | An authenticated application-penetration test |
+| Web Security Scanner | Managed and custom scans of App Engine, GKE, and Compute Engine web apps for XSS, outdated libraries, and similar classes | A manual application-penetration test |
 | VM Manager (OS Config API) | OS inventory and patch jobs on Compute Engine | A scanner of images you have not inventoried |
 | Artifact Analysis | On-push vulnerability scanning of container images when the Container Scanning API is on | A runtime admission decision. That is Binary Authorization. |
 | Organization Policy | Constraints that deny classes of configuration (external IPs, service-account keys, public buckets) | An IAM allow |
@@ -84,7 +84,13 @@ No review recorded yet
 - `constraints/compute.skipDefaultNetworkCreation` so new projects do not get the default network
 - `constraints/iam.allowedPolicyMemberDomains` so IAM grants stay inside your Cloud Identity domains
 
-**What you pay for.** SCC's free tier is a subset of Security Health Analytics and limited Web Security Scanner. Threat detectors, vulnerability findings, and attack exposure sit on paid tiers. Cloud Armor WAF rules and its DDoS SKU are priced apart from SCC. Data Access audit logs are a logging bill. VM Manager has its own fee once you leave the free inventory operations. Read the current pricing page. Do not assume Premium and Enterprise include the same detectors they included last year.
+**What you pay for.** Google Cloud charges only for the Premium and Enterprise tiers; the free Standard and Standard-legacy tiers are not billed. A Standard-legacy organization has a subset of Security Health Analytics and limited Web Security Scanner (custom scans), plus Sensitive Data Protection discovery, which is not activated by default and whose features can be billed apart from Security Command Center.
+
+The newer Standard tier, which Google began migrating organizations to on February 11, 2026, carries a modified Security Health Analytics set (managed scanning is not offered to new Standard activations), drops Web Security Scanner custom scans and Sensitive Data Protection discovery, and adds AI Protection, Compliance Manager, Vulnerability Assessment for Google Cloud, and Mandiant CVE assessments (Preview), all with limited capabilities on the Standard tier; a migrated Standard-legacy organization gets Vulnerability Assessment enabled automatically, while a new Standard activation enables it by hand. Both free tiers get Artifact Registry vulnerability assessment at the organization level; with the Container Scanning API on, it writes SCC findings for the HIGH and CRITICAL vulnerabilities its scans detect in container images deployed to your assets, while MEDIUM and LOW stay in Artifact Registry and are not shown in SCC.
+
+The threat detectors (Event, Container, VM, and Cloud Run Threat Detection), attack exposure, and VM Manager vulnerability reports (Preview) sit on the paid tiers (attack exposure and VM Manager reports require an organization-level activation on Premium, and are included on Enterprise), as does managed Web Security Scanner; this is not the full tier split, which Google's service-tiers table carries. Premium can be activated at the project or organization level; Enterprise is organization-level only, and Google has said the Enterprise tier will shut down on May 21, 2027, with organizations moving to Premium.
+
+Cloud Armor WAF rules and its DDoS SKU are priced apart from SCC. Data Access audit logs are a logging bill. VM Manager has its own fee once you leave the free inventory operations: Google's VM Manager pricing page (read December 2026) charges the suite at a flat rate per VM with an active OS Config agent, after a free tier of 100 VMs a month per Cloud Billing account, and keeps a limited-functionality mode free for any number of VMs. Read the current pricing page. Do not assume Premium and Enterprise include the same detectors they included last year.
 
 ## Vulnerability-mitigation role
 
@@ -155,7 +161,7 @@ gcloud compute instances os-inventory describe INSTANCE_NAME --zone=ZONE
 An IAM change in the last day:
 
 ```bash
-gcloud logging read 'logName:"clouactivity_log" AND protoPayload.methodName="SetIamPolicy"' \
+gcloud logging read 'logName="projects/PROJECT_ID/logs/cloudaudit.googleapis.com%2Factivity" AND protoPayload.methodName="SetIamPolicy"' \
   --project=PROJECT_ID --limit=20 --freshness=1d
 ```
 
@@ -174,7 +180,7 @@ gcloud logging read 'logName:"clouactivity_log" AND protoPayload.methodName="Set
 - VPC Flow Logs are sampled and off until you enable them on the subnet. Cloud Armor matches live on the load balancer request log, not in SCC, unless you export them.
 - An Organization Policy that shows only a dry-run spec does not deny the call. The enforced spec is the one that returns a constraint violation. Keep that denial from the audit log with the finding you close.
 - SCC at the organization does not scan a project whose Container Scanning API or OS Config API is disabled. The empty finding list is a coverage gap. The presence check above is how you show the API state.
-- Web Security Scanner is an unauthenticated managed scan of a URL you configure. It is not an authenticated application test, and a custom scan does not exist until someone creates it.
+- Web Security Scanner has two scan types. Managed scans are configured by Security Command Center, run weekly, send GET-only requests and do not authenticate, and are a Premium and Enterprise feature. Custom scans you define per project (Standard-legacy, Premium, and Enterprise) and they can sign in with your application's credentials. Neither replaces a manual security review, and a custom scan does not exist until someone sets it up.
 
 ## Differentiators
 
@@ -185,7 +191,7 @@ gcloud logging read 'logName:"clouactivity_log" AND protoPayload.methodName="Set
 
 ## Limitations
 
-- Detector coverage follows the tier you bought. The free tier is a subset of Security Health Analytics and a limited Web Security Scanner. Threat detectors, vulnerability findings, and attack exposure are paid. Tier names (Premium, Enterprise, and any Mandiant bundle) move. Read the pricing page before you write a detector into a runbook.
+- Detector coverage follows the tier you bought. The free Standard-legacy tier has a subset of Security Health Analytics and Web Security Scanner custom scans; the newer Standard tier trades those for a modified Security Health Analytics set plus limited Vulnerability Assessment for Google Cloud and Mandiant CVE assessments (Preview), and both free tiers get Artifact Registry vulnerability assessment at the organization level. Threat detectors and attack exposure are Premium and Enterprise only. Tier names (Premium, Enterprise, and any Mandiant bundle) and coverage move, and Google has marked the Enterprise tier for shutdown on May 21, 2027. Read the pricing page before you write a detector into a runbook.
 - CMEK is a per-service choice. Turning on Cloud KMS does not encrypt every product.
 - VM Manager inventory is the package list vulnerability findings depend on. An instance with the OS Config agent stopped, or the API disabled, drops out of that list.
 - Sensitive Data Protection inspects what the job was pointed at. It does not, by itself, copy or classify every table in the organization.
@@ -224,4 +230,4 @@ The attack techniques and IAM model are in [GCP Security](/CLOUD_SECURITY_REFERE
 
 ## Current state
 
-Service names and the split between SCC tiers were checked against Google Cloud documentation titles in October 2026. Which detectors ship in the free tier, in Premium, and in Enterprise is a pricing-page fact, and this page does not freeze it. Data Access logs, VPC Flow Logs, and Web Security Scanner custom scans are off until someone enables them. An organization with only the free tier does not have the threat detectors described above.
+Service names and the split between SCC tiers were checked against Google Cloud documentation in December 2026. Google then documented a free Standard tier, migrating from an earlier Standard-legacy tier it still lists (from February 11, 2026), alongside the paid Premium and Enterprise tiers, and had marked Enterprise for shutdown on May 21, 2027, with organizations moving to Premium. Which capabilities ship in each tier is a pricing-page fact, and this page does not freeze it. Data Access logs and VPC Flow Logs are off until someone enables them, as are Web Security Scanner custom scans on the tiers that offer them (Standard-legacy, Premium, and Enterprise); the newer Standard tier does not offer custom scans. An organization with only a free tier does not have the threat detectors described above.

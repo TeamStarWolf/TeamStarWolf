@@ -208,4 +208,4 @@ Plan-level telemetry and the KQL for assessments are on the [Defender for Cloud 
 
 ## Current state
 
-Checked against Microsoft Learn page titles in October 2026. SKU names for DDoS Protection and Firewall, and which Defender plan includes Update Manager, have changed before and will change again. Read the pricing page for the service you enable. This page does not claim a feature is in a given plan unless the Defender for Cloud page already records it.
+Checked against Microsoft Learn page titles in December 2026. SKU names for DDoS Protection and Firewall, and which Defender plan includes Update Manager, have changed before and will change again. Read the pricing page for the service you enable. This page does not claim a feature is in a given plan unless the Defender for Cloud page already records it.

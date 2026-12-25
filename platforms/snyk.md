@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 8 min (1,931 words at 230 words a minute)
+About 8 min (1,938 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -108,7 +108,7 @@ In a pipeline, the command-line interface or a plugin runs a test and returns a 
 
 Ticketing integration lets a finding become a tracked work item in the team's issue tracker. This keeps remediation visible in the same backlog as other engineering work rather than in a separate security queue.
 
-Data flows from the scanned assets to the hosted platform for analysis and back to the developer surfaces. What leaves the local environment depends on the product. Snyk Open Source sends manifest, lock and configuration files, and source code only in named cases such as unmanaged scans. Snyk Code sends repository code for a one-time analysis and then removes it, keeping only the issue locations (Snyk docs, read December 2026). Snyk Container sends image metadata and, unless a Broker is used, a short-term copy of the image that is removed after analysis. Because that data leaves the local environment, scope the integration to the repositories and registries that the program intends to cover.
+Data flows from the scanned assets to the hosted platform for analysis and back to the developer surfaces. What leaves the local environment depends on the product. Snyk Open Source sends manifest, lock and configuration files, and source code only in named cases such as unmanaged scans. Snyk Code sends repository code for a one-time analysis and caches it for the cloud provider's storage-lifecycle period, after which only the issue locations remain (Snyk docs, read December 2026). Snyk Container sends image metadata and, unless a Broker is used, a short-term copy of the image that is removed after analysis. Because that data leaves the local environment, scope the integration to the repositories and registries that the program intends to cover.
 
 ## Adversary perspective
 

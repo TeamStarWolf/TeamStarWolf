@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,401 words at 230 words a minute)
+About 11 min (2,530 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -65,14 +65,18 @@ No review recorded yet
 
 **Architecture & deployment.** SaaS control plane in Azure. Multicloud and hybrid resources are onboarded via Azure Arc (for servers/Kubernetes outside Azure) and native cloud connectors for AWS/GCP. Posture and agentless vulnerability scanning use snapshot-based agentless scanning plus the cloud security graph; deeper workload protection uses the Microsoft Defender for Endpoint (MDE) agent (or agentless where available) on servers. Azure Update Manager is agentless (no separate agent; uses the Azure/Arc platform) and manages updates in-place. Findings surface in the Defender for Cloud portal and flow to Microsoft Sentinel/Defender XDR.
 
-**Editions & licensing.** Foundational CSPM and access to Defender XDR are free. Paid plans are enabled individually and billed by resource/consumption: Defender CSPM per billable resource/month; Defender for Servers Plan 1 and Plan 2 per server/hour (Plan 2 includes integrated vulnerability management, 500MB/day free data, and bundles Azure Update Manager and guest configuration at no extra charge for Arc servers); Defender for Containers per vCPU/hour; Defender for Storage per storage account (malware scanning billed per GB scanned and excluded from the free trial). 30-day free trial for most plans. Azure Update Manager is free for native Azure VMs; for Arc-enabled (non-Azure) servers it is billed per server/day unless Defender for Servers Plan 2 is enabled (then included). Note: Microsoft has set October 1, 2026 as the retirement date for all Defender for Cloud features in the Azure China (21Vianet) region.
+**Editions & licensing.** Foundational CSPM and access to Defender XDR are free. Paid plans are enabled individually and billed by resource/consumption: Defender CSPM per billable resource/month; Defender for Servers Plan 1 and Plan 2 per server/hour (Plan 2 includes integrated vulnerability management, 500MB/day free data, and bundles Azure Update Manager and guest configuration at no extra charge for Arc servers); Defender for Containers per vCPU/hour; Defender for Storage per storage account (malware scanning billed per GB scanned and excluded from the free trial). 30-day free trial for most plans.
+
+Azure Update Manager is free for native Azure VMs; for Arc-enabled (non-Azure) servers it is billed per server/day unless Defender for Servers Plan 2 is enabled on the hosting subscription (then included), and an Arc server Defender reaches only through a multicloud security connector is billed even then (Update Manager FAQ, read December 2026). Azure Policy guest configuration on an Arc server is likewise billed per server unless Plan 2 covers it, or the server carries Windows Server Software Assurance, a Windows Server subscription or pay-as-you-go, or Extended Security Updates (Azure Arc pricing, read December 2026).
+
+Note: Microsoft has set October 1, 2026 as the retirement date for all Defender for Cloud features in the Azure China (21Vianet) region.
 
 **Key integrations.** Microsoft Sentinel (SIEM) and Microsoft Defender XDR (native); Azure Arc for hybrid/multicloud onboarding; AWS and GCP connectors; GitHub Advanced Security and Azure DevOps (code-to-cloud); Microsoft Entra ID for CIEM/identity; ServiceNow and ticketing via connectors/Logic Apps; Azure Policy for guest configuration/governance; Event Hubs and Log Analytics for export.
 
 **Differentiators**
 - Deepest native integration with the Microsoft estate (Entra ID, Defender XDR, Sentinel, Intune, Azure Policy) - single identity and SIEM fabric
 - Free foundational CSPM tier lowers adoption barrier; pay only for the workload plans you enable
-- Native patch remediation via Azure Update Manager bundled into Defender for Servers Plan 2 - closes the detect-to-remediate loop inside one vendor
+- Native patch remediation via Azure Update Manager bundled into Defender for Servers Plan 2 - closes the detect-to-remediate loop inside one vendor (the no-charge bundling needs Plan 2 on the Arc server's subscription and does not reach a server covered only through a multicloud connector; Update Manager FAQ, read December 2026)
 - Code-to-cloud attack-path analysis and cloud security graph rival specialist CNAPPs
 - Integrated Microsoft Defender Vulnerability Management (MDVM) engine reused across endpoint and cloud
 
@@ -212,7 +216,7 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-Defender for Cloud is positioned and documented by Microsoft as a CNAPP (CSPM+CWPP); foundational CSPM and Defender XDR access are free, paid plans added on top. Naming has consolidated around 'Defender CSPM' (paid) vs 'Foundational CSPM' (free), with agentless vulnerability scanning in the paid tier. Azure Update Manager is bundled with Defender for Servers Plan 2 at no extra charge for Arc servers; billed per Arc server/day otherwise. Microsoft has set October 1, 2026 as the retirement date for all Defender for Cloud features in the Azure China (21Vianet) region (announced August 18, 2025); new Azure-in-China subscriptions can no longer be onboarded. Verify exact per-unit 2026 pricing on the Azure pricing pages/cost calculator (figures not publicly fixed).
+Defender for Cloud is positioned and documented by Microsoft as a CNAPP (CSPM+CWPP); foundational CSPM and Defender XDR access are free, paid plans added on top. Naming has consolidated around 'Defender CSPM' (paid) vs 'Foundational CSPM' (free), with agentless vulnerability scanning in the paid tier. Azure Update Manager is bundled with Defender for Servers Plan 2 at no extra charge for Arc servers; billed per Arc server/day otherwise. That waiver requires Plan 2 on the subscription hosting the Arc server and does not extend to a server Defender covers through a multicloud security connector (Update Manager FAQ, read December 2026). Microsoft has set October 1, 2026 as the retirement date for all Defender for Cloud features in the Azure China (21Vianet) region (announced August 18, 2025); new Azure-in-China subscriptions can no longer be onboarded. Verify exact per-unit 2026 pricing on the Azure pricing pages/cost calculator (figures not publicly fixed).
 
 ## Related pages
 

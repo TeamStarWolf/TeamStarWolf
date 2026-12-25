@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,381 words at 230 words a minute)
+About 11 min (2,642 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -58,13 +58,13 @@ No review recorded yet
 **Core capabilities**
 - Web ACLs with custom rules (IP sets, geo-match, rate-based rules, string/regex match, size constraints, SQLi and XSS match statements, label-based logic)
 - AWS Managed Rules rule groups (Core/common rule set CRS, Known Bad Inputs, SQL database, Linux/POSIX/Windows, PHP, WordPress, IP reputation/Amazon threat intel, Anonymous IP list)
-- AWS WAF Bot Control (common + targeted bot management; December 2025 expanded category detection for Advertising, AI, Content Fetcher, Social Media bots)
+- AWS WAF Bot Control (common + targeted bot management; November 2025 expanded verified-bot category detection for Advertising, AI, Content Fetcher, and Social Media bots)
 - Fraud Control: Account Takeover Prevention (ATP) and Account Creation Fraud Prevention (ACFP)
 - AWS WAF Anti-DDoS managed rule group (launched June 2025) for rapid L7 HTTP-flood detection/mitigation with Count/Block/Challenge actions
 - CAPTCHA and silent Challenge (JS/token) actions
 - Marketplace managed rules from third-party vendors (F5, Fortinet, Imperva, etc.)
 - Logging to CloudWatch Logs, S3, or Kinesis Data Firehose; request sampling; labels and metrics
-- Web ACL Capacity Units (WCU) budgeting; configurable request-body inspection size (default 16KB on CloudFront/API Gateway/Cognito/App Runner/Verified Access, fixed 8KB on ALB/AppSync)
+- Web ACL Capacity Units (WCU) budgeting; configurable request-body inspection size (default 16 KB on CloudFront, API Gateway, Cognito, App Runner, and Verified Access and 8 KB on ALB, each raisable up to 64 KB since November 2026; fixed 8 KB on AppSync)
 
 **Architecture & deployment.** Cloud-native managed service, enforced inline at the attachment point of the fronting AWS resource. Two scopes: CLOUDFRONT (web ACL and WAF resources must live in us-east-1, enforced globally at CloudFront edge) and REGIONAL (ALB, API Gateway REST APIs, AppSync GraphQL, Cognito user pools, App Runner, Amplify, Verified Access), created per-region. No agents or appliances; configured via console, CloudFormation/CDK/Terraform, or the WAFv2 API. Firewall Manager centrally deploys and enforces web ACL policies across an AWS Organization's accounts. A web ACL can be retrofitted into a Firewall Manager policy, after which only Firewall Manager manages its FM rule groups.
 
@@ -82,7 +82,7 @@ No review recorded yet
 **Limitations & considerations**
 - Protects only AWS-fronted resources, not a universal WAF for on-prem or other clouds
 - CloudFront-scope resources must be managed in us-east-1, a common operational gotcha
-- Request-body inspection capped (default 16KB; fixed 8KB on ALB/AppSync) can miss large-payload attacks unless raised (extra cost, and not raisable on ALB/AppSync)
+- Request-body inspection capped (default 16 KB, or 8 KB on ALB and AppSync) can miss large-payload attacks unless raised (extra cost; raisable up to 64 KB except on AppSync)
 - Cost can escalate unpredictably with Bot Control, Fraud Control, CAPTCHA, and high request volumes
 - Managed rules are comparatively coarse; tuning advanced custom logic and avoiding false positives requires real expertise and WCU budgeting
 - Weaker standalone API-schema/positive-security and advanced bot capabilities than dedicated WAAP vendors; no built-in API discovery comparable to edge WAAP products
@@ -103,7 +103,7 @@ A WAF is a filter in front of the application, so adversaries treat it as an obs
 
 ### Evasion and bypass
 
-- Payload obfuscation and normalization gaps: attackers encode, case-vary, chunk, or pad a request so it no longer matches a signature while still reaching the application (ATT&CK T1685, Disable or Modify Tools). The body-inspection cap (default 16KB, fixed 8KB on ALB and AppSync) means a large-payload attack can pass uninspected.
+- Payload obfuscation and normalization gaps: attackers encode, case-vary, chunk, or pad a request so it no longer matches a signature while still reaching the application (ATT&CK T1685, Disable or Modify Tools). The body-inspection cap (default 16 KB, or 8 KB on ALB and AppSync, and raisable up to 64 KB except on AppSync) means a large-payload attack can pass uninspected unless the limit is raised.
 - Origin exposure: if the ALB or origin is reachable directly rather than only through the fronting resource, an attacker reaches the application and skips the WAF entirely. Lock the origin to the WAF's attachment point.
 - Logic flaws the rules never see: generic managed rule groups do not catch application-specific issues such as broken access control or authentication bypass ([CWE-284](https://cwe.mitre.org/data/definitions/284.html)).
 
@@ -203,11 +203,13 @@ _Learning & reference_
 - [AWS Skill Builder (free training)](https://skillbuilder.aws/)
 - [AWS WAF Managed Rules & AWS Marketplace rule groups](https://docs.aws.amazon.com/waf/latest/developerguide/waf-managed-rule-groups.html)
 
-> Note: Use WAFV2 (the current API, single set of endpoints for regional + CloudFront/global). AWS WAF Classic (waf/wafregional, waf.amazonaws.com endpoint) is legacy: do not use for new work. The aws-solutions/aws-waf-security-automations solution is scheduled to retire December 2026; AWS now recommends native AWS Managed Rules + rate-based rules instead. Verify the Terraform aws_wafv2_web_acl page in-browser (Terraform Registry is JS-rendered and did not return text to WebFetch, but the resource is a long-standing part of the hashicorp/aws provider).
+> Note: Use WAFV2 (the current API, single set of endpoints for regional + CloudFront/global). AWS WAF Classic (waf/wafregional, waf.amazonaws.com endpoint) is the prior version and is going through a planned end of life; AWS's migration guide says to use it only for resources created before November 2019 that have not been migrated, states that AWS WAF Classic support will end on September 30, 2025, and points to the AWS Health dashboard for Region-specific dates (AWS still words that date in the future tense, read 24 December 2026). The aws-solutions/aws-waf-security-automations solution has been discontinued: AWS's solution page carries a "Notice of discontinuation" ("This AWS Solution is no longer available") and the repository is marked archived ("Security Automations for AWS WAF has been archived"), with AWS recommending native AWS Managed Rules, native rate-based rules, and the AWS WAF console instead (read 24 December 2026). The Terraform aws_wafv2_web_acl resource (hashicorp/aws provider, current at v6.75.0) creates a WAFv2 web ACL from a name, a scope (CLOUDFRONT or REGIONAL), a default_action, a visibility_config, and ordered rule blocks whose statements include managed_rule_group_statement and rule_group_reference_statement.
 
 ## Current state (2025-26)
 
-AWS WAF (WAFv2) remains the current product. June 2025: AWS launched the AWS WAF Anti-DDoS managed rule group for application-layer (L7) DDoS, detecting/mitigating HTTP floods in seconds after ~15 min baselining; it uses 50 WCUs vs 150 for Shield's prior automatic mitigation and supports Count/Block/Challenge. Shield Advanced is transitioning to this rule group as its default (then sole) L7 mitigation; per the AWS Security Blog it began adding the rule group to eligible web ACLs in Count mode on July 27, 2026 (rolling out through August 7, 2026), with the Shield Advanced application-layer automatic mitigation retiring January 29, 2027. December 2025: Bot Control expanded category detection (Advertising, AI, Content Fetcher, Social Media). October 2025: CRS/common rule set updated. November 2025: CloudFront flat-rate pricing plans can apply to WAF-associated distributions; default ALB-associations-per-web-ACL quota is 100. Confirm current per-request/WCU rates on the AWS WAF pricing page.
+AWS WAF (WAFv2) remains the current product. June 2025: AWS launched the AWS WAF Anti-DDoS managed rule group for application-layer (L7) DDoS, detecting/mitigating HTTP floods in seconds after ~15 min baselining; it uses 50 WCUs vs 150 for Shield's prior automatic mitigation and supports Count/Block/Challenge. Shield Advanced is transitioning to this rule group as its default (then sole) L7 mitigation; per the AWS Security Blog it began adding the rule group to eligible web ACLs in Count mode on July 27, 2026 (rolling out through August 7, 2026), with the Shield Advanced application-layer automatic mitigation retiring January 29, 2027. November 2025: Bot Control expanded verified-bot category detection (Advertising, AI, Content Fetcher, Social Media). October 2025: CRS/common rule set updated (v1.20). November 2025: CloudFront flat-rate pricing plans can apply to WAF-associated distributions; October 2025 added a default Application Load Balancer associations-per-web-ACL quota of 100. Confirm current per-request/WCU rates on the AWS WAF pricing page.
+
+November 2026: AWS added the API Security managed rule group (AWSManagedRulesAPISecurityRuleSet) and the AI Security managed rule group (AWSManagedRulesAISecurityRuleSet, which routes LLM, MCP, and Agent2Agent (A2A) traffic to Amazon Bedrock Guardrails), and made the Application Load Balancer body-inspection limit raisable up to 64 KB. AWS has announced that on February 1, 2027 AWS WAF pricing changes to a per-protected-resource model ($0.01 per resource per hour, about $7.30 per month) plus base and premium request fees, removing the separate web ACL, rule, rule group, capacity, body-inspection, CAPTCHA, and Challenge charges and including the Anti-DDoS managed rule group's L7 protection at no additional charge (AWS WAF pricing page, read 24 December 2026).
 
 ## Related pages
 

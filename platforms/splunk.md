@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 7 min (1,546 words at 230 words a minute)
+About 7 min (1,532 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -59,7 +59,9 @@ The base platform is a general data engine. ES adds the security use case. Splun
 
 Where VR governs remediation work and QRadar or ES detect, Splunk ES is the analytics and detection surface for a SOC. It answers what is happening across logs, not what to patch.
 
-A licence edition decides which capabilities are in force. Splunk sells Enterprise Security in two editions, Essentials and Premier, both quoted on request with no public price (Splunk pricing and product pages, read December 2026). Splunk's pricing, product, and editions pages agree that SIEM, threat intelligence, Detection Studio, and Exposure Analytics sit in both editions and that User and Entity Behavior Analytics (UEBA) is Premier only. They differ on SOAR: the pricing and product matrices tick Agentic SOAR for both editions, while the editions page and product FAQ describe Premier as adding a full Splunk SOAR. Agentic SOAR is cloud-only: Splunk's 8.9 release notes limit it to eligible Splunk Cloud Platform deployments, excluding on-premises and FedRAMP (read December 2026). Splunk SOAR is also sold as a product of its own. Confirm the edition and the modules it covers before assuming a capability such as SOAR or UEBA is present.
+A licence edition decides which capabilities are in force. Splunk sells Enterprise Security in two editions, Essentials and Premier, and Splunk's pricing page gives no price for either (read December 2026). The edition matrix on Splunk's pricing and product pages ticks SIEM, threat intelligence, Detection Studio, Exposure Analytics, and Agentic SOAR for both editions, and User and Entity Behavior Analytics (UEBA) for Premier only.
+
+Splunk's editions page lists two SOAR items: Agentic SOAR in both editions and Splunk SOAR, for cloud and on-premises, in Premier only. Agentic SOAR is cloud-only: Splunk's 8.9 release notes limit it to eligible Splunk Cloud Platform deployments, excluding on-premises and FedRAMP (read December 2026). Splunk SOAR is also sold as a product of its own. Confirm the edition and the modules it covers before assuming a capability such as SOAR or UEBA is present.
 
 ## Architecture and how it works
 
@@ -77,7 +79,7 @@ The Common Information Model (CIM) is a set of normalized field names and data m
 
 Correlation searches run on a schedule or in real time and raise a notable event when their conditions match. Notable events populate the ES incident review queue. Risk-based alerting (RBA) assigns risk scores to objects such as users and hosts; when accumulated risk crosses a threshold, a single higher-fidelity alert fires instead of many low-value ones.
 
-In Splunk ES 8.x the product renames these: a correlation search is a detection, and a notable event is a finding (Splunk ES upgrade notes, read December 2026). Analysts work findings in the analyst queue rather than the Incident Review dashboard (Splunk ES 8.9 release notes, read December 2026). ES 7.x deployments still use the earlier names.
+In Splunk ES 8.x the product renames these: a correlation search is a detection, and a notable event is a finding (Splunk ES 8 Glossary, read December 2026). Analysts work findings in the analyst queue, the ES 8 term for what earlier releases called the Incident Review page. ES 7.x deployments still use the earlier names.
 
 ## Key capabilities
 
@@ -88,7 +90,7 @@ In Splunk ES 8.x the product renames these: a correlation search is a detection,
 - Correlation searches and notable events for detection and triage.
 - Risk-based alerting to cut alert volume and raise signal quality.
 - Incident review and investigation workflow in ES.
-- Dashboards and reporting for situational awareness. Glass Tables are no longer supported as of Splunk ES 6.6.0 and higher (Splunk ES upgrade notes, read December 2026).
+- Dashboards and reporting for situational awareness. Splunk ES dropped support for Glass Tables in version 6.6.0 (Splunk ES upgrade notes, read December 2026).
 - Splunk SOAR playbooks for automated and semi-automated response.
 
 ## Deployment and operations

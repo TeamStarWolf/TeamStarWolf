@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 5 min (1,067 words at 230 words a minute)
+About 5 min (1,128 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -57,7 +57,7 @@ Entra ID is the identity provider for Microsoft 365 and for applications that fe
 
 For an identity and security team, Entra ID is the control point for authentication and authorization. Sign-in policy, multi-factor requirements, and privileged role assignment are all expressed here. Its sign-in and audit logs are a primary source for identity monitoring.
 
-A licence tier decides which features are in force. Conditional Access, Identity Protection, and Privileged Identity Management require higher tiers. Confirm the tier before assuming a control is available.
+A licence tier decides which features are in force. On Microsoft's Entra licensing page (read December 2026) Conditional Access requires Microsoft Entra ID P1, while the free tier gets security defaults instead, the preconfigured settings Microsoft makes available to all customers. Risk-based Conditional Access, which varies access by sign-in or user risk, requires Microsoft Entra ID Protection, itself a P2 feature. Privileged Identity Management needs either Microsoft Entra ID P2 or Microsoft Entra ID Governance licences. Confirm the tier before assuming a control is available.
 
 ## Architecture and how it works
 
@@ -73,7 +73,7 @@ Policy is evaluated at sign-in. Conditional Access reads signals such as user, g
 - Conditional Access, which evaluates sign-in signals and enforces grant, block, or step-up decisions.
 - Multi-factor authentication through authenticator app, passkeys, FIDO2 security keys, and other factors.
 - Privileged Identity Management for just-in-time activation of privileged roles with approval and time limits.
-- Identity Protection risk policies that act on risky users and risky sign-ins.
+- Entra ID Protection risk policies that act on risky users and risky sign-ins.
 - Access reviews that ask owners to confirm whether members still need their access.
 - Controls to block legacy authentication protocols that cannot carry a second factor.
 
@@ -83,13 +83,13 @@ Entra ID is delivered as a service, so there is no server to install. Operationa
 
 Policy should move through rings. A new Conditional Access policy starts in report-only mode, is measured against sign-in logs, and is then enforced once the effect is understood. Exclusions are documented and reviewed.
 
-Operations teams watch sign-in logs, audit logs, and Identity Protection detections. They forward these logs to a monitoring platform for correlation. Emergency-access accounts are tested on a schedule so they work when normal sign-in paths fail.
+Operations teams watch sign-in logs, audit logs, and Entra ID Protection detections. They forward these logs to a monitoring platform for correlation. Emergency-access accounts are tested on a schedule so they work when normal sign-in paths fail.
 
 ## Integrations and data flow
 
 Applications integrate through SAML and OpenID Connect, either from the application gallery or through custom registration. Each application trusts the tenant and relies on it for authentication and claims.
 
-Device compliance state flows in from Microsoft Intune. Conditional Access can then require a compliant or hybrid-joined device before granting access. This ties the identity decision to device posture.
+Device compliance state flows in from Microsoft Intune. Conditional Access can then require a compliant or Microsoft Entra hybrid joined device before granting access. This ties the identity decision to device posture.
 
 Sign-in and audit logs flow out to monitoring and SIEM platforms. See `/platforms/splunk.md` and `/platforms/servicenow-vr.md` for downstream consumers of identity events. Group membership and role assignment can be driven by an external governance system.
 

@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 12 min (2,871 words at 230 words a minute)
+About 12 min (2,858 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -68,7 +68,7 @@ No review recorded yet
 
 Security Hub is now two services. Security Hub CSPM, the posture and standards service, is priced by security checks, finding ingestion events and automation rule evaluations per month. AWS Security Hub, the unified console, aggregates findings from CSPM, GuardDuty and Inspector in OCSF format at no additional charge in commercial Regions; outside them those core capabilities come only with the Essentials plan.
 
-The optional paid Essentials plan adds correlation, exposure findings, attack paths, inventory, network scanning, unused-access findings and Azure and Google Cloud coverage at one resource-based price with a 30-day free trial; it includes, at one per-resource price, Amazon Inspector's vulnerability scanning of EC2 instances, ECR container images and Lambda functions along with its CIS benchmark assessments, plus Security Hub CSPM, so Essentials accounts do not enable or pay for Inspector or CSPM separately. Optional capabilities stay separately metered as add-ons (Lambda code scanning powered by Inspector, EC2 AMI scanning, and threat analytics powered by GuardDuty), and GuardDuty and Inspector capabilities that no Security Hub plan includes keep their own service billing. Accounts without Essentials are billed by Inspector and Security Hub CSPM directly. A separate Extended plan offers curated partner solutions, priced per partner; it requires the Essentials plan, and its charges come on top of Essentials.
+The optional paid Essentials plan adds correlation, exposure findings, attack paths, inventory, network scanning, unused-access findings and Azure and Google Cloud coverage at one resource-based price with a 30-day free trial; it includes, at one per-resource price, Amazon Inspector's vulnerability scanning of EC2 instances, ECR container images and Lambda functions along with its CIS benchmark assessments, plus Security Hub CSPM, so Essentials accounts do not enable or pay for Inspector or CSPM separately. Optional capabilities stay separately metered as add-ons (Lambda code scanning powered by Inspector, EC2 AMI scanning, and threat analytics powered by GuardDuty), and GuardDuty and Inspector capabilities that no Security Hub plan includes keep their own service billing. Accounts without Essentials are billed by Inspector and Security Hub CSPM directly. A separate Extended plan offers curated partner solutions, priced per partner.
 
 Systems Manager Patch Manager has no additional charge on Amazon EC2 instances. On hybrid and multicloud nodes, patching that relies on Run Command is charged per invocation: AWS removed the Advanced Instances Tier on June 30, 2026, and per-use pricing for Run Command on those nodes is effective from September 30, 2026. The Generate Report option runs an Automation document, which is billed at Automation pricing. Free trials run 30 days for GuardDuty and 15 days for Amazon Inspector; Inspector's Azure and Google Cloud scanning has its own 30-day trial, and CIS Benchmark assessments and on-demand AMI scans are outside the 15-day trial.
 

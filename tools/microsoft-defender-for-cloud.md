@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 12 min (2,674 words at 230 words a minute)
+About 12 min (2,767 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -69,7 +69,9 @@ No review recorded yet
 
 Azure Update Manager is free for native Azure VMs; for Arc-enabled (non-Azure) servers it is billed per server/day unless Defender for Servers Plan 2 is enabled on the hosting subscription (then included), and an Arc server Defender reaches only through a multicloud security connector is billed even then (Update Manager FAQ, read December 2026). Microsoft names further no-charge cases: an Arc machine enabled for Extended Security Updates enabled by Azure Arc (Update Manager FAQ), and Update Manager itself among the features available at no additional cost with Windows Server licenses that have active Software Assurance or are active subscription licenses, which applies once the Arc server has been attested for Windows Server Management enabled by Azure Arc or is enrolled in Windows Server pay-as-you-go (Azure Arc pricing; Windows Server Management overview, read December 2026).
 
-Azure Policy guest configuration on an Arc server is billed per server. Microsoft's Azure Arc pricing page lists cases that are not billed: machines already managed by Azure Automation state configuration or change tracking; guest-configuration assignments created by a Defender for Cloud policy initiative (Azure Security Benchmark, a Regulatory Compliance built-in, or a custom Defender initiative); servers on Defender for Servers Plan 2; servers attested for Windows Server Management enabled by Azure Arc under an active Software Assurance or subscription license, or enrolled in Windows Server pay-as-you-go (Windows Server Management overview, read December 2026); and servers with Extended Security Updates (Azure Arc pricing, read December 2026).
+Azure Policy guest configuration on an Arc server is billed per server. Microsoft's Azure Arc pricing page lists cases that are not billed: machines already managed by Azure Automation state configuration or change tracking; guest-configuration assignments created by a Defender for Cloud policy initiative (Azure Security Benchmark, a Regulatory Compliance built-in, or a custom Defender initiative); servers on Defender for Servers Plan 2; servers attested for Windows Server Management enabled by Azure Arc under an active Software Assurance or subscription license, or enrolled in Windows Server pay-as-you-go (Windows Server Management overview, read December 2026); and servers with Windows Server Extended Security Updates, for the capabilities Essential Machine Management enables such as machine configuration, which the Azure Arc pricing page sets out in its Essential machine management preview note (read December 2026).
+
+Under Windows Server Management the waiver covers the service charge; networking, storage and log-ingestion costs still apply (Windows Server Management overview, Billing section).
 
 Note: Microsoft has set October 1, 2026 as the retirement date for all Defender for Cloud features in the Azure China (21Vianet) region.
 
@@ -218,7 +220,9 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-Defender for Cloud is positioned and documented by Microsoft as a CNAPP (CSPM+CWPP); foundational CSPM and Defender XDR access are free, paid plans added on top. Naming has consolidated around 'Defender CSPM' (paid) vs 'Foundational CSPM' (free), with agentless vulnerability scanning in the paid tier. Azure Update Manager is bundled with Defender for Servers Plan 2 at no extra charge for Arc servers; billed per Arc server/day otherwise. That waiver requires Plan 2 on the subscription hosting the Arc server and does not extend to a server Defender covers through a multicloud security connector (Update Manager FAQ, read December 2026). Microsoft has set October 1, 2026 as the retirement date for all Defender for Cloud features in the Azure China (21Vianet) region (announced August 18, 2025); new Azure-in-China subscriptions can no longer be onboarded. Verify exact per-unit 2026 pricing on the Azure pricing pages/cost calculator (figures not publicly fixed).
+Defender for Cloud is positioned and documented by Microsoft as a CNAPP (CSPM+CWPP); foundational CSPM and Defender XDR access are free, paid plans added on top. Naming has consolidated around 'Defender CSPM' (paid) vs 'Foundational CSPM' (free), with agentless vulnerability scanning in the paid tier. Azure Update Manager is bundled with Defender for Servers Plan 2 at no extra charge for Arc servers; billed per Arc server/day otherwise. That waiver requires Plan 2 on the subscription hosting the Arc server and does not extend to a server Defender covers through a multicloud security connector (Update Manager FAQ, read December 2026). Microsoft lists further no-charge cases: a machine enabled for Extended Security Updates enabled by Azure Arc, and a server attested for Windows Server Management enabled by Azure Arc or enrolled in Windows Server pay-as-you-go (Update Manager FAQ and Windows Server Management overview, read December 2026).
+
+Microsoft has set October 1, 2026 as the retirement date for all Defender for Cloud features in the Azure China (21Vianet) region (announced August 18, 2025); new Azure-in-China subscriptions can no longer be onboarded. Verify exact per-unit 2026 pricing on the Azure pricing pages/cost calculator (figures not publicly fixed).
 
 ## Related pages
 

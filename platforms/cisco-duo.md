@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 4 min (1,004 words at 230 words a minute)
+About 5 min (1,043 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -57,7 +57,7 @@ Duo adds a verification step after a primary credential is accepted. The applica
 
 For an identity and security team, Duo is the enforcement point for multi-factor authentication and device trust across a mixed estate. It works with applications that have no native strong-authentication support. It also layers device posture onto the sign-in decision.
 
-A licence tier decides which capabilities are in force. Device trust, Trusted Endpoints, and richer policy require higher tiers. Confirm the tier before relying on a given control.
+A licence tier decides which capabilities are in force. On Duo's editions page the free tier (up to 10 users) is multi-factor authentication only; Trusted Endpoints is included from the entry paid tier (Essentials), while device health checks and risk-based adaptive policy require Advantage, and the deepest device-trust controls, such as privileged access and security-agent verification, are Premier. Confirm the tier before relying on a given control.
 
 ## Architecture and how it works
 

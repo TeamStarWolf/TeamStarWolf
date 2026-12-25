@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 7 min (1,553 words at 230 words a minute)
+About 7 min (1,556 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -61,7 +61,7 @@ Where VR governs remediation work and QRadar or ES detect, Splunk ES is the anal
 
 A licence edition decides which capabilities are in force. Splunk sells Enterprise Security in two editions, Essentials and Premier, and Splunk's pricing page gives no price for either (read December 2026). The edition matrix on Splunk's pricing and product pages ticks SIEM, threat intelligence, Detection Studio, Exposure Analytics, and Agentic SOAR for both editions, and User and Entity Behavior Analytics (UEBA) for Premier only.
 
-Splunk's editions page lists two SOAR items: Agentic SOAR in both editions and Splunk SOAR, for cloud and on-premises, in Premier only. Agentic SOAR is cloud-only: Splunk's 8.9 release notes limit it to eligible Splunk Cloud Platform deployments, excluding on-premises and FedRAMP (read December 2026). Splunk's editions page marks Detection Studio and Threat Intelligence Management as needing Splunk Cloud Connect to run on-premises (read December 2026). Splunk SOAR is also sold as a product of its own. Confirm the edition and the modules it covers before assuming a capability such as SOAR or UEBA is present.
+Splunk's editions page lists two SOAR items: Agentic SOAR in both editions and Splunk SOAR, for cloud and on-premises, in Premier only. Agentic SOAR is cloud-only: Splunk's 8.9 release notes limit it to eligible Splunk Cloud Platform deployments, excluding on-premises and FedRAMP (read December 2026). Splunk SOAR is also sold as a product of its own. The editions page also marks Detection Studio and Threat Intelligence Management as needing Splunk Cloud Connect to run on-premises (read December 2026). Confirm the edition, the deployment type, and the modules covered before assuming a capability such as SOAR or UEBA is present.
 
 ## Architecture and how it works
 

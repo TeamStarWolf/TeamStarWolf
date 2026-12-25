@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 7 min (1,499 words at 230 words a minute)
+About 7 min (1,504 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -65,7 +65,7 @@ Wiz's pricing page lists no price. It names three ways to buy the platform, Wiz 
 
 Wiz connects to cloud providers through their APIs using a connector with a scoped read role. It reads configuration, inventory, identities, and workload metadata. Because collection is API-based, no agent runs on the scanned workloads.
 
-Agentless vulnerability scanning reads workload disk snapshots through the cloud provider rather than running code inside each instance. This finds operating system and package vulnerabilities without an install on the host. It covers running, stopped, and short-lived workloads. That agentless scanning reaches stopped and short-lived workloads is not confirmed by a public Wiz source as of December 2026; Wiz's "regardless of how short-lived" phrasing on the sensor page describes the runtime sensor, not agentless scanning.
+Agentless vulnerability scanning reads workload disk snapshots through the cloud provider rather than running code inside each instance. This finds operating system and package vulnerabilities without an install on the host. It covers running, stopped, and short-lived workloads; in Wiz's words, agentless scanning "can see ephemeral resources that live for only a short time" (Wiz Academy, continuous vulnerability scanning, read December 2026). That it also reaches stopped workloads is not confirmed by a public Wiz source as of December 2026.
 
 Agentless collection does not run on the workload, so for real-time detection Wiz offers the Wiz Sensor, a lightweight eBPF-based sensor deployed on the host (Wiz Sensor and Wiz Defend pages, read December 2026). As a module, its availability follows licence entitlement.
 

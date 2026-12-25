@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 12 min (2,701 words at 230 words a minute)
+About 12 min (2,722 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -230,4 +230,4 @@ The attack techniques and IAM model are in [GCP Security](/CLOUD_SECURITY_REFERE
 
 ## Current state
 
-Service names and the split between SCC tiers were checked against Google Cloud documentation in December 2026. Google then documented a free Standard tier, migrating from an earlier Standard-legacy tier it still lists (from February 11, 2026), alongside the paid Premium and Enterprise tiers, and had marked Enterprise for shutdown on May 21, 2027, with organizations moving to Premium. Which capabilities ship in each tier is a pricing-page fact, and this page does not freeze it. Data Access logs, VPC Flow Logs, and Web Security Scanner custom scans are off until someone enables them. An organization with only a free tier does not have the threat detectors described above.
+Service names and the split between SCC tiers were checked against Google Cloud documentation in December 2026. Google then documented a free Standard tier, migrating from an earlier Standard-legacy tier it still lists (from February 11, 2026), alongside the paid Premium and Enterprise tiers, and had marked Enterprise for shutdown on May 21, 2027, with organizations moving to Premium. Which capabilities ship in each tier is a pricing-page fact, and this page does not freeze it. Data Access logs and VPC Flow Logs are off until someone enables them, as are Web Security Scanner custom scans on the tiers that offer them (Standard-legacy, Premium, and Enterprise); the newer Standard tier does not offer custom scans. An organization with only a free tier does not have the threat detectors described above.

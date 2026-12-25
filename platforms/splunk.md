@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 7 min (1,523 words at 230 words a minute)
+About 7 min (1,546 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -59,7 +59,7 @@ The base platform is a general data engine. ES adds the security use case. Splun
 
 Where VR governs remediation work and QRadar or ES detect, Splunk ES is the analytics and detection surface for a SOC. It answers what is happening across logs, not what to patch.
 
-A licence edition decides which capabilities are in force. Splunk sells Enterprise Security in two editions, Essentials and Premier, both quoted on request with no public price (Splunk pricing and product pages, read December 2026). Splunk's pricing, product, and editions pages agree that SIEM, threat intelligence, Detection Studio, and Exposure Analytics sit in both editions and that User and Entity Behavior Analytics (UEBA) is Premier only. They differ on SOAR: the pricing and product matrices tick Agentic SOAR for both editions, while the editions page and product FAQ describe Premier as adding a full Splunk SOAR. Splunk SOAR is also sold as a product of its own. Confirm the edition and the modules it covers before assuming a capability such as SOAR or UEBA is present.
+A licence edition decides which capabilities are in force. Splunk sells Enterprise Security in two editions, Essentials and Premier, both quoted on request with no public price (Splunk pricing and product pages, read December 2026). Splunk's pricing, product, and editions pages agree that SIEM, threat intelligence, Detection Studio, and Exposure Analytics sit in both editions and that User and Entity Behavior Analytics (UEBA) is Premier only. They differ on SOAR: the pricing and product matrices tick Agentic SOAR for both editions, while the editions page and product FAQ describe Premier as adding a full Splunk SOAR. Agentic SOAR is cloud-only: Splunk's 8.9 release notes limit it to eligible Splunk Cloud Platform deployments, excluding on-premises and FedRAMP (read December 2026). Splunk SOAR is also sold as a product of its own. Confirm the edition and the modules it covers before assuming a capability such as SOAR or UEBA is present.
 
 ## Architecture and how it works
 

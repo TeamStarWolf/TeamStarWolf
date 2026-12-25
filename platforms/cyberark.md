@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 5 min (1,232 words at 230 words a minute)
+About 5 min (1,230 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -57,7 +57,7 @@ Privileged accounts hold the keys to infrastructure, directories, databases, and
 
 For an identity and security team, CyberArk is the control point for the most dangerous accounts. It replaces shared passwords and standing administrator rights with checked-out, rotated, and recorded access. It supports the principle that privilege should be requested and time-bound.
 
-A licence tier and module set decide which capabilities are in force. On CyberArk's documentation and its AWS Marketplace listings (read December 2026), Privileged Session Manager, which isolates and records sessions, is a component of both PAM Self-Hosted and Privilege Cloud, but who may open sessions through it is set by licence: in Privilege Cloud the Privileged Basic User licence is not licensed for PSM connections, and in PAM Self-Hosted the Vault licence sets the user types, the interfaces each may use, and the number of concurrent sessions. Endpoint Privilege Manager and Secrets Manager are listed and priced separately on AWS Marketplace, each sold by CyberArk apart from the Privilege Cloud listing. Confirm which modules and licences are deployed before assuming a control is present.
+A licence tier and module set decide which capabilities are in force. On CyberArk's documentation and its AWS Marketplace listings (read December 2026), Privileged Session Manager (PSM), which isolates and records sessions, is a component of both PAM Self-Hosted and Privilege Cloud. Who may open sessions through it is set by licence. In Privilege Cloud the Privileged Basic User licence does not cover PSM connections. In PAM Self-Hosted the Vault licence sets the user types, the interfaces each may use, and the number of concurrent sessions. Endpoint Privilege Manager and Secrets Manager are listed and priced separately on AWS Marketplace, each sold by CyberArk apart from the Privilege Cloud listing. Confirm which modules and licences are deployed before assuming a control is present.
 
 ## Architecture and how it works
 

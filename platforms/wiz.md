@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 6 min (1,324 words at 230 words a minute)
+About 7 min (1,499 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -59,15 +59,19 @@ A CNAPP combines several cloud security functions that were once separate tools.
 
 Wiz fits alongside ticketing and SIEM systems. It is the source of cloud risk findings, and those findings flow out to where remediation and correlation happen.
 
+Wiz's pricing page lists no price. It names three ways to buy the platform, Wiz One, Wiz Go, and À la Carte, and offers a custom-quote request, without stating on the page what each one includes (read December 2026). Because licence tier and module entitlement set what is switched on, confirm the tier and the modules in a deployment before assuming a capability is present.
+
 ## Architecture and how it works
 
 Wiz connects to cloud providers through their APIs using a connector with a scoped read role. It reads configuration, inventory, identities, and workload metadata. Because collection is API-based, no agent runs on the scanned workloads.
 
-Agentless vulnerability scanning reads workload disk snapshots through the cloud provider rather than running code inside each instance. This finds operating system and package vulnerabilities without an install on the host. It covers running, stopped, and short-lived workloads.
+Agentless vulnerability scanning reads workload disk snapshots through the cloud provider rather than running code inside each instance. This finds operating system and package vulnerabilities without an install on the host. It covers running, stopped, and short-lived workloads. That agentless scanning reaches stopped and short-lived workloads is not confirmed by a public Wiz source as of December 2026; Wiz's "regardless of how short-lived" phrasing on the sensor page describes the runtime sensor, not agentless scanning.
+
+Agentless collection does not run on the workload, so for real-time detection Wiz offers the Wiz Sensor, a lightweight eBPF-based sensor deployed on the host (Wiz Sensor and Wiz Defend pages, read December 2026). As a module, its availability follows licence entitlement.
 
 The Security Graph stores resources and the relationships between them. Nodes represent assets, identities, and findings. Edges represent relationships such as network reachability, permission grants, and trust. Queries over the graph find paths and combinations rather than isolated facts.
 
-Wiz Code extends the platform into the development pipeline. An admission controller can evaluate workloads against policy before they are admitted to a cluster. This moves some checks to deploy time rather than after the fact.
+Wiz Code extends the platform into the development pipeline. The Wiz Admission Controller is a separate component, installed in a Kubernetes cluster as a Helm chart (Wiz's wiz-sec/charts repository, wiz-admission-controller chart at commit 20df5a25, read December 2026). It evaluates workloads against policy at deploy time and can block non-compliant ones before they are admitted, moving enforcement ahead of the running workload.
 
 ## Key capabilities
 
@@ -118,7 +122,7 @@ A tester targets the connector role and the tenant rather than the workloads Wiz
 
 ## Hardening and secure use
 
-The connector role is the most sensitive configuration. Scope it to the least privilege the platform needs, which is read access to the resources in scope. An over-broad connector role is excessive authorization that widens exposure if the integration is abused (CWE-862). Review the role grant when cloud environments change.
+The connector role is the most sensitive configuration. Scope it to the least privilege the platform needs, which is read access to the resources in scope. An over-broad connector role runs the integration with more privilege than it needs, which widens exposure if the integration is abused ([CWE-250](https://cwe.mitre.org/data/definitions/250.html)). Review the role grant when cloud environments change.
 
 Role-based access control limits who can view findings and change configuration inside Wiz. Assign the narrowest role that fits each job. Separate users who view findings from administrators who manage connectors and policies.
 

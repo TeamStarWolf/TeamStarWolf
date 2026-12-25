@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 8 min (1,878 words at 230 words a minute)
+About 8 min (1,949 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -72,7 +72,7 @@ No review recorded yet
 
 **How it is wired.** Management groups hold Policy and Defender plans. Subscriptions hold resources. Diagnostic settings on the subscription ship the Activity Log to a Log Analytics workspace the workload team does not own. Sentinel is that workspace plus the SecurityInsights solution. Defender for Cloud continuous export sends alerts and recommendations to the same workspace or to an Event Hub. Arc extends Update Manager, Policy guest configuration, and Defender for Servers to machines outside Azure.
 
-**What you pay for.** Foundational CSPM in Defender for Cloud is free. Defender plans, Sentinel ingestion, Firewall SKUs, DDoS plans, and Update Manager on Arc machines are billed separately. Defender for Servers Plan 2 includes Update Manager for those Arc servers, as the Defender for Cloud page records. Model the bill before you enable every plan in every subscription.
+**What you pay for.** Foundational CSPM in Defender for Cloud is free. Defender plans, Sentinel ingestion, Firewall SKUs, DDoS plans, and Update Manager on Arc machines are billed separately. Defender for Servers Plan 2 includes Update Manager for those Arc servers, as the Defender for Cloud page records. That waiver applies where Plan 2 is enabled on the subscription hosting the Arc machine; an Arc machine reached only through a multicloud security connector is still billed (Update Manager FAQ, read December 2026). Model the bill before you enable every plan in every subscription.
 
 **Integrations.** Entra ID for the identities Policy and Defender CIEM reason about. GitHub Advanced Security and Azure DevOps for the code-to-cloud path inside Defender CSPM. ServiceNow and Jira through Logic Apps. AWS and GCP connectors plus Arc for resources that are not Azure.
 
@@ -118,7 +118,8 @@ Knowing that logging can be redirected, onboarding can be partial, and detection
 Defender plans:
 
 ```bash
-az security pricing list --query "[].{name:name, tier:pricingTier}" -o table
+az security pricing list \
+  --query "value[].{name:name, tier:pricingTier}" -o table
 ```
 
 `Standard` means the paid plan is on. `Free` means only foundational CSPM for that resource type.
@@ -151,7 +152,7 @@ az network firewall show -g RG -n FW --query "{sku:sku.tier, threatIntel:threatI
 
 - Configured: the plan tier is Standard, the Policy assignment enforcement mode is Default, the diagnostic setting exists.
 - Effective for a vulnerability: the sub-assessment leaves Unhealthy after the patch, and Update Manager reports the machine compliant for that update.
-- Effective for a guardrail: a denied deployment appears in the Activity Log (`status` Failed, Policy as the caller). An Audit effect that stays green while the bad configuration exists is not enforcement.
+- Effective for a guardrail: a denied deployment appears in the Activity Log (`status` Failed, category Policy; the caller is the identity that started the deployment). An Audit effect that stays green while the bad configuration exists is not enforcement.
 - Effective for detection: a SecurityAlert or a Sentinel incident for the technique you expected. No alert during a quiet week does not prove the rule works.
 
 Field names on SecurityAlert differ by workspace schema. Check them against the table in your workspace before you alert on a column.
@@ -169,7 +170,7 @@ Field names on SecurityAlert differ by workspace schema. Check them against the 
 - Entra ID is the principal both Policy and Defender reason about, so a role assignment and a CIEM finding can name the same object.
 - Policy `Deny` and `DeployIfNotExists` act at deployment time. A recommendation that stays `Unhealthy` does not stop the next identical deployment.
 - Sentinel is an analytics layer on a Log Analytics workspace you choose. Defender alerts become incidents there without a second vendor SIEM, once the connector or the continuous export is on.
-- Update Manager and Policy guest configuration extend to Arc machines, so the same mobilization path covers a server that is not an Azure VM. Defender for Servers Plan 2 includes Update Manager for those Arc servers, as the [Defender for Cloud page](/tools/microsoft-defender-for-cloud.md) records.
+- Update Manager and Policy guest configuration extend to Arc machines, so the same mobilization path covers a server that is not an Azure VM. Defender for Servers Plan 2 includes Update Manager for those Arc servers, as the [Defender for Cloud page](/tools/microsoft-defender-for-cloud.md) records. The waiver needs Plan 2 on the Arc machine's subscription, and an Arc machine Defender sees only through a multicloud connector is still charged (Update Manager FAQ, read December 2026).
 
 ## Limitations
 
@@ -208,4 +209,4 @@ Plan-level telemetry and the KQL for assessments are on the [Defender for Cloud 
 
 ## Current state
 
-Checked against Microsoft Learn page titles in October 2026. SKU names for DDoS Protection and Firewall, and which Defender plan includes Update Manager, have changed before and will change again. Read the pricing page for the service you enable. This page does not claim a feature is in a given plan unless the Defender for Cloud page already records it.
+Checked against Microsoft Learn page titles in December 2026. SKU names for DDoS Protection and Firewall, and which Defender plan includes Update Manager, have changed before and will change again. Read the pricing page for the service you enable. This page does not claim a feature is in a given plan unless the Defender for Cloud page already records it.

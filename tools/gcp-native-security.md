@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,399 words at 230 words a minute)
+About 11 min (2,434 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -84,7 +84,7 @@ No review recorded yet
 - `constraints/compute.skipDefaultNetworkCreation` so new projects do not get the default network
 - `constraints/iam.allowedPolicyMemberDomains` so IAM grants stay inside your Cloud Identity domains
 
-**What you pay for.** Google Cloud charges only for the Premium and Enterprise tiers; the Standard tier is free. Standard's posture coverage is narrow: as of December 2026 Google's service-tiers doc lists its managed Security Health Analytics scanning as limited and not offered to new Standard activations, and Web Security Scanner as a paid-tier feature. Threat detectors, vulnerability findings, and attack exposure also sit on the paid tiers. Premium can be activated at the project or organization level; Enterprise is organization-level only, and Google has said the Enterprise tier will shut down on May 21, 2027, with organizations moving to Premium.
+**What you pay for.** Google Cloud charges only for the Premium and Enterprise tiers; the Standard tier is free. Standard's posture coverage is narrow: as of December 2026 Google's service-tiers doc lists its managed Security Health Analytics scanning as limited and not offered to new Standard activations, and Web Security Scanner as a paid-tier feature. Threat detectors and attack exposure sit on the paid tiers; Standard does get a limited Vulnerability Assessment for Google Cloud (Critical-severity findings only, enabled by hand), so the fuller vulnerability coverage is what the paid tiers add. Premium can be activated at the project or organization level; Enterprise is organization-level only, and Google has said the Enterprise tier will shut down on May 21, 2027, with organizations moving to Premium.
 
 Cloud Armor WAF rules and its DDoS SKU are priced apart from SCC. Data Access audit logs are a logging bill. VM Manager has its own fee once you leave the free inventory operations. Read the current pricing page. Do not assume Premium and Enterprise include the same detectors they included last year.
 
@@ -187,7 +187,7 @@ gcloud logging read 'logName="projects/PROJECT_ID/logs/cloudaudit.googleapis.com
 
 ## Limitations
 
-- Detector coverage follows the tier you bought. Standard, the free tier, carries only limited Security Health Analytics scanning, now not offered to new Standard activations, and no Web Security Scanner; threat detectors, vulnerability findings, and attack exposure are paid. Tier names (Premium, Enterprise, and any Mandiant bundle) and coverage move, and Google has marked the Enterprise tier for shutdown on May 21, 2027. Read the pricing page before you write a detector into a runbook.
+- Detector coverage follows the tier you bought. Standard, the free tier, carries only limited Security Health Analytics scanning, now not offered to new Standard activations, and no Web Security Scanner, plus a limited Vulnerability Assessment for Google Cloud (Critical-severity findings, enabled by hand); threat detectors and attack exposure are paid. Tier names (Premium, Enterprise, and any Mandiant bundle) and coverage move, and Google has marked the Enterprise tier for shutdown on May 21, 2027. Read the pricing page before you write a detector into a runbook.
 - CMEK is a per-service choice. Turning on Cloud KMS does not encrypt every product.
 - VM Manager inventory is the package list vulnerability findings depend on. An instance with the OS Config agent stopped, or the API disabled, drops out of that list.
 - Sensitive Data Protection inspects what the job was pointed at. It does not, by itself, copy or classify every table in the organization.

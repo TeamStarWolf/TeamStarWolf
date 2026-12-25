@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 5 min (1,131 words at 230 words a minute)
+About 5 min (1,209 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -57,11 +57,11 @@ Privileged accounts hold the keys to infrastructure, directories, databases, and
 
 For an identity and security team, CyberArk is the control point for the most dangerous accounts. It replaces shared passwords and standing administrator rights with checked-out, rotated, and recorded access. It supports the principle that privilege should be requested and time-bound.
 
-A licence tier and module set decide which capabilities are in force. Session management, endpoint privilege, and secrets management are distinct components. Confirm which are deployed before assuming a control is present.
+The licensed modules decide which capabilities are in force. On CyberArk's documentation and its AWS Marketplace listings (read December 2026), Privileged Session Manager, which isolates and records sessions, is part of Privileged Access Manager and ships with both PAM Self-Hosted and Privilege Cloud rather than as a separate purchase. Endpoint Privilege Manager and Secrets Manager are separately licensed products, each with its own AWS Marketplace listing sold by CyberArk. CyberArk lists these as separate modules rather than a single tiered product, so a deployment holds only the modules it has licensed. Confirm which modules are deployed before assuming a control is present.
 
 ## Architecture and how it works
 
-The Digital Vault stores credentials in an encrypted, hardened store. The Central Policy Manager rotates those credentials on a schedule and after each use, so a password that leaks has a short useful life.
+The Digital Vault stores credentials in an encrypted, hardened store. The Central Policy Manager rotates those credentials on a schedule, and after each use for accounts set to one-time or exclusive-access mode, so a password that leaks has a short useful life.
 
 The Privileged Session Manager brokers connections to target systems. A user connects through it rather than holding the credential directly. The session is isolated from the user's workstation and can be recorded for later review.
 

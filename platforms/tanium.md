@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,344 words at 230 words a minute)
+About 10 min (2,389 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -73,7 +73,7 @@ Questions use sensors to gather data; actions deliver packages that run on the e
 
 ## Key capabilities
 
-Tanium delivers its functions as modules on the shared client. The modules below are a selection; the Solutions and Bundles page lists more (Tanium Solutions and Bundles docs, read December 2026):
+Tanium delivers its functions as modules on the shared client. This list is a selection; the Solutions and Bundles page lists more (Tanium Solutions and Bundles docs, read December 2026):
 
 - Comply: vulnerability and compliance assessment. It evaluates endpoints against vulnerability definitions and configuration benchmarks and produces findings on each host.
 - Patch: operating-system and application patch assessment and deployment, with ring-based rollout for Windows endpoints.
@@ -119,11 +119,11 @@ Treating the management platform as trusted infrastructure that needs no watchin
 
 Securing the platform itself centers on access and content control. Use role-based access control together with content set permissions so that users can run only the sensors and packages, and target only the computer groups, that their role allows ([CWE-269: Improper Privilege Management](https://cwe.mitre.org/data/definitions/269.html)). The ability to run arbitrary packages across the estate is effectively remote code execution, so restrict package authoring and action approval to a small, trusted group.
 
-Tanium's RBAC assigns permissions through roles and computer groups given to users, personas and user groups, and assigns sensors, packages and saved questions to content sets (RBAC overview, read December 2026). Tanium's documentation calls the approval control two-person integrity. Once action approval is enabled, an action a user initiates cannot deploy until another user approves it, and approvers hold the Admin reserved role or a role with the Approve Action permission (Managing action approval docs, read December 2026). A Bypass Action Approval permission can exempt a role, and Tanium Endpoint Configuration automatically bypasses approval for client configuration and manifest packages, so watch who holds that bypass.
+Tanium's RBAC assigns permissions through roles and computer groups given to users, personas and user groups, and assigns sensors, packages and saved questions to content sets (RBAC overview, read December 2026). Tanium's documentation calls the approval control two-person integrity. Once action approval is enabled, an action a user initiates cannot deploy until another user approves it. Approvers hold the Admin reserved role or a role with the Approve Action and Sensor read permissions (Managing action approval docs, read December 2026). A Bypass Action Approval permission can exempt a role, and Tanium Endpoint Configuration automatically bypasses approval for client configuration and manifest packages, so watch who holds that bypass.
 
-Require signing of packages and sensors so that only approved, signed content runs on endpoints, and protect the signing keys. With a production license, Tanium's documentation says content you import requires a digital signature by default (Authenticating content files docs, 2026h2 edition, read December 2026). The Tanium Server validates the signature against the public key of a trusted signer, whose public keys you maintain on the Server, and importing needs the Import Signed Content permission. No cloud edition of that page is published; this gating of imports is separate from message signing.
+Require signing of packages and sensors so that only approved, signed content runs on endpoints, and protect the signing keys. With a production license, Tanium's documentation says content you import requires a digital signature by default (Authenticating content files docs, 2026h2 edition, read December 2026). The Tanium Server validates the signature against the public key of a trusted signer, whose public keys you maintain on the Server, and importing needs the Import Signed Content permission. No cloud edition of that page was found in December 2026; this gating of imports is separate from message signing.
 
-Message signing is built into the platform: a message-signing key pair signs the messages Tanium sends to clients, such as action packages, under a root key pair (Securing connections and operations through keys docs, read December 2026). In Tanium Cloud, Tanium manages these keys and certificates automatically. In an on-premises deployment the Tanium Server generates the root key pair at install and rotates subordinate keys automatically, and the customer protects the keys, optionally in a hardware security module (same docs, cloud and 2026h2 editions).
+Message signing is built into the platform: a message-signing key pair signs the messages Tanium sends to clients, such as action packages, under a root key pair (Securing connections and operations through keys docs, read December 2026). In Tanium Cloud, Tanium manages these keys and certificates automatically. In an on-premises deployment the Tanium Server generates the root key pair at install, and the platform's components generate new subordinate key pairs automatically when it is time to rotate them (same docs, cloud and 2026h2 editions). The customer protects the keys, optionally in a hardware security module.
 
 Treat API tokens as privileged secrets: issue tokens with the least scope, rotate them, and store them in a secret manager rather than in scripts or configuration (CWE-798: Use of Hard-coded Credentials). Tanium's documentation describes the mechanism behind least scope: a token authenticates only the service account, user or persona chosen for it and carries that account's role permissions (Enabling long-lived sessions through API tokens docs, read December 2026). The same page says a token has a configurable expiration and must be rotated, can be limited to trusted IP addresses, and is best tied to a dedicated service account.
 
@@ -131,7 +131,7 @@ Place the Zone Server correctly in the DMZ and lock down its exposure so externa
 
 Enable and review the audit trail, which records questions, actions, approvals, and configuration changes, and require multi-factor authentication on console access. Tanium documents exporting the Tanium Server audit log through Connect (Reference: Tanium Audit Source data, read December 2026).
 
-Identity providers are configured separately for the Tanium Account and for the Tanium Cloud service instance, and Console sign-in uses the service instance's identity provider (Configuring your identity provider for your Tanium Cloud service instance, read December 2026). On-premises, the Console authenticates through SAML SSO, LDAP or smart card (Enabling SSO through SAML, Importing and authenticating users through LDAP and Configuring smart card authentication docs, read December 2026). Those pages do not require multi-factor authentication themselves, so enforce it at the identity provider; SAML or LDAP support alone does not make sign-in multi-factor.
+Identity providers are configured separately for the Tanium Account and for the Tanium Cloud service instance (Configuring your identity provider for your Tanium Cloud service instance, read December 2026). The service-instance provider guides include a Tanium Console URL among the values copied to the identity provider, and a step listing the domains allowed Tanium Cloud sign-in access (Configuring Okta for your Tanium Cloud service instance, read December 2026). On-premises, the Console authenticates through SAML SSO, LDAP or smart card (Enabling SSO through SAML, Importing and authenticating users through LDAP and Configuring smart card authentication docs, read December 2026). Those pages do not require multi-factor authentication themselves, so enforce it at the identity provider; SAML or LDAP support alone does not make sign-in multi-factor.
 
 ## Where it fits in the program
 

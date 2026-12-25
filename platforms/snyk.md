@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 12 min (2,701 words at 230 words a minute)
+About 12 min (2,709 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -112,7 +112,7 @@ In a pipeline, the command-line interface or a plugin runs a test and returns a 
 
 Ticketing integration lets a finding become a tracked work item in the team's issue tracker. This keeps remediation visible in the same backlog as other engineering work rather than in a separate security queue.
 
-Data flows from the scanned assets to the hosted platform for analysis and back to the developer surfaces. What the platform accesses and stores depends on the product, per Snyk's data-handling page. For Snyk Open Source, Snyk accesses manifest, lock and configuration files. It accesses source code in two cases. With Workspaces for SCM integrations enabled, it ingests a short-lived, shallow clone of a Git reference. With the unmanaged CLI option, it converts source files to file signatures (hashes) and stores the signatures and file names. The opt-in Reachable Vulnerabilities add-on accesses and stores the Git repository contents to build a call graph, deletes the code when analysis completes, and keeps only the call graph and function names. The Go Modules full source code analysis and improved .NET scanning add-ons also store the repository contents until their analysis completes.
+Data flows from the scanned assets to the hosted platform for analysis and back to the developer surfaces. What the platform accesses and stores depends on the product. Snyk's data-handling page gives the full lists, and the main items follow. For Snyk Open Source, Snyk accesses manifest, lock and configuration files. It accesses source code in two cases. With Workspaces for SCM integrations enabled, it ingests a short-lived, shallow clone of a Git reference. With the unmanaged CLI option, it converts source files to file signatures (hashes) and stores the signatures and file names. The opt-in Reachable Vulnerabilities add-on accesses and stores the Git repository contents to build a call graph, deletes the code when analysis completes, and keeps only the call graph and function names. The Go Modules full source code analysis and improved .NET scanning add-ons also store the repository contents until their analysis completes.
 
 For Snyk Code, Snyk accesses the repository code for a one-time analysis and caches the source code for the cloud provider's storage-minimum period, after which only the issue location, issue ID and explanations are kept and the code is removed.
 

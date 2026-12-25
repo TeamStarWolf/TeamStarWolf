@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 5 min (1,128 words at 230 words a minute)
+About 5 min (1,158 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -57,7 +57,7 @@ Entra ID is the identity provider for Microsoft 365 and for applications that fe
 
 For an identity and security team, Entra ID is the control point for authentication and authorization. Sign-in policy, multi-factor requirements, and privileged role assignment are all expressed here. Its sign-in and audit logs are a primary source for identity monitoring.
 
-A licence tier decides which features are in force. On Microsoft's Entra licensing page (read December 2026) Conditional Access requires Microsoft Entra ID P1, while the free tier gets security defaults instead, the preconfigured settings Microsoft makes available to all customers. Risk-based Conditional Access, which varies access by sign-in or user risk, requires Microsoft Entra ID Protection, itself a P2 feature. Privileged Identity Management needs either Microsoft Entra ID P2 or Microsoft Entra ID Governance licences. Confirm the tier before assuming a control is available.
+A licence tier decides which features are in force. On Microsoft's Entra licensing page (read December 2026) Conditional Access requires Microsoft Entra ID P1, while the free tier gets security defaults instead, the preconfigured settings Microsoft makes available to all customers. Risk-based Conditional Access, which varies access by sign-in or user risk, requires Microsoft Entra ID Protection. Microsoft Entra ID Protection's own overview puts the risk policies and the full risk reports at P2; Free and P1 tenants get only limited risky-user and risky-sign-in reports, and P1 a limited risk-detections report. Privileged Identity Management needs either Microsoft Entra ID P2 or Microsoft Entra ID Governance licences. Confirm the tier before assuming a control is available.
 
 ## Architecture and how it works
 

@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,159 words at 230 words a minute)
+About 10 min (2,311 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -57,13 +57,13 @@ Tanium gives operations and security teams real-time visibility and control over
 
 The product is a set of modules on a shared client and server. A team's capabilities depend on which modules are licensed, so confirm module entitlement before relying on a function such as patching or threat response.
 
-Tanium's own pricing URL (www.tanium.com/pricing) returns a 404 and gives no price, but Tanium sells the platform on AWS Marketplace. Three listings sold by Tanium Inc give list prices (read December 2026). A Tanium Inc Cloud listing's one-month contract table prices four dimensions a month: Tanium Core $5,250.00, Endpoint Management $3,000.00, Risk & Compliance $1,875.00 and Incident Response $1,875.00. A Tanium Inc On-Prem listing prices the same four dimensions at $4,750.00, $2,750.00, $1,687.50 and $1,687.50. A third listing, Tanium Inc Atlas - Cloud - 0 to 1k EPs, shows only token cost cells such as $0.001, so its tables give no set price. The pricing tables do not define the unit each dimension counts, and these are the listings read, not necessarily all of them.
+No price was found on Tanium's own website in December 2026, but Tanium sells the platform on AWS Marketplace. Three Tanium Inc listings were read, and two give monthly list prices (AWS Marketplace, read December 2026). A Tanium Inc Cloud listing's one-month contract table prices four dimensions a month: Tanium Core $5,250.00, Endpoint Management $3,000.00, Risk & Compliance $1,875.00 and Incident Response $1,875.00. A Tanium Inc On-Prem listing prices the same four dimensions at $4,750.00, $2,750.00, $1,687.50 and $1,687.50. A third listing, Tanium Inc Atlas - Cloud - 0 to 1k EPs, shows only token cost cells such as $0.001, so its tables give no set price. The pricing tables do not define the unit each dimension counts, and these are the listings read, not necessarily all of them.
 
 Tanium's documentation publishes the current packaging as solution bundles. Its Solutions and Bundles page (as of November 2025) groups the modules into Core, Endpoint Management, Exposure Management, Security Operations and Endpoint Expansion, most with Standard and Plus tiers. Exposure Management also has an EASM tier, and Endpoint Expansion covers Mobile and Operational Technology. The page marks each solution's included modules in a table and dates its packaging, so check entitlement against the current table (Tanium Solutions and Bundles docs, read December 2026).
 
 ## Architecture and how it works
 
-The distinguishing feature is the linear chain. Clients form a peer-to-peer linear chain, and a query passes along the chain rather than every client answering the server directly. Tanium's documentation describes one forward leader and one backward leader at opposite ends of each chain; outside registration, only the leaders connect to the server side. Peering settings set the subnet boundaries of the chains, with a default /24 address mask (Tanium Client concepts and Configuring peering docs, read December 2026). Results aggregate as they travel back, so one server can collect current data from many endpoints with little network and server load. This is how Tanium answers live questions across the estate quickly.
+The distinguishing feature is the linear chain. Clients form a peer-to-peer linear chain based on network proximity, and a query passes along the chain rather than every client answering the server directly. Tanium's documentation describes one forward leader and one backward leader at opposite ends of each chain; outside registration, only the leaders connect to the server side. Peering settings set the subnet boundaries of the chains, with a default /24 address mask (Tanium Client concepts and Configuring peering docs, read December 2026). Results aggregate as they travel back, so one server can collect current data from many endpoints with little network and server load. This is how Tanium answers live questions across the estate quickly.
 
 The core server components are the Tanium Server and the Tanium Module Server. The Tanium Server runs the Console and API services and distributes questions and actions. The Module Server runs application services and stores files for the solution modules, and communicates directly only with the Tanium Server (Tanium Core Platform for Windows Deployments overview, 2026h2 edition, read December 2026). A Zone Server sits in a DMZ so that clients on untrusted networks or outside the perimeter can connect without exposing the main server. The Zone Server reaches the Tanium Server through a Zone Server Hub on the internal network. The Tanium Client runs on each endpoint, answers questions using sensors, and runs packaged actions.
 
@@ -73,7 +73,7 @@ Questions use sensors to gather data; actions deliver packages that run on the e
 
 ## Key capabilities
 
-Tanium delivers its functions as modules on the shared client. The modules below are a selection of the platform's modules, not the full set, which the Solutions and Bundles page lists (Tanium Solutions and Bundles docs, read December 2026):
+Tanium delivers its functions as modules on the shared client. The modules below are a selection; the Solutions and Bundles page lists more (Tanium Solutions and Bundles docs, read December 2026):
 
 - Comply: vulnerability and compliance assessment. It evaluates endpoints against vulnerability definitions and configuration benchmarks and produces findings on each host.
 - Patch: operating-system and application patch assessment and deployment, with ring-based rollout for Windows endpoints.
@@ -93,13 +93,13 @@ Operations run in the Tanium console through module workbenches. Because questio
 
 ## Integrations and data flow
 
-Tanium provides connectors that send its data to other systems and pull context in. With Connect, a connection is a scheduled job that moves a source, such as a saved question or audit data, to a destination, so findings can reach a SIEM for correlation and retention. Documented destinations include a SIEM socket, HTTP, Elasticsearch, Microsoft Azure Monitor, cloud storage and SQL Server; in Tanium Cloud each destination needs a network egress allow-list rule (Tanium Connect overview, read December 2026). Tanium also documents ServiceNow integrations that feed asset data into the CMDB and Comply findings into Vulnerability Response, each naming the Tanium modules and ServiceNow roles it needs (Tanium and ServiceNow Integrations dependencies overview, read December 2026).
+Tanium provides connectors that send its data to other systems and pull context in. Connect sends endpoint data, findings, and events to a SIEM for correlation and retention. In Connect, a connection is the link between a connection source and a connection destination, and a connection run is a single iteration of sending data, timed with cron schedules (Tanium Connect overview, read December 2026). Documented destinations include Socket (SIEM), HTTP, Elasticsearch, Microsoft Azure Monitor, cloud storage and SQL Server; in Tanium Cloud each destination needs a network egress allow-list rule (same overview). Integrations with ServiceNow synchronize asset inventory and vulnerability findings so that remediation is tracked in the CMDB and the ticketing workflow. Tanium's dependencies overview lists each integration with the Tanium modules, the Tanium RBAC permissions it needs (such as Asset Report Reader or Comply Operator) and the ServiceNow modules involved (Tanium and ServiceNow Integrations dependencies overview, read December 2026).
 
 The platform exposes an API for querying data and running actions programmatically, which SOAR and automation tooling use; its full reference is on Tanium's developer portal, behind a login (developer.tanium.com, not read). Vulnerability and compliance findings from Comply feed the vulnerability management workflow, while asset data from the client keeps the inventory current for other tools.
 
 ## Adversary perspective
 
-Because Tanium runs actions across the whole estate in near real time, it is both a control an attacker wants to blind and a high-value foothold if its console or content is subverted. The client and server are themselves an attack surface. The steps to lock the platform down are in the "Hardening and secure use" section that follows.
+Because Tanium runs actions across the whole estate in near real time, it is both a control an attacker wants to blind and a high-value foothold if its console or content is subverted, so the client and server are themselves an attack surface. The steps to lock the platform down are in the "Hardening and secure use" section that follows.
 
 ### Evasion and tampering
 
@@ -109,7 +109,7 @@ Because Tanium runs actions across the whole estate in near real time, it is bot
 
 ### Residual risk and own exposure
 
-The client runs with high privilege on every host and the server can execute code across the estate, so a flaw in the client, the server, or the Zone Server is high-impact. Endpoint-management platforms are attractive targets for exactly this reach. The Zone Server sits in a DMZ and faces untrusted clients, so it belongs in the internet-facing patch and monitoring scope along with the signing keys and API tokens.
+The client runs with high privilege on every host and the server can execute code across the estate, so a flaw in the client, the server, or the Zone Server is high-impact, and endpoint-management platforms are attractive targets for exactly this reach. The Zone Server sits in a DMZ and faces untrusted clients, so it belongs in the internet-facing patch and monitoring scope along with the signing keys and API tokens.
 
 ### Why it matters
 
@@ -117,9 +117,11 @@ Treating the management platform as trusted infrastructure that needs no watchin
 
 ## Hardening and secure use
 
-Securing the platform itself centers on access and content control. Use role-based access control together with content set permissions so that users can run only the sensors and packages, and target only the computer groups, that their role allows (CWE-862: Missing Authorization). The ability to run arbitrary packages across the estate is effectively remote code execution, so restrict package authoring and action approval to a small, trusted group.
+Securing the platform itself centers on access and content control. Use role-based access control together with content set permissions so that users can run only the sensors and packages, and target only the computer groups, that their role allows ([CWE-269: Improper Privilege Management](https://cwe.mitre.org/data/definitions/269.html)). The ability to run arbitrary packages across the estate is effectively remote code execution, so restrict package authoring and action approval to a small, trusted group.
 
-Tanium's RBAC assigns permissions through roles and computer groups given to users, personas and user groups, and assigns sensors, packages and saved questions to content sets (RBAC overview, read December 2026). Tanium's documentation calls the approval control two-person integrity: an action cannot deploy until a second user approves it, and approvers hold the Admin reserved role or a role with the Approve Action permission (Managing action approval docs, read December 2026). A Bypass Action Approval permission can exempt a role, and Tanium Endpoint Configuration automatically bypasses approval for client configuration and manifest packages, so watch who holds that bypass.
+Tanium's RBAC assigns permissions through roles and computer groups given to users, personas and user groups, and assigns sensors, packages and saved questions to content sets (RBAC overview, read December 2026). Tanium's documentation calls the approval control two-person integrity. Once action approval is enabled, an action a user initiates cannot deploy until another user approves it, and approvers hold the Admin reserved role or a role with the Approve Action permission (Managing action approval docs, read December 2026). A Bypass Action Approval permission can exempt a role, and Tanium Endpoint Configuration automatically bypasses approval for client configuration and manifest packages, so watch who holds that bypass.
+
+Require signing of packages and sensors so that only approved, signed content runs on endpoints, and protect the signing keys. With a production license, Tanium's documentation says content you import requires a digital signature by default (Authenticating content files docs, 2026h2 edition, read December 2026). The Tanium Server validates the signature against the public key of a trusted signer, whose public keys you maintain on the Server, and importing needs the Import Signed Content permission. No cloud edition of that page is published; this gating of imports is separate from message signing.
 
 Message signing is built into the platform: a message-signing key pair signs the messages Tanium sends to clients, such as action packages, under a root key pair (Securing connections and operations through keys docs, read December 2026). In Tanium Cloud, Tanium manages these keys and certificates automatically. In an on-premises deployment the Tanium Server generates the root key pair at install and rotates subordinate keys automatically, and the customer protects the keys, optionally in a hardware security module (same docs, cloud and 2026h2 editions).
 
@@ -127,7 +129,9 @@ Treat API tokens as privileged secrets: issue tokens with the least scope, rotat
 
 Place the Zone Server correctly in the DMZ and lock down its exposure so external clients connect without reaching the core server directly.
 
-Enable and review the audit trail, which records questions, actions, approvals and configuration changes; Tanium documents exporting the Tanium Server audit log through Connect (Reference: Tanium Audit Source data, read December 2026). Require multi-factor authentication for Console access, and enforce it at the identity layer, since SAML or LDAP support alone does not guarantee it. In Tanium Cloud, set that policy at the identity provider configured for the Tanium Account, such as Entra ID, Okta or AD FS (Configuring your identity provider for Tanium Account docs, read December 2026). On-premises deployments authenticate the Console through SAML SSO, LDAP and smart-card, where the identity provider enforces multi-factor authentication (Enabling SSO through SAML docs, read December 2026).
+Enable and review the audit trail, which records questions, actions, approvals, and configuration changes, and require multi-factor authentication on console access. Tanium documents exporting the Tanium Server audit log through Connect (Reference: Tanium Audit Source data, read December 2026).
+
+Identity providers are configured separately for the Tanium Account and for the Tanium Cloud service instance, and Console sign-in uses the service instance's identity provider (Configuring your identity provider for your Tanium Cloud service instance, read December 2026). On-premises, the Console authenticates through SAML SSO, LDAP or smart card (Enabling SSO through SAML, Importing and authenticating users through LDAP and Configuring smart card authentication docs, read December 2026). Those pages do not require multi-factor authentication themselves, so enforce it at the identity provider; SAML or LDAP support alone does not make sign-in multi-factor.
 
 ## Where it fits in the program
 

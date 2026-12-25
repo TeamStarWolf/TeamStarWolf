@@ -1,6 +1,6 @@
 # Check Point
 
-Check Point is a network and cloud security vendor. Its gateways enforce access policy, inspect traffic, and apply threat prevention across data center, perimeter, and cloud boundaries. This page describes the product line as generally available in 2026. The licence tier an organization holds decides which capabilities are in force. The product details below were checked against Check Point's R82.20 administration guides, whose pages are dated between 28 September and 7 December 2026. Check Point licenses capabilities as Software Blades, activated from the User Center and synchronized to the Management Server (Managing Licenses, Security Management guide, 6 December 2026).
+Check Point is a network and cloud security vendor. Its gateways enforce access policy, inspect traffic, and apply threat prevention across data center, perimeter, and cloud boundaries. This page describes the product line as generally available in 2026. The licence tier an organization holds decides which capabilities are in force. The product details on this page were checked against Check Point's R82.20 administration guides, whose pages are dated between 28 September and 7 December 2026. Check Point licenses capabilities as Software Blades, activated from the User Center and synchronized to the Management Server (Managing Licenses, Security Management guide, 6 December 2026).
 
 <!-- meta:start (written by scripts/build_doc_meta.py from data/doc_meta.yaml; do not edit) -->
 
@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 12 min (2,713 words at 230 words a minute)
+About 12 min (2,711 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -95,7 +95,7 @@ Operationally, the team tracks which gateways run which policy version, which IP
 
 Check Point forwards logs to SIEM platforms over syslog or through dedicated log exporters, which supports detection and investigation workflows. Log Exporter supports syslog over TCP or UDP, formats including CEF, LEEF and JSON, mutual TLS authentication and export of security logs, audit logs or both (Log Exporter, Logging and Monitoring guide, 1 November 2026). Identity sources such as a directory service feed the identity awareness feature. The Identity Sources page names Browser-Based Authentication, AD Query, Identity Agents, Terminal Servers, RADIUS Accounting, Identity Collector, Identity Web API and Remote Access (Identity Sources, Identity Awareness guide, 26 November 2026). Threat intelligence feeds, both vendor and third party, can supplement the built-in protections. External custom intelligence feeds carry a per-feed action of Prevent, Detect or Inactive (Importing External Custom Intelligence Feeds in SmartConsole, Threat Prevention guide, 10 November 2026). Check Point's own ThreatCloud continuously updates the Anti-Virus and Anti-Bot blades (The Check Point Threat Prevention Solution, Threat Prevention guide, 10 November 2026).
 
-An API on the management server lets automation read and change policy, add objects, and install policy. The API Server runs on the Management Server, and its access setting offers three options: the Management Server only, the addresses usable for GUI clients, or all addresses (Managing Security through API, Security Management guide, 6 December 2026). Automatic start is on by default when the Management Server has more than 4 GB of RAM, and off below that. This supports infrastructure-as-code patterns and ticket-driven firewall change automation. Cloud Security reads cloud provider APIs to discover assets and assess configuration posture. (Marked unverified, December 2026: the administration guides read do not cover Cloud Security reading cloud provider APIs, so that clause is not confirmed against the documentation read.)
+An API on the management server lets automation read and change policy, add objects, and install policy. The API Server runs on the Management Server, and its access setting offers three options: the Management Server only, the addresses usable for GUI clients, or all addresses (Managing Security through API, Security Management guide, 6 December 2026). Automatic start is on by default when the Management Server has more than 4 GB of RAM, and off when it has less. This supports infrastructure-as-code patterns and ticket-driven firewall change automation. Cloud Security reads cloud provider APIs to discover assets and assess configuration posture. (Marked unverified, December 2026: the administration guides read do not cover Cloud Security reading cloud provider APIs, so that clause is not confirmed against the documentation read.)
 
 Event data from SmartEvent supports the incident response process by giving responders a searchable record of what each gateway blocked or allowed.
 
@@ -112,7 +112,7 @@ Check Point gateways enforce access, inspect traffic, and often terminate remote
 
 ### Residual risk and own exposure
 
-The management plane compiles and pushes policy to every gateway, so its compromise is a high-impact event, and internet-facing gateways and VPN endpoints are among the most-targeted assets. A gateway only enforces the installed policy and only inspects what it decrypts. Software currency and the management plane belong in the patch and monitoring scope ([CWE-1395: Dependency on Vulnerable Third-Party Component](https://cwe.mitre.org/data/definitions/1395.html)).
+The management plane compiles and pushes policy to every gateway, so its compromise is a high-impact event, and internet-facing gateways and VPN endpoints are among the most-targeted assets. A gateway only enforces the installed policy and only inspects what it decrypts. Software currency and the management plane belong in the patch and monitoring scope.
 
 ### Why it matters
 

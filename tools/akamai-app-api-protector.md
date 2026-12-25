@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 11 min (2,447 words at 230 words a minute)
+About 12 min (2,687 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -60,7 +60,7 @@ No review recorded yet
 - Web application firewall covering OWASP Top 10 (SQLi, XSS, RFI/LFI, command injection, etc.) with Akamai-curated managed rule groups and custom rules
 - Layer 7 (application-layer) DDoS defense plus rate controls, slow-POST protection, and client reputation (IP intelligence) scoring
 - API discovery (automatic detection of shadow/undocumented APIs from live traffic) and positive-security API request validation against an OpenAPI/schema model at the edge
-- Built-in bot detection with a directory of 1,500+ known bots; escalates to the separately licensed Bot Manager for advanced/adversarial bots and browser-impersonation detection
+- Built-in bot detection with a directory of 1,500+ known bots (count unverified as of December 25, 2026: Akamai's public Bot Manager page cites a known-bot directory without a number, and the Bot Manager documentation requires sign-in); escalates to the separately licensed Bot Manager for advanced/adversarial bots and browser-impersonation detection
 - Edge malware/file scanning to inspect uploads before they reach the origin
 - AI-powered security dashboards that surface anomalies, threats, and suggested configuration improvements
 - Rapid Rules / Akamai-managed updates: Akamai threat team pushes new CVE-specific protections automatically
@@ -68,9 +68,11 @@ No review recorded yet
 
 **Architecture & deployment.** SaaS delivered inline as a reverse proxy on Akamai's global edge CDN. Customer points DNS at Akamai; all HTTP/HTTPS (and TLS-terminated) traffic transits edge servers where WAF/bot/DDoS/API policy is evaluated before forwarding clean traffic to origin. No customer appliances or agents. Managed via Akamai Control Center and Akamai APIs/Terraform; config pushes propagate network-wide (user reviews cite ~20 minutes to activate/roll back). App & API Protector Hybrid extends enforcement to non-Akamai-fronted assets. Separate add-on deployment for the dedicated API Security product (reinforced by the 2024 Noname Security acquisition).
 
-**Editions & licensing.** Positioned as the mid/high tier of Akamai's WAAP family: Web Application Protector (entry, simplified) below it, and Kona Site Defender (highly customizable, enterprise negative-security control) as the more configurable sibling still sold for advanced use cases. Licensing is subscription/consumption-based, typically tied to clean traffic volume (bandwidth/requests) plus number of protected properties; Bot Manager, API Security (Noname-based), and Hybrid are priced as add-ons. Enterprise contract pricing; reviewers consistently note it is expensive. No public per-unit list price.
+**Editions & licensing.** App & API Protector is Akamai's current flagship WAAP; the older Web Application Protector (the simpler, entry-level WAF) and Kona Site Defender (the highly customizable, enterprise negative-security WAF) lines remain named security solutions in Akamai's documentation (its DataStream security-logs page lists both as supported solutions), though their product-marketing pages now redirect to App & API Protector (observed December 25, 2026).
 
-**Key integrations.** SIEM/SOAR via Akamai SIEM integration (Splunk, Microsoft Sentinel, QRadar, Chronicle) and the DataStream log feed; Akamai ecosystem: Bot Manager, API Security (Noname), Client-Side Protection & Compliance, Guardicore microsegmentation, Prolexic (network-layer DDoS); Terraform provider and Akamai OPEN APIs for CI/CD and config-as-code; Webhook/syslog export to ticketing and incident tooling; identity enforced upstream at origin/IdP (AAP is not an IdP).
+Licensing is consumption-based: Akamai's August 2026 pricing blog names per-GB (bandwidth) and request-based models for application and API protection, with volume-based and multisolution pricing also offered, and older contracts also factored in the number of protected properties (not named in the current blog; unverified as of December 25, 2026). Bot Manager, API Security, and Hybrid are licensed separately. The core service is priced by enterprise quote with no public per-unit list price, and reviewers consistently note it is expensive. App & API Protector Hybrid is the exception: its usage-based AWS Marketplace listing (sold by Akamai) publishes a single per-request price of $0.0003, while a separate BYOL listing carries external, privately negotiated pricing.
+
+**Key integrations.** SIEM/SOAR via the Akamai SIEM integration API (Akamai provides sample connectors for Splunk and CEF syslog and names QRadar and ArcSight among supported tools; Microsoft Sentinel and Google Security Operations/Chronicle integrate through their own connectors against the SIEM API) and the DataStream 2 Security log feed; Akamai ecosystem: Bot Manager, API Security (Noname), Client-Side Protection & Compliance, Guardicore microsegmentation, Prolexic (network-layer DDoS); Terraform provider and Akamai OPEN APIs for CI/CD and config-as-code; Webhook/syslog export to ticketing and incident tooling; identity enforced upstream at origin/IdP (AAP is not an IdP).
 
 **Differentiators**
 - Runs on one of the largest global edge networks, absorbing massive DDoS close to the attacker and reducing origin exposure
@@ -208,7 +210,9 @@ _Learning & reference_
 
 ## Current state (2025-26)
 
-App & API Protector is the current flagship name; Kona Site Defender and Web Application Protector still exist as the customizable-enterprise and entry tiers respectively. Akamai acquired API-security vendor Noname Security for ~$450M (announced May 7, 2024; completed June 25, 2024) and folded it into Akamai API Security. Akamai also acquired browser-security vendor LayerX (2025, per Akamai newsroom) and previously Guardicore (microsegmentation). 2025 AAP updates emphasized WAAP simplicity/automation, AI-powered dashboards, edge malware scanning, and App & API Protector Hybrid for off-platform enforcement. Exact edition packaging and current datasheet specifics: verify against Akamai documentation.
+App & API Protector is the current flagship name; the older Kona Site Defender and Web Application Protector lines remain named security solutions in Akamai's documentation, though their product pages now redirect to App & API Protector (observed December 25, 2026). Akamai acquired API-security vendor Noname Security for about $450 million (announced May 7, 2024; completed June 25, 2024; the FY2024 10-K reports $452.3 million in cash) and folded it into Akamai API Security. It acquired browser-security vendor LayerX, now Akamai Workforce Protector, for about $205 million (announced May 14, 2026; completed July 2, 2026, per Akamai's newsroom), and earlier acquired Guardicore (microsegmentation).
+
+On the product itself, Akamai's current App & API Protector page highlights the Adaptive Security Engine, AI-powered security dashboards, and an edge malware protection module. App & API Protector Hybrid, which extends enforcement to off-platform (on-premises, hybrid-cloud, and multi-CDN) assets, reached beta on October 29, 2025 and general availability on February 2, 2026; through 2026 it added SIEM integration (February), usage-based billing via AWS Marketplace (May), and Rapid Rules in beta (September 30, 2026). Exact edition packaging and current datasheet specifics: verify against Akamai documentation.
 
 ## Related pages
 

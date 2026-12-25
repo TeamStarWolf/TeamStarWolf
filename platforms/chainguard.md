@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 8 min (1,797 words at 230 words a minute)
+About 8 min (1,810 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -106,7 +106,7 @@ A tester looks for unverified pulls, mutable tags, and the registry credentials 
 
 Verify image signatures and provenance before deployment with Sigstore tooling, and pin images by digest rather than a mutable tag so a rebuild cannot change what runs unseen. Protect the registry pull credentials in a secret store rather than hardcoding them (CWE-798), and keep the images current, because a low-CVE image still drifts as new vulnerabilities are disclosed.
 
-Chainguard's docs describe a longer-lived pull token for environments without OIDC support (Authenticate to Chainguard's Registry docs, December 14, 2026). The token expires in 30 days by default and up to 365 days with `--ttl`, and the self-serve plans allow 5 active tokens. The same page describes OIDC sign-in from CI through an assumable identity. The Cosign verification page gives different signing identities for images in the public registry and in an organization's private registry (Verifying Chainguard Images and metadata signatures with Cosign docs, December 15, 2026). Digestabot, a GitHub Action, keeps digest-pinned references current by opening a pull request when a digest changes (Using Digestabot with Chainguard Containers docs, December 8, 2026).
+Chainguard's docs describe a longer-lived pull token for environments without OIDC support (Authenticate to Chainguard's Registry docs, December 14, 2026). It expires in 30 days by default; `--ttl` raises the maximum to 365 days, but the self-serve plans cap each token at 30 days and allow 5 active tokens (Chainguard self-serve plans docs, December 22, 2026). The same page describes OIDC sign-in from CI through an assumable identity. The Cosign verification page gives different signing identities for images in the public registry and in an organization's private registry (Verifying Chainguard Images and metadata signatures with Cosign docs, December 15, 2026). Digestabot, a GitHub Action, keeps digest-pinned references current by opening a pull request when a digest changes (Using Digestabot with Chainguard Containers docs, December 8, 2026).
 
 ## Where it fits in the program
 

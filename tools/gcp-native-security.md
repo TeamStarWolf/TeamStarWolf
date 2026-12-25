@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 11 min (2,623 words at 230 words a minute)
+About 12 min (2,646 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -84,7 +84,7 @@ No review recorded yet
 - `constraints/compute.skipDefaultNetworkCreation` so new projects do not get the default network
 - `constraints/iam.allowedPolicyMemberDomains` so IAM grants stay inside your Cloud Identity domains
 
-**What you pay for.** Google Cloud charges only for the Premium and Enterprise tiers; the free Standard and Standard-legacy tiers are not billed. A Standard-legacy organization has a subset of Security Health Analytics and limited Web Security Scanner (custom scans), plus Sensitive Data Protection discovery. The newer Standard tier, which Google began migrating organizations to on February 11, 2026, carries a modified Security Health Analytics set (managed scanning is not offered to new Standard activations), drops Web Security Scanner custom scans and Sensitive Data Protection discovery, and adds AI Protection, Compliance Manager, a limited Vulnerability Assessment for Google Cloud, and Mandiant CVE assessments. Both free tiers get Artifact Registry vulnerability assessment at the organization level, so each produces some SCC vulnerability findings.
+**What you pay for.** Google Cloud charges only for the Premium and Enterprise tiers; the free Standard and Standard-legacy tiers are not billed. A Standard-legacy organization has a subset of Security Health Analytics and limited Web Security Scanner (custom scans), plus Sensitive Data Protection discovery. The newer Standard tier, which Google began migrating organizations to on February 11, 2026, carries a modified Security Health Analytics set (managed scanning is not offered to new Standard activations), drops Web Security Scanner custom scans and Sensitive Data Protection discovery, and adds AI Protection, Compliance Manager, Vulnerability Assessment for Google Cloud, and Mandiant CVE assessments, all with limited capabilities on the Standard tier; a migrated Standard-legacy organization gets Vulnerability Assessment enabled automatically, while a new Standard activation enables it by hand. Both free tiers get Artifact Registry vulnerability assessment at the organization level, so each produces some SCC vulnerability findings.
 
 The threat detectors (Event, Container, VM, and Cloud Run Threat Detection) and attack exposure are Premium and Enterprise only, as is managed Web Security Scanner. Premium can be activated at the project or organization level; Enterprise is organization-level only, and Google has said the Enterprise tier will shut down on May 21, 2027, with organizations moving to Premium.
 
@@ -189,7 +189,7 @@ gcloud logging read 'logName="projects/PROJECT_ID/logs/cloudaudit.googleapis.com
 
 ## Limitations
 
-- Detector coverage follows the tier you bought. The free Standard-legacy tier has a subset of Security Health Analytics and Web Security Scanner custom scans; the newer Standard tier trades those for a modified Security Health Analytics set plus a limited Vulnerability Assessment for Google Cloud and Mandiant CVE assessments, and both free tiers get Artifact Registry vulnerability assessment at the organization level. Threat detectors and attack exposure are Premium and Enterprise only. Tier names (Premium, Enterprise, and any Mandiant bundle) and coverage move, and Google has marked the Enterprise tier for shutdown on May 21, 2027. Read the pricing page before you write a detector into a runbook.
+- Detector coverage follows the tier you bought. The free Standard-legacy tier has a subset of Security Health Analytics and Web Security Scanner custom scans; the newer Standard tier trades those for a modified Security Health Analytics set plus limited Vulnerability Assessment for Google Cloud and Mandiant CVE assessments, and both free tiers get Artifact Registry vulnerability assessment at the organization level. Threat detectors and attack exposure are Premium and Enterprise only. Tier names (Premium, Enterprise, and any Mandiant bundle) and coverage move, and Google has marked the Enterprise tier for shutdown on May 21, 2027. Read the pricing page before you write a detector into a runbook.
 - CMEK is a per-service choice. Turning on Cloud KMS does not encrypt every product.
 - VM Manager inventory is the package list vulnerability findings depend on. An instance with the OS Config agent stopped, or the API disabled, drops out of that list.
 - Sensitive Data Protection inspects what the job was pointed at. It does not, by itself, copy or classify every table in the organization.

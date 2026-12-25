@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 7 min (1,504 words at 230 words a minute)
+About 7 min (1,616 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -59,19 +59,21 @@ A CNAPP combines several cloud security functions that were once separate tools.
 
 Wiz fits alongside ticketing and SIEM systems. It is the source of cloud risk findings, and those findings flow out to where remediation and correlation happen.
 
-Wiz's pricing page lists no price. It names three ways to buy the platform, Wiz One, Wiz Go, and À la Carte, and offers a custom-quote request, without stating on the page what each one includes (read December 2026). Because licence tier and module entitlement set what is switched on, confirm the tier and the modules in a deployment before assuming a capability is present.
+Wiz's pricing page gives no price and takes quote requests (read December 2026). It sets out three ways to buy the platform. Wiz Go is a bundle for smaller teams, sized for up to 300 workloads. Wiz One is one agreement that covers the whole platform. À la carte licensing, which the page's plan comparison calls the Custom Plan, is priced by line item.
+
+In that comparison, agentless workload scanning, CIEM, and DSPM are included in every plan. Wiz Code, Wiz Defend, and the Wiz Runtime Sensor come with Wiz Go, up to set limits, and with Wiz One. In the Custom Plan each is an add-on with its own unit: developer seats, gigabytes of logs a month, and sensor units (read December 2026). Because licence tier and module entitlement set what is switched on, confirm the plan and the modules in a deployment before assuming a capability is present.
 
 ## Architecture and how it works
 
 Wiz connects to cloud providers through their APIs using a connector with a scoped read role. It reads configuration, inventory, identities, and workload metadata. Because collection is API-based, no agent runs on the scanned workloads.
 
-Agentless vulnerability scanning reads workload disk snapshots through the cloud provider rather than running code inside each instance. This finds operating system and package vulnerabilities without an install on the host. It covers running, stopped, and short-lived workloads; in Wiz's words, agentless scanning "can see ephemeral resources that live for only a short time" (Wiz Academy, continuous vulnerability scanning, read December 2026). That it also reaches stopped workloads is not confirmed by a public Wiz source as of December 2026.
+Agentless vulnerability scanning reads workload disk snapshots through the cloud provider rather than running code inside each instance. This finds operating system and package vulnerabilities without an install on the host. It covers running, stopped, and short-lived workloads. Wiz's Academy articles say agentless scanning can scan virtual machines even when they are stopped, and that Wiz's agentless architecture covers ephemeral resources such as containers and serverless (read December 2026). One of those articles also lists short-lived containers, under five minutes, as a blind spot to watch.
 
-Agentless collection does not run on the workload, so for real-time detection Wiz offers the Wiz Sensor, a lightweight eBPF-based sensor deployed on the host (Wiz Sensor and Wiz Defend pages, read December 2026). As a module, its availability follows licence entitlement.
+Agentless collection does not run on the workload, so for real-time detection Wiz offers the Wiz Sensor, an optional lightweight eBPF-based sensor deployed on the host (Wiz Sensor, Wiz Defend and Wiz Academy pages, read December 2026).
 
 The Security Graph stores resources and the relationships between them. Nodes represent assets, identities, and findings. Edges represent relationships such as network reachability, permission grants, and trust. Queries over the graph find paths and combinations rather than isolated facts.
 
-Wiz Code extends the platform into the development pipeline. The Wiz Admission Controller is a separate component, installed in a Kubernetes cluster as a Helm chart (Wiz's wiz-sec/charts repository, wiz-admission-controller chart at commit 20df5a25, read December 2026). It evaluates workloads against policy at deploy time and can block non-compliant ones before they are admitted, moving enforcement ahead of the running workload.
+Wiz Code extends the platform into the development pipeline. The Wiz Admission Controller is a separately installed component, deployed to a Kubernetes cluster from a Helm chart (Wiz's wiz-sec/charts repository, wiz-admission-controller chart at commit 20df5a25, read December 2026). It can evaluate workloads against policy before they are admitted to a cluster, and Wiz's container security page places it at the deploy stage, where it blocks resources and images that carry security risks (read December 2026). This moves some checks to deploy time rather than after the fact.
 
 ## Key capabilities
 

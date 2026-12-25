@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 11 min (2,550 words at 230 words a minute)
+About 11 min (2,589 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -114,7 +114,7 @@ Ticketing integration lets a finding become a tracked work item in the team's is
 
 Data flows from the scanned assets to the hosted platform for analysis and back to the developer surfaces. What the platform accesses and stores depends on the product, per Snyk's data-handling page. For Snyk Open Source, Snyk accesses manifest, lock and configuration files; with the unmanaged CLI option it converts source files to file signatures (hashes) and stores the signatures and file names. The opt-in Reachable Vulnerabilities add-on accesses and stores the Git repository contents to build a call graph, deletes the code when analysis completes, and keeps only the call graph and function names. For Snyk Code, Snyk accesses the repository code for a one-time analysis and caches the source code for the cloud provider's storage-minimum period, after which only the issue location, issue ID and explanations are kept and the code is removed.
 
-For Snyk Container, registry integrations access and store a short-term copy of the image, removed after analysis unless a Broker is used, alongside image metadata. For Snyk Infrastructure as Code, source-control tests store the IaC files for the duration of the analysis and then delete them, retaining parsed resource configurations. IaC CLI tests run locally and include resource configurations only when results are shared with the platform. Because that data leaves the local environment, scope the integration to the repositories and registries that the program intends to cover (How Snyk handles your data, read December 2026).
+For Snyk Container, registry integrations access and store a short-term copy of the image, removed after analysis unless a Broker is used, alongside image metadata. For Snyk Infrastructure as Code, source-control tests store the IaC files for the duration of the analysis and then delete them, retaining parsed resource configurations. IaC CLI tests run locally and include resource configurations only when results are shared with the platform. For Snyk API & Web, Snyk accesses target configurations and stores a sample of crawler and scanner requests and responses, which can contain customer data when production systems are scanned, so Snyk recommends running it against staging and testing sites. Because that data leaves the local environment, scope the integration to the repositories and registries that the program intends to cover (How Snyk handles your data, read December 2026).
 
 ## Adversary perspective
 

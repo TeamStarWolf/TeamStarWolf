@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 7 min (1,616 words at 230 words a minute)
+About 7 min (1,633 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -67,7 +67,7 @@ In that comparison, agentless workload scanning, CIEM, and DSPM are included in 
 
 Wiz connects to cloud providers through their APIs using a connector with a scoped read role. It reads configuration, inventory, identities, and workload metadata. Because collection is API-based, no agent runs on the scanned workloads.
 
-Agentless vulnerability scanning reads workload disk snapshots through the cloud provider rather than running code inside each instance. This finds operating system and package vulnerabilities without an install on the host. It covers running, stopped, and short-lived workloads. Wiz's Academy articles say agentless scanning can scan virtual machines even when they are stopped, and that Wiz's agentless architecture covers ephemeral resources such as containers and serverless (read December 2026). One of those articles also lists short-lived containers, under five minutes, as a blind spot to watch.
+Agentless vulnerability scanning reads workload disk snapshots through the cloud provider rather than running code inside each instance. This finds operating system and package vulnerabilities without an install on the host. It covers running, stopped, and short-lived workloads. Wiz's Academy articles say agentless scanning can scan virtual machines even when they are stopped, and that Wiz's agentless architecture covers ephemeral resources such as containers and serverless (read December 2026). Wiz's guidance on trusting a scan report still counts containers that live under five minutes among the coverage blind spots to check, a general caution rather than a statement about Wiz's own agentless scanning.
 
 Agentless collection does not run on the workload, so for real-time detection Wiz offers the Wiz Sensor, an optional lightweight eBPF-based sensor deployed on the host (Wiz Sensor, Wiz Defend and Wiz Academy pages, read December 2026).
 

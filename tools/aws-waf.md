@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 13 min (2,982 words at 230 words a minute)
+About 13 min (3,049 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -61,7 +61,7 @@ No review recorded yet
 - AWS WAF Bot Control (common + targeted bot management; November 2025 expanded verified-bot category detection for Advertising, AI, Content Fetcher, and Social Media bots)
 - Fraud Control: Account Takeover Prevention (ATP) and Account Creation Fraud Prevention (ACFP)
 - AWS WAF Anti-DDoS managed rule group (launched June 2025) for rapid L7 HTTP-flood detection/mitigation with Count/Block/Challenge actions
-- API Security and AI Security managed rule groups (AWSManagedRulesAPISecurityRuleSet, AWSManagedRulesAISecurityRuleSet; November 2026)
+- API Security and AI Security managed rule groups (AWSManagedRulesAPISecurityRuleSet, AWSManagedRulesAISecurityRuleSet; November 2026), supported only on web ACLs that protect CloudFront distributions, Application Load Balancers, and API Gateway REST APIs
 - CAPTCHA and silent Challenge (JS/token) actions
 - Marketplace managed rules from third-party vendors (F5, Fortinet, Imperva, etc.)
 - Logging to CloudWatch Logs, S3, or Kinesis Data Firehose; request sampling; labels and metrics
@@ -214,7 +214,7 @@ AWS WAF (WAFv2) remains the current product. June 2025: AWS launched the AWS WAF
 
 November 2025: Bot Control expanded verified-bot category detection (Advertising, AI, Content Fetcher, Social Media). October 2025: CRS/common rule set updated (v1.20). November 2025: CloudFront flat-rate pricing plans can apply to WAF-associated distributions; October 2025 added a default Application Load Balancer associations-per-web-ACL quota of 100. Confirm current per-request/WCU rates on the AWS WAF pricing page.
 
-November 2026: AWS added the API Security managed rule group (AWSManagedRulesAPISecurityRuleSet) and the AI Security managed rule group (AWSManagedRulesAISecurityRuleSet, which recognizes requests in supported LLM inference API formats, MCP messages at supported protocol versions, and A2A version 1.0 messages, and sends the content of the operations it assesses to Amazon Bedrock Guardrails to be checked for prompt attacks, harmful content, and sensitive information; Amazon Bedrock's own Converse and InvokeModel runtime APIs are not recognized, and AWS points to Bedrock Guardrails' native coverage for those), made the Application Load Balancer body-inspection limit raisable up to 64 KB, and added AWS WAF support for Elastic Load Balancing for Envoy proxies (25 November 2026) and AWS Amplify Gen 3 applications (30 November 2026).
+November 2026: AWS added the API Security managed rule group (AWSManagedRulesAPISecurityRuleSet) and the AI Security managed rule group (AWSManagedRulesAISecurityRuleSet, which recognizes requests in supported LLM inference API formats, MCP messages at supported protocol versions, and A2A version 1.0 messages, and sends the content of the operations it assesses to Amazon Bedrock Guardrails to be checked for prompt attacks, harmful content, and sensitive information; Amazon Bedrock's own Converse and InvokeModel runtime APIs are not recognized, and AWS points to Bedrock Guardrails' native coverage for those), made the Application Load Balancer body-inspection limit raisable up to 64 KB, and added AWS WAF support for Elastic Load Balancing for Envoy proxies (25 November 2026) and AWS Amplify Gen 3 applications (30 November 2026). Both rule groups are supported only on web ACLs that protect CloudFront distributions, Application Load Balancers, and API Gateway REST APIs, and Firewall Manager AWS WAF policies support neither; the AI Security group is also limited to CloudFront and seven AWS Regions (AWS WAF Developer Guide, read 24 December 2026).
 
 AWS has announced that on February 1, 2027 AWS WAF pricing changes to a per-protected-resource model ($0.01 per resource per hour, about $7.30 per month) plus base and premium request fees, removing the separate web ACL, rule, rule group, capacity, body-inspection, CAPTCHA, and Challenge charges and including the Anti-DDoS managed rule group's L7 protection at no additional charge (AWS WAF pricing page, read 24 December 2026).
 

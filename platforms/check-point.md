@@ -42,7 +42,7 @@ You are evaluating or running Check Point for network firewalling and threat pre
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-12-25, the residual-risk citation corrected CWE-306 to CWE-287, AWS Marketplace prices added, six CISA KEV CVE ids (catalogue 2026.12.23) and the ATT&CK T1078 Valid Accounts mapping added, and R82.20-guide product detail sourced ([#572](https://github.com/TeamStarWolf/TeamStarWolf/pull/572), ATT&CK v20.2)
+2026-12-25, the residual-risk citation corrected from CWE-306 to CWE-287, AWS Marketplace prices added, six CISA KEV CVE ids (catalogue 2026.12.23) and the ATT&CK T1078 Valid Accounts mapping added, and product detail checked against the R82.20 administration guides ([#572](https://github.com/TeamStarWolf/TeamStarWolf/pull/572), ATT&CK v20.2)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

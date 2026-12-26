@@ -84,7 +84,7 @@ corrections:
     date: "2026-12-25"
     pr: 572
     attack: "v20.2"
-    what: "corrected the residual-risk citation CWE-306 to CWE-287, added AWS Marketplace prices, six CISA KEV CVE ids (catalogue 2026.12.23), ATT&CK T1078 Valid Accounts, and R82.20-guide-sourced product detail"
+    what: "corrected the residual-risk citation from CWE-306 to CWE-287, added AWS Marketplace prices, six CISA KEV CVE ids (catalogue 2026.12.23) and ATT&CK T1078 Valid Accounts, and checked product detail against the R82.20 administration guides"
   pr571-chainguard-accuracy:
     date: "2026-12-25"
     pr: 571
@@ -136,7 +136,7 @@ corrections:
   pr559-akamai-accuracy:
     date: "2026-12-25"
     pr: 559
-    what: "added AWS Marketplace prices and the per-GB and request-based pricing models, named the SIEM Integration API, corrected the LayerX acquisition to $205 million (14 May 2026) as Akamai Workforce Protector, and dated the Hybrid launch to 9 April 2025"
+    what: "added AWS Marketplace prices and the per-GB and request-based pricing models, named the SIEM Integration API, corrected the LayerX acquisition to $205 million (announced 14 May 2026) as Akamai Workforce Protector, and cited Akamai's 9 April 2025 Hybrid launch blog"
   pr558-aws-native-security-accuracy:
     date: "2026-12-25"
     pr: 558
@@ -5860,7 +5860,7 @@ pages:
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Fortinet](/platforms/fortinet.md), [Citrix NetScaler](/platforms/citrix-netscaler.md)"
     corrected: "pr572-check-point-accuracy"
-    corrected_what: "the residual-risk citation corrected CWE-306 to CWE-287, AWS Marketplace prices added, six CISA KEV CVE ids (catalogue 2026.12.23) and the ATT&CK T1078 Valid Accounts mapping added, and R82.20-guide product detail sourced"
+    corrected_what: "the residual-risk citation corrected from CWE-306 to CWE-287, AWS Marketplace prices added, six CISA KEV CVE ids (catalogue 2026.12.23) and the ATT&CK T1078 Valid Accounts mapping added, and product detail checked against the R82.20 administration guides"
     reviewed: null
   platforms/cisco-duo.md:
     audience: "Identity and access engineers who run, tune or assess Cisco Duo"

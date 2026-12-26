@@ -27,7 +27,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 25 min (5,752 words at 230 words a minute)
+About 25 min (5,730 words at 230 words a minute)
 
 </td></tr>
 </table>
@@ -323,11 +323,11 @@ Segmentation is the single highest-leverage security property of a network desig
 
 ### 3.11 Controller-based & software-defined networking (SDN)
 
-In a traditional network the control plane (deciding how to reach a destination) and the data-forwarding plane (moving the packet) sit together in each device, configured box by box. Cisco describes SDN as an architecture that centralizes management by abstracting the control plane from the data-forwarding function in the discrete networking devices. The controller is the core element: Cisco gives it centralized management, control, automation, and policy enforcement across physical and virtual environments.
+A network device has a forwarding plane that handles packets and a control plane that decides how they are forwarded; RFC 7426 defines both. That RFC notes the control plane has usually been coupled tightly to each device, and that SDN introduces an abstraction that separates the two planes. Cisco describes SDN as lifting control off the individual devices into a central controller, which it treats as the core element for management, automation, and policy.
 
-The controller communicates in two directions. Cisco's southbound APIs relay information between the controller and the individual network devices such as switches, access points, routers, and firewalls. Its northbound APIs relay between the controller and the applications and policy engines, to which the network looks like a single logical device. This model layers on the overlay/underlay fabric of section 3.3, and Cisco's campus implementation is SD-Access. Centralizing the control plane also concentrates risk: the controller and its southbound channel become high-value targets.
+The controller reaches the forwarding devices (switches, access points, routers, firewalls) through southbound APIs, and offers northbound APIs to the applications and policy engines above, which then see the network as one logical device. For the overlay and underlay fabric such designs often ride on, see section 3.3.
 
-Sources: [Software-Defined Networking (SDN) Definition](https://www.cisco.com/c/en/us/solutions/software-defined-networking/overview.html) (Cisco), read 2026-12-26.
+Sources: [RFC 7426](https://www.rfc-editor.org/rfc/rfc7426.txt) (IRTF, Informational, January 2015), forwarding-plane and control-plane definitions; [Software-Defined Networking (SDN) Definition](https://www.cisco.com/c/en/us/solutions/software-defined-networking/overview.html) (Cisco). Both read 2026-12-26.
 
 ---
 

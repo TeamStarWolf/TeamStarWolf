@@ -63,6 +63,11 @@
 # by the page titles.
 
 corrections:
+  pr578-ping-identity-accuracy:
+    date: "2026-12-26"
+    pr: 578
+    attack: "v20.2"
+    what: "sourcing and currency pass against Ping Identity product documentation, CWE and ATT&CK; corrected the phishing and MFA-fatigue technique ATT&CK T1556 to T1557, and added product, version, Java and TLS requirement, logging, certificate, key-rotation, role and end-of-life detail"
   pr576-okta-accuracy:
     date: "2026-12-25"
     pr: 576
@@ -6059,6 +6064,8 @@ pages:
     read_when: "You are evaluating or running Ping Identity for identity, sign-in and access, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Identity Security Reference](/IDENTITY_SECURITY_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Okta](/platforms/okta.md), [Microsoft Entra ID](/platforms/entra-id.md)"
+    corrected: "pr578-ping-identity-accuracy"
+    corrected_what: "ATT&CK T1556 corrected to T1557 for the real-time phishing-proxy case, and PingOne, PingFederate, PingAccess, PingID, DaVinci and Protect product, version, Java and TLS requirement, logging, certificate, key-rotation, role and end-of-life detail added"
     reviewed: null
   platforms/prisma-cloud.md:
     audience: "Cloud security and platform engineers who run, tune or assess Prisma Cloud"

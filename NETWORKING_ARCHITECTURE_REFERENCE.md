@@ -27,7 +27,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 25 min (5,737 words at 230 words a minute)
+About 25 min (5,739 words at 230 words a minute)
 
 </td></tr>
 </table>
@@ -323,11 +323,11 @@ Segmentation is the single highest-leverage security property of a network desig
 
 ### 3.11 Controller-based & software-defined networking (SDN)
 
-RFC 7426 defines the forwarding plane as the resources that forward traffic, and the control plane as the functions that tell network devices how to process and forward packets. That RFC notes the control plane has usually been coupled tightly to each device, and that SDN introduces an abstraction that separates the two planes. Cisco describes SDN as lifting control off the individual devices into a central controller, which it treats as the core element for management, automation, and policy.
+RFC 7426 defines the forwarding plane (also widely called the data plane) as the resources that forward traffic, and the control plane as the functions that tell network devices how to process and forward packets. That RFC notes the control plane has usually been coupled tightly to each device, and that SDN introduces an abstraction that separates the two planes. Cisco describes SDN as lifting control off the individual devices into a central controller, which it treats as the core element for management, automation, and policy.
 
 The controller reaches the forwarding devices (switches, access points, routers, firewalls) through southbound APIs, and offers northbound APIs to the applications and policy engines above, which then see the network as one logical device. Section 3.3 covers overlay and underlay fabrics, and [Software-Defined Networking (SDN) Security](NETWORK_SECURITY_ARCHITECTURE.md#software-defined-networking-sdn-security) covers securing the controller.
 
-Sources: [RFC 7426](https://www.rfc-editor.org/rfc/rfc7426.txt) (IRTF, Informational, January 2015), forwarding-plane and control-plane definitions; [Software-Defined Networking (SDN) Definition](https://www.cisco.com/c/en/us/solutions/software-defined-networking/overview.html) (Cisco). Both read 2026-12-26.
+Sources: [RFC 7426](https://www.rfc-editor.org/rfc/rfc7426.txt) (IRTF, Informational, January 2015); [Software-Defined Networking (SDN) Definition](https://www.cisco.com/c/en/us/solutions/software-defined-networking/overview.html) (Cisco). Both read 2026-12-26.
 
 ---
 

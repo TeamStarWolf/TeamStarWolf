@@ -27,7 +27,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 24 min (5,583 words at 230 words a minute)
+About 25 min (5,752 words at 230 words a minute)
 
 </td></tr>
 </table>
@@ -320,6 +320,14 @@ Segmentation is the single highest-leverage security property of a network desig
 
 - **Flow data** (NetFlow/IPFIX/sFlow) for who-talked-to-whom; **streaming telemetry** (gNMI/model-driven) for device state; **packet brokers/TAPs** for deep inspection; **synthetic probes** for active SLA measurement.
 - Telemetry feeds capacity planning, troubleshooting, **and** detection: flow records are a primary data source for detecting lateral movement, beaconing, and exfiltration. Observability is a security control, not just an ops convenience.
+
+### 3.11 Controller-based & software-defined networking (SDN)
+
+In a traditional network the control plane (deciding how to reach a destination) and the data-forwarding plane (moving the packet) sit together in each device, configured box by box. Cisco describes SDN as an architecture that centralizes management by abstracting the control plane from the data-forwarding function in the discrete networking devices. The controller is the core element: Cisco gives it centralized management, control, automation, and policy enforcement across physical and virtual environments.
+
+The controller communicates in two directions. Cisco's southbound APIs relay information between the controller and the individual network devices such as switches, access points, routers, and firewalls. Its northbound APIs relay between the controller and the applications and policy engines, to which the network looks like a single logical device. This model layers on the overlay/underlay fabric of section 3.3, and Cisco's campus implementation is SD-Access. Centralizing the control plane also concentrates risk: the controller and its southbound channel become high-value targets.
+
+Sources: [Software-Defined Networking (SDN) Definition](https://www.cisco.com/c/en/us/solutions/software-defined-networking/overview.html) (Cisco), read 2026-12-26.
 
 ---
 

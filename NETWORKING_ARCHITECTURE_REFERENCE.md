@@ -27,7 +27,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 23 min (5,380 words at 230 words a minute)
+About 23 min (5,395 words at 230 words a minute)
 
 </td></tr>
 </table>
@@ -198,7 +198,7 @@ A single office site rarely needs three tiers. The common pattern is a two-tier 
 
 **VLANs by role, and where routing happens.** Give each role its own VLAN and subnet: users, voice, printers, guests, servers, management, and wireless. Phones use the access port's [voice VLAN](NETWORKING_FUNDAMENTALS.md#voice-vlan). Routing between the VLANs happens in one place only: the collapsed core. It is the single Layer 2 to Layer 3 boundary for the site and the one point that summarizes its routes (Cisco); Aruba states the same rule plainly, performing all routing on the core devices. One routing point is also the one place to filter between roles, such as guests and servers.
 
-**First-hop redundancy, or what replaces it.** The default gateway for each VLAN must survive the loss of one core switch, and how it does depends on how the pair is built. A switch stack or StackWise Virtual pair acts as a single logical device, so the gateway is one logical interface and no [first-hop redundancy](NETWORKING_FUNDAMENTALS.md#first-hop-redundancy-fhrp) protocol is needed; the pair itself provides the redundancy. Cisco states that with this design you no longer need HSRP, VRRP, or GLBP, and Meraki says the same for a single switch or a stack. A multi-chassis LAG pair such as Aruba VSX is different: bundling the uplinks does not by itself make the default gateway redundant, so the pair needs a first-hop gateway feature of its own. Aruba's answer is Active Gateway (its own first-hop redundancy feature) or VRRP, and Meraki enables VRRP or a warm-spare on a switch pair. The HSRP and GLBP named above are Cisco-platform protocols from Cisco's guide, not options on a VSX pair. Either way the access uplinks stay active: gateway redundancy is a separate choice from uplink redundancy.
+**First-hop redundancy, or what replaces it.** The default gateway for each VLAN must survive the loss of one core switch, and how it does depends on how the pair is built. A switch stack or StackWise Virtual pair acts as a single logical device, so the gateway is one logical interface and no [first-hop redundancy](NETWORKING_FUNDAMENTALS.md#first-hop-redundancy-fhrp) protocol is needed; the pair itself provides the redundancy. Cisco states that with this design you no longer need HSRP, VRRP, or GLBP, and Meraki says the same for a single switch or a stack. A multi-chassis LAG pair such as Aruba VSX is different: bundling the uplinks does not by itself make the default gateway redundant, so the pair needs a first-hop gateway feature of its own. For a VSX pair, Aruba gives Active Gateway (its own first-hop redundancy feature), with VRRP as the alternative; Meraki enables VRRP or a warm-spare on a switch pair. VRRP is the open standard, while HSRP and GLBP are Cisco's own protocols (the ones Cisco's guide names for its stack design), so neither is a VSX option. Either way the access uplinks stay active: gateway redundancy is a separate choice from uplink redundancy.
 
 **Wireless.** Access points attach to access-layer ports and draw power over Ethernet (see the cabling page's [PoE power table](STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md#copper)). A wireless controller, where one is used, attaches to the collapsed core with its ports spread across both switches, so one switch failing does not isolate it (Cisco).
 

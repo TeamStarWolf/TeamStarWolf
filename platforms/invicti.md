@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 15 min (3,484 words at 230 words a minute)
+About 16 min (3,591 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -99,7 +99,7 @@ Authenticated scanning lets Invicti test the parts of an application that sit be
 
 Proof-based scanning changes how a team spends triage time. A confirmed finding needs no manual reproduction, so analysts can focus review on the findings that the engine could not prove on its own.
 
-Retest and verification close the loop after remediation. When a developer reports a fix, Invicti reruns the relevant checks against the target to confirm the issue is gone rather than relying on the claim alone. On Invicti Platform, selecting Retest triggers a targeted scan with a custom profile (Retest vulnerabilities, Invicti Platform, 13 November 2026). A vulnerability no longer found is marked Fixed, a Fixed (Unconfirmed) one found again is listed as Rediscovered, and one that was Open remains Open (Retest vulnerabilities, Invicti Platform, 13 November 2026). A user starts a retest, which runs automatically only when the scanning setting Automatically rescan vulnerabilities when marked as Fixed (Unconfirmed) is set to Yes (Retest vulnerabilities, Invicti Platform, 13 November 2026). Retesting all vulnerabilities a scan found, through the Retest found vulnerabilities option, needs Full Access to Vulnerabilities in the user's role and access to the scanned target (Retest vulnerabilities, Invicti Platform, 13 November 2026).
+Retest and verification close the loop after remediation. When a developer reports a fix, Invicti reruns the relevant checks against the target to confirm the issue is gone rather than relying on the claim alone. On Invicti Platform, selecting Retest triggers a targeted scan with a custom profile (Retest vulnerabilities, Invicti Platform, 13 November 2026). A vulnerability no longer found is marked Fixed, a Fixed (Unconfirmed) one found again is listed as Rediscovered, and one that was Open remains Open (Retest vulnerabilities, Invicti Platform, 13 November 2026). A user runs a retest one vulnerability at a time from the scan results, all at once with Scan again then Retest found vulnerabilities, or in bulk from the Vulnerabilities page (Retest vulnerabilities, Invicti Platform, 13 November 2026). Separately, setting the Scanning option Automatically rescan vulnerabilities when marked as Fixed (Unconfirmed) to Yes makes Invicti rescan those findings automatically (Retest vulnerabilities, Invicti Platform, 13 November 2026). Retesting all vulnerabilities a scan found, through the Retest found vulnerabilities option, needs Full Access to Vulnerabilities in the user's role and access to the scanned target (Retest vulnerabilities, Invicti Platform, 13 November 2026).
 
 ## Deployment and operations
 
@@ -146,7 +146,7 @@ A dynamic scanner only tests the scope and endpoints it is pointed at, so unmapp
 
 ### Why it matters
 
-A tester goes for the stored application credentials and the console rather than re-finding what the scanner already proved. A defender monitors credential use, scope and target changes, and who can launch scans as signals in their own right. On Invicti Platform the Audit log records sign-ins, changes to targets and scans, and permission changes (Audit log, Invicti Platform, 25 May 2026). Only the Owner, Security Manager, Security Analyst, or a custom role with Audit log permission can read it (Audit log, Invicti Platform, 25 May 2026). See [the web application pentesting reference](/WEB_APPLICATION_PENTESTING.md) for the application attack surface and [the vulnerability management reference](/VULNERABILITY_MANAGEMENT_REFERENCE.md) for keeping the control itself in scope.
+A tester goes for the stored application credentials and the console rather than re-finding what the scanner already proved. A defender monitors credential use, scope and target changes, and who can launch scans as signals in their own right. On Invicti Platform the Audit log records sign-ins, changes to targets and scans, and permission changes (Audit log, Invicti Platform, 25 May 2026). The Audit log page says the Owner, Security Manager, Security Analyst, or a custom role with Audit log permission can read it (Audit log, Invicti Platform, 25 May 2026). The Default roles table instead marks Read audit logs for the Owner and Administrator roles only (Default roles, Invicti Platform, 4 November 2026). The two pages do not agree on the Administrator, Security Manager, and Security Analyst roles. Default roles adds that the Audit logs permission appears only when the feature is enabled for the organization, such as through a licence add-on (Default roles, Invicti Platform, 4 November 2026). See [the web application pentesting reference](/WEB_APPLICATION_PENTESTING.md) for the application attack surface and [the vulnerability management reference](/VULNERABILITY_MANAGEMENT_REFERENCE.md) for keeping the control itself in scope.
 
 ## Hardening and secure use
 

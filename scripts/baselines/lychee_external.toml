@@ -189,4 +189,15 @@ exclude = [
   # Akamai "Access Denied" (403) to automated clients but 200 in a browser; both links verified live.
   '^https://www\.cyberworkforce\.mil/DoD-8140/Document-Library/?$',
   '^https://www\.cyberworkforce\.mil/Portals/157/8140/QM/documents/unclass-dod-manual-8140_03\.pdf/?$',
+
+  # Added 2026-12-26 (PR 580, networking gaps): cisco.com support docs and configuration guides cited by
+  # NETWORKING_FUNDAMENTALS return 403 "Access Denied" to automated clients (lychee), intermittently, but
+  # serve 200 in a browser; all seven verified live in the browser pane 2026-12-26.
+  '^https://www\.cisco\.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance\.html/?$',
+  '^https://www\.cisco\.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-16-6/fhp-xe-16-6-book/fhp-glbp\.html/?$',
+  '^https://www\.cisco\.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-16/fhp-xe-16-book/fhp-hsrp-md5\.html/?$',
+  '^https://www\.cisco\.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/cdp-lldp-mac-udld/cdp-lldp-mac-udld-configuration-guide/configure-cdp\.html/?$',
+  '^https://www\.cisco\.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/etherchannel/etherchannel-configuration-guide/m_ethernetchannel\.html/?$',
+  '^https://www\.cisco\.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg/configuring_lldp__lldp_med__and_wired_location_service\.html/?$',
+  '^https://www\.cisco\.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_voice_vlans\.html/?$',
 ]

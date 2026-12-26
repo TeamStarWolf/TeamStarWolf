@@ -27,7 +27,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 24 min (5,409 words at 230 words a minute)
+About 24 min (5,567 words at 230 words a minute)
 
 </td></tr>
 </table>
@@ -185,32 +185,39 @@ A single office site rarely needs three tiers. The common pattern is a two-tier 
 
     Access 2 is drawn with both uplinks (one to each core). Every access
     switch dual-homes the same way; the two links bundle into one channel.
+    ===== is the link joining core sw1 and core sw2 into one pair.
 
     endpoints, one VLAN per role: users, voice, printers,
     guests, servers, wireless APs, and management
 ```
 
-**Internet edge.** Two internet circuits from two providers terminate on a firewall pair run as one high-availability group in active/passive (Palo Alto Networks names the modes active/passive and active/active). These are two separate kinds of redundancy. The HA pair keeps the site up when one firewall fails (Palo Alto Networks documents two firewalls as a stateful HA pair). The firewall pair is the single policy and NAT boundary between the site and the internet.
+**Internet edge.** Two internet circuits from two providers terminate on a firewall pair run as one high-availability group in active/passive (Palo Alto Networks names the modes active/passive and active/active). The firewall pair and the two circuits are two separate kinds of redundancy. The HA pair keeps the site up when one firewall fails (Palo Alto Networks documents two firewalls as a stateful HA pair). The firewall pair is the single policy and NAT boundary between the site and the internet.
 
 Surviving the loss of one provider is the second kind, and it has to be configured on the firewall. In Palo Alto Networks' dual-ISP example the firewall steers traffic to the primary circuit with policy-based forwarding and a monitor that disables that rule when the monitored destination stops answering. The monitor tests whether a chosen destination still answers, so it can catch a failure that leaves the local link up and move traffic to the second circuit.
 
-**Collapsed core.** Two switches carry both the core and the distribution role. They are paired so that to the devices below they act as one switch. A switch stack or StackWise Virtual pair is what Cisco treats as a single logical device. A multi-chassis link-aggregation pair such as Aruba VSX instead uses VSX to unify the data plane between the two switches, while leaving each switch's control plane separate (Cisco; Aruba). Cisco's design guide calls this a collapsed core because the distribution pair is the Layer 3 aggregation layer for all devices.
+**Collapsed core.** Two switches carry both the core and the distribution role. They are paired so that to the devices below they act as one switch. A switch stack or StackWise Virtual pair is what Cisco treats as a single logical device. A multi-chassis link-aggregation pair such as Aruba VSX instead has the two switches share one data plane while each keeps its own control plane (Cisco; Aruba). Cisco's design guide calls this a collapsed core because the distribution pair is the Layer 3 aggregation layer for all devices.
 
-**Access and uplinks.** Each access switch connects with two uplinks, one to each core switch, bundled as a single [link-aggregation](NETWORKING_FUNDAMENTALS.md#link-aggregation-etherchannel-and-lacp) channel across the logical pair. Because the pair presents one logical switch to the access layer (through the stack or the multi-chassis LAG), both uplinks are active and no spanning-tree link is blocked (Cisco: all uplinks pass traffic; Aruba: one uplink into each core from different stack members). Endpoints, phones, printers, and access points attach at the access layer.
+**Access and uplinks.** Each access switch connects with two uplinks, one to each core switch, bundled as a single [link-aggregation](NETWORKING_FUNDAMENTALS.md#link-aggregation-etherchannel-and-lacp) channel across the logical pair. Because the pair presents one logical switch to the access layer (through the stack or the multi-chassis LAG), both uplinks are active and no spanning-tree link is blocked (Cisco: all uplinks pass traffic; Aruba: one uplink into each core from different members of an access stack). Endpoints, phones, printers, and access points attach at the access layer.
 
-**VLANs by role, and where routing happens.** Give each role its own VLAN and subnet: users, voice, printers, guests, servers, management, and wireless. Phones use the access port's [voice VLAN](NETWORKING_FUNDAMENTALS.md#voice-vlan). Routing between the VLANs happens in one place only: the collapsed core. It is the single Layer 2 to Layer 3 boundary for the site and the one point that summarizes its routes (Cisco); Aruba states the same rule plainly, performing all routing on the core devices. One routing point is also the one place to filter between roles, such as guests and servers.
+**VLANs by role, and where routing happens.** Give each role its own VLAN and subnet: users, voice, printers, guests, servers, management, and wireless. Phones use the access port's [voice VLAN](NETWORKING_FUNDAMENTALS.md#voice-vlan).
 
-**First-hop redundancy, or what replaces it.** The default gateway for each VLAN must survive the loss of one core switch, and how it does depends on how the pair is built. A switch stack or StackWise Virtual pair acts as a single logical device, so the gateway is one logical interface and no [first-hop redundancy](NETWORKING_FUNDAMENTALS.md#first-hop-redundancy-fhrp) protocol is needed; the pair itself provides the redundancy. Cisco states that with this design you no longer need HSRP, VRRP, or GLBP, and Meraki says the same for a single switch or a stack.
+Routing between the VLANs happens in one place only: the collapsed core. Cisco's guide calls the distribution layer the boundary between the access layer's Layer 2 domain and the Layer 3 domain, and the logical point to summarize IP routing. Because this design has a single distribution pair, that boundary and summarization point serves the whole site. Aruba states the same rule plainly, performing all routing on the core devices. One routing point is also the one place to filter between roles, such as guests and servers.
 
-A multi-chassis LAG pair such as Aruba VSX is different. Because the VSX pair keeps each switch's control plane separate, bundling the uplinks does not by itself make the default gateway redundant, so the pair needs a first-hop gateway feature of its own. For a VSX pair, Aruba gives Active Gateway (its own first-hop redundancy feature), with VRRP as the alternative; Meraki enables VRRP or a warm-spare on a switch pair. VRRP is the open standard, while HSRP and GLBP are Cisco's own protocols. Either way the access uplinks stay active: gateway redundancy is a separate choice from uplink redundancy.
+**First-hop redundancy, or what replaces it.** The default gateway for each VLAN must survive the loss of one core switch, and how it does depends on how the pair is built. A switch stack or StackWise Virtual pair acts as a single logical device, so the gateway is one logical interface and no [first-hop redundancy](NETWORKING_FUNDAMENTALS.md#first-hop-redundancy-fhrp) protocol is needed; the pair itself provides the redundancy. Cisco states that with this design you no longer need HSRP, VRRP, or GLBP, and Meraki says a stack needs no VRRP or warm spare.
+
+A multi-chassis LAG pair such as Aruba VSX is different. Because the VSX pair keeps each switch's control plane separate, bundling the uplinks does not by itself make the default gateway redundant, so the pair needs a first-hop gateway feature of its own. Aruba gives the VSX pair Active Gateway (its own first-hop redundancy feature), with VRRP as the alternative. VRRP is the open standard, while HSRP and GLBP are Cisco's own protocols. With either feature the VSX pair's access uplinks stay active: gateway redundancy is a separate choice from uplink redundancy.
+
+Meraki's guide describes a third case this design does not use: a distribution pair that is neither a stack nor a multi-chassis pair. For such a pair Meraki prefers routing at the access layer where possible, and otherwise VRRP or warm spare; it recommends switch stacking over warm spare for better redundancy, and the two are mutually exclusive (a warm-spare switch cannot be part of a stack). Because this pair forms a looped Layer 2 topology, Meraki notes spanning tree blocks some links, so not every access uplink forwards.
 
 **Wireless.** Access points attach to access-layer ports and draw power over Ethernet (see the cabling page's [PoE power table](STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md#copper)). A wireless controller, where one is used, attaches to the collapsed core with its ports spread across both switches, so one switch failing does not isolate it (Cisco).
 
 **Management.** Keep device management on its own VLAN and subnet, apart from user traffic, and filter what may reach it. As one example, Cisco's guide puts a WLAN controller's management interface on a separate VLAN and limits it with an ACL. Management is one of the per-role VLANs above and never shares the user VLAN.
 
-**When a third tier is warranted.** Add a dedicated Layer 3 core, making the design three tiers, only when the sources' own criteria are met. Cisco's design guide says to consider a core layer when at least three distribution blocks must interconnect. Cisco Meraki's rule of thumb is a dedicated core once the distribution layer is more than one stack. Aruba moves to three tiers when growth passes what a single collapsed core can carry. Below that size, two tiers is the recommended design, not a compromise.
+**When a third tier is warranted.** Add a dedicated Layer 3 core, making the design three tiers, only when the sources' own criteria are met. Cisco's design guide says to consider a core layer when at least three distribution blocks must interconnect. Cisco Meraki's rule of thumb is a dedicated core once the distribution layer is more than one stack. Aruba moves to three tiers when growth passes what a single collapsed core can carry.
 
-Three rules this design keeps, each a fault these designs often show:
+Below that size the two-tier collapsed core is the recommended design: Meraki recommends it for the distribution-layer cases it lists, and Aruba calls it well suited to small buildings with few wiring closets. Cisco notes the trade-off: consolidating all LAN, WAN, and other services on one distribution layer means an operational or configuration error there can affect the whole network.
+
+Three rules this design keeps, each answering a fault these designs often show:
 
 1. Dual-home every access switch. A design that claims redundancy while an access switch has a single uplink is not redundant: give each access switch an uplink to each core, bundled as one channel (Cisco's design guide; Aruba's guide).
 2. Route between VLANs at one layer only. Keep inter-VLAN routing at the collapsed core as the single routing point. Aruba's guide performs all routing on the core to keep the design simple, and Cisco's design guide keeps one Layer 2 to Layer 3 boundary for the site.

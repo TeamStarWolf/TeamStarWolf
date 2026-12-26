@@ -32,9 +32,14 @@ About 22 min (5,137 words at 230 words a minute)
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (added, last reviewed)</summary>
 
 <table class="tsw-meta-card">
+<tr><th scope="row" align="left" valign="top">Added</th><td>
+
+2026-12-26, added section 2.6, a small- and medium-office reference design, with per-section sources ([#581](https://github.com/TeamStarWolf/TeamStarWolf/pull/581))
+
+</td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
 
 No review recorded yet

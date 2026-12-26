@@ -68,6 +68,11 @@ corrections:
     pr: 580
     label: "Added"
     what: "added a Power over Ethernet amendment table covering the 802.3af, 802.3at, and 802.3bt power levels and the pairs used, cited to the Ethernet Alliance overview and the IEEE listings"
+  pr581-office-design:
+    date: "2026-12-26"
+    pr: 581
+    label: "Added"
+    what: "added section 2.6, a small- and medium-office reference design (two-ISP firewall edge, two-tier collapsed core, dual-homed access, a single routing layer, VLANs by role, and when a third tier is warranted), cited to Cisco, Cisco Meraki, HPE Aruba Networking, and Palo Alto Networks design guides"
   pr579-sysdig-accuracy:
     date: "2026-12-26"
     pr: 579
@@ -1234,6 +1239,8 @@ pages:
     audience: "Network architects and engineers, and security architects reviewing network designs"
     level: "Intermediate"
     learning_path: []
+    corrected: "pr581-office-design"
+    corrected_what: "added section 2.6, a small- and medium-office reference design, with per-section sources"
     reviewed: null
   NETWORKING_FUNDAMENTALS.md:
     audience: "Security practitioners who need working networking knowledge for attacks, detections, and defenses"

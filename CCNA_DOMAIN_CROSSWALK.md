@@ -21,7 +21,7 @@ Beginner to intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,364 words at 230 words a minute)
+About 10 min (2,382 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -145,7 +145,8 @@ configuration and prefix sizing are not taught, and modified EUI-64 is not
 mentioned; the IPv6 sections cover design and security. DHCP is covered as a
 protocol and as an attack-and-defence topic (starvation, rogue servers,
 snooping), not as a service to troubleshoot on a device, and DHCP relay is
-not mentioned.
+defined only in [Office Network Reference Design](OFFICE_NETWORK_REFERENCE_DESIGN.md#_3-vlan-and-addressing-plan),
+not shown as device configuration.
 
 ### Domain 2: Switching and Network Access (25%)
 
@@ -209,7 +210,8 @@ In this library.
 Honest gap. Cisco IOS ACLs are not taught as a topic; they appear inside
 examples, such as the named standard ACL in [Out-of-Band Management Network](NETWORK_SECURITY_ARCHITECTURE.md#out-of-band-management-network).
 RA guard has a configuration example in [IPv6 Security](NETWORK_PROTOCOLS_REFERENCE.md#_16-ipv6-security);
-storm control appears as one or two commands in access-port examples.
+storm control appears as one or two commands in access-port examples, and is
+listed in [Office Network Reference Design](OFFICE_NETWORK_REFERENCE_DESIGN.md#_4-access-layer-protections).
 
 The [SSH command reference](commands/ssh.md) shows scp and sftp from a host,
 but managing a device's files with them is not covered. TACACS+ appears only

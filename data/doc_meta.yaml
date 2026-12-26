@@ -63,6 +63,11 @@
 # by the page titles.
 
 corrections:
+  pr580-networking-gaps:
+    date: "2026-12-26"
+    pr: 580
+    label: "Added"
+    what: "added a Power over Ethernet amendment table covering the 802.3af, 802.3at, and 802.3bt power levels and the pairs used, cited to the Ethernet Alliance overview and the IEEE listings"
   pr579-sysdig-accuracy:
     date: "2026-12-26"
     pr: 579
@@ -1660,6 +1665,8 @@ pages:
     start_at: "[Copper](#copper), [Fiber](#fiber), [The security view](#the-security-view)"
     pairs_with: "[Data Center Infrastructure Reference](DATA_CENTER_INFRASTRUCTURE_REFERENCE.md), [Networking Fundamentals](NETWORKING_FUNDAMENTALS.md), [Network Security Architecture](NETWORK_SECURITY_ARCHITECTURE.md), [Physical Security Reference](PHYSICAL_SECURITY_REFERENCE.md)"
     learning_path: []
+    corrected: "pr580-networking-gaps"
+    corrected_what: "added a Power over Ethernet amendment table (802.3af/at/bt power at the PSE and PD and the pairs used), cited to the Ethernet Alliance overview and the IEEE listings"
     reviewed: null
   SUPPLY_CHAIN_SECURITY_REFERENCE.md:
     audience: "Application security, DevSecOps, and platform engineers who own build and release pipelines"

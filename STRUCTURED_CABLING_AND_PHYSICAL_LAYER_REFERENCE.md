@@ -21,7 +21,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (1,997 words at 230 words a minute)
+About 9 min (2,173 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -36,12 +36,17 @@ You are specifying or terminating copper and fiber in a data center or building,
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, added, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Data Center Infrastructure Reference](DATA_CENTER_INFRASTRUCTURE_REFERENCE.md), [Networking Fundamentals](NETWORKING_FUNDAMENTALS.md), [Network Security Architecture](NETWORK_SECURITY_ARCHITECTURE.md), [Physical Security Reference](PHYSICAL_SECURITY_REFERENCE.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Added</th><td>
+
+2026-12-26, added a Power over Ethernet amendment table (802.3af/at/bt power at the PSE and PD and the pairs used), cited to the Ethernet Alliance overview and the IEEE listing ([#580](https://github.com/TeamStarWolf/TeamStarWolf/pull/580))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
@@ -74,6 +79,15 @@ The cable categories, fiber classes, connector interfaces, and distance limits b
 Balanced twisted-pair copper remains the common medium for horizontal runs to a workstation, access point, or server management port. The balanced twisted-pair standards specify performance **categories** (in common TIA usage Category 5e, 6, 6A, and 8, with matching ISO/IEC cabling classes) that differ in the bandwidth and data rate they support. ANSI/TIA-568.0-E engineers a horizontal copper channel to about 100 metres end to end (90 m of permanent-link cable plus 10 m of cordage); the higher categories trade distance for bandwidth at the top data rates (IEEE 802.3bq, for example, specifies 25GBASE-T and 40GBASE-T over up to 30 m of balanced twisted-pair), which is why a category is chosen against the rate and reach a link needs rather than taken as the newest. Shielding (unshielded versus foil- or braid-shielded constructions) is, as a matter of installation practice, selected for the electromagnetic environment.
 
 **Power over Ethernet (PoE)** carries power to a device over the same twisted pairs that carry its data, which in common use is how IP phones, cameras, access points, and sensors are powered from the switch. It is standardized in IEEE 802.3, where successive amendments (802.3af, 802.3at, and 802.3bt, now all in IEEE Std 802.3-2022) raised the power available; 802.3bt-2018 delivers power using all four pairs. PoE's power budget and heat are a design input for high-density cabling bundles as a matter of common practice, and ANSI/TIA-569-E includes considerations for supporting remote powering over twisted-pair cabling.
+
+The amendments and their power levels are below, stated at the standard class levels by the Ethernet Alliance's overview of 802.3bt. Each amendment sets how much power the switch (the power-sourcing equipment, or PSE) supplies and the lower figure guaranteed at the powered device (the PD) after cable loss.
+
+| Amendment (type) | Year | Power at the switch (PSE) | Power at the device (PD) | Pairs |
+| --- | --- | --- | --- | --- |
+| 802.3af (Type 1) | 2003 | 15.4 W | 13 W | 2 |
+| 802.3at (Type 2) | 2009 | 30 W | 25.5 W | 2 |
+| 802.3bt (Type 3) | 2018 | up to 60 W | up to 51 W | up to 4 |
+| 802.3bt (Type 4) | 2018 | up to 90 W | up to 71.3 W | 4 |
 
 ## Fiber
 
@@ -114,7 +128,7 @@ Standards and publisher pages, read 2026-11-30. The full texts of the TIA, ISO/I
 - Telecommunications Industry Association, ANSI/TIA-568 set (balanced twisted-pair, optical fiber, and coaxial cabling): <https://tiaonline.org/standard/tia-568/>; ANSI/TIA-568.2-E (balanced twisted-pair) announcement, dated 5 November 2024: <https://tiaonline.org/standardannouncement/tia-publishes-new-standards-ansi-tia-568-2-e-and-ansi-tia-568-5-1/>; ANSI/TIA-568.3-E (optical fiber cabling, 2022) announcement: <https://tiaonline.org/standardannouncement/tia-issues-updated-optical-fiber-cabling-component-standard-ansi-tia-568-3-e/>. The 568.0-E channel figure (90 m permanent link plus 10 m cordage) and 568.3-E fiber-class changes (OS1a added, OS1 grandfathered) are summarized by the TIA Fiber Optics Technology Consortium (ANSI/TIA-568.0-E: <https://www.tiafotc.org/tia-standards-update/tia-568-0-e/>; ANSI/TIA-568.3-E: <https://www.tiafotc.org/tia-standards-update/tia-568-3-e/>)
 - ANSI/TIA-569-E (telecommunications pathways and spaces): <https://tiaonline.org/standard/tia-569/>, with the remote-powering and separation considerations summarized by the FOTC: <https://www.tiafotc.org/tia-standards-update/tia-569-e/>; ANSI/TIA-606-D (administration of telecommunications infrastructure): <https://tiaonline.org/standard/tia-606/>; ANSI/TIA-5017 (cabling guidance for electronic safety and security systems such as access control and video surveillance): <https://tiaonline.org/standard/tia-5017/>
 - ISO/IEC 11801-1:2017 (with Corrigendum 1:2018 and Amendment 1:2025), Information technology - Generic cabling for customer premises - Part 1: General requirements: <https://www.iso.org/standard/66182.html>
-- IEEE 802.3, Ethernet, including Power over Ethernet (base standard IEEE Std 802.3-2022): <https://standards.ieee.org/ieee/802.3/10422/>; the PoE amendments IEEE 802.3af (<https://standards.ieee.org/ieee/802.3af/1090/>) and 802.3at (<https://standards.ieee.org/ieee/802.3at/4553/>), and 802.3bt-2018, "Power over Ethernet over 4 pairs" (<https://standards.ieee.org/ieee/802.3bt/6749/>), now superseded into the base standard. The 30 m reach cited for 25GBASE-T and 40GBASE-T is from IEEE 802.3bq (<https://standards.ieee.org/ieee/802.3bq/6227/>)
+- IEEE 802.3, Ethernet, including Power over Ethernet (base standard IEEE Std 802.3-2022): <https://standards.ieee.org/ieee/802.3/10422/>; the PoE amendments IEEE 802.3af (<https://standards.ieee.org/ieee/802.3af/1090/>) and 802.3at (<https://standards.ieee.org/ieee/802.3at/4553/>), and 802.3bt-2018, "Power over Ethernet over 4 pairs" (<https://standards.ieee.org/ieee/802.3bt/6749/>), now superseded into the base standard. The 30 m reach cited for 25GBASE-T and 40GBASE-T is from IEEE 802.3bq (<https://standards.ieee.org/ieee/802.3bq/6227/>). The per-amendment power levels in the table above (the power sourced by the PSE, the lower figure guaranteed at the PD, and the pairs used) are the standard class levels as stated in the Ethernet Alliance overview "Overview of 802.3bt" (<https://ethernetalliance.org/wp-content/uploads/2018/04/WP_EA_Overview8023bt_FINAL.pdf>, read 2026-12-26); the 802.3af (2003) and 802.3at (2009) dates are from the same overview, and the 802.3bt-2018 edition was confirmed at the IEEE SA listing (read 2026-12-26)
 - Fiber connector interfaces are standardized in the IEC 61754 series, for example LC in IEC 61754-20 (<https://webstore.iec.ch/en/publication/5827>) and MPO in IEC 61754-7-1 (<https://webstore.iec.ch/en/publication/5847>). The SFP and QSFP transceiver form factors are defined by the SFF (Small Form Factor) multi-source specifications (<https://www.snia.org/technology-communities/sff/specifications>); QSFP-DD is specified by the QSFP-DD MSA (<http://www.qsfp-dd.com/>).
 - Optical-fiber tapping and its detection: Borzycki and Klinkowski, a review of optical-fiber tapping, Photonics, 2026, 13(10), 964; only the abstract was readable (the live site blocks automated access), via the Internet Archive copy read 2026-11-30: <https://web.archive.org/web/20261118100913/https://www.mdpi.com/2304-6732/13/10/964>
 

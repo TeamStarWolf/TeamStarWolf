@@ -17,7 +17,7 @@ Beginner to intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 44 min (10,101 words at 230 words a minute)
+About 44 min (10,102 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -771,7 +771,7 @@ CDP advertises a device's identifier, the connected local interface, platform ty
 
 ### Inter-VLAN Routing
 
-A VLAN is a broadcast domain and Layer 3 subnet, so devices in one VLAN reach each other directly while traffic between VLANs needs a routing device. With Layer 2-only switches, an external router can route between VLANs over a single 802.1Q trunk carrying several VLANs; Cisco notes this is useful when the switches cannot route themselves. A multilayer (Layer 3) switch routes internally: Cisco says modern switches such as the Catalyst 3K/9K receive a packet, identify its VLAN, and forward it to the right port. Each VLAN's gateway is then a switch virtual interface (SVI).
+A VLAN is a broadcast domain and Layer 3 subnet, so devices in one VLAN reach each other directly while traffic between VLANs needs a routing device. With Layer 2-only switches, an external router can route between VLANs over a single 802.1Q trunk carrying several VLANs; Cisco notes this is useful when the switches cannot route themselves. A multilayer (Layer 3) switch routes internally: Cisco's example is the Catalyst 3K/9K, which receives a packet, recognizes it as belonging to another VLAN, and forwards it to a port there. Each VLAN's gateway is then a switch virtual interface (SVI).
 
 Routing between VLANs is also where traffic between subnets is permitted or filtered, so place access control at that point. On an 802.1Q trunk one VLAN is left untagged as the native VLAN; Cisco calls a native-VLAN mismatch between the two ends of the trunk a common mistake.
 
@@ -1392,9 +1392,9 @@ NAC vendors: Cisco ISE (most feature-rich), Aruba ClearPass, Forescout eyeSight/
 
 ### Wireless LAN Architecture: Controllers, CAPWAP, and AP Modes
 
-Cisco's enterprise WLAN architecture pairs access points with a wireless LAN controller (WLC), linked by CAPWAP (the IETF Control and Provisioning of Wireless Access Points protocol). The guide describes CAPWAP as both managing the APs and WLANs and carrying each client's traffic between the AP and the WLC. It splits that into a control channel and a client-data channel, and the guide says CAPWAP adds DTLS to secure both management and client traffic.
+Cisco's enterprise WLAN architecture pairs access points with a wireless LAN controller (WLC), linked by CAPWAP (the IETF Control and Provisioning of Wireless Access Points protocol). The guide describes CAPWAP as both managing the APs and WLANs and carrying each client's traffic between the AP and the WLC. CAPWAP uses a control channel and a data channel. The guide says DTLS secures the control channel by default, while DTLS on the data channel is off by default and is enabled per AP.
 
-The Catalyst 9800 controllers run APs in several modes, among them Local (centralized and SD-Access), FlexConnect, Bridge, Flex+Bridge, Sniffer, and Monitor. A Monitor-mode AP serves no clients, while Local and FlexConnect APs serve clients. FlexConnect suits branch and remote offices: the guide says its APs can switch client data and authenticate clients locally when the link to the controller is lost, so a site keeps working on its own.
+The Catalyst 9800 controllers run APs in several modes, among them Local (centralized and SD-Access), FlexConnect, Bridge, Flex+Bridge, Sniffer, and Monitor. A Monitor-mode AP serves no clients, while Local and FlexConnect APs serve clients. FlexConnect suits branch and remote offices: the guide says its APs can switch client data and authenticate clients locally, without a controller in each office.
 
 Sources: [Cisco Unified Wireless Network Solution Guide](https://www.cisco.com/c/en/us/products/collateral/wireless/unified-wireless-network-sg.html) (Cisco, updated 2023-07-25), read 2026-12-26.
 

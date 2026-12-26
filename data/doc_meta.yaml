@@ -67,7 +67,7 @@ corrections:
     date: "2026-12-25"
     pr: 576
     attack: "v20.2"
-    what: "sourcing and currency pass against Okta documentation, security advisories, CWE, ATT&CK and published pricing; corrected ATT&CK T1556 to T1557 and CWE-287 to CWE-1462, added the 2023 support-system incident with its 29 November scope update, and added Workforce, Customer Identity, Auth0 and AWS Marketplace pricing"
+    what: "sourcing and currency pass against Okta documentation, security articles, CWE, ATT&CK and published pricing; corrected ATT&CK T1556 to T1557 and CWE-287 to CWE-1462, added the 2023 support-system incident with its 29 November scope update, and added Workforce, Customer Identity, Auth0 and AWS Marketplace pricing"
   pr490-f3-v13:
     date: "2026-12-09"
     pr: 490

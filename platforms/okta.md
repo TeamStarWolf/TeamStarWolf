@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 12 min (2,865 words at 230 words a minute)
+About 13 min (2,890 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -73,9 +73,11 @@ Okta's site presents two platforms, Okta and Auth0, and lists two customer-ident
 offerings, Auth0 and Okta Customer Identity (Okta Customer Identity, okta.com).
 Okta's pricing page prices Okta Customer Identity (Plans and Pricing, okta.com), and
 Auth0 publishes its own prices (Pricing, auth0.com). Okta describes Okta Customer
-Identity as built on the same platform as Workforce Identity, so describing Customer
-Identity as built on the Auth0 platform fits the earlier single offering, not today's
-separate Okta Customer Identity (Okta Customer Identity, okta.com).
+Identity as built on the same platform as Okta Workforce Identity, so "built on the
+Auth0 platform" describes the Auth0 offering, not Okta Customer Identity (Okta Customer
+Identity, okta.com). Okta's November 2023 incident update paired Auth0 with the name
+Customer Identity Cloud, written as Auth0/CIC (October Customer Support Security
+Incident - Update and Recommended Actions, Okta Security, 29 November 2023).
 
 Because so much access routes through it, the identity provider is a high-value
 target. Compromise of an administrator account or a weak factor can expose every
@@ -130,9 +132,9 @@ than owning every account directly.
   (Phishing-resistant authentication, Okta Help). FastPass counts only when it uses
   local device loopback, and falls back to a non-phishing-resistant method if
   loopback is blocked, unless the policy requires phishing resistance
-  (Phishing-resistant authentication, Okta Help). The
-  Multifactor authentication page groups authenticators into possession, knowledge
-  and biometric factor types (Multifactor authentication, Okta Help).
+  (Phishing-resistant authentication, Okta Help). The Multifactor authentication page
+  groups authenticators into possession, knowledge and biometric factor types
+  (Multifactor authentication, Okta Help).
 - Lifecycle management and provisioning through SCIM and application connectors, so
   joiner, mover, and leaver events flow automatically.
 - API access management, issuing and validating OAuth 2.0 access tokens with scopes
@@ -202,10 +204,10 @@ the free plan a default rate limit of 100 authentications per minute and paid pl
 600, which the DynamicScale add-on can raise (Plans and Pricing, okta.com).
 
 Auth0, the other customer-identity platform, shows a free plan at $0 for up to 25,000
-monthly active users (Pricing, auth0.com, read 25 December 2026).
-With the B2C use case and monthly billing selected, the page shows Essentials at $35
-and Professional at $240 per month for up to 500 monthly active users, and Enterprise
-as contact for pricing (Pricing, auth0.com).
+monthly active users (Pricing, auth0.com, read 25 December 2026). With the B2C use
+case and monthly billing selected, the page shows Essentials at $35 and Professional
+at $240 per month for up to 500 monthly active users, and Enterprise as contact for
+pricing (Pricing, auth0.com).
 
 Okta, Inc also sells editions on AWS Marketplace. As of 25 December 2026 its Okta
 Platform listing prices a 100-user Starter tier at $7,200 for twelve months and a
@@ -266,8 +268,8 @@ Treating the identity provider as trusted by default is the mistake. A tester pr
   keep the number of super admins small. Over-broad roles are a case of missing or
   weak authorization (CWE-862). The Org-wide settings table on Okta's Standard
   administrator roles and permissions page sets permissions against 14 admin-role
-  columns, among them Super Admin, Org Admin,
-  Help Desk Admin and Read-only Admin (Standard administrator roles and permissions,
+  columns, among them Super Admin, Org Admin, Help Desk Admin and Read-only Admin
+  (Standard administrator roles and permissions,
   Okta Help). Super admin is the only role that can manage other admins (Learn about
   administrators, Okta Help).
 - Require phishing-resistant MFA. FIDO2 and WebAuthn factors bind the login to the

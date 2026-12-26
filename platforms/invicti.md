@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 13 min (3,079 words at 230 words a minute)
+About 13 min (3,094 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -121,7 +121,7 @@ Issue-tracker integration turns a confirmed finding into a work item in the team
 
 Where supported, Invicti can export rules for a web application firewall. This gives a team a temporary mitigation for a confirmed issue while a code fix is developed, shortening the window of exposure. On Invicti Platform the WAF export turns a scan result into a rule file the team imports into the firewall (WAF export introduction, Invicti Platform, 17 November 2025). That page covers F5 BIG-IP ASM, Imperva SecureSphere, Fortinet FortiWeb, and Citrix Web App Firewall (WAF export introduction, Invicti Platform, 17 November 2025). Invicti Enterprise and Standard export WAF rules to a file or create them through a WAF's REST API (Web application firewall support in Invicti, Invicti Enterprise and Standard, 25 November 2025). That covers firewalls including F5 BIG-IP ASM, ModSecurity, FortiWeb, Imperva SecureSphere, and Cloudflare (Web application firewall support in Invicti, Invicti Enterprise and Standard, 25 November 2025). The features page describes automated WAF rules that activate a firewall when findings meet set criteria, such as high-risk and proof-confirmed, without naming a product (WAF Integrations, invicti.com, read 25 December 2026).
 
-Data flows from the scanned application to the platform, which stores findings, scan history, and reports. Confirmed findings then flow outward to trackers and pipelines. Keep that flow scoped to the applications and environments the program intends to test. On Invicti Platform on-demand, data is stored and processed in the chosen region on Amazon Web Services; on-premises, it stays entirely within the customer's infrastructure (Invicti Platform on-demand and on-premises comparison, Invicti Platform, 15 December 2026). Scan logs are retained for 60 days after the scan finishes (Invicti Platform on-demand and on-premises comparison, Invicti Platform, 15 December 2026).
+Data flows from the scanned application to the platform, which stores findings, scan history, and reports. Confirmed findings then flow outward to trackers and pipelines. Keep that flow scoped to the applications and environments the program intends to test. On Invicti Platform on-demand, data is stored and processed in the chosen region on Amazon Web Services; on-premises, it stays entirely within the customer's infrastructure (Invicti Platform on-demand and on-premises comparison, Invicti Platform, 15 December 2026). Scan logs are available automatically on-premises but must be turned on by contacting Invicti Support on-demand, and are retained for 60 days after the scan finishes (Invicti Platform on-demand and on-premises comparison, Invicti Platform, 15 December 2026).
 
 ## Adversary perspective
 

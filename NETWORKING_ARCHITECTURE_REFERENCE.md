@@ -27,7 +27,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 24 min (5,583 words at 230 words a minute)
+About 25 min (5,739 words at 230 words a minute)
 
 </td></tr>
 </table>
@@ -321,6 +321,14 @@ Segmentation is the single highest-leverage security property of a network desig
 - **Flow data** (NetFlow/IPFIX/sFlow) for who-talked-to-whom; **streaming telemetry** (gNMI/model-driven) for device state; **packet brokers/TAPs** for deep inspection; **synthetic probes** for active SLA measurement.
 - Telemetry feeds capacity planning, troubleshooting, **and** detection: flow records are a primary data source for detecting lateral movement, beaconing, and exfiltration. Observability is a security control, not just an ops convenience.
 
+### 3.11 Controller-based & software-defined networking (SDN)
+
+RFC 7426 defines the forwarding plane (also widely called the data plane) as the resources that forward traffic, and the control plane as the functions that tell network devices how to process and forward packets. That RFC notes the control plane has usually been coupled tightly to each device, and that SDN introduces an abstraction that separates the two planes. Cisco describes SDN as lifting control off the individual devices into a central controller, which it treats as the core element for management, automation, and policy.
+
+The controller reaches the forwarding devices (switches, access points, routers, firewalls) through southbound APIs, and offers northbound APIs to the applications and policy engines above, which then see the network as one logical device. Section 3.3 covers overlay and underlay fabrics, and [Software-Defined Networking (SDN) Security](NETWORK_SECURITY_ARCHITECTURE.md#software-defined-networking-sdn-security) covers securing the controller.
+
+Sources: [RFC 7426](https://www.rfc-editor.org/rfc/rfc7426.txt) (IRTF, Informational, January 2015); [Software-Defined Networking (SDN) Definition](https://www.cisco.com/c/en/us/solutions/software-defined-networking/overview.html) (Cisco). Both read 2026-12-26.
+
 ---
 
 ## 4. Key design decisions & trade-offs
@@ -518,6 +526,7 @@ Use as a scorecard. **Level 1** = reactive/ad hoc, **Level 3** = defined & autom
 
 - Domain: [Network security](/hubs/network-security.md)
 - [Networking Fundamentals](/NETWORKING_FUNDAMENTALS.md)
+- [Network Security Architecture](/NETWORK_SECURITY_ARCHITECTURE.md)
 
 <!-- related:end -->
 

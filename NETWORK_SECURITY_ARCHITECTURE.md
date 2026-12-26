@@ -1077,7 +1077,7 @@ Use this checklist when evaluating or designing an enterprise network security a
 - [Network Monitoring Reference](/NETWORK_MONITORING_REFERENCE.md)
 - [Zero Trust Reference](/ZERO_TRUST_REFERENCE.md)
 - [Cloud Network Security](/CLOUD_NETWORK_SECURITY.md)
-- [Edge & Network Device Security Reference](/EDGE_DEVICE_SECURITY_REFERENCE.md)
+- [Networking Architecture Reference](/NETWORKING_ARCHITECTURE_REFERENCE.md)
 
 <!-- related:end -->
 

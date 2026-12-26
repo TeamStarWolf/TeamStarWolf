@@ -17,7 +17,7 @@ Beginner to intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 42 min (9,758 words at 230 words a minute)
+About 44 min (10,115 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -86,6 +86,7 @@ No review recorded yet
    - [Voice VLAN](#voice-vlan)
    - [Discovery Protocols (CDP and LLDP)](#discovery-protocols-cdp-and-lldp)
 4. [Routing](#routing)
+   - [Inter-VLAN Routing](#inter-vlan-routing)
    - [Static vs Dynamic Routing](#static-vs-dynamic-routing)
    - [Administrative Distance and Floating Static Routes](#administrative-distance-and-floating-static-routes)
    - [First-Hop Redundancy (FHRP)](#first-hop-redundancy-fhrp)
@@ -768,6 +769,14 @@ CDP advertises a device's identifier, the connected local interface, platform ty
 
 ## Routing
 
+### Inter-VLAN Routing
+
+A VLAN is a broadcast domain with its own Layer 3 subnet, so devices in one VLAN reach each other directly while traffic between VLANs needs a routing device. With Layer 2-only switches, an external router can route between VLANs over a single 802.1Q trunk carrying several VLANs; Cisco notes this is useful when the switches cannot route. A multilayer (Layer 3) switch routes internally: Cisco's example is the Catalyst 3K/9K, which receives a packet, recognizes it as belonging to another VLAN, and forwards it to a port there. Each VLAN's gateway is then a switch virtual interface (SVI).
+
+Routing between VLANs is also where traffic between subnets is permitted or filtered, so place access control at that point. On an 802.1Q trunk one VLAN (VLAN 1 by default on Catalyst switches) is left untagged as the native VLAN; Cisco calls a native-VLAN mismatch between the two ends of the trunk a common mistake.
+
+Sources: [Configure Inter-VLAN Routing with Catalyst Switches](https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41260-189.html) (Cisco, Doc 41260, updated 2024-01-23); [Configure Inter VLAN Routing with the Use of an External Router](https://www.cisco.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/14976-50.html) (Cisco, Doc 14976, updated 2025-05-19). Both read 2026-12-26.
+
 ### Static vs Dynamic Routing
 
 Static routes: Manually configured, zero overhead, no automatic convergence. If the path fails, traffic drops until an admin intervenes. Used for stub networks, default routes, and point-to-point WAN links.
@@ -1380,6 +1389,14 @@ NAC vendors: Cisco ISE (most feature-rich), Aruba ClearPass, Forescout eyeSight/
 | 802.11ax | WiFi 6/6E | 2.4/5/6 GHz | ~9.6 Gbps | WPA3 required for 6 GHz |
 
 2.4 GHz vs 5 GHz security relevance: 2.4 GHz has longer range (penetrates walls) and only 3 non-overlapping channels (1, 6, 11), making it easier for attackers to reach more clients with an evil twin and creating congestion for jamming. 5 GHz has shorter range but more non-overlapping channels (up to 24 in some regions) and higher throughput.
+
+### Wireless LAN Architecture: Controllers, CAPWAP, and AP Modes
+
+Cisco's enterprise WLAN architecture pairs access points (APs) with a wireless LAN controller (WLC), linked by CAPWAP (the IETF Control and Provisioning of Wireless Access Points protocol). Cisco's wireless solution guide describes CAPWAP as both managing the APs and WLANs and carrying client traffic between the AP and the WLC. CAPWAP uses a control channel and a data channel. The guide says DTLS (Datagram Transport Layer Security) secures the control channel by default, while data-channel DTLS is enabled per AP and is off by default for all but teleworker APs.
+
+The Catalyst 9800 controllers run APs in several modes, among them Local, FlexConnect, Bridge, Flex+Bridge, Sniffer, and Monitor. A Monitor-mode AP serves no clients, while Local and FlexConnect APs serve clients. FlexConnect suits branch and remote offices: the guide says its APs can switch client data and authenticate clients locally, without a controller in each office.
+
+Sources: [Cisco Unified Wireless Network Solution Guide](https://www.cisco.com/c/en/us/products/collateral/wireless/unified-wireless-network-sg.html) (Cisco, updated 2023-07-25), read 2026-12-26.
 
 ### WiFi Association Process
 

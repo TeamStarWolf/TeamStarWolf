@@ -207,4 +207,12 @@ exclude = [
   '^https://www\.cisco\.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index\.html/?$',
   '^https://www\.cisco\.com/site/us/en/learn/training-certifications/certifications/recertification/index\.html/?$',
   '^https://www\.cisco\.com/site/us/en/learn/training-certifications/exams/index\.html/?$',
+
+  # Added 2026-12-26 (PR 582, networking gap-fill): cisco.com docs and solution pages cited by the
+  # inter-VLAN, WLAN-architecture and SDN subsections return 403 Forbidden to lychee but load in a
+  # browser; all four verified live in the browser pane on 2026-12-26.
+  '^https://www\.cisco\.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/41260-189\.html/?$',
+  '^https://www\.cisco\.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/14976-50\.html/?$',
+  '^https://www\.cisco\.com/c/en/us/products/collateral/wireless/unified-wireless-network-sg\.html/?$',
+  '^https://www\.cisco\.com/c/en/us/solutions/software-defined-networking/overview\.html/?$',
 ]

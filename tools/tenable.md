@@ -34,12 +34,17 @@ You are working out what Tenable can do in the first days of a critical CVE, you
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Vulnerability Prioritization Reference](/VULNERABILITY_PRIORITIZATION_REFERENCE.md), [ServiceNow USEM with Tenable and Wiz](/tools-research/SERVICENOW_USEM_TENABLE_WIZ.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-16, Tenable product names corrected to current forms (Tenable One Vulnerability Management, Cloud Exposure, OT Exposure, Identity Exposure, AI Exposure; Tenable.sc to Tenable Security Center; Nessus Agents to Tenable Agents), and Lumin Exposure View renamed to Exposure View with Exposure Signals added ([#526](https://github.com/TeamStarWolf/TeamStarWolf/pull/526))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

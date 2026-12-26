@@ -32,12 +32,17 @@ You are evaluating or running Tanium for endpoint management and security, you a
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [CrowdStrike Falcon](/platforms/crowdstrike-falcon.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-25, corrected the client topology to a linear chain and the Module Server's role, added AWS Marketplace prices and the five solution bundles, expanded the hardening guidance, and corrected the access-control citation CWE-862 to CWE-269 ([#570](https://github.com/TeamStarWolf/TeamStarWolf/pull/570))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

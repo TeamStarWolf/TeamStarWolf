@@ -34,12 +34,17 @@ You are working out what Microsoft Defender for Cloud can do in the first days o
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Cloud Security Reference](/CLOUD_SECURITY_REFERENCE.md), [Cloud Security Benchmark](/CLOUD_SECURITY_BENCHMARK.md), [CTEM Reference](/CTEM_REFERENCE.md), [Cloud Architecture Reference](/CLOUD_ARCHITECTURE_REFERENCE.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-25, added the conditions on no-charge Azure Update Manager and guest configuration for Arc servers (Plan 2 required on the hosting subscription, multicloud-connector servers still billed), plus the ESU and Windows Server Management no-charge cases ([#561](https://github.com/TeamStarWolf/TeamStarWolf/pull/561))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

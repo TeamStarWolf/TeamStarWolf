@@ -34,12 +34,17 @@ You are working out what AWS WAF can do in the first days of a critical CVE, you
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Cloud Network Security](/CLOUD_NETWORK_SECURITY.md), [Web Application Security Reference](/WEB_APPLICATION_SECURITY_REFERENCE.md), [Cloud Architecture Reference](/CLOUD_ARCHITECTURE_REFERENCE.md), [AWS Native Security (Inspector / GuardDuty / Security Hub / Config)](/tools/aws-native-security.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-25, corrected Bot Control's category expansion to November 2025, added the API Security and AI Security managed rule groups, the 1 February 2027 per-protected-resource pricing change, Bot Control static versions 5.0 to 8.0, and new supported resource types ([#557](https://github.com/TeamStarWolf/TeamStarWolf/pull/557))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

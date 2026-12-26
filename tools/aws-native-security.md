@@ -34,12 +34,17 @@ You are working out what AWS Native Security can do in the first days of a criti
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [CTEM Reference](/CTEM_REFERENCE.md), [Cloud Architecture Reference](/CLOUD_ARCHITECTURE_REFERENCE.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-25, corrected billing units for Inspector, GuardDuty and Patch Manager, added trial lengths, dated the GuardDuty EKS support to 17 June 2025, the Security Hub no-charge change to 16 December 2026, and Inspector fix pull requests to 19 November 2026 ([#558](https://github.com/TeamStarWolf/TeamStarWolf/pull/558))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

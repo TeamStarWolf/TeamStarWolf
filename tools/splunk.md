@@ -34,12 +34,17 @@ You are working out what Splunk Enterprise Security can do in the first days of 
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [SIEM Reference](/SIEM_REFERENCE.md), [Detection Rules Reference](/DETECTION_RULES_REFERENCE.md), [Threat Hunting Reference](/THREAT_HUNTING_REFERENCE.md), [SOAR Automation Reference](/SOAR_AUTOMATION_REFERENCE.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-16, corrected the Enterprise Security edition names to Essentials and Premier, added AWS Marketplace per-GB-a-day list prices, dated Splunk UBA end-of-sale to December 2025, added versions through 8.9, and corrected SOAR to a standalone-plus-ES product ([#547](https://github.com/TeamStarWolf/TeamStarWolf/pull/547))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

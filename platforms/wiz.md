@@ -32,12 +32,17 @@ You are evaluating or running Wiz for cloud and workload security, you are harde
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Tenable](/platforms/tenable.md), [Qualys](/platforms/qualys.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-25, added the plans (Wiz Go, Wiz One, Custom Plan) and their contents, named the Wiz Sensor and the Wiz Admission Controller as a separately installed Helm-chart component, sourced agentless coverage of stopped and short-lived workloads, and corrected CWE-862 to CWE-250 ([#567](https://github.com/TeamStarWolf/TeamStarWolf/pull/567))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

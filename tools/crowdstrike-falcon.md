@@ -34,12 +34,17 @@ You are working out what CrowdStrike Falcon can do in the first days of a critic
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Endpoint Security Reference](/ENDPOINT_SECURITY_REFERENCE.md), [Enterprise Security Controls](/ENTERPRISE_SECURITY_CONTROLS.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Threat Intelligence Reference](/THREAT_INTELLIGENCE_REFERENCE.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-16, added the published per-device bundle list prices and AWS Marketplace usage rates, corrected the bundle count to four current, dated Network Vulnerability Assessment GA to March 2025, and rewrote the Detects API deprecation note to direct to the Alerts collection ([#548](https://github.com/TeamStarWolf/TeamStarWolf/pull/548))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

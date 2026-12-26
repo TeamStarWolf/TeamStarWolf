@@ -34,12 +34,17 @@ You are working out what Tanium can do in the first days of a critical CVE, you 
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Endpoint Security Reference](/ENDPOINT_SECURITY_REFERENCE.md), [Enterprise Security Controls](/ENTERPRISE_SECURITY_CONTROLS.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Windows Hardening GPO Reference](/WINDOWS_HARDENING_GPO.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-16, added the November 2025 solution bundles and AWS Marketplace list prices (Core $5,250, Endpoint Management $3,000 and others), and dated Tanium Ask (15 October 2025), Tanium Atlas (GA 22 June 2026) and the ServiceNow integration ([#552](https://github.com/TeamStarWolf/TeamStarWolf/pull/552))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

@@ -34,12 +34,17 @@ You are working out what Cisco Duo can do in the first days of a critical CVE, y
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Identity & Access Management Reference](/IDENTITY_ACCESS_MANAGEMENT_REFERENCE.md), [Zero Trust Reference](/ZERO_TRUST_REFERENCE.md), [Password Security Reference](/PASSWORD_SECURITY_REFERENCE.md), [Microsoft Entra ID](/tools/entra-id.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-16, set the exact tier prices (Free $0, Essentials $3, Advantage $6, Premier $9 per user a month) and purchase increments, added AWS Marketplace listing prices, corrected the telephony log endpoint and request signing to HMAC-SHA512, and dated the Splunk acquisition ([#549](https://github.com/TeamStarWolf/TeamStarWolf/pull/549))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

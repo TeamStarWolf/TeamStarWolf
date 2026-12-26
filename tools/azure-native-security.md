@@ -34,12 +34,17 @@ You are working out what Azure Native Security can do to mitigate a vulnerabilit
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Microsoft Defender for Cloud](/tools/microsoft-defender-for-cloud.md), [Microsoft Entra ID](/tools/entra-id.md), [CTEM Reference](/CTEM_REFERENCE.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-25, corrected the Defender pricing-list query to use value[], qualified the Update Manager no-charge waiver with its two conditions, and corrected the Activity Log caller for a denied deployment to the identity that started it (category Policy) ([#560](https://github.com/TeamStarWolf/TeamStarWolf/pull/560))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

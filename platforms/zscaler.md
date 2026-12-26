@@ -32,12 +32,17 @@ You are evaluating or running Zscaler for security service edge, you are hardeni
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Cisco Secure Access](/platforms/cisco-secure-access.md), [Forcepoint](/platforms/forcepoint.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-16, acquisition announcement date corrected to 23 November 2026 and the as-of date to 16 December 2026, and the single Nanolog Streaming Service description split into NSS for Internet Access logs and the Log Streaming Service for Private Access logs ([#531](https://github.com/TeamStarWolf/TeamStarWolf/pull/531))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

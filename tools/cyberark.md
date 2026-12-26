@@ -34,12 +34,17 @@ You are working out what CyberArk can do in the first days of a critical CVE, yo
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Identity Security Reference](/IDENTITY_SECURITY_REFERENCE.md), [Secrets Management Reference](/SECRETS_MANAGEMENT_REFERENCE.md), [Identity & Access Management Reference](/IDENTITY_ACCESS_MANAGEMENT_REFERENCE.md), [Microsoft Entra ID](/tools/entra-id.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-16, Palo Alto acquisition dated to 11 February 2026 and the Idira rebrand to 12 May 2026, the Venafi ($1.54B, 1 October 2024) and Zilla Security ($165M plus $10M earn-out, February 2025) deals corrected, and AWS Marketplace list prices added ([#542](https://github.com/TeamStarWolf/TeamStarWolf/pull/542))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

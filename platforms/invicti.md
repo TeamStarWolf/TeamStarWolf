@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 13 min (3,077 words at 230 words a minute)
+About 13 min (3,079 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -65,7 +65,7 @@ On Invicti Platform the licence counts targets by fully qualified domain name, a
 
 License management describes a 20 percent buffer on top of the licensed count, not applied to proof-of-concept accounts, so a ten-target licence shows twelve slots (License management, Invicti Platform, 3 February 2026). It states that a deleted target's FQDN enters a WaitingToExpire state and stays reserved for 12 months from the licence anniversary before the slot is freed (License management, Invicti Platform, 3 February 2026). The docs give licence-dependent examples including single sign-on, SCIM provisioning, and advanced and compliance reports (On-premises overview, Invicti Platform, 15 December 2026).
 
-Invicti does not post per-unit prices on the pages read; its pricing page presents four packages: Agentic Pentest, Web + API, AppSec Core, and AppSec Flex (Pricing and Packages, invicti.com, read 25 December 2026). The FAQ describes Web + API for securing running applications and APIs, and AppSec Core for extending that across code, runtime and the software supply chain (Pricing and Packages, invicti.com, read 25 December 2026). It describes AppSec Flex as building on AppSec Core with enterprise capabilities and deployment flexibility, and Agentic Pentest as agentic pentesting for individual applications and their API suites (Pricing and Packages, invicti.com, read 25 December 2026).
+On the pricing page Invicti lists no per-package figure except the Agentic Pentest offer; it presents four packages: Agentic Pentest, Web + API, AppSec Core, and AppSec Flex (Pricing and Packages, invicti.com, read 25 December 2026). The FAQ describes Web + API for securing running applications and APIs, and AppSec Core for extending that across code, runtime and the software supply chain (Pricing and Packages, invicti.com, read 25 December 2026). It describes AppSec Flex as building on AppSec Core with enterprise capabilities and deployment flexibility, and Agentic Pentest as agentic pentesting for individual applications and their API suites (Pricing and Packages, invicti.com, read 25 December 2026).
 
 The only figure shown is on the Agentic Pentest card: $5,000 a year for 4,000 credits, marked as an offer ending December 31 (Pricing and Packages, invicti.com, read 25 December 2026). The pricing FAQ ties on-premises, Bring Any Cloud, and air-gapped deployment to AppSec Flex, while the Web + API card shows on-premises as coming soon (Pricing and Packages, invicti.com, read 25 December 2026). The pricing page lists Custom Roles under AppSec Flex (Pricing and Packages, invicti.com, read 25 December 2026).
 

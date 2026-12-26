@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 11 min (2,424 words at 230 words a minute)
+About 11 min (2,437 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -166,15 +166,16 @@ Okta publishes Workforce Identity pricing in suites. As of 25 December 2026 the
 pricing page lists Starter at $6, Core Essentials at $14, and Essentials at $17 per
 user per month, with Professional and Enterprise shown as inquire for pricing (Plans
 and Pricing, okta.com). Suites are billed annually, and the page states a $1,500
-annual contract minimum for Okta Workforce Identity. The Integrator Free Plan is for
-up to 10 users and does not expire, and paid plans start at a default rate limit of
-600 authentications per minute, raised with the DynamicScale add-on (Plans and
-Pricing, okta.com).
+annual contract minimum for Okta Workforce Identity (Plans and Pricing, okta.com).
 
 Okta prices Customer Identity apart from Workforce. Its pricing page states that Okta
 Customer Identity starts with a required Enterprise base product at $3,000 per month,
 billed annually, with add-ons priced by usage such as monthly active users (Plans and
-Pricing, okta.com). Auth0, the other customer-identity platform, shows a free plan at
+Pricing, okta.com). For Customer Identity, the Okta Integrator Free Plan is a
+non-production tier for up to 10 users that does not expire (Plans and Pricing,
+okta.com). Its paid Customer Identity plans start at a default rate limit of 600
+authentications per minute, raised with the DynamicScale add-on. Auth0, the other
+customer-identity platform, shows a free plan at
 $0 for up to 25,000 monthly active users (Pricing, auth0.com, read 25 December 2026).
 Its paid B2C plans are $35 and $240 per month for up to 500 monthly active users,
 with an enterprise tier on request, and the figures sit behind use-case and billing

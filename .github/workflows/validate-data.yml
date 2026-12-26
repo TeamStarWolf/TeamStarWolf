@@ -376,6 +376,18 @@ jobs:
       - name: No table renders as raw pipes (header under text, double-spaced, or no delimiter row)
         run: python scripts/check_table_blank_line.py
 
+      # A fenced code block inside a list renders as prose when the list ends inside
+      # the block (two truly empty lines, or an empty line then a column-0 line) or a
+      # body line reads as a new list item. check_list_fence_prose.py models that one
+      # behaviour at any fence indent. The self-test runs planted inputs (each matched
+      # to the renderer) plus a main-path case; the check (no flag) fails with file:line
+      # and the one-line fix on any offender.
+      - name: List-fence prose rule (planted cases)
+        run: python scripts/check_list_fence_prose.py --self-test
+
+      - name: No fenced code in a list renders as prose
+        run: python scripts/check_list_fence_prose.py
+
   doc-meta:
     name: Header cards match data/doc_meta.yaml; every takeaway quotes its page
     # The header card at the top of each root reference and learning path, the folds and the

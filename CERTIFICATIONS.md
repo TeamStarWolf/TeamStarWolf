@@ -17,7 +17,7 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Length</th><td>
 
-Lookup page: 2,826 words, 77% in tables; look entries up from Start at or the search (about 12 min end to end at 230 words a minute)
+Lookup page: 3,014 words, 78% in tables; look entries up from Start at or the search (about 13 min end to end at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -133,6 +133,20 @@ A comprehensive reference for cybersecurity certifications, organized by domain,
 | Cost | $399 |
 | Focus | Networking fundamentals: prerequisite knowledge for security |
 | Best for | Before Security+ if no networking background |
+
+### Cisco Certified Network Associate (CCNA)
+| Attribute | Detail |
+|---|---|
+| Issuer | Cisco |
+| Current exam | 200-301 CCNA v1.1, last date to test 2 February 2027; the next version, 200-301 CCNA v2.0, has its first date to test on 3 February 2027 |
+| Cost | $300 USD, plus tax; Cisco Learning Credits accepted |
+| Experience required | None; Cisco lists no prerequisites |
+| Exam format | 120 minutes, graded pass/fail with results typically available within 48 hours; v2.0 mixes performance-based, multiple-choice, and drag-and-drop questions |
+| Exam domains (v1.1) | Network Fundamentals 20%; Network Access 20%; IP Connectivity 25%; IP Services 10%; Security Fundamentals 15%; Automation and Programmability 10% |
+| Exam domains (v2.0, from 3 February 2027) | Network Infrastructure and Connectivity 25%; Switching and Network Access 25%; IP Routing 20%; Network Services and Security 20%; AI, and Network Operations and Management 10% |
+| Renewal | Valid 3 years; recertify with 30 Continuing Education (CE) credits, or by passing the current CCNA (200-301) or any higher-level Cisco exam |
+| Best for | A networking foundation (switching, routing, IP services) before or alongside Security+ on a security track |
+| Source | Cisco [CCNA certification page](https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html), [CCNA v1.1 exam topics](https://learningnetwork.cisco.com/s/ccna-exam-topics), [CCNA v2.0 exam topics](https://learningnetwork.cisco.com/s/ccna-v2-exam-topics), [certification exams](https://www.cisco.com/site/us/en/learn/training-certifications/exams/index.html), and [recertification policy](https://www.cisco.com/site/us/en/learn/training-certifications/certifications/recertification/index.html), read 2026-12-26 |
 
 ### CompTIA A+
 | Attribute | Detail |

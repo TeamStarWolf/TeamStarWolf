@@ -27,7 +27,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 19 min (4,301 words at 230 words a minute)
+About 22 min (5,137 words at 230 words a minute)
 
 </td></tr>
 </table>
@@ -154,6 +154,57 @@ The cloud analogue of hub-and-spoke: a central **hub VPC/VNet** holds shared ser
 ### 2.5 Zero-trust network access (ZTNA) overlay
 
 A logical pattern, not a topology: no implicit trust from network location. A policy engine authenticates and authorizes each session (user + device posture + context) and brokers a connection to a *single application*, never exposing the network. See §3.4.
+
+### 2.6 Small- and medium-office design
+
+A single office site rarely needs three tiers. The common pattern is a two-tier design with a **collapsed core**: the distribution and core functions run on one redundant pair of switches, which already serves as the Layer 3 aggregation point for every access switch (Cisco and Aruba campus guides, below). The worked design here is generic and vendor-neutral; it names roles, not products.
+
+```
+       ISP A                      ISP B
+         |                          |
+   +-----+--------------------------+-----+
+   |  Firewall pair (HA, active / standby) |
+   +-----+--------------------------+-----+
+         |                          |
+   +-----+---------+      +---------+-----+
+   | Collapsed core |=====| Collapsed core |  two switches run as
+   |   switch 1     |     |   switch 2     |  one logical device;
+   +---------------++     ++---------------+  all routing lives here
+                   |       |
+        (every access switch takes one uplink to EACH
+         core switch, bundled as a single channel, so
+         both links stay active)
+   +----------+     +----------+     +----------+
+   | Access 1 |     | Access 2 |     | Access 3 |
+   +-----+----+     +-----+----+     +-----+----+
+         |                |                |
+   endpoints, one VLAN per role: users, voice, printers,
+   guests, servers, wireless APs, and management
+```
+
+**Internet edge.** Two internet circuits from two providers terminate on a firewall pair run as one high-availability group in active/standby, so losing one firewall or one circuit does not drop the site (Palo Alto Networks documents two firewalls as a stateful HA pair, and a dual-ISP edge with failover). The firewall pair is the single policy and NAT boundary between the site and the internet.
+
+**Collapsed core.** Two switches carry both the core and the distribution role. They are joined into one logical device, as a switch stack or a multi-chassis link-aggregation pair, so neighbors see a single switch (Cisco StackWise Virtual; Aruba VSX). Cisco's guide calls this a collapsed core because the distribution pair is the Layer 3 aggregation layer for all devices.
+
+**Access and uplinks.** Each access switch connects with two uplinks, one to each core switch, bundled as a single [link-aggregation](NETWORKING_FUNDAMENTALS.md#link-aggregation-etherchannel-and-lacp) channel across the logical pair. Because the two cores are one logical device, both uplinks are active and no spanning-tree link is blocked (Cisco: all uplinks pass traffic; Aruba: one uplink into each core from different stack members). Endpoints, phones, printers, and access points attach at the access layer.
+
+**VLANs by role, and where routing happens.** Give each role its own VLAN and subnet: users, voice, printers, guests, servers, management, and wireless. Phones use the access port's [voice VLAN](NETWORKING_FUNDAMENTALS.md#voice-vlan). Routing between the VLANs happens in one place only, the collapsed core, which is the single Layer 2 to Layer 3 boundary for the site and the one point that summarizes its routes (Cisco); Aruba states the same rule plainly, performing all routing on the core devices. One routing point is also the one place to filter between roles, such as guests and servers.
+
+**First-hop redundancy, or what replaces it.** When the core is two independent routers, hosts reach their default gateway through a [first-hop redundancy](NETWORKING_FUNDAMENTALS.md#first-hop-redundancy-fhrp) protocol (HSRP, VRRP, or GLBP). When the pair is a stack or a multi-chassis bundle, that protocol is not needed: the gateway is a single logical interface on the single logical device, and the pair itself provides the redundancy. Cisco's guide states that with this design you no longer need HSRP, VRRP, or GLBP.
+
+**Wireless.** Access points attach to access-layer ports and draw power over Ethernet (see the cabling page's [PoE power table](STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md#copper)). A wireless controller, where one is used, attaches to the collapsed core with its ports spread across both switches, so one switch failing does not isolate it (Cisco).
+
+**Management.** Keep device management on its own VLAN and subnet, apart from user traffic, and filter what may reach it (Cisco places the controller's management interface on a separate VLAN and limits it with an ACL). Management is one of the per-role VLANs above and never shares the user VLAN.
+
+**When a third tier is warranted.** Add a dedicated Layer 3 core, making the design three tiers, only when the sources' own criteria are met: when three or more distribution blocks must interconnect, or when growth passes what one collapsed core can carry or what a single wiring-closet home run can reach (Cisco CVD; Cisco Meraki, whose rule of thumb is a dedicated core once the distribution is more than one stack; Aruba, which moves to three tiers past a single collapsed core's capacity). Below that size, two tiers is the recommended design, not a compromise.
+
+Three rules this design keeps, each a fault these designs often show:
+
+1. Dual-home every access switch. A design that claims redundancy while an access switch has a single uplink is not redundant: give each access switch an uplink to each core, bundled as one channel (Cisco CVD; Aruba VSG).
+2. Route between VLANs at one layer only. Inter-VLAN routing placed at two layers at once produces asymmetric paths and split policy: the collapsed core is the single routing point (Aruba VSG, all routing on the core; Cisco CVD, one Layer 2 to Layer 3 boundary).
+3. Do not build three tiers at two-tier scale. A separate core is warranted by interconnect count and growth, not by default; a single office collapses the core into the distribution pair (Cisco CVD; Cisco Meraki; Aruba VSG).
+
+Sources for this section only (the rest of the page is not sourced by this list): Cisco, [Campus LAN and Wireless LAN Solution Design Guide](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html); Cisco, [Meraki Campus LAN planning, design and best practices](https://documentation.meraki.com/Switching/MS_-_Switches/Design_and_Configure/Architecture_and_Best_Practices/Meraki_Campus_LAN%3B_Planning%2C_Design_Guidelines_and_Best_Practices); HPE Aruba Networking, [Validated Solution Guide, Campus Design: LAN Topologies](https://arubanetworking.hpe.com/techdocs/VSG/docs/010-campus-design/esp-campus-design-041-lan-design-topologies/); Palo Alto Networks, [High Availability](https://docs.paloaltonetworks.com/ngfw/administration/high-availability); and Palo Alto Networks, [firewall with a dual-ISP connection](https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA10g000000ClFiCAK). All read 2026-12-26. Protocol mechanics are cross-linked to this library's Networking Fundamentals and cabling pages rather than repeated here.
 
 ---
 

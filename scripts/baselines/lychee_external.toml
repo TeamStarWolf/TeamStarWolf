@@ -200,4 +200,11 @@ exclude = [
   '^https://www\.cisco\.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/etherchannel/etherchannel-configuration-guide/m_ethernetchannel\.html/?$',
   '^https://www\.cisco\.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg/configuring_lldp__lldp_med__and_wired_location_service\.html/?$',
   '^https://www\.cisco\.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_voice_vlans\.html/?$',
+
+  # Added 2026-12-26 (PR 581, networking CCNA): cisco.com/site certification pages cited in the CCNA entry
+  # return 403 Forbidden to lychee and other automated clients, but load in a browser;
+  # all three verified live in the browser pane on 2026-12-26.
+  '^https://www\.cisco\.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index\.html/?$',
+  '^https://www\.cisco\.com/site/us/en/learn/training-certifications/certifications/recertification/index\.html/?$',
+  '^https://www\.cisco\.com/site/us/en/learn/training-certifications/exams/index\.html/?$',
 ]

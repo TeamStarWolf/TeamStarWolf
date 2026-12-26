@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,292 words at 230 words a minute)
+About 10 min (2,332 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -160,18 +160,18 @@ service, binds user identities to mobile devices for authentication
 PingOne Directory is the platform's cloud directory service (PingOne
 Multi-tenant SaaS, docs.pingidentity.com). A PingOne LDAP gateway
 authenticates and authorizes user identities stored in an external directory
-(LDAP gateways, docs.pingidentity.com). The Gateways page lists LDAP, RADIUS
-and Authorize gateway types, and an LDAP gateway can authenticate users with
-Kerberos (Gateways, docs.pingidentity.com). The Licensing Guide lists
-PingDirectory as a high-performance LDAP directory server and PingDS as an
-LDAP directory and proxy (Advanced Identity Software, docs.pingidentity.com).
+(LDAP gateways, docs.pingidentity.com). The Gateways page lists LDAP, RADIUS,
+Authorize and PingGateway gateway types, and an LDAP gateway can authenticate
+users with Kerberos (Gateways, docs.pingidentity.com). The Licensing Guide
+lists PingDirectory as a high-performance LDAP directory server and PingDS as
+an LDAP directory and proxy (Advanced Identity Software, docs.pingidentity.com).
 
 PingOne Protect is a cloud-based service that applies machine learning and
 configurable security policies to score identity risk (Introduction to PingOne
 Protect, docs.pingidentity.com). Its predictors include
-adversary-in-the-middle, bot detection, IP and email reputation, geovelocity
-anomaly, and user location and velocity anomalies (Introduction to PingOne
-Protect, docs.pingidentity.com).
+adversary-in-the-middle, bot detection, IP reputation, email reputation,
+geovelocity anomaly, user location anomaly and velocity (Introduction to
+PingOne Protect, docs.pingidentity.com).
 
 ## Deployment and operations
 
@@ -191,14 +191,15 @@ docs.pingidentity.com).
 
 PingFederate's system requirements list Amazon Corretto, OpenJDK and Oracle
 JDK at versions 17, 21 and 25, with TLS 1.2 and 1.3 (System requirements,
-docs.pingidentity.com). In HSM mode, PingFederate's release notes record that
-TLS 1.3 is not currently supported with Oracle JDK 17, and on AWS CloudHSM not
-with Oracle JDK 21 (PingFederate 13.2 release notes, docs.pingidentity.com).
-PingAccess's installation requirements list the same
-three JDKs at 17, 21 or 25, 64-bit (Installation requirements,
+docs.pingidentity.com). The PingFederate 13.2 release notes list as a known
+issue that TLS 1.3 is not supported with Oracle JDK 17 or 21 on AWS CloudHSM,
+or with Oracle JDK 17 on Thales and Entrust HSMs (PingFederate 13.2 release
+notes, docs.pingidentity.com). PingAccess's installation requirements list the
+same three JDKs at 17, 21 or 25, 64-bit (Installation requirements,
 docs.pingidentity.com).
 
-PingFederate documents cluster management for availability (Cluster
+PingFederate's administrative console has a Cluster Management window for
+keeping every node of a cluster on the same configuration and license (Cluster
 management, docs.pingidentity.com). PingAccess documents clustering for
 scalability and availability (Clustering, docs.pingidentity.com).
 
@@ -210,9 +211,9 @@ manage certificates and keys, and review logs. Signing certificate expiry is a c
 cause of federation outages, so certificate lifecycle needs tracking. Flows and policy
 changes should be tested against a pilot before wide release.
 
-PingFederate's certificate events page sends email notifications for the
-creation, update and expiration of certificates, and for a new pending
-certificate when automatic rotation of self-signed certificates is enabled
+PingFederate sends email notifications for the creation, update and expiration
+of certificates, and for the creation and activation of new pending
+certificates when automatic rotation of self-signed certificates is enabled
 (Certificate events, docs.pingidentity.com).
 
 Ping's pricing page labels three deployment models, multi-tenant cloud
@@ -246,16 +247,16 @@ PingFederate records a security audit log of runtime transactions for security
 auditing and compliance (Security audit logging, PingFederate,
 docs.pingidentity.com). It can write that audit log in Common Event Format
 (Writing audit log in CEF, docs.pingidentity.com). It can also write the audit
-log in a Splunk format (Writing audit log for Splunk, docs.pingidentity.com).
+log in a Splunk format (Writing audit logs for Splunk, docs.pingidentity.com).
 PingAccess records its own runtime security audit log (Security audit logging,
 PingAccess, docs.pingidentity.com).
 
 PingOne keeps audit data up to 14 days old available at once, requires older
-data to be requested, and offers none beyond two years (Audit,
-docs.pingidentity.com). PingOne webhooks push subscribed events to a
+data to be requested, and offers none beyond two years (Running an audit
+report, docs.pingidentity.com). PingOne webhooks push subscribed events to a
 monitoring system such as Splunk or another SIEM (Webhooks,
-docs.pingidentity.com). DaVinci SIEM streaming sends flow events to a PingOne
-webhook and is not a real-time service (Configuring SIEM Streaming,
+docs.pingidentity.com). DaVinci SIEM streaming sends DaVinci events to a
+PingOne webhook and is not a real-time service (Configuring SIEM Streaming,
 docs.pingidentity.com).
 
 ## Adversary perspective
@@ -301,7 +302,7 @@ administrative roles, yet its table lists five Admin-type roles, User Admin,
 Admin, Expression Admin, Crypto Admin and Data Collection Admin, plus a
 view-only Auditor type (Administrative accounts, docs.pingidentity.com).
 PingOne documents built-in and custom roles and states that it has no global
-or super administrator role (Roles, docs.pingidentity.com).
+or super administrator role (Administrator Roles, docs.pingidentity.com).
 
 PingFederate documents static signing keys for tokens (Configuring static
 signing keys, docs.pingidentity.com). It also documents dynamically rotating
@@ -315,14 +316,15 @@ schemes, native, LDAP, RADIUS, certificate-based and OIDC-based
 administrator access through basic authentication, API authentication and
 admin UI single sign-on (Admin authentication, docs.pingidentity.com).
 
-Ping's End of Life Policy, effective 18 June 2026, defines Short-Term Support
-and Long-Term Support versions moving through Active Maintenance, End of
-Maintenance, End of Support and End of Life stages (End of Life Policy,
-pingidentity.com). A Long-Term Support version can add one year of Extended
-Limited Support between End of Support and End of Life (End of Life Policy,
-pingidentity.com). Its Security Note advises responding to advisories,
-upgrading to a supported version and staying current with maintenance releases
-(End of Life Policy, pingidentity.com).
+Ping's End of Life Policy, effective 18 June 2026, designates each release as
+Short-Term Support or Long-Term Support and numbers four lifecycle stages,
+Active Maintenance, End of Maintenance, End of Support and End of Life (End of
+Life Policy, pingidentity.com). A Long-Term Support version can add one year of
+Extended Limited Support between End of Support and End of Life (End of Life
+Policy, pingidentity.com). Its Security Note advises responding to security
+advisories, taking immediate action where necessary, upgrading to a supported
+version and staying up to date with Maintenance Releases (End of Life Policy,
+pingidentity.com).
 
 ## Where it fits in the program
 

@@ -27,7 +27,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 24 min (5,584 words at 230 words a minute)
+About 24 min (5,583 words at 230 words a minute)
 
 </td></tr>
 </table>
@@ -201,13 +201,13 @@ Surviving the loss of one provider is the second kind, and it has to be configur
 
 **VLANs by role, and where routing happens.** Give each role its own VLAN and subnet: users, voice, printers, guests, servers, management, and wireless. Phones use the access port's [voice VLAN](NETWORKING_FUNDAMENTALS.md#voice-vlan).
 
-Routing between the VLANs happens in one place only: the collapsed core. Cisco's guide calls the distribution layer the boundary between the access layer's Layer 2 domain and the Layer 3 domain, and the logical point to summarize IP routing. Because this design has a single distribution pair, that boundary and summarization point serves the whole site. Aruba states the same rule plainly, performing all routing on the core devices. One routing point is also the one place to filter between roles, such as guests and servers.
+Routing between the VLANs happens in one place only: the collapsed core. Cisco's guide calls the distribution layer the boundary between the access layer's Layer 2 domain and the Layer 3 domain, and the logical point to summarize IP routing. Because this design has a single distribution pair, that boundary and summarization point serves the whole site. Aruba's guide performs all routing on the core devices. One routing point is also the one place to filter between roles, such as guests and servers.
 
 **First-hop redundancy, or what replaces it.** The default gateway for each VLAN must survive the loss of one core switch, and how it does depends on how the pair is built. A switch stack or StackWise Virtual pair acts as a single logical device, so the gateway is one logical interface and no [first-hop redundancy](NETWORKING_FUNDAMENTALS.md#first-hop-redundancy-fhrp) protocol is needed; the pair itself provides the redundancy. Cisco states that with this design you no longer need HSRP, VRRP, or GLBP, and Meraki says a stack needs no VRRP or warm spare.
 
-A multi-chassis LAG pair such as Aruba VSX is different. Because the VSX pair keeps each switch's control plane separate, bundling the uplinks does not by itself make the default gateway redundant, so the pair needs a first-hop gateway feature of its own. Aruba gives the VSX pair Active Gateway (its own first-hop redundancy feature), with VRRP as the alternative. VRRP is the open standard, while HSRP and GLBP are Cisco's own protocols. With either feature the VSX pair's access uplinks stay active: gateway redundancy is a separate choice from uplink redundancy.
+A multi-chassis LAG pair such as Aruba VSX is different. Because the VSX pair keeps each switch's control plane separate, bundling the uplinks does not by itself make the default gateway redundant, so the pair needs a first-hop gateway feature of its own. Aruba gives the VSX pair Active Gateway (its own first-hop redundancy feature), which it prefers, with VRRP as the alternative. VRRP is the open standard, while HSRP and GLBP are Cisco's own protocols. With either feature the VSX pair's access uplinks stay active: gateway redundancy is a separate choice from uplink redundancy.
 
-A third kind of pair, neither stacked nor a multi-chassis pair, is outside this design; Meraki's guide covers it as a pair of MS switches. For such a pair Meraki prefers routing at the access layer where possible, and otherwise VRRP or warm spare. It recommends switch stacking over warm spare for better redundancy, and the two are mutually exclusive (a warm-spare switch cannot be part of a stack). Meraki's guide shows this gateway-protocol design both loop-free, with both access uplinks forwarding, and looped, where spanning tree blocks some links.
+A third kind of pair, neither stacked nor a multi-chassis pair, is outside this design; Meraki's guide covers it as a pair of MS switches. For such a pair Meraki prefers routing at the access layer where possible, and otherwise warm spare, which runs VRRP between the two switches. It recommends switch stacking over warm spare for better redundancy, and the two are mutually exclusive (a warm-spare switch cannot be part of a stack). Meraki's guide shows this gateway-protocol design both loop-free, with both access uplinks forwarding at Layer 2, and looped, where spanning tree blocks some links.
 
 **Wireless.** Access points attach to access-layer ports and draw power over Ethernet (see the cabling page's [PoE power table](STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md#copper)). A wireless controller, where one is used, attaches to the collapsed core with its ports spread across both switches, so one switch failing does not isolate it (Cisco).
 
@@ -217,7 +217,7 @@ A third kind of pair, neither stacked nor a multi-chassis pair, is outside this 
 
 Below that size the two-tier collapsed core is the recommended design: Meraki recommends it for the distribution-layer cases it lists, and Aruba calls it well suited to small buildings with few wiring closets. Cisco notes the trade-off: consolidating all LAN, WAN, and other services on one distribution layer means an operational or configuration error there can affect the whole network.
 
-Three rules this design keeps, each answering a fault these designs often show:
+Three rules this design keeps:
 
 1. Dual-home every access switch. A design that claims redundancy while an access switch has a single uplink is not redundant: give each access switch an uplink to each core, bundled as one channel (Cisco's design guide; Aruba's guide).
 2. Route between VLANs at one layer only. Keep inter-VLAN routing at the collapsed core as the single routing point. Aruba's guide performs all routing on the core to keep the design simple; Cisco's guide makes the distribution layer the boundary between the access layer's Layer 2 domain and Layer 3, which here, with one distribution pair, is a single boundary for the site.

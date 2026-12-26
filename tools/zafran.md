@@ -44,7 +44,7 @@ You are working out what Zafran Security can do in the first days of a critical 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-12-16, the September 2024 round corrected from about $70M to a $40M round led by Sequoia, AWS Marketplace add-on prices added ($10,000 and $5,000 a month), Google Threat Intelligence confirmed via the August 2026 Attack Chain Killswitch, and the GitHub org corrected to four repos ([#541](https://github.com/TeamStarWolf/TeamStarWolf/pull/541))
+2026-12-16, the September 2024 round corrected from about $70M to a $40M Sequoia-led round, AWS add-on prices added ($10,000 and $5,000 a month), Google Threat Intelligence confirmed via the August 2026 Attack Chain Killswitch, and GitHub org corrected to four repos ([#541](https://github.com/TeamStarWolf/TeamStarWolf/pull/541))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

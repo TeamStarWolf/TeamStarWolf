@@ -44,7 +44,7 @@ You are working out what Tenable can do in the first days of a critical CVE, you
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-12-16, Tenable product names corrected to current forms (Tenable One Vulnerability Management, Cloud Exposure, OT Exposure, Identity Exposure, AI Exposure; Tenable.sc to Tenable Security Center; Nessus Agents to Tenable Agents), and Lumin Exposure View renamed to Exposure View with Exposure Signals added ([#526](https://github.com/TeamStarWolf/TeamStarWolf/pull/526))
+2026-12-16, Tenable product names corrected to current forms (Tenable One Vulnerability Management, Cloud Exposure, OT Exposure, Identity Exposure, AI Exposure; Tenable.sc to Tenable Security Center; Nessus Agents to Tenable Agents), Lumin Exposure View renamed to Exposure View with Exposure Signals added ([#526](https://github.com/TeamStarWolf/TeamStarWolf/pull/526))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

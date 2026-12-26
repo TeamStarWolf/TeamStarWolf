@@ -44,7 +44,7 @@ You are working out what Microsoft Defender for Endpoint & Vulnerability Managem
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-12-16, Controlled Folder Access and Network Protection Operational-log event IDs corrected to 1123/1124 (plus 1127/1128 sector-write) and 1125/1126, the verify hedges removed, and the IDs stated to match Microsoft's attack surface reduction events reference ([#538](https://github.com/TeamStarWolf/TeamStarWolf/pull/538))
+2026-12-16, Controlled Folder Access event IDs 1123/1124 confirmed and 1127/1128 sector-write added, Network Protection stated as 1126 block and 1125 audit mode, the verify hedges removed, and the IDs stated to match Microsoft's attack surface reduction events reference ([#538](https://github.com/TeamStarWolf/TeamStarWolf/pull/538))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

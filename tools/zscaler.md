@@ -44,7 +44,7 @@ You are working out what Zscaler Zero Trust Exchange can do in the first days of
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-12-16, added Zscaler's AWS Marketplace list prices (ZIA Transformation $11,000, ZPA Transformation $155,000), correcting the list-pricing-not-disclosed statement, noted the two edition naming schemes, confirmed 2026 Gartner SSE and SASE Leader placement, and named Zscaler Identity Protection ([#544](https://github.com/TeamStarWolf/TeamStarWolf/pull/544))
+2026-12-16, added Zscaler's AWS Marketplace list prices (ZIA Transformation $11,000, ZPA Transformation $155,000), correcting the list-pricing-not-disclosed statement, noted the two edition naming schemes, attributed to Zscaler the 2026 Gartner SSE and SASE Platforms Leader placements, and named Zscaler Identity Protection ([#544](https://github.com/TeamStarWolf/TeamStarWolf/pull/544))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

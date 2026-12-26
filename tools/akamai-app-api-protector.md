@@ -44,7 +44,7 @@ You are working out what Akamai App & API Protector can do in the first days of 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-12-25, added AWS Marketplace prices and the per-GB and request-based pricing models, named the SIEM Integration API and its connectors, corrected the LayerX acquisition to $205 million announced 14 May 2026 as Akamai Workforce Protector, and added Hybrid release dates ([#559](https://github.com/TeamStarWolf/TeamStarWolf/pull/559))
+2026-12-25, added AWS Marketplace prices and the per-GB and request-based pricing models, named the SIEM Integration API, corrected the LayerX acquisition to $205 million (14 May 2026) as Akamai Workforce Protector, and dated the Hybrid launch to 9 April 2025 ([#559](https://github.com/TeamStarWolf/TeamStarWolf/pull/559))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

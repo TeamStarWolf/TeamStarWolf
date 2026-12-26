@@ -44,7 +44,7 @@ You are working out what Citrix NetScaler Web App Firewall can do in the first d
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-12-24, corrected the ownership to part of the Citrix business unit of Cloud Software Group, dated Standard end-of-sale to 22 March 2023 and build 14.1-21.57 to 23 April 2024, revised licensing to Flexed and Pooled, and renamed ADM to NetScaler Console ([#553](https://github.com/TeamStarWolf/TeamStarWolf/pull/553))
+2026-12-24, corrected ownership to part of the Citrix business unit of Cloud Software Group, dated Standard end-of-sale to 22 March 2023 and build 14.1-21.57 to 23 April 2024, revised licensing to Flexed and Pooled, and marked ADM as the former name ([#553](https://github.com/TeamStarWolf/TeamStarWolf/pull/553))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

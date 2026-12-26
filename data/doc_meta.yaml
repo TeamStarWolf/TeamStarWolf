@@ -80,6 +80,11 @@ corrections:
     date: "2026-12-25"
     pr: 573
     what: "corrected the credential-theft citation CWE-798 to CWE-522, named the Invicti Platform, and added the four pricing packages, Acunetix and Invicti Enterprise figures, seven-dimension AWS Marketplace prices, and sourced scanning, retest and integration detail"
+  pr572-check-point-accuracy:
+    date: "2026-12-25"
+    pr: 572
+    attack: "v20.2"
+    what: "corrected the residual-risk citation CWE-306 to CWE-287, added AWS Marketplace prices, six CISA KEV CVE ids (catalogue 2026.12.23), ATT&CK T1078 Valid Accounts, and R82.20-guide-sourced product detail"
   pr571-chainguard-accuracy:
     date: "2026-12-25"
     pr: 571
@@ -131,7 +136,7 @@ corrections:
   pr559-akamai-accuracy:
     date: "2026-12-25"
     pr: 559
-    what: "added AWS Marketplace prices and the per-GB and request-based pricing models, named the SIEM Integration API and its connectors, corrected the LayerX acquisition to $205 million announced 14 May 2026 as Akamai Workforce Protector, and added Hybrid release dates"
+    what: "added AWS Marketplace prices and the per-GB and request-based pricing models, named the SIEM Integration API, corrected the LayerX acquisition to $205 million (14 May 2026) as Akamai Workforce Protector, and dated the Hybrid launch to 9 April 2025"
   pr558-aws-native-security-accuracy:
     date: "2026-12-25"
     pr: 558
@@ -147,7 +152,7 @@ corrections:
   pr553-netscaler-waf-accuracy:
     date: "2026-12-24"
     pr: 553
-    what: "corrected the ownership to part of the Citrix business unit of Cloud Software Group, dated Standard end-of-sale to 22 March 2023 and build 14.1-21.57 to 23 April 2024, revised licensing to Flexed and Pooled, and renamed ADM to NetScaler Console"
+    what: "corrected ownership to part of the Citrix business unit of Cloud Software Group, dated Standard end-of-sale to 22 March 2023 and build 14.1-21.57 to 23 April 2024, revised licensing to Flexed and Pooled, and marked ADM as the former name"
   pr552-tanium-tools-accuracy:
     date: "2026-12-16"
     pr: 552
@@ -183,7 +188,7 @@ corrections:
   pr544-zscaler-tools-accuracy:
     date: "2026-12-16"
     pr: 544
-    what: "added Zscaler's AWS Marketplace list prices (ZIA Transformation $11,000, ZPA Transformation $155,000), correcting the list-pricing-not-disclosed statement, noted the two edition naming schemes, confirmed 2026 Gartner SSE and SASE Leader placement, and named Zscaler Identity Protection"
+    what: "added Zscaler's AWS Marketplace list prices (ZIA Transformation $11,000, ZPA Transformation $155,000), correcting the list-pricing-not-disclosed statement, noted the two edition naming schemes, attributed to Zscaler the 2026 Gartner SSE and SASE Platforms Leader placements, and named Zscaler Identity Protection"
   pr543-invicti-tools-accuracy:
     date: "2026-12-16"
     pr: 543
@@ -191,7 +196,7 @@ corrections:
   pr542-cyberark-tools-accuracy:
     date: "2026-12-16"
     pr: 542
-    what: "dated the Palo Alto acquisition to 11 February 2026 and the Idira rebrand to 12 May 2026, corrected Venafi ($1.54B, 1 October 2024) and Zilla Security ($165M plus $10M earn-out, February 2025), and added AWS Marketplace list prices"
+    what: "dated the Palo Alto acquisition to 11 February 2026 and Idira's general availability to 12 May 2026, corrected Venafi ($1.54B, 1 October 2024) and Zilla Security ($165M plus $10M earn-out, February 2025), and added AWS Marketplace list prices"
   pr541-zafran-tools-accuracy:
     date: "2026-12-16"
     pr: 541
@@ -203,7 +208,7 @@ corrections:
   pr538-microsoft-defender-endpoint-accuracy:
     date: "2026-12-16"
     pr: 538
-    what: "verified Microsoft Defender statements against Microsoft Learn: corrected the Controlled Folder Access and Network Protection Operational-log event IDs to 1123/1124 (plus 1127/1128 sector-write) and 1125/1126, and removed the verify hedges"
+    what: "verified Microsoft Defender statements against Microsoft Learn: confirmed the Controlled Folder Access event IDs 1123/1124 (adding 1127/1128 sector-write) and stated Network Protection 1126 as block and 1125 as audit mode, and removed the verify hedges"
   pr531-zscaler-accuracy:
     date: "2026-12-16"
     pr: 531
@@ -5854,6 +5859,8 @@ pages:
     read_when: "You are evaluating or running Check Point for network firewalling and threat prevention, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Fortinet](/platforms/fortinet.md), [Citrix NetScaler](/platforms/citrix-netscaler.md)"
+    corrected: "pr572-check-point-accuracy"
+    corrected_what: "the residual-risk citation corrected CWE-306 to CWE-287, AWS Marketplace prices added, six CISA KEV CVE ids (catalogue 2026.12.23) and the ATT&CK T1078 Valid Accounts mapping added, and R82.20-guide product detail sourced"
     reviewed: null
   platforms/cisco-duo.md:
     audience: "Identity and access engineers who run, tune or assess Cisco Duo"
@@ -6370,7 +6377,7 @@ pages:
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Identity Security Reference](/IDENTITY_SECURITY_REFERENCE.md), [Secrets Management Reference](/SECRETS_MANAGEMENT_REFERENCE.md), [Identity & Access Management Reference](/IDENTITY_ACCESS_MANAGEMENT_REFERENCE.md), [Microsoft Entra ID](/tools/entra-id.md)"
     corrected: "pr542-cyberark-tools-accuracy"
-    corrected_what: "Palo Alto acquisition dated to 11 February 2026 and the Idira rebrand to 12 May 2026, the Venafi ($1.54B, 1 October 2024) and Zilla Security ($165M plus $10M earn-out, February 2025) deals corrected, and AWS Marketplace list prices added"
+    corrected_what: "Palo Alto acquisition dated to 11 February 2026 and Idira generally available 12 May 2026, the Venafi ($1.54B, 1 October 2024) and Zilla Security ($165M plus $10M earn-out, February 2025) deals corrected, and AWS Marketplace list prices added"
     reviewed: null
   tools/entra-id.md:
     audience: "Vulnerability management leads, and the identity and access engineers who run Microsoft Entra ID"
@@ -6411,7 +6418,7 @@ pages:
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Endpoint Security Reference](/ENDPOINT_SECURITY_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Windows Hardening Reference](/WINDOWS_HARDENING_REFERENCE.md), [Zero Trust Reference](/ZERO_TRUST_REFERENCE.md)"
     corrected: "pr538-microsoft-defender-endpoint-accuracy"
-    corrected_what: "Controlled Folder Access and Network Protection Operational-log event IDs corrected to 1123/1124 (plus 1127/1128 sector-write) and 1125/1126, the verify hedges removed, and the IDs stated to match Microsoft's attack surface reduction events reference"
+    corrected_what: "Controlled Folder Access event IDs 1123/1124 confirmed and 1127/1128 sector-write added, Network Protection stated as 1126 block and 1125 audit mode, the verify hedges removed, and the IDs stated to match Microsoft's attack surface reduction events reference"
     reviewed: null
   tools/microsoft-defender-for-cloud.md:
     audience: "Vulnerability management leads, and the cloud security engineers who run Microsoft Defender for Cloud"
@@ -6460,7 +6467,7 @@ pages:
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Vulnerability Prioritization Reference](/VULNERABILITY_PRIORITIZATION_REFERENCE.md), [ServiceNow USEM with Tenable and Wiz](/tools-research/SERVICENOW_USEM_TENABLE_WIZ.md)"
     corrected: "pr526-tenable-accuracy"
-    corrected_what: "Tenable product names corrected to current forms (Tenable One Vulnerability Management, Cloud Exposure, OT Exposure, Identity Exposure, AI Exposure; Tenable.sc to Tenable Security Center; Nessus Agents to Tenable Agents), and Lumin Exposure View renamed to Exposure View with Exposure Signals added"
+    corrected_what: "Tenable product names corrected to current forms (Tenable One Vulnerability Management, Cloud Exposure, OT Exposure, Identity Exposure, AI Exposure; Tenable.sc to Tenable Security Center; Nessus Agents to Tenable Agents), Lumin Exposure View renamed to Exposure View with Exposure Signals added"
     reviewed: null
   tools/wiz.md:
     audience: "Vulnerability management leads, and the cloud security engineers who run Wiz"
@@ -6477,7 +6484,7 @@ pages:
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Vulnerability Prioritization Reference](/VULNERABILITY_PRIORITIZATION_REFERENCE.md), [CTEM Reference](/CTEM_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Tenable](/tools/tenable.md)"
     corrected: "pr541-zafran-tools-accuracy"
-    corrected_what: "the September 2024 round corrected from about $70M to a $40M round led by Sequoia, AWS Marketplace add-on prices added ($10,000 and $5,000 a month), Google Threat Intelligence confirmed via the August 2026 Attack Chain Killswitch, and the GitHub org corrected to four repos"
+    corrected_what: "the September 2024 round corrected from about $70M to a $40M Sequoia-led round, AWS add-on prices added ($10,000 and $5,000 a month), Google Threat Intelligence confirmed via the August 2026 Attack Chain Killswitch, and GitHub org corrected to four repos"
     reviewed: null
   tools/zscaler.md:
     audience: "Vulnerability management leads, and the network and cloud security engineers who run Zscaler Zero Trust Exchange"

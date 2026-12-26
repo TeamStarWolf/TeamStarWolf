@@ -34,12 +34,17 @@ You are evaluating or running Ping Identity for identity, sign-in and access, yo
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Identity Security Reference](/IDENTITY_SECURITY_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Okta](/platforms/okta.md), [Microsoft Entra ID](/platforms/entra-id.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-26, ATT&CK T1556 corrected to T1557 for the real-time phishing-proxy case, and sourced PingOne, PingFederate, PingAccess, PingID, DaVinci and Protect detail, version and Java and TLS requirements, audit, certificate and key-rotation detail, and current subscription and AWS Marketplace pricing added ([#578](https://github.com/TeamStarWolf/TeamStarWolf/pull/578), ATT&CK v20.2)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

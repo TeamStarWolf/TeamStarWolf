@@ -1,8 +1,8 @@
 # CCNA Domain Crosswalk
 
 > This page maps each domain of Cisco's 200-301 CCNA exam onto this library's
-> reference pages, grades how far they carry you, and names what only Cisco's
-> own material covers.
+> reference pages, grades how far they carry you, and names the gaps to fill
+> from Cisco's own material.
 
 Related: [Certifications Reference](CERTIFICATIONS.md), [Career Paths & Cert Roadmap](CAREER_PATHS.md), [Networking Fundamentals](NETWORKING_FUNDAMENTALS.md), [Networking Architecture Reference](NETWORKING_ARCHITECTURE_REFERENCE.md), [Network Protocols Reference](NETWORK_PROTOCOLS_REFERENCE.md), [Network Security Architecture](NETWORK_SECURITY_ARCHITECTURE.md)
 
@@ -21,7 +21,7 @@ Beginner to intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 8 min (1,880 words at 230 words a minute)
+About 9 min (2,127 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -65,12 +65,15 @@ which keeps those facts in one place.
 
 ## At a glance
 
-Each domain below gets one of three depths. **Deep**: every topic the domain
-lists has a section here. **Solid**: most listed topics have a section, and
-the gaps are named. **Partial**: about half or more of the listed topics need
-Cisco's own material. Domain names and weights are Cisco's, read from the
-exam-topics pages on 2026-12-26; the gaps behind each grade are named under
-each domain below.
+Each domain below gets one of three depths, counted on the domain's numbered
+topics. **Deep**: every topic has a section listed under In this library and
+no gap is named. **Solid**: more than half of the topics have one, and the
+gaps are named. **Partial**: half or fewer have one. No domain reaches Deep.
+A listed section explains the topic; it may not show the Cisco configuration
+an exam item asks for.
+
+Domain names and weights are Cisco's, read from the exam-topics pages on
+2026-12-26; the gaps behind each grade are named under each domain below.
 
 ### v2.0 (from 3 February 2027)
 
@@ -89,9 +92,9 @@ each domain below.
 | 1. Network Fundamentals | 20% | Solid |
 | 2. Network Access | 20% | Solid |
 | 3. IP Connectivity | 25% | Solid |
-| 4. IP Services | 10% | Partial |
+| 4. IP Services | 10% | Solid |
 | 5. Security Fundamentals | 15% | Solid |
-| 6. Automation and Programmability | 10% | Partial |
+| 6. Automation and Programmability | 10% | Solid |
 
 ---
 
@@ -99,10 +102,11 @@ each domain below.
 
 Each domain has three parts. **What it tests** is a short summary of the
 domain's scope in this library's words. **In this library** lists the pages
-and sections that build it, each verified to exist. **Honest gap** names what
-the exam lists that the library does not carry, so you know where Cisco's own
-topics and documentation are required. The library's angle differs from an
-exam cram: it pairs protocols and devices with how they are attacked and
+and sections that cover the domain, each verified to exist. **Honest gap**
+names the main things the exam lists that the library does not carry, so you
+know where Cisco's own topics and documentation are required. The library's
+angle differs from an exam cram: it pairs protocols and devices with how they
+are attacked and
 defended, which is extra context, not a substitute for hands-on configuration
 practice.
 
@@ -113,8 +117,8 @@ practice.
 ### Domain 1: Network Infrastructure and Connectivity (25%)
 
 What it tests. Addressing and reachability: IPv4 and IPv6 addressing and
-subnetting, the role of virtualization (hypervisors, virtual machines, and
-containers), wireless principles, and diagnosing interface, cabling, and
+subnetting, DHCP, the role of virtualization (hypervisors, virtual machines,
+and containers), wireless principles, and diagnosing interface, cabling, and
 client-connectivity problems.
 
 In this library.
@@ -122,24 +126,28 @@ In this library.
 | Topic | Page and section |
 |---|---|
 | IPv4 subnetting | [Networking Fundamentals: IPv4 Subnetting](NETWORKING_FUNDAMENTALS.md#ipv4-subnetting-complete-reference) |
-| IPv6 addressing | [Networking Architecture: IPv6](NETWORKING_ARCHITECTURE_REFERENCE.md#_38-ipv6), [Network Protocols: IPv6 Security](NETWORK_PROTOCOLS_REFERENCE.md#_16-ipv6-security) |
+| IPv6 design and security | [Networking Architecture: IPv6](NETWORKING_ARCHITECTURE_REFERENCE.md#_38-ipv6), [Network Protocols: IPv6 Security](NETWORK_PROTOCOLS_REFERENCE.md#_16-ipv6-security) |
 | Virtualization and containers | [Container Security Reference](CONTAINER_SECURITY_REFERENCE.md), [Hypervisor Security Reference](HYPERVISOR_SECURITY_REFERENCE.md), [Networking Architecture: Overlay / underlay](NETWORKING_ARCHITECTURE_REFERENCE.md#_33-overlay-underlay-amp-network-virtualization) |
 | Wireless principles | [Networking Fundamentals: Wireless Networking](NETWORKING_FUNDAMENTALS.md#wireless-networking-security-fundamentals) |
 | Copper and fiber media | [Structured Cabling and Physical Layer Reference](STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md#copper) |
 | Client connectivity checks | [Networking Fundamentals: Network Troubleshooting Commands](NETWORKING_FUNDAMENTALS.md#network-troubleshooting-commands-security-context) |
+| DHCP operation | [Network Protocols Security: DHCP](NETWORK_PROTOCOLS_SECURITY.md#dhcp-6768-udp) |
 
 Honest gap. The media types are covered, but diagnosing the live-link faults
 the list names (collisions, duplex or speed mismatches, signal levels) is
-not; the structured-cabling page stops at the transceiver. DHCP is covered as
-an attack-and-defence topic (starvation, rogue servers, snooping), not as a
-service to troubleshoot, and DHCP relay is not mentioned. Modified EUI-64
-addressing is not covered either.
+not; the structured-cabling page stops at the transceiver. IPv6 address
+configuration and prefix sizing are not taught, and modified EUI-64 is not
+mentioned; the IPv6 sections cover design and security. DHCP is covered as a
+protocol and as an attack-and-defence topic (starvation, rogue servers,
+snooping), not as a service to troubleshoot on a device, and DHCP relay is
+not mentioned.
 
 ### Domain 2: Switching and Network Access (25%)
 
 What it tests. Building Layer 2 connectivity: VLANs and 802.1Q trunks,
 EtherChannel and switch virtual interfaces, Layer 2 discovery, spanning tree,
-and connecting edge hosts including wireless access points.
+connecting edge hosts including wireless access points and IP phones, and
+troubleshooting with show commands.
 
 In this library.
 
@@ -149,11 +157,13 @@ In this library.
 | EtherChannel and LACP | [Networking Fundamentals: Link Aggregation](NETWORKING_FUNDAMENTALS.md#link-aggregation-etherchannel-and-lacp) |
 | Discovery protocols | [Networking Fundamentals: Discovery Protocols (CDP and LLDP)](NETWORKING_FUNDAMENTALS.md#discovery-protocols-cdp-and-lldp) |
 | Spanning tree | [Networking Fundamentals: Spanning Tree Protocol](NETWORKING_FUNDAMENTALS.md#spanning-tree-protocol-stprstp), [Network Protocols: Spanning Tree Security](NETWORK_PROTOCOLS_REFERENCE.md#_73-spanning-tree-security) |
-| Wireless architecture and AP modes | [Networking Fundamentals: Wireless LAN Architecture](NETWORKING_FUNDAMENTALS.md#wireless-lan-architecture-controllers-capwap-and-ap-modes) |
+| Wireless access points and architecture | [Networking Fundamentals: Wireless LAN Architecture](NETWORKING_FUNDAMENTALS.md#wireless-lan-architecture-controllers-capwap-and-ap-modes) |
+| Voice VLAN and PoE | [Networking Fundamentals: Voice VLAN](NETWORKING_FUNDAMENTALS.md#voice-vlan), [Structured Cabling and Physical Layer Reference: Copper](STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md#copper) |
 
 Honest gap. The library covers STP and RSTP, how they are attacked, and
 PortFast with the BPDU, root, and loop guards as switch commands, but it does
-not name Cisco's Rapid PVST+.
+not name Cisco's Rapid PVST+. Troubleshooting a switch with show commands is
+not taught; [Network Troubleshooting Commands](NETWORKING_FUNDAMENTALS.md#network-troubleshooting-commands-security-context) covers host tools such as ping, traceroute, and tcpdump.
 
 ### Domain 3: IP Routing (20%)
 
@@ -173,7 +183,7 @@ In this library.
 Honest gap. The OSPF sections describe the protocol and its authentication
 but never name OSPFv2, and they mention OSPFv3 only in authentication notes;
 the list names both. The static-route examples in Networking Fundamentals are
-IPv4 only.
+IPv4 only, and no section walks through a router's routing-table output.
 
 ### Domain 4: Network Services and Security (20%)
 
@@ -191,13 +201,15 @@ In this library.
 | DNS records | [Networking Fundamentals: DNS Record Types](NETWORKING_FUNDAMENTALS.md#dns-record-types-security-reference) |
 | Layer 2 protections | [Network Protocols: ARP Spoofing and Dynamic ARP Inspection](NETWORK_PROTOCOLS_REFERENCE.md#_75-arp-spoofing-and-dynamic-arp-inspection), [DHCP Attacks and Snooping](NETWORK_PROTOCOLS_REFERENCE.md#_76-dhcp-attacks-and-snooping) |
 
-Honest gap. Cisco IOS ACLs are not taught as a topic: the library shows a
-named standard ACL for management access in [Out-of-Band Management Network](NETWORK_SECURITY_ARCHITECTURE.md#out-of-band-management-network)
-and otherwise documents firewall policy. RA guard has a configuration example
-in [IPv6 Security](NETWORK_PROTOCOLS_REFERENCE.md#_16-ipv6-security); storm
-control appears only as two commands in an access-port example. Secure file
-transfer with SFTP or SCP appears only in passing, TACACS+ only by name, and
-configuring a device as an AAA client for management is not covered.
+Honest gap. Cisco IOS ACLs are not taught as a topic; they appear inside
+examples, such as the named standard ACL in [Out-of-Band Management Network](NETWORK_SECURITY_ARCHITECTURE.md#out-of-band-management-network).
+RA guard has a configuration example in [IPv6 Security](NETWORK_PROTOCOLS_REFERENCE.md#_16-ipv6-security);
+storm control appears as one or two commands in access-port examples.
+
+The [SSH command reference](commands/ssh.md) shows scp and sftp from a host,
+but managing a device's files with them is not covered. TACACS+ appears only
+by name, configuring a device as an AAA client for management is not covered,
+and NAT is explained without Cisco configuration.
 
 ### Domain 5: AI, and Network Operations and Management (10%)
 
@@ -211,13 +223,14 @@ In this library.
 |---|---|
 | SNMP | [Network Protocols: SNMP](NETWORK_PROTOCOLS_REFERENCE.md#_61-snmp), [Network Protocols Security: SNMP](NETWORK_PROTOCOLS_SECURITY.md#snmp-161162-udp) |
 | Management approaches, controller-based | [Networking Architecture: Controller-based & SDN](NETWORKING_ARCHITECTURE_REFERENCE.md#_311-controller-based-amp-software-defined-networking-sdn), [Network Security Architecture: SDN Security](NETWORK_SECURITY_ARCHITECTURE.md#software-defined-networking-sdn-security) |
+| Infrastructure as code | [Terraform command reference](commands/terraform.md) |
 
-Honest gap. The exam's AI-for-operations items (the role of agentic AI in
-running a network, and selecting prompts for a generative-AI assistant) are
-not here; the library's AI pages cover securing AI systems, not operating a
-network with them. Syslog appears across the library as a log source, but its
-facilities and severity levels are not explained. Ansible appears in
-hardening and patching examples, not as a topic.
+Honest gap. The library does not cover AI in network operations. It describes
+agentic AI in [AI / ML System Architecture: Agentic architecture & MCP](AI_ARCHITECTURE_REFERENCE.md#_24-agentic-architecture-amp-mcp)
+and prompt writing in [Prompt Engineering for Security Work](ai-tooling/PROMPT_ENGINEERING_FOR_SECURITY.md),
+neither with a network-operations example. Syslog appears across the library
+as a log source, but its facilities and severity levels are not explained.
+Ansible appears in hardening and patching examples, not as a topic.
 
 ---
 
@@ -235,18 +248,23 @@ addressing, wireless principles, virtualization, and switching concepts.
 In this library. [Networking Fundamentals: TCP/IP Deep Dive](NETWORKING_FUNDAMENTALS.md#tcpip-deep-dive)
 and [IPv4 Subnetting](NETWORKING_FUNDAMENTALS.md#ipv4-subnetting-complete-reference);
 topologies in [Networking Architecture: Reference architectures](NETWORKING_ARCHITECTURE_REFERENCE.md#_2-reference-architectures-amp-patterns);
-cabling types in [Structured Cabling and Physical Layer Reference](STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md#copper).
+cabling types in [Structured Cabling and Physical Layer Reference](STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md#copper);
+switching concepts in [Networking Fundamentals: MAC Addresses](NETWORKING_FUNDAMENTALS.md#mac-addresses).
 
-Honest gap. Same live-link diagnosis gap as v2.0 Domain 1.
+Honest gap. The live-link diagnosis and IPv6 addressing gaps described under
+v2.0 Domain 1 apply here. This list also names IPv6 address types, which are
+not taught, and VRFs, which are mentioned but not explained.
 
 ### Domain 2: Network Access (20%)
 
 What it tests. VLANs and trunking, discovery protocols, EtherChannel,
-spanning tree, and Cisco wireless architecture and AP modes.
+spanning tree, wireless architectures and access-point modes, device
+management access, and reading a wireless controller's GUI configuration.
 
-In this library. The sections listed under v2.0 Domain 2. They sit under [Ethernet & Layer 2](NETWORKING_FUNDAMENTALS.md#ethernet-amp-layer-2) and [Wireless Networking](NETWORKING_FUNDAMENTALS.md#wireless-networking-security-fundamentals) in Networking Fundamentals.
+In this library. The sections listed under v2.0 Domain 2; most sit under [Ethernet & Layer 2](NETWORKING_FUNDAMENTALS.md#ethernet-amp-layer-2) and [Wireless Networking](NETWORKING_FUNDAMENTALS.md#wireless-networking-security-fundamentals) in Networking Fundamentals.
 
-Honest gap. Rapid PVST+ and BPDU filter are not named.
+Honest gap. Rapid PVST+ and BPDU filter are not named, and the wireless
+controller's GUI configuration is not covered.
 
 ### Domain 3: IP Connectivity (25%)
 
@@ -255,7 +273,9 @@ routing, single-area OSPFv2, and first-hop redundancy.
 
 In this library. The [routing sections of Networking Fundamentals](NETWORKING_FUNDAMENTALS.md#routing) listed under v2.0 Domain 3; longest prefix match is in [Static vs Dynamic Routing](NETWORKING_FUNDAMENTALS.md#static-vs-dynamic-routing).
 
-Honest gap. OSPFv2 is not named, as above.
+Honest gap. As under v2.0 Domain 3: OSPFv2 is not named, the static-route
+examples are IPv4 only, and no section walks through a router's routing-table
+output.
 
 ### Domain 4: IP Services (10%)
 
@@ -264,13 +284,16 @@ TFTP/FTP.
 
 In this library. [NAT](NETWORKING_FUNDAMENTALS.md#nat-network-address-translation),
 [DNS](NETWORKING_FUNDAMENTALS.md#dns-domain-name-system),
+[DHCP](NETWORK_PROTOCOLS_SECURITY.md#dhcp-6768-udp),
 [SNMP](NETWORK_PROTOCOLS_REFERENCE.md#_61-snmp),
 [NTP](NETWORK_PROTOCOLS_SECURITY.md#ntp-123-udp), and
 [SSH Security](NETWORK_PROTOCOLS_REFERENCE.md#_62-ssh-security); QoS in
 [Networking Architecture: QoS & performance](NETWORKING_ARCHITECTURE_REFERENCE.md#_39-qos-amp-performance).
 
-Honest gap. The QoS per-hop-behaviour model by name, DHCP client and relay,
-and TFTP/FTP as a management service are not covered here.
+Honest gap. Syslog facilities and levels, DHCP client and relay
+configuration, and TFTP/FTP as a management service are not covered. NAT and
+NTP are explained without Cisco configuration, and the QoS section does not
+use the term per-hop behaviour.
 
 ### Domain 5: Security Fundamentals (15%)
 
@@ -279,11 +302,12 @@ password policy, VPNs, access control lists, Layer 2 security, AAA, and
 wireless security protocols.
 
 In this library. [Network Security Architecture](NETWORK_SECURITY_ARCHITECTURE.md)
-for access control, VPNs, and NAC;
+for access control, VPNs, and network access control (NAC);
 [Wireless Security Reference: Wi-Fi Security Protocols](WIRELESS_SECURITY_REFERENCE.md#_1-wi-fi-security-protocols)
 for WPA, WPA2, and WPA3.
 
-Honest gap. Cisco IOS ACL configuration, as above.
+Honest gap. Cisco IOS ACL configuration, as above, and configuring a WLAN in
+a wireless controller's GUI.
 
 ### Domain 6: Automation and Programmability (10%)
 
@@ -293,11 +317,12 @@ and JSON.
 
 In this library.
 [Networking Architecture: Controller-based & SDN](NETWORKING_ARCHITECTURE_REFERENCE.md#_311-controller-based-amp-software-defined-networking-sdn),
-[API Security Reference](API_SECURITY_REFERENCE.md) for REST concepts, and the
-[Terraform command reference](commands/terraform.md).
+[API Security Reference](API_SECURITY_REFERENCE.md) for REST concepts, the
+[Terraform command reference](commands/terraform.md), and the
+[JSON format page](formats/json.md).
 
-Honest gap. Ansible appears in hardening and patching examples, not as a
-topic; JSON as an encoding topic is not covered.
+Honest gap. AI and machine learning in network operations are not covered.
+Ansible appears in hardening and patching examples, not as a topic.
 
 ---
 
@@ -326,10 +351,10 @@ nothing about Cisco's reasons.
 
 The pattern is consistent: this library teaches the protocols and their
 security, and shows device configuration mainly as hardening examples, not as
-a taught sequence. The recurring gaps are Cisco IOS configuration topics
-(ACLs as a topic, Rapid PVST+ by name, OSPFv2 and OSPFv3 by version, DHCP and
-NTP services) and the two AI items in v2.0 Domain 5. For those, go to Cisco's
-own material, not a third party:
+a taught sequence. Gaps that appear under both lists include IPv6 addressing,
+live-link diagnosis, DHCP as a service, Cisco IOS ACLs as a topic, Rapid
+PVST+ by name, OSPF by version, and AI in network operations. For those,
+start from Cisco's own pages, not a third party:
 
 - [CCNA v2.0 exam topics](https://learningnetwork.cisco.com/s/ccna-v2-exam-topics)
   and [CCNA v1.1 exam topics](https://learningnetwork.cisco.com/s/ccna-exam-topics)
@@ -346,6 +371,7 @@ and EVE-NG network emulators.
 ## A study order
 
 Derived from the v2.0 weights alone: spend the most time where the exam does.
+On the v1.1 list, IP Connectivity carries the most weight (25%).
 
 | Order | Domains | Weight | Library anchor to start |
 |---|---|---|---|
@@ -357,16 +383,16 @@ Derived from the v2.0 weights alone: spend the most time where the exam does.
 
 ## Sources
 
-- [CCNA v2.0 exam topics, Cisco Learning Network](https://learningnetwork.cisco.com/s/ccna-v2-exam-topics): the v2.0 domains, weights, and first test date, read 2026-12-26
-- [CCNA v1.1 exam topics, Cisco Learning Network](https://learningnetwork.cisco.com/s/ccna-exam-topics): the v1.1 domains, weights, and last test date, read 2026-12-26
+- [CCNA v2.0 exam topics, Cisco Learning Network](https://learningnetwork.cisco.com/s/ccna-v2-exam-topics): the v2.0 domains, weights, topics, and first test date, read 2026-12-26
+- [CCNA v1.1 exam topics, Cisco Learning Network](https://learningnetwork.cisco.com/s/ccna-exam-topics): the v1.1 domains, weights, topics, and last test date, read 2026-12-26
 - [CCNA certification page, Cisco](https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html): the program overview, read 2026-12-26
 - [Certifications Reference](CERTIFICATIONS.md): the CCNA cost, format, and renewal facts this page links to rather than repeats
 
 ---
 
 *CCNA and Cisco are registered trademarks of Cisco. This crosswalk is an
-independent study aid built only from Cisco's public exam-topics pages and
-this library's own pages; it is not affiliated with, authorized by, or
+independent study aid built from Cisco's public CCNA pages and this library's
+own pages; it is not affiliated with, authorized by, or
 endorsed by Cisco, and reproduces no exam content. Verify the current domains,
 weights, and test dates against Cisco's exam-topics pages before relying on
 them.*

@@ -63,6 +63,11 @@
 # by the page titles.
 
 corrections:
+  pr576-okta-accuracy:
+    date: "2026-12-25"
+    pr: 576
+    attack: "v20.2"
+    what: "sourcing and currency pass against Okta documentation, security articles, CWE, ATT&CK and published pricing; corrected ATT&CK T1556 to T1557 and CWE-287 to CWE-1462, added the 2023 support-system incident with its 29 November scope update, and added Workforce, Customer Identity, Auth0 and AWS Marketplace pricing"
   pr490-f3-v13:
     date: "2026-12-09"
     pr: 490
@@ -5860,6 +5865,8 @@ pages:
     read_when: "You are evaluating or running Okta for identity, sign-in and access, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Identity Security Reference](/IDENTITY_SECURITY_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Microsoft Entra ID](/platforms/entra-id.md), [Cisco Duo](/platforms/cisco-duo.md)"
+    corrected: "pr576-okta-accuracy"
+    corrected_what: "ATT&CK T1556 to T1557 and CWE-287 to CWE-1462 corrected, the 2023 Okta support-system incident and its 29 November scope update added, and current Workforce, Customer Identity, Auth0 and AWS pricing added"
     reviewed: null
   platforms/orca-security.md:
     audience: "Cloud security and platform engineers who run, tune or assess Orca Security"

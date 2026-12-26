@@ -4,7 +4,7 @@
 
 > Running a security program: governance, risk, compliance, architecture and controls, vulnerability and exposure management, careers, and reading lists.
 
-Part of the [domain hubs](/hubs/README.md). 42 reference documents in this domain; reading time is the page's words at 230 words a minute.
+Part of the [domain hubs](/hubs/README.md). 43 reference documents in this domain; reading time is the page's words at 230 words a minute.
 
 ## Governance, risk, and compliance
 
@@ -50,6 +50,7 @@ Part of the [domain hubs](/hubs/README.md). 42 reference documents in this domai
 | [Certifications Reference](/CERTIFICATIONS.md) | Detailed reference for 40+ security certifications: cost, difficulty, DoD 8140, and who should pursue each | Lookup page (13 min end to end) |
 | [CISSP Domain Crosswalk](/CISSP_DOMAIN_CROSSWALK.md) | ISC2 CISSP 8 domains (April 2024 weights) mapped onto the library, with a 12-week plan and honest coverage gaps | 17 min |
 | [CEH Domain Crosswalk](/CEH_DOMAIN_CROSSWALK.md) | EC-Council CEH v13 exam blueprint (9 domains) mapped onto the library, with study sequence, honest gaps, and legal-practice pointers | 12 min |
+| [CCNA Domain Crosswalk](/CCNA_DOMAIN_CROSSWALK.md) | Cisco 200-301 CCNA exam topics (v1.1 and v2.0) mapped onto the library, with a per-domain depth grade, honest gaps, and a weight-based study order | 10 min |
 | [Interview Prep](/INTERVIEW_PREP.md) | Common interview questions by role: SOC analyst, pentester, DFIR, cloud security, AppSec | Lookup page (20 min end to end) |
 | [Hands-On Labs](/LABS.md) | Free lab environments, CTF platforms, and home lab builds mapped to each security discipline | Lookup page (7 min end to end) |
 | [Home Lab Setup](/HOMELAB_SETUP.md) | Hardware, hypervisors, network architecture, and detection stacks for building a security lab | 27 min |

@@ -573,6 +573,13 @@ pages:
     corrected: "pr62-names-and-versions"
     corrected_what: "Lacework renamed Lacework FortiCNAPP in one tools list"
     reviewed: null
+  CCNA_DOMAIN_CROSSWALK.md:
+    audience: "Candidates preparing for the Cisco 200-301 CCNA exam"
+    level: "Beginner to intermediate"
+    read_when: "You are studying for the CCNA, you are deciding where in this library to prepare each domain, or you are checking which exam topics this library covers versus what needs Cisco's own material"
+    start_at: "[Which version are you taking?](#which-version-are-you-taking) for the two topic lists and their dates, [At a glance](#at-a-glance) for the per-domain depth grades, [A study order](#a-study-order) to sequence the work"
+    learning_path: []
+    reviewed: null
   CEH_DOMAIN_CROSSWALK.md:
     audience: "Candidates preparing for the CEH v13 knowledge exam"
     level: "Beginner to intermediate"

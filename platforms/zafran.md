@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 8 min (1,906 words at 230 words a minute)
+About 8 min (1,900 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -55,7 +55,7 @@ No review recorded yet
 
 A scanner tells you what is vulnerable. Zafran tries to answer the next two questions: can this be reached and exploited in this environment, and is a control already in the path that reduces the risk. By joining scanner findings with the configuration of the security controls around an asset, it separates the exposures that matter from the much larger set that do not, and it points at the fastest mitigation. This is the mitigation-versus-remediation model: a preventive control enabled now while the patch is pending, often in a plane other than the one the vulnerability lives in. See [CTEM Reference](/CTEM_REFERENCE.md) and [Vulnerability Management Reference](/VULNERABILITY_MANAGEMENT_REFERENCE.md).
 
-Zafran does not publish a price. On AWS Marketplace the core Zafran Exposure Management listing, sold by Zafran, shows no price table and offers a private offer for a custom quote (Zafran Exposure Management, AWS Marketplace, read 25 December 2026). The Zafran Discover add-on lists a one-month contract at 5,000 US dollars a month and is priced on scanned assets rather than total inventory (Zafran Discover (add on), AWS Marketplace, read 25 December 2026). The Zafran Autonomous Workflows add-on lists a one-month contract for a dimension named Zafran Agentic Exposure Management at 10,000 US dollars a month (Zafran Autonomous Workflows (add on), AWS Marketplace, read 25 December 2026).
+On AWS Marketplace the core Zafran Exposure Management listing, sold by Zafran, shows no price table and offers a private offer for a custom quote (Zafran Exposure Management, AWS Marketplace, read 25 December 2026). The Zafran Discover add-on lists a one-month contract at 5,000 US dollars a month and is priced on scanned assets rather than total inventory (Zafran Discover (add on), AWS Marketplace, read 25 December 2026). The Zafran Autonomous Workflows add-on lists a one-month contract for a dimension named Zafran Agentic Exposure Management at 10,000 US dollars a month (Zafran Autonomous Workflows (add on), AWS Marketplace, read 25 December 2026).
 
 ## Architecture and how it works
 

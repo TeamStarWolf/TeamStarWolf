@@ -34,12 +34,17 @@ You are working out what Microsoft Defender for Endpoint & Vulnerability Managem
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Endpoint Security Reference](/ENDPOINT_SECURITY_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Windows Hardening Reference](/WINDOWS_HARDENING_REFERENCE.md), [Zero Trust Reference](/ZERO_TRUST_REFERENCE.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-16, Controlled Folder Access event IDs 1123/1124 confirmed and 1127/1128 sector-write added, Network Protection stated as 1126 block and 1125 audit mode, the verify hedges removed, and the IDs stated to match Microsoft's attack surface reduction events reference ([#538](https://github.com/TeamStarWolf/TeamStarWolf/pull/538))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

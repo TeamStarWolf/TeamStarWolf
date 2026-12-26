@@ -34,12 +34,17 @@ You are working out what Chainguard can do in the first days of a critical CVE, 
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Supply Chain Security Reference](/SUPPLY_CHAIN_SECURITY_REFERENCE.md), [Container Security Reference](/CONTAINER_SECURITY_REFERENCE.md), [Security Operating Systems and Distributions](/SECURITY_OPERATING_SYSTEMS_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-16, catalog corrected to 3,000+ images built from source and the Libraries languages, the free-tier and enterprise model replaced with Starter, Team and Enterprise plans and the CVE-policy SLA targets, funding updated to about $892M, and the cosign download-attestation commands fixed ([#539](https://github.com/TeamStarWolf/TeamStarWolf/pull/539))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

@@ -32,12 +32,17 @@ You are evaluating or running Invicti for dynamic application security testing, 
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Secure Coding Reference](/SECURE_CODING_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Snyk](/platforms/snyk.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-25, corrected the credential-theft citation CWE-798 to CWE-522, named the Invicti Platform, and added the four pricing packages, Acunetix and Invicti Enterprise figures, seven-dimension AWS Marketplace prices, and sourced scanning, retest and integration detail ([#573](https://github.com/TeamStarWolf/TeamStarWolf/pull/573))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

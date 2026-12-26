@@ -68,6 +68,167 @@ corrections:
     pr: 576
     attack: "v20.2"
     what: "sourcing and currency pass against Okta documentation, security articles, CWE, ATT&CK and published pricing; corrected ATT&CK T1556 to T1557 and CWE-287 to CWE-1462, added the 2023 support-system incident with its 29 November scope update, and added Workforce, Customer Identity, Auth0 and AWS Marketplace pricing"
+  pr575-tines-accuracy:
+    date: "2026-12-25"
+    pr: 575
+    what: "added the product names (Tines Stories, Tines 3B), the three editions with usage limits and AWS Marketplace prices, action, credential, webhook and event-retention detail, role and hardening detail, and corrected the credential-store citation CWE-798 to CWE-522"
+  pr574-zafran-accuracy:
+    date: "2026-12-25"
+    pr: 574
+    what: "added AWS Marketplace prices (Discover $5,000 a month, Autonomous Workflows $10,000 a month), Zafran's own detection (the Zafran Detector and Discover), the seven prioritization factors and Cortex XSOAR pack detail, and corrected the credential-theft citation CWE-798 to CWE-522"
+  pr573-invicti-accuracy:
+    date: "2026-12-25"
+    pr: 573
+    what: "corrected the credential-theft citation CWE-798 to CWE-522, named the Invicti Platform, and added the four pricing packages, Acunetix and Invicti Enterprise figures, seven-dimension AWS Marketplace prices, and sourced scanning, retest and integration detail"
+  pr572-check-point-accuracy:
+    date: "2026-12-25"
+    pr: 572
+    attack: "v20.2"
+    what: "corrected the residual-risk citation from CWE-306 to CWE-287, added AWS Marketplace prices, six CISA KEV CVE ids (catalogue 2026.12.23) and ATT&CK T1078 Valid Accounts, and checked product detail against the R82.20 administration guides"
+  pr571-chainguard-accuracy:
+    date: "2026-12-25"
+    pr: 571
+    what: "corrected the Wolfi description from build system to undistro and the skip-verification CWE-287 to CWE-494 and the pull-credential CWE-798 to CWE-522, and added the Starter, Team and Enterprise plans and prices, CVE-policy timeframes and AWS Marketplace figures"
+  pr570-tanium-accuracy:
+    date: "2026-12-25"
+    pr: 570
+    what: "corrected the client topology to a linear chain and the Module Server's role, added AWS Marketplace prices and the five solution bundles, expanded the hardening guidance, and corrected the access-control citation CWE-862 to CWE-269"
+  pr569-hackerone-accuracy:
+    date: "2026-12-25"
+    pr: 569
+    what: "added the Professional, Enterprise and Enterprise Plus editions and a $500,000 AWS Marketplace contract price, corrected severity to researcher-selected with CVSS 3.0, 3.1 and 4.0, and replaced the report-state list with the five open and five closed states"
+  pr568-snyk-accuracy:
+    date: "2026-12-25"
+    pr: 568
+    what: "added Snyk's plans and prices (Free $0, Team from $25 per contributing developer a month, Enterprise credits), per-product data-handling detail, reachability release status, the Broker, service-account and role names, and the Secrets and API and Web products"
+  pr567-wiz-accuracy:
+    date: "2026-12-25"
+    pr: 567
+    what: "added the plans (Wiz Go, Wiz One, Custom Plan) and their contents, named the Wiz Sensor and the Wiz Admission Controller as a separately installed Helm-chart component, sourced agentless coverage of stopped and short-lived workloads, and corrected CWE-862 to CWE-250"
+  pr566-splunk-accuracy:
+    date: "2026-12-25"
+    pr: 566
+    what: "added the Enterprise Security editions (Essentials and Premier) and the edition matrix, SOAR and Cloud Connect deployment conditions, the ES 8 names (detection, finding, analyst queue), and marked Glass Tables unsupported since version 6.6.0"
+  pr565-cyberark-accuracy:
+    date: "2026-12-25"
+    pr: 565
+    what: "scoped credential rotation after each use to accounts in one-time or exclusive-access mode, and sourced the licence paragraph, detailing Privileged Session Manager licensing and the separately priced Endpoint Privilege Manager and Secrets Manager on AWS Marketplace"
+  pr564-entra-id-accuracy:
+    date: "2026-12-25"
+    pr: 564
+    what: "named the licence each feature needs (Conditional Access on Entra ID P1, risk-based policies on Entra ID Protection, Privileged Identity Management on P2 or Entra ID Governance) and updated product names including Identity Protection to Entra ID Protection"
+  pr563-cisco-duo-accuracy:
+    date: "2026-12-25"
+    pr: 563
+    what: "corrected the licence-tier paragraph to Duo's editions table, stating that multi-factor authentication is the only free-tier capability and Trusted Endpoints is included from Essentials, and naming the Advantage and Premier policy settings and the Premier-only Security Agent Verification control"
+  pr562-gcp-native-security-accuracy:
+    date: "2026-12-25"
+    pr: 562
+    what: "added the two free SCC tiers (Standard-legacy and Standard, migrating from 11 February 2026) with their differing coverage, the Enterprise tier shutdown on 21 May 2027, VM Manager pricing, and corrected the Admin Activity log name in the IAM-change query"
+  pr561-microsoft-defender-for-cloud-accuracy:
+    date: "2026-12-25"
+    pr: 561
+    what: "added the conditions on no-charge Azure Update Manager and guest configuration for Arc servers (Plan 2 required on the hosting subscription, multicloud-connector servers still billed), plus the ESU and Windows Server Management no-charge cases"
+  pr560-azure-native-security-accuracy:
+    date: "2026-12-25"
+    pr: 560
+    what: "corrected the Defender pricing-list query to use value[], qualified the Update Manager no-charge waiver with its two conditions, and corrected the Activity Log caller for a denied deployment to the identity that started it (category Policy)"
+  pr559-akamai-accuracy:
+    date: "2026-12-25"
+    pr: 559
+    what: "added AWS Marketplace prices and the per-GB and request-based pricing models, named the SIEM Integration API, corrected the LayerX acquisition to $205 million (announced 14 May 2026) as Akamai Workforce Protector, and cited Akamai's 9 April 2025 Hybrid launch blog"
+  pr558-aws-native-security-accuracy:
+    date: "2026-12-25"
+    pr: 558
+    what: "corrected billing units for Inspector, GuardDuty and Patch Manager, added trial lengths, dated the GuardDuty EKS support to 17 June 2025, the Security Hub no-charge change to 16 December 2026, and Inspector fix pull requests to 19 November 2026"
+  pr557-aws-waf-accuracy:
+    date: "2026-12-25"
+    pr: 557
+    what: "corrected Bot Control's category expansion to November 2025, added the API Security and AI Security managed rule groups, the 1 February 2027 per-protected-resource pricing change, Bot Control static versions 5.0 to 8.0, and new supported resource types"
+  pr555-check-point-tools-accuracy:
+    date: "2026-12-24"
+    pr: 555
+    what: "applied Check Point's 2026 product renames (Network Security Services, Check Point Force, Check Point Platform), corrected Force 19200 and 29200 throughput, and added R82-line release dates, AWS Marketplace prices and the Wiz and Deepchecks deals"
+  pr553-netscaler-waf-accuracy:
+    date: "2026-12-24"
+    pr: 553
+    what: "corrected ownership to part of the Citrix business unit of Cloud Software Group, dated Standard end-of-sale to 22 March 2023 and build 14.1-21.57 to 23 April 2024, revised licensing to Flexed and Pooled, and marked ADM as the former name"
+  pr552-tanium-tools-accuracy:
+    date: "2026-12-16"
+    pr: 552
+    what: "added the November 2025 solution bundles and AWS Marketplace list prices (Core $5,250, Endpoint Management $3,000 and others), and dated Tanium Ask (15 October 2025), Tanium Atlas (GA 22 June 2026) and the ServiceNow integration"
+  pr551-wiz-tools-accuracy:
+    date: "2026-12-16"
+    pr: 551
+    what: "added Wiz's AWS Marketplace list prices (Essential $24,000 and Advanced $38,000 per 100 workloads, add-ons, and the $222,000 Go bundle), correcting the no-public-list-price statement, and sourced the $32 billion Google acquisition completed 11 March 2026"
+  pr550-entra-id-tools-accuracy:
+    date: "2026-12-16"
+    pr: 550
+    what: "added exact per-user list prices for P1, P2, Governance and the Entra Suite, corrected the Azure AD rename dates and the Entra Suite GA to 11 July 2024, revised tier feature splits, and updated the Global Secure Access client version"
+  pr549-cisco-duo-tools-accuracy:
+    date: "2026-12-16"
+    pr: 549
+    what: "set the exact tier prices (Free $0, Essentials $3, Advantage $6, Premier $9 per user a month) and purchase increments, added AWS Marketplace listing prices, corrected the telephony log endpoint and request signing to HMAC-SHA512, and dated the Splunk acquisition"
+  pr548-crowdstrike-falcon-tools-accuracy:
+    date: "2026-12-16"
+    pr: 548
+    what: "added the published per-device bundle list prices and AWS Marketplace usage rates, corrected the bundle count to four current, dated Network Vulnerability Assessment GA to March 2025, and rewrote the Detects API deprecation note to direct to the Alerts collection"
+  pr547-splunk-tools-accuracy:
+    date: "2026-12-16"
+    pr: 547
+    what: "corrected the Enterprise Security edition names to Essentials and Premier, added AWS Marketplace per-GB-a-day list prices, dated Splunk UBA end-of-sale to December 2025, added versions through 8.9, and corrected SOAR to a standalone-plus-ES product"
+  pr546-hackerone-tools-accuracy:
+    date: "2026-12-16"
+    pr: 546
+    what: "added the three H1 Platform editions and the $500,000 AWS Marketplace contract price, corrected the retest flow to the documented retest endpoints, and dated Agentic Pentest as a Service to 26 January 2026"
+  pr545-snyk-tools-accuracy:
+    date: "2026-12-16"
+    pr: 545
+    what: "corrected the Free-plan monthly test limits (Open Source 200, Code 100, IaC 300, Container 100), gave Team pricing at $25 per contributing developer a month (minimum 5), and described the credit-based enterprise Snyk Platform Subscription at 1 credit = $1"
+  pr544-zscaler-tools-accuracy:
+    date: "2026-12-16"
+    pr: 544
+    what: "added Zscaler's AWS Marketplace list prices (ZIA Transformation $11,000, ZPA Transformation $155,000), correcting the list-pricing-not-disclosed statement, noted the two edition naming schemes, attributed to Zscaler the 2026 Gartner SSE and SASE Platforms Leader placements, and named Zscaler Identity Protection"
+  pr543-invicti-tools-accuracy:
+    date: "2026-12-16"
+    pr: 543
+    what: "restored the statement that the Praetorian integration filters on issue state, processing new and confirmed and excluding fixed and ignored, marking the four state names unverified as of December 2026"
+  pr542-cyberark-tools-accuracy:
+    date: "2026-12-16"
+    pr: 542
+    what: "dated the Palo Alto acquisition to 11 February 2026 and Idira's general availability to 12 May 2026, corrected Venafi ($1.54B, 1 October 2024) and Zilla Security ($165M plus $10M earn-out, February 2025), and added AWS Marketplace list prices"
+  pr541-zafran-tools-accuracy:
+    date: "2026-12-16"
+    pr: 541
+    what: "corrected the September 2024 round from $70M to a $40M round, added AWS Marketplace add-on prices ($10,000 and $5,000 a month), confirmed Google Threat Intelligence via the August 2026 Attack Chain Killswitch, and corrected the GitHub org to four repos"
+  pr539-chainguard-accuracy:
+    date: "2026-12-16"
+    pr: 539
+    what: "corrected the Chainguard catalog to 3,000+ images built from source, replaced the free-tier and enterprise model with the Starter, Team and Enterprise plans and the published CVE-policy SLA targets, updated funding to about $892M, and fixed the cosign download-attestation commands"
+  pr538-microsoft-defender-endpoint-accuracy:
+    date: "2026-12-16"
+    pr: 538
+    what: "verified Microsoft Defender statements against Microsoft Learn: confirmed the Controlled Folder Access event IDs 1123/1124 (adding 1127/1128 sector-write) and stated Network Protection 1126 as block and 1125 as audit mode, and removed the verify hedges"
+  pr531-zscaler-accuracy:
+    date: "2026-12-16"
+    pr: 531
+    what: "corrected the CrowdStrike-Zscaler acquisition announcement date to 23 November 2026 (not closed as of 16 December 2026) and split SIEM logging into the Nanolog Streaming Service (Internet Access) and the Log Streaming Service (Private Access)"
+  pr528-crowdstrike-identity-accuracy:
+    date: "2026-12-16"
+    pr: 528
+    what: "updated CrowdStrike wording on the Falcon pages and related references: corrected the Zscaler acquisition to 23 November 2026 (as of 16 December 2026 not closed) and recorded Spotlight as a current Falcon API collection name rather than a product-page name"
+  pr526-tenable-accuracy:
+    date: "2026-12-16"
+    pr: 526
+    what: "corrected Tenable product names to current forms across two Tenable pages and four reference pages: Tenable One Vulnerability Management, Cloud Exposure, OT Exposure, Identity Exposure, Tenable Security Center and Tenable Agents, and renamed Lumin Exposure View to Exposure View"
+  pr518-rapid7-insightvm-accuracy:
+    date: "2026-12-15"
+    pr: 518
+    what: "corrected the Rapid7 InsightVM page against Rapid7's documentation: changed the Real Risk score to Active Risk (0 to 1000 scale, Real Risk deprecated 21 January 2026) and updated the product, agent, scan-engine and Incident Command names"
+  pr517-servicenow-vr-accuracy:
+    date: "2026-12-15"
+    pr: 517
+    what: "carried the scanner-page vendor and ServiceNow terms to seven pages: corrected the core grouping record to sn_vul_vulnerability (a Remediation Task, formerly Vulnerability Group), renamed grouping rules to remediation task rules, and described sn_vul_remediation_task as the version 18.0 table"
   pr490-f3-v13:
     date: "2026-12-09"
     pr: 490
@@ -5690,6 +5851,7 @@ pages:
     read_when: "You are evaluating or running Chainguard for hardened container images, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Container Security Reference](/CONTAINER_SECURITY_REFERENCE.md), [Application Security Testing](/APPSEC_TESTING_REFERENCE.md), [Package Managers](/PACKAGE_MANAGERS_REFERENCE.md), [Docker Command Reference](/commands/docker.md)"
+    corrected: "pr571-chainguard-accuracy"
     reviewed: null
   platforms/check-point.md:
     audience: "Network security engineers who run, tune or assess Check Point"
@@ -5697,6 +5859,8 @@ pages:
     read_when: "You are evaluating or running Check Point for network firewalling and threat prevention, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Fortinet](/platforms/fortinet.md), [Citrix NetScaler](/platforms/citrix-netscaler.md)"
+    corrected: "pr572-check-point-accuracy"
+    corrected_what: "the residual-risk citation corrected from CWE-306 to CWE-287, AWS Marketplace prices added, six CISA KEV CVE ids (catalogue 2026.12.23) and the ATT&CK T1078 Valid Accounts mapping added, and product detail checked against the R82.20 administration guides"
     reviewed: null
   platforms/cisco-duo.md:
     audience: "Identity and access engineers who run, tune or assess Cisco Duo"
@@ -5704,6 +5868,7 @@ pages:
     read_when: "You are evaluating or running Cisco Duo for identity, sign-in and access, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Microsoft Entra ID](/platforms/entra-id.md), [CyberArk](/platforms/cyberark.md)"
+    corrected: "pr563-cisco-duo-accuracy"
     reviewed: null
   platforms/cisco-ise.md:
     audience: "Network and identity engineers who run, tune or assess Cisco ISE"
@@ -5767,6 +5932,8 @@ pages:
     read_when: "You are evaluating or running CrowdStrike Falcon for endpoint protection, detection and response, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Microsoft Defender for Endpoint](/platforms/microsoft-defender.md)"
+    corrected: "pr528-crowdstrike-identity-accuracy"
+    corrected_what: "the Zscaler acquisition announcement date corrected to 23 November 2026 and the as-of date to 16 December 2026, and Spotlight clarified as a current Falcon API collection name rather than a product-page name"
     reviewed: null
   platforms/cyberark.md:
     audience: "Identity and privileged access engineers who run, tune or assess CyberArk"
@@ -5774,6 +5941,7 @@ pages:
     read_when: "You are evaluating or running CyberArk for privileged access management, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Secure Coding Reference](/SECURE_CODING_REFERENCE.md), [Microsoft Entra ID](/platforms/entra-id.md)"
+    corrected: "pr565-cyberark-accuracy"
     reviewed: null
   platforms/delinea.md:
     audience: "Identity and privileged access engineers who run, tune or assess Delinea"
@@ -5802,6 +5970,7 @@ pages:
     read_when: "You are evaluating or running Microsoft Entra ID for identity, sign-in and access, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Cisco Duo](/platforms/cisco-duo.md), [CyberArk](/platforms/cyberark.md)"
+    corrected: "pr564-entra-id-accuracy"
     reviewed: null
   platforms/f5.md:
     audience: "Network, application delivery and web security engineers who run, tune or assess F5"
@@ -5830,6 +5999,7 @@ pages:
     read_when: "You are evaluating or running HackerOne for crowdsourced vulnerability discovery, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Snyk](/platforms/snyk.md)"
+    corrected: "pr569-hackerone-accuracy"
     reviewed: null
   platforms/invicti.md:
     audience: "Application security engineers who run, tune or assess Invicti"
@@ -5837,6 +6007,7 @@ pages:
     read_when: "You are evaluating or running Invicti for dynamic application security testing, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Secure Coding Reference](/SECURE_CODING_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Snyk](/platforms/snyk.md)"
+    corrected: "pr573-invicti-accuracy"
     reviewed: null
   platforms/microsoft-defender.md:
     audience: "Endpoint security engineers and SOC analysts who run, tune or assess Microsoft Defender for Endpoint"
@@ -5923,6 +6094,8 @@ pages:
     read_when: "You are evaluating or running Rapid7 InsightVM for vulnerability and exposure management, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Tenable](/platforms/tenable.md), [Qualys](/platforms/qualys.md)"
+    corrected: "pr518-rapid7-insightvm-accuracy"
+    corrected_what: "Real Risk corrected to Active Risk (0 to 1000 scale, Real Risk deprecated 21 January 2026), and the product names updated to Rapid7 Vulnerability Management, Command Platform, Rapid7 Agent, Scan Engine and Incident Command (launched July 2025)"
     reviewed: null
   platforms/rubrik.md:
     audience: "Backup administrators, infrastructure engineers and incident responders who run, tune or assess Rubrik"
@@ -5951,6 +6124,8 @@ pages:
     read_when: "You are evaluating or running ServiceNow Vulnerability Response for vulnerability remediation workflow, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Tenable](/platforms/tenable.md)"
+    corrected: "pr517-servicenow-vr-accuracy"
+    corrected_what: "the core grouping table corrected to sn_vul_vulnerability (a Remediation Task, formerly Vulnerability Group), grouping rules renamed to remediation task rules throughout, and sn_vul_remediation_task described as the version 18.0 table collecting remediation tasks from four sources"
     reviewed: null
   platforms/snyk.md:
     audience: "Developers and application security engineers who run, tune or assess Snyk"
@@ -5958,6 +6133,7 @@ pages:
     read_when: "You are evaluating or running Snyk for application security testing in the developer workflow, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Secure Coding Reference](/SECURE_CODING_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Invicti](/platforms/invicti.md)"
+    corrected: "pr568-snyk-accuracy"
     reviewed: null
   platforms/sophos.md:
     audience: "Endpoint security engineers and SOC analysts who run, tune or assess Sophos"
@@ -5972,6 +6148,7 @@ pages:
     read_when: "You are evaluating or running Splunk Enterprise Security for security event management and detection, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [IBM QRadar](/platforms/qradar.md), [Cortex XSOAR](/platforms/cortex-xsoar.md)"
+    corrected: "pr566-splunk-accuracy"
     reviewed: null
   platforms/sysdig.md:
     audience: "Cloud security and platform engineers who run, tune or assess Sysdig"
@@ -5986,6 +6163,7 @@ pages:
     read_when: "You are evaluating or running Tanium for endpoint management and security, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [CrowdStrike Falcon](/platforms/crowdstrike-falcon.md)"
+    corrected: "pr570-tanium-accuracy"
     reviewed: null
   platforms/tenable.md:
     audience: "Vulnerability management leads and analysts who run, tune or assess Tenable"
@@ -5993,6 +6171,8 @@ pages:
     read_when: "You are evaluating or running Tenable for vulnerability and exposure management, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Qualys](/platforms/qualys.md), [Rapid7 InsightVM](/platforms/rapid7-insightvm.md)"
+    corrected: "pr526-tenable-accuracy"
+    corrected_what: "the Tenable One Vulnerability Management name history rested on the release notes (formerly Tenable.io) rather than a redirect, the alternate name Tenable Vulnerability Management noted, and Nessus Agents renamed to Tenable Agents (the renamed Nessus Agent)"
     reviewed: null
   platforms/tines.md:
     audience: "SOC engineers and automation builders who run, tune or assess Tines"
@@ -6000,6 +6180,7 @@ pages:
     read_when: "You are evaluating or running Tines for security orchestration and automation, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Secure Coding Reference](/SECURE_CODING_REFERENCE.md), [Cortex XSOAR](/platforms/cortex-xsoar.md), [Splunk Enterprise Security](/platforms/splunk.md)"
+    corrected: "pr575-tines-accuracy"
     reviewed: null
   platforms/trellix.md:
     audience: "Endpoint security engineers and SOC analysts who run, tune or assess Trellix"
@@ -6035,6 +6216,7 @@ pages:
     read_when: "You are evaluating or running Wiz for cloud and workload security, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Tenable](/platforms/tenable.md), [Qualys](/platforms/qualys.md)"
+    corrected: "pr567-wiz-accuracy"
     reviewed: null
   platforms/zafran.md:
     audience: "Vulnerability management leads and analysts who run, tune or assess Zafran"
@@ -6042,6 +6224,7 @@ pages:
     read_when: "You are evaluating or running Zafran for vulnerability and exposure management, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[CTEM Reference](/CTEM_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Tenable](/platforms/tenable.md)"
+    corrected: "pr574-zafran-accuracy"
     reviewed: null
   platforms/zscaler.md:
     audience: "Network and cloud security engineers who run, tune or assess Zscaler"
@@ -6049,6 +6232,8 @@ pages:
     read_when: "You are evaluating or running Zscaler for security service edge, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Cisco Secure Access](/platforms/cisco-secure-access.md), [Forcepoint](/platforms/forcepoint.md)"
+    corrected: "pr531-zscaler-accuracy"
+    corrected_what: "acquisition announcement date corrected to 23 November 2026 and the as-of date to 16 December 2026, and the single Nanolog Streaming Service description split into NSS for Internet Access logs and the Log Streaming Service for Private Access logs"
     reviewed: null
   research/BLACK_HAT_ARSENAL_CROSSWALK.md:
     audience: "Practitioners and students who use conference tool lists to decide what to study, star or try next"
@@ -6126,6 +6311,7 @@ pages:
     read_when: "You are working out what Akamai App & API Protector can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Web Application Security Reference](/WEB_APPLICATION_SECURITY_REFERENCE.md), [API Security Reference](/API_SECURITY_REFERENCE.md), [Network Security Architecture](/NETWORK_SECURITY_ARCHITECTURE.md), [Internet-Facing Services and External Exposure](/INTERNET_FACING_SERVICES_REFERENCE.md)"
+    corrected: "pr559-akamai-accuracy"
     reviewed: null
   tools/aws-native-security.md:
     audience: "Vulnerability management leads, and the cloud security engineers who run AWS Native Security"
@@ -6133,6 +6319,7 @@ pages:
     read_when: "You are working out what AWS Native Security can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[CTEM Reference](/CTEM_REFERENCE.md), [Cloud Architecture Reference](/CLOUD_ARCHITECTURE_REFERENCE.md)"
+    corrected: "pr558-aws-native-security-accuracy"
     reviewed: null
   tools/aws-waf.md:
     audience: "Vulnerability management leads, and the web and cloud security engineers who run AWS WAF"
@@ -6140,6 +6327,7 @@ pages:
     read_when: "You are working out what AWS WAF can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Cloud Network Security](/CLOUD_NETWORK_SECURITY.md), [Web Application Security Reference](/WEB_APPLICATION_SECURITY_REFERENCE.md), [Cloud Architecture Reference](/CLOUD_ARCHITECTURE_REFERENCE.md), [AWS Native Security (Inspector / GuardDuty / Security Hub / Config)](/tools/aws-native-security.md)"
+    corrected: "pr557-aws-waf-accuracy"
     reviewed: null
   tools/azure-native-security.md:
     audience: "Vulnerability management leads, and the cloud security engineers who run Azure Native Security"
@@ -6147,6 +6335,7 @@ pages:
     read_when: "You are working out what Azure Native Security can do to mitigate a vulnerability before the fix lands, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation and telemetry](#validation-and-telemetry), [Documentation and repositories](#documentation-and-repositories)"
     pairs_with: "[Microsoft Defender for Cloud](/tools/microsoft-defender-for-cloud.md), [Microsoft Entra ID](/tools/entra-id.md), [CTEM Reference](/CTEM_REFERENCE.md)"
+    corrected: "pr560-azure-native-security-accuracy"
     reviewed: null
   tools/chainguard.md:
     audience: "Vulnerability management leads, and the platform and DevOps engineers who run Chainguard"
@@ -6154,6 +6343,8 @@ pages:
     read_when: "You are working out what Chainguard can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Supply Chain Security Reference](/SUPPLY_CHAIN_SECURITY_REFERENCE.md), [Container Security Reference](/CONTAINER_SECURITY_REFERENCE.md), [Security Operating Systems and Distributions](/SECURITY_OPERATING_SYSTEMS_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md)"
+    corrected: "pr539-chainguard-accuracy"
+    corrected_what: "catalog corrected to 3,000+ images built from source and the Libraries languages, the free-tier and enterprise model replaced with Starter, Team and Enterprise plans and the CVE-policy SLA targets, funding updated to about $892M, and the cosign download-attestation commands fixed"
     reviewed: null
   tools/check-point.md:
     audience: "Vulnerability management leads, and the network security engineers who run Check Point Quantum & Infinity"
@@ -6161,6 +6352,7 @@ pages:
     read_when: "You are working out what Check Point Quantum & Infinity can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Network Security Architecture](/NETWORK_SECURITY_ARCHITECTURE.md), [Network Defense Reference](/NETWORK_DEFENSE_REFERENCE.md), [Edge & Network Device Security Reference](/EDGE_DEVICE_SECURITY_REFERENCE.md), [Zero Trust Reference](/ZERO_TRUST_REFERENCE.md)"
+    corrected: "pr555-check-point-tools-accuracy"
     reviewed: null
   tools/cisco-duo.md:
     audience: "Vulnerability management leads, and the identity and access engineers who run Cisco Duo"
@@ -6168,6 +6360,7 @@ pages:
     read_when: "You are working out what Cisco Duo can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Identity & Access Management Reference](/IDENTITY_ACCESS_MANAGEMENT_REFERENCE.md), [Zero Trust Reference](/ZERO_TRUST_REFERENCE.md), [Password Security Reference](/PASSWORD_SECURITY_REFERENCE.md), [Microsoft Entra ID](/tools/entra-id.md)"
+    corrected: "pr549-cisco-duo-tools-accuracy"
     reviewed: null
   tools/crowdstrike-falcon.md:
     audience: "Vulnerability management leads, and the endpoint security engineers and SOC analysts who run CrowdStrike Falcon"
@@ -6175,6 +6368,7 @@ pages:
     read_when: "You are working out what CrowdStrike Falcon can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Endpoint Security Reference](/ENDPOINT_SECURITY_REFERENCE.md), [Enterprise Security Controls](/ENTERPRISE_SECURITY_CONTROLS.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Threat Intelligence Reference](/THREAT_INTELLIGENCE_REFERENCE.md)"
+    corrected: "pr548-crowdstrike-falcon-tools-accuracy"
     reviewed: null
   tools/cyberark.md:
     audience: "Vulnerability management leads, and the privileged access engineers who run CyberArk"
@@ -6182,6 +6376,8 @@ pages:
     read_when: "You are working out what CyberArk can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Identity Security Reference](/IDENTITY_SECURITY_REFERENCE.md), [Secrets Management Reference](/SECRETS_MANAGEMENT_REFERENCE.md), [Identity & Access Management Reference](/IDENTITY_ACCESS_MANAGEMENT_REFERENCE.md), [Microsoft Entra ID](/tools/entra-id.md)"
+    corrected: "pr542-cyberark-tools-accuracy"
+    corrected_what: "Palo Alto acquisition dated to 11 February 2026 and Idira generally available 12 May 2026, the Venafi ($1.54B, 1 October 2024) and Zilla Security ($165M plus $10M earn-out, February 2025) deals corrected, and AWS Marketplace list prices added"
     reviewed: null
   tools/entra-id.md:
     audience: "Vulnerability management leads, and the identity and access engineers who run Microsoft Entra ID"
@@ -6189,6 +6385,7 @@ pages:
     read_when: "You are working out what Microsoft Entra ID can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Identity & Access Management Reference](/IDENTITY_ACCESS_MANAGEMENT_REFERENCE.md), [Identity Security Reference](/IDENTITY_SECURITY_REFERENCE.md), [Zero Trust Reference](/ZERO_TRUST_REFERENCE.md), [Active Directory Security Reference](/ACTIVE_DIRECTORY_SECURITY_REFERENCE.md)"
+    corrected: "pr550-entra-id-tools-accuracy"
     reviewed: null
   tools/gcp-native-security.md:
     audience: "Vulnerability management leads, and the cloud security engineers who run GCP Native Security"
@@ -6196,6 +6393,7 @@ pages:
     read_when: "You are working out what GCP Native Security can do to mitigate a vulnerability before the fix lands, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation and telemetry](#validation-and-telemetry), [Documentation and repositories](#documentation-and-repositories)"
     pairs_with: "[CTEM Reference](/CTEM_REFERENCE.md), [Cloud Security Reference](/CLOUD_SECURITY_REFERENCE.md), [Cloud Architecture Reference](/CLOUD_ARCHITECTURE_REFERENCE.md)"
+    corrected: "pr562-gcp-native-security-accuracy"
     reviewed: null
   tools/hackerone.md:
     audience: "Vulnerability management leads, and the application security teams who run HackerOne"
@@ -6203,6 +6401,7 @@ pages:
     read_when: "You are working out what HackerOne can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [CVE Reference](/CVE_REFERENCE.md), [Fuzzing & Vulnerability Research](/FUZZING_VULNERABILITY_RESEARCH.md), [Web Application Security Reference](/WEB_APPLICATION_SECURITY_REFERENCE.md)"
+    corrected: "pr546-hackerone-tools-accuracy"
     reviewed: null
   tools/invicti.md:
     audience: "Vulnerability management leads, and the application security engineers who run Invicti"
@@ -6210,6 +6409,7 @@ pages:
     read_when: "You are working out what Invicti can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Application Security Testing](/APPSEC_TESTING_REFERENCE.md), [Web Application Security Reference](/WEB_APPLICATION_SECURITY_REFERENCE.md), [Snyk](/tools/snyk.md)"
+    corrected: "pr543-invicti-tools-accuracy"
     reviewed: null
   tools/microsoft-defender-endpoint.md:
     audience: "Vulnerability management leads, and the endpoint security engineers and SOC analysts who run Microsoft Defender for Endpoint & Vulnerability Management"
@@ -6217,6 +6417,8 @@ pages:
     read_when: "You are working out what Microsoft Defender for Endpoint & Vulnerability Management can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Endpoint Security Reference](/ENDPOINT_SECURITY_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Windows Hardening Reference](/WINDOWS_HARDENING_REFERENCE.md), [Zero Trust Reference](/ZERO_TRUST_REFERENCE.md)"
+    corrected: "pr538-microsoft-defender-endpoint-accuracy"
+    corrected_what: "Controlled Folder Access event IDs 1123/1124 confirmed and 1127/1128 sector-write added, Network Protection stated as 1126 block and 1125 audit mode, the verify hedges removed, and the IDs stated to match Microsoft's attack surface reduction events reference"
     reviewed: null
   tools/microsoft-defender-for-cloud.md:
     audience: "Vulnerability management leads, and the cloud security engineers who run Microsoft Defender for Cloud"
@@ -6224,6 +6426,7 @@ pages:
     read_when: "You are working out what Microsoft Defender for Cloud can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Cloud Security Reference](/CLOUD_SECURITY_REFERENCE.md), [Cloud Security Benchmark](/CLOUD_SECURITY_BENCHMARK.md), [CTEM Reference](/CTEM_REFERENCE.md), [Cloud Architecture Reference](/CLOUD_ARCHITECTURE_REFERENCE.md)"
+    corrected: "pr561-microsoft-defender-for-cloud-accuracy"
     reviewed: null
   tools/netscaler-waf.md:
     audience: "Vulnerability management leads, and the web and application delivery engineers who run Citrix NetScaler Web App Firewall"
@@ -6231,6 +6434,7 @@ pages:
     read_when: "You are working out what Citrix NetScaler Web App Firewall can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Edge & Network Device Security Reference](/EDGE_DEVICE_SECURITY_REFERENCE.md), [Web Application Security Reference](/WEB_APPLICATION_SECURITY_REFERENCE.md), [Internet-Facing Services and External Exposure](/INTERNET_FACING_SERVICES_REFERENCE.md), [Notable Incidents](/NOTABLE_INCIDENTS.md)"
+    corrected: "pr553-netscaler-waf-accuracy"
     reviewed: null
   tools/snyk.md:
     audience: "Vulnerability management leads, and the developers and application security engineers who run Snyk"
@@ -6238,6 +6442,7 @@ pages:
     read_when: "You are working out what Snyk can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[DevSecOps Reference](/DEVSECOPS_REFERENCE.md), [Supply Chain Security Reference](/SUPPLY_CHAIN_SECURITY_REFERENCE.md), [Container Security Reference](/CONTAINER_SECURITY_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md)"
+    corrected: "pr545-snyk-tools-accuracy"
     reviewed: null
   tools/splunk.md:
     audience: "Vulnerability management leads, and the SOC analysts and detection engineers who run Splunk Enterprise Security"
@@ -6245,6 +6450,7 @@ pages:
     read_when: "You are working out what Splunk Enterprise Security can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[SIEM Reference](/SIEM_REFERENCE.md), [Detection Rules Reference](/DETECTION_RULES_REFERENCE.md), [Threat Hunting Reference](/THREAT_HUNTING_REFERENCE.md), [SOAR Automation Reference](/SOAR_AUTOMATION_REFERENCE.md)"
+    corrected: "pr547-splunk-tools-accuracy"
     reviewed: null
   tools/tanium.md:
     audience: "Vulnerability management leads, and the endpoint management and security operations teams who run Tanium"
@@ -6252,6 +6458,7 @@ pages:
     read_when: "You are working out what Tanium can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Endpoint Security Reference](/ENDPOINT_SECURITY_REFERENCE.md), [Enterprise Security Controls](/ENTERPRISE_SECURITY_CONTROLS.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Windows Hardening GPO Reference](/WINDOWS_HARDENING_GPO.md)"
+    corrected: "pr552-tanium-tools-accuracy"
     reviewed: null
   tools/tenable.md:
     audience: "Vulnerability management leads, and the vulnerability analysts and scanner administrators who run Tenable"
@@ -6259,6 +6466,8 @@ pages:
     read_when: "You are working out what Tenable can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Vulnerability Prioritization Reference](/VULNERABILITY_PRIORITIZATION_REFERENCE.md), [ServiceNow USEM with Tenable and Wiz](/tools-research/SERVICENOW_USEM_TENABLE_WIZ.md)"
+    corrected: "pr526-tenable-accuracy"
+    corrected_what: "Tenable product names corrected to current forms (Tenable One Vulnerability Management, Cloud Exposure, OT Exposure, Identity Exposure, AI Exposure; Tenable.sc to Tenable Security Center; Nessus Agents to Tenable Agents), Lumin Exposure View renamed to Exposure View with Exposure Signals added"
     reviewed: null
   tools/wiz.md:
     audience: "Vulnerability management leads, and the cloud security engineers who run Wiz"
@@ -6266,6 +6475,7 @@ pages:
     read_when: "You are working out what Wiz can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Cloud Security Reference](/CLOUD_SECURITY_REFERENCE.md), [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [CTEM Reference](/CTEM_REFERENCE.md), [ServiceNow USEM with Tenable and Wiz](/tools-research/SERVICENOW_USEM_TENABLE_WIZ.md)"
+    corrected: "pr551-wiz-tools-accuracy"
     reviewed: null
   tools/zafran.md:
     audience: "Vulnerability management leads, and the exposure management analysts who run Zafran Security"
@@ -6273,6 +6483,8 @@ pages:
     read_when: "You are working out what Zafran Security can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Vulnerability Prioritization Reference](/VULNERABILITY_PRIORITIZATION_REFERENCE.md), [CTEM Reference](/CTEM_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Tenable](/tools/tenable.md)"
+    corrected: "pr541-zafran-tools-accuracy"
+    corrected_what: "the September 2024 round corrected from about $70M to a $40M Sequoia-led round, AWS add-on prices added ($10,000 and $5,000 a month), Google Threat Intelligence confirmed via the August 2026 Attack Chain Killswitch, and GitHub org corrected to four repos"
     reviewed: null
   tools/zscaler.md:
     audience: "Vulnerability management leads, and the network and cloud security engineers who run Zscaler Zero Trust Exchange"
@@ -6280,6 +6492,7 @@ pages:
     read_when: "You are working out what Zscaler Zero Trust Exchange can do in the first days of a critical CVE, you need its telemetry to show a mitigation is holding, or you need its official documentation and repositories"
     start_at: "[Vulnerability-mitigation role](#vulnerability-mitigation-role), [Validation & telemetry](#validation-amp-telemetry), [Documentation & repositories](#documentation-amp-repositories)"
     pairs_with: "[Zero Trust Reference](/ZERO_TRUST_REFERENCE.md), [Network Security Architecture](/NETWORK_SECURITY_ARCHITECTURE.md), [Cloud Network Security](/CLOUD_NETWORK_SECURITY.md), [Enterprise Security Controls](/ENTERPRISE_SECURITY_CONTROLS.md)"
+    corrected: "pr544-zscaler-tools-accuracy"
     reviewed: null
 clusters:
   active-directory:

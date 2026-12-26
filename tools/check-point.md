@@ -34,12 +34,17 @@ You are working out what Check Point Quantum & Infinity can do in the first days
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Network Security Architecture](/NETWORK_SECURITY_ARCHITECTURE.md), [Network Defense Reference](/NETWORK_DEFENSE_REFERENCE.md), [Edge & Network Device Security Reference](/EDGE_DEVICE_SECURITY_REFERENCE.md), [Zero Trust Reference](/ZERO_TRUST_REFERENCE.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-24, applied Check Point's 2026 product renames (Network Security Services, Check Point Force, Check Point Platform), corrected Force 19200 and 29200 throughput, and added R82-line release dates, AWS Marketplace prices and the Wiz and Deepchecks deals ([#555](https://github.com/TeamStarWolf/TeamStarWolf/pull/555))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

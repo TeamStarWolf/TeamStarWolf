@@ -34,12 +34,17 @@ You are working out what Microsoft Entra ID can do in the first days of a critic
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Identity & Access Management Reference](/IDENTITY_ACCESS_MANAGEMENT_REFERENCE.md), [Identity Security Reference](/IDENTITY_SECURITY_REFERENCE.md), [Zero Trust Reference](/ZERO_TRUST_REFERENCE.md), [Active Directory Security Reference](/ACTIVE_DIRECTORY_SECURITY_REFERENCE.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-16, added exact per-user list prices for P1, P2, Governance and the Entra Suite, corrected the Azure AD rename dates and the Entra Suite GA to 11 July 2024, revised tier feature splits, and updated the Global Secure Access client version ([#550](https://github.com/TeamStarWolf/TeamStarWolf/pull/550))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

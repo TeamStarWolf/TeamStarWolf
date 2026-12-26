@@ -32,12 +32,17 @@ You are evaluating or running Tenable for vulnerability and exposure management,
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Qualys](/platforms/qualys.md), [Rapid7 InsightVM](/platforms/rapid7-insightvm.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-16, the Tenable One Vulnerability Management name history rested on the release notes (formerly Tenable.io) rather than a redirect, the alternate name Tenable Vulnerability Management noted, and Nessus Agents renamed to Tenable Agents (the renamed Nessus Agent) ([#526](https://github.com/TeamStarWolf/TeamStarWolf/pull/526))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

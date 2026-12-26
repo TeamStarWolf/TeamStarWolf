@@ -32,12 +32,17 @@ You are evaluating or running Splunk Enterprise Security for security event mana
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [IBM QRadar](/platforms/qradar.md), [Cortex XSOAR](/platforms/cortex-xsoar.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-25, added the Enterprise Security editions (Essentials and Premier) and the edition matrix, SOAR and Cloud Connect deployment conditions, the ES 8 names (detection, finding, analyst queue), and marked Glass Tables unsupported since version 6.6.0 ([#566](https://github.com/TeamStarWolf/TeamStarWolf/pull/566))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

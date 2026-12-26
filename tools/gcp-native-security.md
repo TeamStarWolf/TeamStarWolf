@@ -34,12 +34,17 @@ You are working out what GCP Native Security can do to mitigate a vulnerability 
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [CTEM Reference](/CTEM_REFERENCE.md), [Cloud Security Reference](/CLOUD_SECURITY_REFERENCE.md), [Cloud Architecture Reference](/CLOUD_ARCHITECTURE_REFERENCE.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-25, added the two free SCC tiers (Standard-legacy and Standard, migrating from 11 February 2026) with their differing coverage, the Enterprise tier shutdown on 21 May 2027, VM Manager pricing, and corrected the Admin Activity log name in the IAM-change query ([#562](https://github.com/TeamStarWolf/TeamStarWolf/pull/562))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

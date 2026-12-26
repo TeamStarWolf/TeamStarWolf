@@ -34,12 +34,17 @@ You are working out what Zafran Security can do in the first days of a critical 
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Vulnerability Prioritization Reference](/VULNERABILITY_PRIORITIZATION_REFERENCE.md), [CTEM Reference](/CTEM_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Tenable](/tools/tenable.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-16, the September 2024 round corrected from about $70M to a $40M Sequoia-led round, AWS add-on prices added ($10,000 and $5,000 a month), Google Threat Intelligence confirmed via the August 2026 Attack Chain Killswitch, and GitHub org corrected to four repos ([#541](https://github.com/TeamStarWolf/TeamStarWolf/pull/541))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

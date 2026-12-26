@@ -32,12 +32,17 @@ You are evaluating or running Tines for security orchestration and automation, y
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Secure Coding Reference](/SECURE_CODING_REFERENCE.md), [Cortex XSOAR](/platforms/cortex-xsoar.md), [Splunk Enterprise Security](/platforms/splunk.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-25, added the product names (Tines Stories, Tines 3B), the three editions with usage limits and AWS Marketplace prices, action, credential, webhook and event-retention detail, role and hardening detail, and corrected the credential-store citation CWE-798 to CWE-522 ([#575](https://github.com/TeamStarWolf/TeamStarWolf/pull/575))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

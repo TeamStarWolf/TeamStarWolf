@@ -34,12 +34,17 @@ You are working out what Invicti can do in the first days of a critical CVE, you
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Application Security Testing](/APPSEC_TESTING_REFERENCE.md), [Web Application Security Reference](/WEB_APPLICATION_SECURITY_REFERENCE.md), [Snyk](/tools/snyk.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-16, restored the statement that the Praetorian integration filters on issue state, processing new and confirmed and excluding fixed and ignored, marking the four state names unverified as of December 2026 ([#543](https://github.com/TeamStarWolf/TeamStarWolf/pull/543))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

@@ -32,12 +32,17 @@ You are evaluating or running Microsoft Entra ID for identity, sign-in and acces
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Cisco Duo](/platforms/cisco-duo.md), [CyberArk](/platforms/cyberark.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-25, named the licence each feature needs (Conditional Access on Entra ID P1, risk-based policies on Entra ID Protection, Privileged Identity Management on P2 or Entra ID Governance) and updated product names including Identity Protection to Entra ID Protection ([#564](https://github.com/TeamStarWolf/TeamStarWolf/pull/564))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

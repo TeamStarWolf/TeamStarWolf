@@ -34,12 +34,17 @@ You are working out what HackerOne can do in the first days of a critical CVE, y
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [CVE Reference](/CVE_REFERENCE.md), [Fuzzing & Vulnerability Research](/FUZZING_VULNERABILITY_RESEARCH.md), [Web Application Security Reference](/WEB_APPLICATION_SECURITY_REFERENCE.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-16, added the three H1 Platform editions and the $500,000 AWS Marketplace contract price, corrected the retest flow to the documented retest endpoints, and dated Agentic Pentest as a Service to 26 January 2026 ([#546](https://github.com/TeamStarWolf/TeamStarWolf/pull/546))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

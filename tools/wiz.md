@@ -34,12 +34,17 @@ You are working out what Wiz can do in the first days of a critical CVE, you nee
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Cloud Security Reference](/CLOUD_SECURITY_REFERENCE.md), [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [CTEM Reference](/CTEM_REFERENCE.md), [ServiceNow USEM with Tenable and Wiz](/tools-research/SERVICENOW_USEM_TENABLE_WIZ.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-16, added Wiz's AWS Marketplace list prices (Essential $24,000 and Advanced $38,000 per 100 workloads, add-ons, and the $222,000 Go bundle), correcting the no-public-list-price statement, and sourced the $32 billion Google acquisition completed 11 March 2026 ([#551](https://github.com/TeamStarWolf/TeamStarWolf/pull/551))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

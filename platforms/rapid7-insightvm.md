@@ -32,12 +32,17 @@ You are evaluating or running Rapid7 InsightVM for vulnerability and exposure ma
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Tenable](/platforms/tenable.md), [Qualys](/platforms/qualys.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-15, Real Risk corrected to Active Risk (0 to 1000 scale, Real Risk deprecated 21 January 2026), and the product names updated to Rapid7 Vulnerability Management, Command Platform, Rapid7 Agent, Scan Engine and Incident Command (launched July 2025) ([#518](https://github.com/TeamStarWolf/TeamStarWolf/pull/518))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

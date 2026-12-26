@@ -32,12 +32,17 @@ You are evaluating or running ServiceNow Vulnerability Response for vulnerabilit
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Tenable](/platforms/tenable.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-15, the core grouping table corrected to sn_vul_vulnerability (a Remediation Task, formerly Vulnerability Group), grouping rules renamed to remediation task rules throughout, and sn_vul_remediation_task described as the version 18.0 table collecting remediation tasks from four sources ([#517](https://github.com/TeamStarWolf/TeamStarWolf/pull/517))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

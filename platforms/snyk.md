@@ -32,12 +32,17 @@ You are evaluating or running Snyk for application security testing in the devel
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Secure Coding Reference](/SECURE_CODING_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Invicti](/platforms/invicti.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-25, added Snyk's plans and prices (Free $0, Team from $25 per contributing developer a month, Enterprise credits), per-product data-handling detail, reachability release status, the Broker, service-account and role names, and the Secrets and API and Web products ([#568](https://github.com/TeamStarWolf/TeamStarWolf/pull/568))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

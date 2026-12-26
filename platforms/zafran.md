@@ -32,12 +32,17 @@ You are evaluating or running Zafran for vulnerability and exposure management, 
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [CTEM Reference](/CTEM_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Tenable](/platforms/tenable.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-25, added AWS Marketplace prices (Discover $5,000 a month, Autonomous Workflows $10,000 a month), Zafran's own detection (the Zafran Detector and Discover), the seven prioritization factors and Cortex XSOAR pack detail, and corrected the credential-theft citation CWE-798 to CWE-522 ([#574](https://github.com/TeamStarWolf/TeamStarWolf/pull/574))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

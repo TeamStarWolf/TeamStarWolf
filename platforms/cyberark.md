@@ -32,12 +32,17 @@ You are evaluating or running CyberArk for privileged access management, you are
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Secure Coding Reference](/SECURE_CODING_REFERENCE.md), [Microsoft Entra ID](/platforms/entra-id.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-25, scoped credential rotation after each use to accounts in one-time or exclusive-access mode, and sourced the licence paragraph, detailing Privileged Session Manager licensing and the separately priced Endpoint Privilege Manager and Secrets Manager on AWS Marketplace ([#565](https://github.com/TeamStarWolf/TeamStarWolf/pull/565))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

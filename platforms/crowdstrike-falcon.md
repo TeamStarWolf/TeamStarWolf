@@ -32,12 +32,17 @@ You are evaluating or running CrowdStrike Falcon for endpoint protection, detect
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Microsoft Defender for Endpoint](/platforms/microsoft-defender.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-16, the Zscaler acquisition announcement date corrected to 23 November 2026 and the as-of date to 16 December 2026, and Spotlight clarified as a current Falcon API collection name rather than a product-page name ([#528](https://github.com/TeamStarWolf/TeamStarWolf/pull/528))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

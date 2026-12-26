@@ -34,12 +34,17 @@ You are working out what Snyk can do in the first days of a critical CVE, you ne
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [DevSecOps Reference](/DEVSECOPS_REFERENCE.md), [Supply Chain Security Reference](/SUPPLY_CHAIN_SECURITY_REFERENCE.md), [Container Security Reference](/CONTAINER_SECURITY_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-16, corrected the Free-plan monthly test limits (Open Source 200, Code 100, IaC 300, Container 100), gave Team pricing at $25 per contributing developer a month (minimum 5), and described the credit-based enterprise Snyk Platform Subscription at 1 credit = $1 ([#545](https://github.com/TeamStarWolf/TeamStarWolf/pull/545))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

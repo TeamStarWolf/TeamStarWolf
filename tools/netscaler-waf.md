@@ -34,12 +34,17 @@ You are working out what Citrix NetScaler Web App Firewall can do in the first d
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Edge & Network Device Security Reference](/EDGE_DEVICE_SECURITY_REFERENCE.md), [Web Application Security Reference](/WEB_APPLICATION_SECURITY_REFERENCE.md), [Internet-Facing Services and External Exposure](/INTERNET_FACING_SERVICES_REFERENCE.md), [Notable Incidents](/NOTABLE_INCIDENTS.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-24, corrected ownership to part of the Citrix business unit of Cloud Software Group, dated Standard end-of-sale to 22 March 2023 and build 14.1-21.57 to 23 April 2024, revised licensing to Flexed and Pooled, and marked ADM as the former name ([#553](https://github.com/TeamStarWolf/TeamStarWolf/pull/553))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

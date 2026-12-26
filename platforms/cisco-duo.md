@@ -32,12 +32,17 @@ You are evaluating or running Cisco Duo for identity, sign-in and access, you ar
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Microsoft Entra ID](/platforms/entra-id.md), [CyberArk](/platforms/cyberark.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-25, corrected the licence-tier paragraph to Duo's editions table, stating that multi-factor authentication is the only free-tier capability and Trusted Endpoints is included from Essentials, and naming the Advantage and Premier policy settings and the Premier-only Security Agent Verification control ([#563](https://github.com/TeamStarWolf/TeamStarWolf/pull/563))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

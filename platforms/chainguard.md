@@ -32,12 +32,17 @@ You are evaluating or running Chainguard for hardened container images, you are 
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Container Security Reference](/CONTAINER_SECURITY_REFERENCE.md), [Application Security Testing](/APPSEC_TESTING_REFERENCE.md), [Package Managers](/PACKAGE_MANAGERS_REFERENCE.md), [Docker Command Reference](/commands/docker.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-25, corrected the Wolfi description from build system to undistro and the skip-verification CWE-287 to CWE-494 and the pull-credential CWE-798 to CWE-522, and added the Starter, Team and Enterprise plans and prices, CVE-policy timeframes and AWS Marketplace figures ([#571](https://github.com/TeamStarWolf/TeamStarWolf/pull/571))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

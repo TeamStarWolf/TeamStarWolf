@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 7 min (1,645 words at 230 words a minute)
+About 8 min (1,825 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -42,7 +42,7 @@ You are evaluating or running Sysdig for cloud and workload security, you are ha
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-12-26, Falco described as a CNCF graduated project rather than Sysdig-maintained, the stolen-credential citation corrected from CWE-798 to CWE-522, and agent-driver, version, platform, SaaS-region, self-hosted, event-forwarding, data-retention, role, SSO and token detail added ([#579](https://github.com/TeamStarWolf/TeamStarWolf/pull/579))
+2026-12-26, the stolen-credential citation corrected from CWE-798 to CWE-522, and Falco maintainership, agent-driver, Host Shield supersession and component-version, Kubernetes deployment, SaaS-region, self-hosted, event-forwarding, data-retention, team-role, custom-role, SSO and token detail added ([#579](https://github.com/TeamStarWolf/TeamStarWolf/pull/579))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
@@ -60,7 +60,7 @@ No review recorded yet
 
 Sysdig watches what workloads actually do at runtime. Its roots are in deep system visibility, and it reads activity at the system-call level to see processes, files, network connections, and container behavior as they happen.
 
-Sysdig Secure applies that visibility to security. It detects threats at runtime, supports cloud detection and response, manages vulnerabilities with runtime context, and checks posture across clouds and clusters. Falco, the open-source engine Sysdig created, supplies the detection core and is widely used on its own. Sysdig originally developed Falco as open source and contributed it to the Cloud Native Computing Foundation in 2018; the project reached incubating status in 2020 and graduated status in 2024 (What is Falco?, falco.org).
+Sysdig Secure applies that visibility to security. It detects threats at runtime, supports cloud detection and response, manages vulnerabilities with runtime context, and checks posture across clouds and clusters. Falco, the open-source engine Sysdig created and maintains, supplies the detection core and is widely used on its own. Sysdig originally developed Falco as open source and contributed it to the Cloud Native Computing Foundation in 2018; the project reached incubating status in 2020 and graduated status in 2024 (What is Falco?, falco.org). The project's maintainers list, generated on 27 November 2026, names 41 maintainers, 17 of them with Sysdig as their company (maintainers.yaml, falcosecurity/evolution at commit 31dcb9e).
 
 A cloud security team uses Sysdig when it wants strong runtime evidence. It answers what a workload is doing right now, whether that behavior matches a known threat, and which of its vulnerabilities are actually exercised at runtime.
 
@@ -68,7 +68,7 @@ A cloud security team uses Sysdig when it wants strong runtime evidence. It answ
 
 Sysdig pairs a vendor-hosted backend with components deployed close to the workloads. The backend holds policy, findings, and analytics. Collection happens where the workloads run, on the hosts and clusters in scope.
 
-Runtime visibility comes from system-call instrumentation. A Sysdig agent observes kernel-level events on each host, which gives a detailed view of process, file, and network activity inside containers and on the host itself. This is the same foundation Falco uses to evaluate detection rules. The docs name three agent drivers, Universal eBPF, the kernel module (kmod) and a legacy eBPF driver, and give Universal eBPF as the preferred driver (Understand Agent Drivers, docs.sysdig.com). The agent defaults to the kernel module when the driver setting is unset (Sysdig Agent, docs.sysdig.com). The legacy eBPF driver was retired on 4 December 2026 (Understand Agent Drivers, docs.sysdig.com).
+Runtime visibility comes from system-call instrumentation. A Sysdig agent observes kernel-level events on each host, which gives a detailed view of process, file, and network activity inside containers and on the host itself. This is the same foundation Falco uses to evaluate detection rules. The docs name three agent drivers, Universal eBPF, the kernel module (kmod) and a legacy eBPF driver, and give Universal eBPF as the preferred driver (Understand Agent Drivers, docs.sysdig.com). In the classic agent's container install, the agent uses the kernel module unless the SYSDIG_AGENT_DRIVER variable names another driver (Sysdig Agent, docs.sysdig.com). The Shield install guide for Linux nodes sets the host driver to universal_ebpf in its example values (Install Shield on Linux Nodes, docs.sysdig.com). The legacy eBPF driver was retired on 4 December 2026 (Understand Agent Drivers, docs.sysdig.com).
 
 Threat detection evaluates that activity against rules. Falco rules describe suspicious behavior, and the platform adds managed rule content and analytics. When activity matches, Sysdig raises an event with the runtime context that explains it.
 
@@ -86,7 +86,9 @@ Cloud detection and response extends the view beyond the host. Sysdig ingests cl
 
 ## Deployment and operations
 
-Deployment begins with the agent. A team installs the Sysdig agent on the hosts or into the clusters it wants to cover, which gives runtime visibility and feeds the detection engine. Falco can be adopted on its own first and later connected to the platform. Sysdig provides agents for Linux and Windows hosts and Kubernetes, and releases components such as Cluster Shield and Host Shield on separate schedules, version-dated in its Release Notes (Release Notes, docs.sysdig.com). As of December 2026 these include Cluster Shield 1.28.1, released 17 December 2026 (Release Notes, docs.sysdig.com).
+Deployment begins with the agent. A team installs the Sysdig agent on the hosts or into the clusters it wants to cover, which gives runtime visibility and feeds the detection engine. Falco can be adopted on its own first and later connected to the platform.
+
+Sysdig's Release Notes mark the Linux Agent as superseded by Host Shield for Linux and the Windows Agent as superseded by Host Shield for Windows (Release Notes, docs.sysdig.com). The last Linux Agent release listed there is 13.9.0, dated 1 May 2025 (Release Notes, docs.sysdig.com). Each component follows its own release schedule; on 26 December 2026 the latest listed were Cluster Shield 1.28.1 and Host Shield for Linux 14.9.1, both dated 17 December 2026 (Release Notes, docs.sysdig.com). Host Shield for Linux combines four functions, runtime threat detection, host vulnerability scanning, KSPM for the host and Rapid Response (Install Host Shield on Linux, docs.sysdig.com). On Kubernetes, one Helm chart deploys Cluster Shield as a deployment and Host Shield as a daemonset (Install Shield on Linux Nodes, docs.sysdig.com).
 
 Cloud detection and posture need connected accounts. A team grants a scoped role per cloud account so Sysdig can read activity logs and configuration. Vulnerability management ties into image and workload data so findings carry runtime context.
 
@@ -94,7 +96,7 @@ Operations center on runtime events and vulnerability findings. A team tunes det
 
 Rule and policy management is ongoing. Teams maintain their Falco and managed rule sets, document suppressions, and route events to messaging, ticketing, and a SIEM so work reaches owners and records are retained.
 
-Sysdig runs as SaaS in nine platform regions, among them US East (North Virginia), EU Central (Frankfurt), Middle East (GCP) and Asia Pacific Japan (Tokyo) (SaaS Regions and IP Ranges, docs.sysdig.com). Sysdig also ships a self-hosted on-premises platform, with release 7.11.0 published in December 2026 (Sysdig On-Premises Release Notes, docs.sysdig.com).
+Sysdig runs as SaaS in nine data center regions, among them US East (Virginia), EU Central (Frankfurt), Middle East (Dammam) and AP Japan (Tokyo) (SaaS Regions and IP Ranges, docs.sysdig.com). Sysdig also ships a self-hosted on-premises platform, with release 7.11.0 published in December 2026 (Sysdig On-Premises Release Notes, docs.sysdig.com).
 
 ## Integrations and data flow
 
@@ -126,9 +128,9 @@ Treating runtime detection as complete coverage is the mistake. A mature program
 
 Run the agent and cloud connector with least privilege. The agent needs the access required to observe the hosts in scope, and the cloud connector needs only read access to activity logs and configuration. Granting either more than it needs widens the blast radius if a component is compromised.
 
-Use role-based access inside the platform. Separate responders, auditors, and administrators so routine triage and investigation do not require platform-wide control. Review membership regularly and remove access that is no longer needed. Sysdig Secure defines five team roles, Standard User, Advanced User, Service Manager, View Only and Team Manager, so platform access is scoped per team (Detailed Role Permissions, docs.sysdig.com). Platform sign-on supports SAML, Google OAuth and OpenID Connect, with certified identity providers including Okta, OneLogin and Entra ID (Authentication and Authorization (SaaS), docs.sysdig.com).
+Use role-based access inside the platform. Separate responders, auditors, and administrators so routine triage and investigation do not require platform-wide control. Review membership regularly and remove access that is no longer needed. Sysdig Secure has five default team roles, Standard User, Advanced User, Service Manager, View Only and Team Manager, and a system-level Admin role (Detailed Role Permissions, docs.sysdig.com). Administrators can also define custom roles when the default ones do not fit (Manage Custom Roles, docs.sysdig.com). Platform sign-on supports SAML, Google OAuth and OpenID Connect, with certified identity providers including Okta, OneLogin and Entra ID (Authentication and Authorization (SaaS), docs.sysdig.com).
 
-Protect API credentials as sensitive secrets (CWE-798). Keep platform API keys and connector credentials out of source, images, and pipeline definitions. Store them in a secrets manager, scope them narrowly, rotate them, and revoke any that are unused. Hard-coded credentials are a common path to platform compromise. Sysdig notes that API and service-account tokens are not retrievable after they are generated and carry a preset retention time (Manage Teams, Roles, and Service Accounts, docs.sysdig.com).
+Protect API credentials as sensitive secrets (CWE-798). Keep platform API keys and connector credentials out of source, images, and pipeline definitions. Store them in a secrets manager, scope them narrowly, rotate them, and revoke any that are unused. Hard-coded credentials are a common path to platform compromise. Sysdig notes that service-account tokens are not retrievable after they are generated and carry a preset retention time (Manage Teams, Roles, and Service Accounts, docs.sysdig.com). A user's own API token is shown under User Profile in Settings, where it can be copied or reset, and a reset invalidates the old token at once (Retrieve the Sysdig API Token, docs.sysdig.com).
 
 Treat detection rules and suppressions as security controls. Changes to what is detected or silenced shape visibility, so review them with the same care given to other control changes.
 
@@ -142,7 +144,7 @@ Alongside a posture-focused CNAPP such as Wiz, Prisma Cloud, or Orca Security, S
 
 - Sysdig Secure product documentation (docs.sysdig.com, read 2026-12-26)
 - Falco project documentation (falco.org, read 2026-12-26)
-- Sysdig agent drivers and deployment guides (docs.sysdig.com, read 2026-12-26)
+- Sysdig agent deployment guides (docs.sysdig.com, read 2026-12-26)
 - Sysdig API reference (docs.sysdig.com, read 2026-12-26)
 
 ## Related pages

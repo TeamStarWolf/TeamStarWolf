@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 15 min (3,467 words at 230 words a minute)
+About 15 min (3,484 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -99,7 +99,7 @@ Authenticated scanning lets Invicti test the parts of an application that sit be
 
 Proof-based scanning changes how a team spends triage time. A confirmed finding needs no manual reproduction, so analysts can focus review on the findings that the engine could not prove on its own.
 
-Retest and verification close the loop after remediation. When a developer reports a fix, Invicti reruns the relevant checks against the target to confirm the issue is gone rather than relying on the claim alone. On Invicti Platform, selecting Retest triggers a targeted scan with a custom profile (Retest vulnerabilities, Invicti Platform, 13 November 2026). A vulnerability no longer found is marked Fixed, a Fixed (Unconfirmed) one found again is listed as Rediscovered, and one that was Open remains Open (Retest vulnerabilities, Invicti Platform, 13 November 2026). A user starts a retest, which runs automatically only when the scanning setting Automatically rescan vulnerabilities when marked as Fixed (Unconfirmed) is set to Yes (Retest vulnerabilities, Invicti Platform, 13 November 2026). A retest needs Full Access to Vulnerabilities in the user's role and access to the scanned target (Retest vulnerabilities, Invicti Platform, 13 November 2026).
+Retest and verification close the loop after remediation. When a developer reports a fix, Invicti reruns the relevant checks against the target to confirm the issue is gone rather than relying on the claim alone. On Invicti Platform, selecting Retest triggers a targeted scan with a custom profile (Retest vulnerabilities, Invicti Platform, 13 November 2026). A vulnerability no longer found is marked Fixed, a Fixed (Unconfirmed) one found again is listed as Rediscovered, and one that was Open remains Open (Retest vulnerabilities, Invicti Platform, 13 November 2026). A user starts a retest, which runs automatically only when the scanning setting Automatically rescan vulnerabilities when marked as Fixed (Unconfirmed) is set to Yes (Retest vulnerabilities, Invicti Platform, 13 November 2026). Retesting all vulnerabilities a scan found, through the Retest found vulnerabilities option, needs Full Access to Vulnerabilities in the user's role and access to the scanned target (Retest vulnerabilities, Invicti Platform, 13 November 2026).
 
 ## Deployment and operations
 
@@ -109,7 +109,7 @@ On Invicti Platform, on-demand is hosted and operated by Invicti on Amazon Web S
 
 On-demand scans run from cloud agents on Invicti-hosted infrastructure or from internal agents inside the network; on-premises, scans run on the scan engines in the customer's cluster and on internal agents (On-premises overview, Invicti Platform, 15 December 2026). Internal agents can run as an autoscaling agent on Kubernetes (Invicti Platform on-demand and on-premises comparison, Invicti Platform, 15 December 2026). Introduction to internal site scanning says enhanced crawl coverage, AI-aided login, and AI recovery for failed login-sequence-recorder (LSR) playback are not available for DAST scans on an internal agent (Introduction to internal site scanning, Invicti Platform, 7 December 2026).
 
-On-premises overview lists PCI ASV scanning, AI-aided DAST, agentic pentests, and cloud agents as not available on-premises (On-premises overview, Invicti Platform, 15 December 2026). The comparison page adds the vulnerability-management and application-security-posture group as on-demand only, and says air-gapped installations are available for eligible customers (Invicti Platform on-demand and on-premises comparison, Invicti Platform, 15 December 2026). Invicti Enterprise also has an on-premises edition, documented in the Invicti Enterprise and Standard set (Configure Invicti IAST Bridge, Invicti Enterprise and Standard, 30 October 2025).
+On-premises overview lists PCI ASV scanning, AI-aided DAST, agentic pentests, and cloud agents as not available on-premises (On-premises overview, Invicti Platform, 15 December 2026). The on-demand and on-premises comparison adds the vulnerability-management and application-security-posture group as on-demand only, and says air-gapped installations are available for eligible customers (Invicti Platform on-demand and on-premises comparison, Invicti Platform, 15 December 2026). Invicti Enterprise also has an on-premises edition, documented in the Invicti Enterprise and Standard set (Configure Invicti IAST Bridge, Invicti Enterprise and Standard, 30 October 2025).
 
 Setting up a scan means defining the target, its scope, and any authentication the scanner needs to log in. Scope control keeps the scanner on the intended application and away from systems that are out of bounds. Scheduling and concurrency are tuned so scans do not overload a target.
 
@@ -135,7 +135,7 @@ Because Invicti is an active scanner that holds real login credentials for the a
 
 ### Evasion and bypass
 
-- Stealing authenticated-scan credentials (ATT&CK T1078, Valid Accounts): the scanner stores working logins for target applications, so a leaked credential gives an attacker direct application access ([CWE-522: Insufficiently Protected Credentials](https://cwe.mitre.org/data/definitions/522.html)). CWE-522 covers a product that stores or transmits credentials by a method open to interception or retrieval; this classifies the attack and is not a finding that Invicti stores credentials insecurely.
+- Stealing authenticated-scan credentials (ATT&CK T1078, Valid Accounts): the scanner stores working logins for target applications, so a leaked credential gives an attacker direct application access ([CWE-522: Insufficiently Protected Credentials](https://cwe.mitre.org/data/definitions/522.html)). CWE-522 covers a product that stores or transmits credentials by a method open to interception or retrieval; it names the weakness such an attack relies on and is not a finding that Invicti stores credentials insecurely.
 - Blending with scans: dynamic scans send active attack traffic, so an attacker who times activity to a scan window can hide real exploitation among expected scanner noise.
 - Suppressing or re-scoping findings (ATT&CK T1685, Disable or Modify Tools): console access lets an attacker narrow scope, mute confirmed findings, or stop scans so an exploitable endpoint is never reported.
 - Abusing the scan engine: the ability to launch active scans against chosen targets is itself an attack primitive if it is granted too widely.

@@ -32,12 +32,17 @@ You are evaluating or running Sysdig for cloud and workload security, you are ha
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Cloud Security Reference](/CLOUD_SECURITY_REFERENCE.md), [Container Security Reference](/CONTAINER_SECURITY_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Aqua Security](/platforms/aqua-security.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-26, Falco described as a CNCF graduated project rather than Sysdig-maintained, the stolen-credential citation corrected from CWE-798 to CWE-522, and agent-driver, version, platform, SaaS-region, self-hosted, event-forwarding, data-retention, role, SSO and token detail added ([#579](https://github.com/TeamStarWolf/TeamStarWolf/pull/579))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
@@ -107,7 +112,7 @@ Because Sysdig is the runtime detection control on hosts and clusters, adversari
 
 - Impairing the agent (ATT&CK T1685, Disable or Modify Tools): with host or node privilege an attacker tries to stop or remove the agent, or disrupt its kernel-level instrumentation so system-call visibility goes dark. Running the agent with protected, least-privilege access is the countermeasure.
 - Evading the rules: an attacker who understands the Falco and managed rule set works to stay within behavior the rules do not flag, and an over-broad suppression becomes a blind spot. Detection depends on rule coverage, so gaps and silenced rules are the openings.
-- Connector and API abuse: a stolen cloud connector credential or platform API key lets an attacker read findings and activity, or quiet detections, which exposes the defense and can turn it into a foothold ([CWE-798](https://cwe.mitre.org/data/definitions/798.html)).
+- Connector and API abuse: a stolen cloud connector credential or platform API key lets an attacker read findings and activity, or quiet detections, which exposes the defense and can turn it into a foothold ([CWE-522](https://cwe.mitre.org/data/definitions/522.html)).
 
 ### Residual risk and own exposure
 

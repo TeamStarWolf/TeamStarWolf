@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 11 min (2,502 words at 230 words a minute)
+About 10 min (2,260 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -44,7 +44,7 @@ You are evaluating or running Ping Identity for identity, sign-in and access, yo
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-12-26, ATT&CK T1556 corrected to T1557 for the real-time phishing-proxy case, and sourced PingOne, PingFederate, PingAccess, PingID, DaVinci and Protect detail, version and Java and TLS requirements, audit, certificate and key-rotation detail, and current subscription and AWS Marketplace pricing added ([#578](https://github.com/TeamStarWolf/TeamStarWolf/pull/578), ATT&CK v20.2)
+2026-12-26, ATT&CK T1556 corrected to T1557 for the real-time phishing-proxy case, and PingOne, PingFederate, PingAccess, PingID, DaVinci and Protect product, version, Java and TLS requirement, logging, certificate, key-rotation, role and end-of-life detail added ([#578](https://github.com/TeamStarWolf/TeamStarWolf/pull/578), ATT&CK v20.2)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
@@ -212,34 +212,10 @@ creation, update and expiration of certificates, and for a new pending
 certificate when automatic rotation of self-signed certificates is enabled
 (Certificate events, docs.pingidentity.com).
 
-Ping's pricing page bills all contracts annually and labels three deployment
-models, multi-tenant cloud (PingOne), dedicated-tenant cloud (PingOne Advanced
-Identity Cloud) and self-managed software (Ping Advanced Identity Software)
-(Ping Identity Pricing, pingidentity.com).
-
-On its Workforce Identity tab the human-identity price is $8.60 per user a
-month for multi-tenant cloud, $9.50 for dedicated-tenant cloud and $5.50 for
-self-managed software (Ping Identity Pricing, pingidentity.com). Its Customer
-Identity tab prices human identities at $1.45, $1.75 and $0.90 per user a
-month across the same three models, and its B2B Identity tab at $4.75, $5.70
-and $3.30 (Ping Identity Pricing, pingidentity.com).
-
-Each tab shows an annual-contract starting point, from $50,000 for
-multi-tenant cloud up to $150,000 for dedicated-tenant cloud and $25,000 for
-self-managed software (Ping Identity Pricing, pingidentity.com). The Agentic
-Identity tab prices consumer, workforce and B2B agents at $0.80, $3.15 and
-$1.90 per user a month, with per-card minimums of 2,000, 500 and 500 users and
-a 10,000-user footnote minimum (Ping Identity Pricing, pingidentity.com).
-
-On AWS Marketplace, sold by Ping Identity, the PingOne for Customers listing
-prices an Essential tier at $20,000 and a Plus tier at $40,000 for twelve
-months (PingOne for Customers, AWS Marketplace). The PingOne for Workforce
-listing prices Essential at $4,500 and Plus at $9,000 per month for 1,000
-users (PingOne for Workforce, AWS Marketplace). The PingOne Advanced Services
-listing prices a Passwordless dimension at $73,000 for twelve months (PingOne
-Advanced Services, AWS Marketplace). The PingOne Advanced Identity Cloud
-listing prices a CIAM Plus dimension at $40,000 for twelve months (PingOne
-Advanced Identity Cloud, AWS Marketplace).
+Ping's pricing page labels three deployment models, multi-tenant cloud
+(PingOne), dedicated-tenant cloud (PingOne Advanced Identity Cloud) and
+self-managed software (Ping Advanced Identity Software) (Ping Identity Pricing,
+pingidentity.com).
 
 The Licensing Guide measures PingOne by active users counted annually or
 monthly (PingOne Multi-tenant SaaS, docs.pingidentity.com). It measures

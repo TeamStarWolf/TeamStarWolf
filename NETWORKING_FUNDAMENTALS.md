@@ -1805,6 +1805,7 @@ These sources were read for the subsections added in this update (Link Aggregati
 - [Network Defense Reference](/NETWORK_DEFENSE_REFERENCE.md)
 - [Network Protocols Reference](/NETWORK_PROTOCOLS_REFERENCE.md)
 - [Packet Analysis Reference](/PACKET_ANALYSIS_REFERENCE.md)
+- [Networking Architecture Reference](/NETWORKING_ARCHITECTURE_REFERENCE.md)
 
 <!-- related:end -->
 

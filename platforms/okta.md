@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 11 min (2,437 words at 230 words a minute)
+About 11 min (2,538 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -34,12 +34,17 @@ You are evaluating or running Okta for identity, sign-in and access, you are har
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Identity Security Reference](/IDENTITY_SECURITY_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Microsoft Entra ID](/platforms/entra-id.md), [Cisco Duo](/platforms/cisco-duo.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-25, ATT&CK T1556 to T1557 and CWE-287 to CWE-1462 corrected, the 2023 Okta support-system incident and its 29 November scope update added, and current Workforce, Customer Identity, Auth0 and AWS pricing added ([#576](https://github.com/TeamStarWolf/TeamStarWolf/pull/576), ATT&CK v20.2)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
@@ -64,9 +69,12 @@ Two product lines exist. Workforce Identity covers employees, contractors, and
 partners. Customer Identity (built on the Auth0 platform) covers the people who use
 an organization's own applications. Both share the same idea of a central identity
 provider, but the policies and user populations differ. Okta's site now presents
-two platforms, Okta and Auth0, and two customer-identity offerings, Auth0 and Okta
-Customer Identity, which its pricing page prices apart (Okta Customer Identity,
-okta.com; Plans and Pricing, okta.com, read 25 December 2026).
+two platforms, the Okta Platform and the Auth0 Platform, and two customer-identity
+offerings priced apart, Auth0 and Okta Customer Identity (Okta Customer Identity,
+okta.com; Plans and Pricing, okta.com, read 25 December 2026). Okta describes Okta
+Customer Identity as built on the same platform as Workforce Identity, so describing
+Customer Identity as built on the Auth0 platform fits the earlier single offering,
+not today's separate Okta Customer Identity (Okta Customer Identity, okta.com).
 
 Because so much access routes through it, the identity provider is a high-value
 target. Compromise of an administrator account or a weak factor can expose every
@@ -222,7 +230,7 @@ Okta is the identity control plane, so adversaries treat it both as the prize an
 
 ### Residual risk and own exposure
 
-The identity provider is the keys to the kingdom, so its own compromise is catastrophic: one forged assertion or stolen admin session can reach every connected application. Identity platforms have themselves been targeted through support systems and session theft, so the tenant configuration, admin accounts, and integration agents belong in the patch and monitoring scope. Okta has reported such an incident itself: on 20 October 2023 it said a stolen credential reached its support case management system, separate from production (Tracking Unauthorized Access to Okta's Support System, Okta Security, 20 October 2023). Its root-cause report said the actor reached files of 134 customers (under 1%), some holding HAR session tokens used to hijack five customers' sessions (Unauthorized Access to Okta's Support Case Management System: Root Cause and Remediation, Okta Security, November 2023).
+The identity provider is the keys to the kingdom, so its own compromise is catastrophic: one forged assertion or stolen admin session can reach every connected application. Identity platforms have themselves been targeted through support systems and session theft, so the tenant configuration, admin accounts, and integration agents belong in the patch and monitoring scope. Okta has reported such an incident itself: on 20 October 2023 it said a stolen credential reached its support case management system, separate from production (Tracking Unauthorized Access to Okta's Support System, Okta Security, 20 October 2023). Its root-cause report said the actor reached files of 134 customers (under 1%), some holding HAR session tokens used to hijack five customers' sessions (Unauthorized Access to Okta's Support Case Management System: Root Cause and Remediation, Okta Security, November 2023). A later Okta Security update, on 29 November 2023, revised the scope (October Customer Support Security Incident Update and Recommended Actions, Okta Security). It said the actor had also downloaded a report with the names and email addresses of all customer support system users, affecting all Workforce Identity and Customer Identity customers except those in its FedRAMP High and DoD IL4 environments.
 
 ### Why it matters
 

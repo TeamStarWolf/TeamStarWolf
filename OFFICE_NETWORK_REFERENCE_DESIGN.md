@@ -21,7 +21,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 8 min (1,859 words at 230 words a minute)
+About 8 min (1,877 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -157,7 +157,8 @@ addresses. A /24 has 254 usable addresses, so about 50 stay spare.
 Wireless devices reach their VLAN through the controller. Each access point
 sits on an access port in the Wireless infrastructure VLAN and tunnels client
 traffic to the controller, which places staff devices on the Users VLAN and
-visitors' devices on the Guest VLAN.
+visitors' devices on the Guest VLAN. The Guest VLAN is wireless only: no
+access port is assigned to it.
 [Wireless LAN Architecture](NETWORKING_FUNDAMENTALS.md#wireless-lan-architecture-controllers-capwap-and-ap-modes)
 describes the tunnel protocol Cisco uses, CAPWAP.
 
@@ -207,7 +208,7 @@ library column are this library's terms, not the cited sources'.
 These are controls on wired ports. A wireless client (every Guest device,
 and the wireless half of the Users VLAN) joins the network at the
 controller's ports on the core pair, so its traffic reaches an access switch
-only inside the access point's tunnel or through a trusted uplink, and none
+only inside the access point's tunnel or through an uplink, and none
 of these checks apply to it. Protecting wireless clients, and protecting
 wired hosts from them, is the job of the controller and of the core ports
 that face it; this page does not cover that.
@@ -240,8 +241,8 @@ Each source was read on 2026-12-26.
 - IETF, [RFC 7123, Security Implications of IPv6 on IPv4 Networks](https://www.rfc-editor.org/rfc/rfc7123), section 2.
 - IEEE, [802.1X-2020, Port-Based Network Access Control](https://standards.ieee.org/ieee/802.1X/7345/): the standard's listing page; the full text was not read.
 - Cisco, [Port Security](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg/port_security.html), Security Configuration Guide, IOS XE 17.12.x, Catalyst 9300 (updated July 28, 2023).
-- Cisco, [DHCP Snooping](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/fhs-sisf/fhs-and-sisf-configuration-guide/dhcp-snooping.html), FHS and SISF Configuration Guide; its feature history lists the C9350, C9550, and C9610 Series Smart Switches, from IOS XE 17.18.1 (updated September 28, 2026).
-- Cisco, [Dynamic ARP Inspection](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/fhs-sisf/fhs-and-sisf-configuration-guide/dynamic-arp-inspection.html), FHS and SISF Configuration Guide; its feature history lists the C9350 and C9550 Series Smart Switches, from IOS XE 17.18.1 (updated September 28, 2026).
+- Cisco, [DHCP Snooping](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/fhs-sisf/fhs-and-sisf-configuration-guide/dhcp-snooping.html), FHS and SISF Configuration Guide; its feature history lists the C9350 (from IOS XE 17.18.1), C9610 (from 17.18.2), and C9550 (from 26.2.1ea) Series Smart Switches (updated September 28, 2026).
+- Cisco, [Dynamic ARP Inspection](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/fhs-sisf/fhs-and-sisf-configuration-guide/dynamic-arp-inspection.html), FHS and SISF Configuration Guide; its feature history lists the C9350 (from IOS XE 17.18.1) and C9550 (from 26.2.1) Series Smart Switches (updated September 28, 2026).
 - Cisco, [Configuring Optional Spanning-Tree Features](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/lyr2/b_1712_lyr2_9300_cg/configuring_optional_spanning_tree_features.html), Layer 2 Configuration Guide, IOS XE 17.12.x, Catalyst 9300 (updated July 28, 2023).
 - Cisco, [Port-Based Traffic Control](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg/configuring_port_based_traffic_control.html), Security Configuration Guide, IOS XE 17.12.x, Catalyst 9300 (updated July 28, 2023).
 

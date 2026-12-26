@@ -21,7 +21,7 @@ Beginner to intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,127 words at 230 words a minute)
+About 10 min (2,314 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -66,14 +66,17 @@ which keeps those facts in one place.
 ## At a glance
 
 Each domain below gets one of three depths, counted on the domain's numbered
-topics. **Deep**: every topic has a section listed under In this library and
-no gap is named. **Solid**: more than half of the topics have one, and the
-gaps are named. **Partial**: half or fewer have one. No domain reaches Deep.
-A listed section explains the topic; it may not show the Cisco configuration
-an exam item asks for.
+topics. **Deep**: every topic has a section listed under **In this library**
+and no gap is named. **Solid**: more than half of the topics have a listed
+section, and the main gaps are named. **Partial**: half or fewer have a
+listed section. No domain reaches Deep. A v1.1 topic that is also on the v2.0
+list counts the sections listed under v2.0. A listed section explains the
+topic or part of it; it may not show the Cisco configuration an exam item
+asks for.
 
 Domain names and weights are Cisco's, read from the exam-topics pages on
-2026-12-26; the gaps behind each grade are named under each domain below.
+2026-12-26; the main gaps behind each grade are named under each domain
+below.
 
 ### v2.0 (from 3 February 2027)
 
@@ -158,7 +161,7 @@ In this library.
 | Discovery protocols | [Networking Fundamentals: Discovery Protocols (CDP and LLDP)](NETWORKING_FUNDAMENTALS.md#discovery-protocols-cdp-and-lldp) |
 | Spanning tree | [Networking Fundamentals: Spanning Tree Protocol](NETWORKING_FUNDAMENTALS.md#spanning-tree-protocol-stprstp), [Network Protocols: Spanning Tree Security](NETWORK_PROTOCOLS_REFERENCE.md#_73-spanning-tree-security) |
 | Wireless access points and architecture | [Networking Fundamentals: Wireless LAN Architecture](NETWORKING_FUNDAMENTALS.md#wireless-lan-architecture-controllers-capwap-and-ap-modes) |
-| Voice VLAN and PoE | [Networking Fundamentals: Voice VLAN](NETWORKING_FUNDAMENTALS.md#voice-vlan), [Structured Cabling and Physical Layer Reference: Copper](STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md#copper) |
+| Voice VLAN and Power over Ethernet (PoE) | [Networking Fundamentals: Voice VLAN](NETWORKING_FUNDAMENTALS.md#voice-vlan), [Structured Cabling and Physical Layer Reference: Copper](STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md#copper) |
 
 Honest gap. The library covers STP and RSTP, how they are attacked, and
 PortFast with the BPDU, root, and loop guards as switch commands, but it does
@@ -230,7 +233,8 @@ agentic AI in [AI / ML System Architecture: Agentic architecture & MCP](AI_ARCHI
 and prompt writing in [Prompt Engineering for Security Work](ai-tooling/PROMPT_ENGINEERING_FOR_SECURITY.md),
 neither with a network-operations example. Syslog appears across the library
 as a log source, but its facilities and severity levels are not explained.
-Ansible appears in hardening and patching examples, not as a topic.
+Ansible appears in hardening and patching sections, such as [Ansible Security Hardening](DEVSECOPS_REFERENCE.md#ansible-security-hardening),
+not as a tool for configuring network devices.
 
 ---
 
@@ -249,11 +253,13 @@ In this library. [Networking Fundamentals: TCP/IP Deep Dive](NETWORKING_FUNDAMEN
 and [IPv4 Subnetting](NETWORKING_FUNDAMENTALS.md#ipv4-subnetting-complete-reference);
 topologies in [Networking Architecture: Reference architectures](NETWORKING_ARCHITECTURE_REFERENCE.md#_2-reference-architectures-amp-patterns);
 cabling types in [Structured Cabling and Physical Layer Reference](STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md#copper);
-switching concepts in [Networking Fundamentals: MAC Addresses](NETWORKING_FUNDAMENTALS.md#mac-addresses).
+switching concepts in [Networking Fundamentals: MAC Addresses](NETWORKING_FUNDAMENTALS.md#mac-addresses);
+firewalls and IPS, two of the network components the list names, in [Switching & Network Devices](NETWORKING_FUNDAMENTALS.md#switching-amp-network-devices).
 
 Honest gap. The live-link diagnosis and IPv6 addressing gaps described under
 v2.0 Domain 1 apply here. This list also names IPv6 address types, which are
-not taught, and VRFs, which are mentioned but not explained.
+not taught, and VRFs (virtual routing and forwarding instances), which are
+mentioned but not explained.
 
 ### Domain 2: Network Access (20%)
 
@@ -262,6 +268,9 @@ spanning tree, wireless architectures and access-point modes, device
 management access, and reading a wireless controller's GUI configuration.
 
 In this library. The sections listed under v2.0 Domain 2; most sit under [Ethernet & Layer 2](NETWORKING_FUNDAMENTALS.md#ethernet-amp-layer-2) and [Wireless Networking](NETWORKING_FUNDAMENTALS.md#wireless-networking-security-fundamentals) in Networking Fundamentals.
+Device management access is in [Network Security Architecture: Out-of-Band Management Network](NETWORK_SECURITY_ARCHITECTURE.md#out-of-band-management-network)
+and [Network Protocols: SSH Security](NETWORK_PROTOCOLS_REFERENCE.md#_62-ssh-security).
+How access points and a wireless controller attach to the switches is in [Networking Architecture: Small- and medium-office design](NETWORKING_ARCHITECTURE_REFERENCE.md#_26-small-and-medium-office-design).
 
 Honest gap. Rapid PVST+ and BPDU filter are not named, and the wireless
 controller's GUI configuration is not covered.
@@ -301,13 +310,23 @@ What it tests. Security concepts and program elements, device access control,
 password policy, VPNs, access control lists, Layer 2 security, AAA, and
 wireless security protocols.
 
-In this library. [Network Security Architecture](NETWORK_SECURITY_ARCHITECTURE.md)
-for access control, VPNs, and network access control (NAC);
-[Wireless Security Reference: Wi-Fi Security Protocols](WIRELESS_SECURITY_REFERENCE.md#_1-wi-fi-security-protocols)
-for WPA, WPA2, and WPA3.
+In this library. The VPN, AAA, and Layer 2 sections listed under v2.0
+Domain 4, and these:
 
-Honest gap. Cisco IOS ACL configuration, as above, and configuring a WLAN in
-a wireless controller's GUI.
+| Topic | Page and section |
+|---|---|
+| User awareness and training | [Security Awareness & Human Risk Program Reference](SECURITY_AWARENESS_REFERENCE.md) |
+| Physical access control | [Physical Security Reference: Physical Security Fundamentals](PHYSICAL_SECURITY_REFERENCE.md#_1-physical-security-fundamentals) |
+| Password policy and alternatives | [Password Security Reference: Enterprise Password Policies](PASSWORD_SECURITY_REFERENCE.md#enterprise-password-policies), [MFA as Password Supplement](PASSWORD_SECURITY_REFERENCE.md#mfa-as-password-supplement) |
+| AAA concepts | [Identity & Access Management (IAM) Reference: The Four Pillars (IAAA)](IDENTITY_ACCESS_MANAGEMENT_REFERENCE.md#the-four-pillars-iaaa) |
+| Network access control (NAC) | [Network Security Architecture](NETWORK_SECURITY_ARCHITECTURE.md) |
+| Wireless security protocols | [Wireless Security Reference: Wi-Fi Security Protocols](WIRELESS_SECURITY_REFERENCE.md#_1-wi-fi-security-protocols) |
+
+Honest gap. Cisco IOS ACL configuration, as under v2.0 Domain 4; configuring
+device access with local passwords; and configuring a wireless LAN (WLAN) in
+a wireless controller's GUI. The [Security Glossary](GLOSSARY.md) does not
+define threat, vulnerability, exploit, or mitigation, the four terms in this
+domain's first topic.
 
 ### Domain 6: Automation and Programmability (10%)
 
@@ -322,7 +341,8 @@ In this library.
 [JSON format page](formats/json.md).
 
 Honest gap. AI and machine learning in network operations are not covered.
-Ansible appears in hardening and patching examples, not as a topic.
+As under v2.0 Domain 5, Ansible appears in hardening and patching sections,
+not as a tool for configuring network devices.
 
 ---
 
@@ -405,5 +425,6 @@ them.*
 - [Career Paths](/CAREER_PATHS.md)
 - [Certifications Reference](/CERTIFICATIONS.md)
 - [Hands-On Labs](/LABS.md)
+- [Security Glossary](/GLOSSARY.md)
 
 <!-- related:end -->

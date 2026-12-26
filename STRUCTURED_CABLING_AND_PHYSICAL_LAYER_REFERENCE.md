@@ -143,7 +143,6 @@ Standards and publisher pages, read 2026-11-30. The full texts of the TIA, ISO/I
 - [Networking Fundamentals](/NETWORKING_FUNDAMENTALS.md)
 - [Network Security Architecture](/NETWORK_SECURITY_ARCHITECTURE.md)
 - [Physical Security Reference](/PHYSICAL_SECURITY_REFERENCE.md)
-- [Office Network Reference Design](/OFFICE_NETWORK_REFERENCE_DESIGN.md)
 
 <!-- related:end -->
 

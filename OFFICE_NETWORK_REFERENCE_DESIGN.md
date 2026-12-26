@@ -21,7 +21,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 6 min (1,445 words at 230 words a minute)
+About 7 min (1,695 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -57,7 +57,7 @@ No review recorded yet
 
 | Page | Read it for |
 |---|---|
-| Office Network Reference Design (this page) | A worked single-office example: collapsed-core topology, a VLAN and addressing plan, and access-port protections, each linked to where the library explains it. |
+| Office Network Reference Design (this page) | A worked single-office example: collapsed-core topology, a VLAN and addressing plan, and access-layer protections, each linked to where the library explains it. |
 | [Networking Fundamentals](/NETWORKING_FUNDAMENTALS.md) | How networking works, from OSI layers to routing and DNS, explained for reasoning about attacks and detections. |
 | [Networking Architecture Reference](/NETWORKING_ARCHITECTURE_REFERENCE.md) | Designing networks: topologies, overlays, segmentation, SD-WAN and SASE, and core services. |
 | [Network Security Architecture](/NETWORK_SECURITY_ARCHITECTURE.md) | Building a segmented enterprise network: zones, firewall and IPS placement, 802.1X, and VPNs, with configuration examples. |
@@ -67,7 +67,7 @@ No review recorded yet
 <!-- meta:end -->
 
 This page assembles pieces this library explains elsewhere and links to
-them; it does not re-explain VLANs, 802.1X, firewalls, or VPNs. The topology
+them; it does not re-explain VLANs, 802.1X, or firewalls. The topology
 follows
 [Networking Architecture: Small- and medium-office design](NETWORKING_ARCHITECTURE_REFERENCE.md#_26-small-and-medium-office-design)
 (section 2.6), which carries the sources for the firewall pair, the collapsed
@@ -75,7 +75,7 @@ core, the uplinks, the gateways, and where routing happens.
 
 ## 1. Scope and assumptions
 
-This design models one example site: a single office of about 250 staff on
+This design models one example site: a single office of about 200 staff on
 three floors, with two wiring closets and one main equipment room, under one
 tenant. These sizes are this design's assumptions, not a statement about
 offices in general. Every address, VLAN ID, and count below is an example.
@@ -109,27 +109,34 @@ or cloud networking
   +----------+         +----------+         +----------+
 ```
 
-A line that crosses a rail without a `+` does not connect to it. Each access
-block is an access switch or stack; this design does not size ports. Under
-Access 1 attach user, voice, and printer ports; under Access 2, wireless
-access points (powered over Ethernet) and guest ports; under Access 3, the
-server segment. A wireless controller, where one is used, attaches to the
-core pair with its ports spread across both switches, so one switch failing
-does not isolate it (section 2.6, Wireless). This design carries device
-management in-band on its own VLAN, as section 2.6 does; for a separate
-management network instead, see
-[Out-of-Band Management Network](NETWORK_SECURITY_ARCHITECTURE.md#out-of-band-management-network).
+A line that crosses a rail without a `+` does not connect to it. Access 1 and
+Access 2 stand for the two wiring closets and Access 3 for the main equipment
+room. Each is an access switch or stack; this design does not size ports.
+Each block serves the user, phone, printer, and access-point ports nearest to
+it (the access points draw power over Ethernet), and the equipment-room block
+also serves the servers.
 
-Every row below is explained, and sourced, in section 2.6; this page links it
-as the home and claims no more than it states.
+This design uses a wireless controller, attached to the core pair with its
+ports spread across both switches, so one switch failing does not isolate it
+(section 2.6, Wireless).
+
+Device management sits on its own filtered VLAN, as in section 2.6. The
+Networking Architecture page's anti-patterns list says management should
+always be out-of-band
+([Anti-patterns](NETWORKING_ARCHITECTURE_REFERENCE.md#_7-anti-patterns-amp-pitfalls));
+this small-site example does not go that far, and
+[Out-of-Band Management Network](NETWORK_SECURITY_ARCHITECTURE.md#out-of-band-management-network)
+describes the separate network.
+
+Each row below is explained and sourced in section 2.6.
 
 | Component | Role | What makes it redundant | In the library |
 |---|---|---|---|
 | Two provider circuits | the site's two internet links | two circuits from two providers; surviving the loss of one is configured on the firewall | [2.6, Internet edge](NETWORKING_ARCHITECTURE_REFERENCE.md#_26-small-and-medium-office-design) |
 | Firewall pair | the single policy and NAT boundary to the internet | run as one high-availability group, active / passive | [2.6, Internet edge](NETWORKING_ARCHITECTURE_REFERENCE.md#_26-small-and-medium-office-design) |
-| Collapsed-core pair | the Layer 3 aggregation point and the one routing point | two switches paired to act as one logical switch | [2.6, Collapsed core](NETWORKING_ARCHITECTURE_REFERENCE.md#_26-small-and-medium-office-design) |
-| Access switches | where endpoints, phones, printers, and APs attach | each dual-homes, one uplink to each core, bundled as one channel | [2.6, Access and uplinks](NETWORKING_ARCHITECTURE_REFERENCE.md#_26-small-and-medium-office-design) |
-| Default gateways | the first hop for every VLAN | the gateway survives the loss of one core switch | [2.6, First-hop redundancy](NETWORKING_ARCHITECTURE_REFERENCE.md#_26-small-and-medium-office-design) |
+| Collapsed-core pair | the Layer 3 aggregation point and the one routing point | two switches paired so that the access switches see one switch | [2.6, Collapsed core](NETWORKING_ARCHITECTURE_REFERENCE.md#_26-small-and-medium-office-design) |
+| Access switches | where endpoints, phones, printers, and APs attach | its uplinks: one to each core switch, bundled as one channel | [2.6, Access and uplinks](NETWORKING_ARCHITECTURE_REFERENCE.md#_26-small-and-medium-office-design) |
+| Default gateways | the first hop for every VLAN | the pair itself when it is a stack; a first-hop gateway feature when it is a multi-chassis LAG pair | [2.6, First-hop redundancy](NETWORKING_ARCHITECTURE_REFERENCE.md#_26-small-and-medium-office-design) |
 
 ## 3. VLAN and addressing plan
 
@@ -137,78 +144,105 @@ Each role gets its own VLAN and subnet, routed and filtered at the collapsed
 core (section 2.6). The VLAN IDs follow this library's example scheme in
 [Network Security Architecture: VLAN Design for Enterprise](NETWORK_SECURITY_ARCHITECTURE.md#vlan-design-for-enterprise);
 the wireless-infrastructure VLAN uses an ID that scheme leaves free. All
-subnets are examples from one site block, 10.10.0.0/16, in the private space
-RFC 1918 reserves (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16).
+subnets are examples from one site block, 10.10.0.0/16, in the private
+address space RFC 1918 lists (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16).
 
 This design assumes two devices per staff member, a wired workstation and a
-wireless device, both on the Users VLAN: 2 x 250 = 500 addresses, which a /23
-(510 usable) holds. It assumes one desk phone per staff member on the Voice
-VLAN: 250 addresses, which a /24 (254 usable) holds. Hosts on the user,
-voice, printer, and guest VLANs get addresses by DHCP; because each gateway
-sits on the core pair and the DHCP server sits on the Servers VLAN, a relay
-agent on the gateway forwards DHCP between them. RFC 2131 defines a relay
-agent as a host or router that passes DHCP messages between clients and
-servers.
+wireless device, both on the Users VLAN: 2 x 200 = 400 addresses. A /23 has
+510 usable addresses, so more than 100 stay spare after the gateway's own
+addresses. It assumes one desk phone per staff member on the VoIP VLAN: 200
+addresses. A /24 has 254 usable addresses, so about 50 stay spare.
 
-| Role | VLAN | Example subnet | Default gateway | How hosts get addresses | Traffic policy (direction stated) |
-|---|---|---|---|---|---|
-| Management | 10 | 10.10.10.0/24 (254 usable) | 10.10.10.1 on the core pair | Static | The core permits management inbound only from named admin hosts; it denies every other VLAN inbound |
-| Servers | 20 | 10.10.20.0/24 (254 usable) | 10.10.20.1 | Static | The core permits the Users and Printers VLANs inbound to named server addresses; servers do not initiate to user VLANs |
-| Users | 30 | 10.10.30.0/23 (510 usable) | 10.10.30.1 | DHCP, relayed to a server on the Servers VLAN | The core permits users outbound to the internet and inbound to named server addresses; staff wireless devices join this VLAN |
-| Printers | 40 | 10.10.40.0/24 (254 usable) | 10.10.40.1 | DHCP reservations | The core permits the Users and Servers VLANs inbound; printers do not initiate to other VLANs |
-| VoIP | 50 | 10.10.50.0/24 (254 usable) | 10.10.50.1 | DHCP | The core permits phones to reach the telephony service; it denies the User and Server VLANs |
-| Wireless infrastructure | 55 | 10.10.55.0/24 (254 usable) | 10.10.55.1 | Static | The core permits the access points outbound to the controller and the Management VLAN; it denies every user VLAN |
-| Guest | 60 | 10.10.60.0/24 (254 usable) | 10.10.60.1 | DHCP | The core permits guests outbound to the internet; it denies every internal VLAN |
+Wireless devices reach their VLAN through the controller. Each access point
+sits on an access port in the Wireless infrastructure VLAN and tunnels client
+traffic to the controller, which places staff devices on the Users VLAN and
+visitors' devices on the Guest VLAN.
+[Wireless LAN Architecture](NETWORKING_FUNDAMENTALS.md#wireless-lan-architecture-controllers-capwap-and-ap-modes)
+describes the tunnel protocol Cisco uses, CAPWAP.
 
-The subnets do not overlap and their usable counts are checked in the pull
-request.
+Hosts on the Users, Printers, VoIP, and Guest VLANs get addresses by DHCP.
+Each gateway sits on the core pair and the DHCP server sits on the Servers
+VLAN, so a relay agent on the gateway forwards DHCP between them. RFC 2131
+(section 1.5) defines a relay agent as "an Internet host or router that
+passes DHCP messages between DHCP clients and DHCP servers."
+
+| Role | VLAN | Example subnet | Default gateway | Addressing |
+|---|---|---|---|---|
+| Management | 10 | 10.10.10.0/24 (254 usable) | 10.10.10.1 | Static |
+| Servers | 20 | 10.10.20.0/24 (254 usable) | 10.10.20.1 | Static |
+| Users | 30 | 10.10.30.0/23 (510 usable) | 10.10.30.1 | DHCP |
+| Printers | 40 | 10.10.40.0/24 (254 usable) | 10.10.40.1 | DHCP reservations |
+| VoIP | 50 | 10.10.50.0/24 (254 usable) | 10.10.50.1 | DHCP |
+| Wireless infrastructure | 55 | 10.10.55.0/24 (254 usable) | 10.10.55.1 | Static |
+| Guest | 60 | 10.10.60.0/24 (254 usable) | 10.10.60.1 | DHCP |
+
+Every gateway is an address on the core pair. The subnets do not overlap.
+The plan leaves out the subnet that links the core pair to the firewall pair.
+
+The core pair filters between the VLANs, and the firewall pair controls what
+reaches the internet (section 2.6). The table below gives each role's main
+rule: the starting point for a rule set, not the whole of one. One exception
+applies to every row: a VLAN that uses DHCP also reaches the DHCP server.
+
+| Role | Main rule |
+|---|---|
+| Management | Reached only from administration hosts with fixed addresses. The switches reach the 802.1X authentication server on the Servers VLAN. |
+| Servers | Offers named services to the Users VLAN and does not start conversations with it. |
+| Users | Reaches the internet, named services on the Servers VLAN, and the Printers VLAN. |
+| Printers | Reached from the Users and Servers VLANs; starts no conversations of its own. |
+| VoIP | Reaches only the telephony service: a call server on the Servers VLAN, or a hosted service through the firewall pair. |
+| Wireless infrastructure | Holds the access points and the controller's interface to them. Reached otherwise only from the administration hosts. |
+| Guest | Reaches the internet only. |
 
 ## 4. Access-layer protections
 
-Each access port carries one or more of these protections. Six of the eight
-rows cite Cisco documentation and use Cisco's feature names; this page does
-not survey other vendors' names for the same mechanisms. Each row states only
-what its cited source states; where a cell reads "MAC flooding" or "rogue
-DHCP server", that framing is this library's, carried through the library
-link, not the vendor's word. The address plan here is IPv4 only, a design
-choice ([Networking Architecture: IPv6](NETWORKING_ARCHITECTURE_REFERENCE.md#_38-ipv6));
-the RA-guard row is kept because RFC 7123 notes that most operating systems
-enable IPv6 by default, so an IPv4-only network is likely IPv6-enabled.
+Seven of these protections are set on the access switches, on ports or on
+VLANs; root guard is set on the core pair. Six of the eight rows cite Cisco
+documentation and use
+Cisco's feature names; this page does not survey other vendors' names for
+the same mechanisms. Each row states only what its cited source states. "MAC
+flooding" and "rogue DHCP server" in the library column are this library's
+terms, not Cisco's.
+
+The address plan here is IPv4 only, to keep the example short; the library's
+own position is that new builds plan IPv6 too
+([Networking Architecture: IPv6](NETWORKING_ARCHITECTURE_REFERENCE.md#_38-ipv6)).
+The RA-guard row is included because RFC 7123 (section 2) notes that most
+popular operating systems ship with IPv6 enabled by default, so much of an
+IPv4-only network's infrastructure is likely IPv6-enabled.
 
 | Protection | Where this design sets it | What its source says it does | In the library | Source |
 |---|---|---|---|---|
-| 802.1X | on access ports facing endpoints | restricts a LAN port to secure communication between authenticated and authorized devices | [802.1X Implementation](NETWORK_SECURITY_ARCHITECTURE.md#_8021x-implementation), with configuration | IEEE, 802.1X-2020 |
-| Port security | on access ports | a secure port does not forward frames whose source address is outside its defined set (default one address; violation shuts the port down) | the MAC-flooding mitigation in [MAC Addresses](NETWORKING_FUNDAMENTALS.md#mac-addresses), not a standalone section | Cisco, Catalyst 9300 Port Security |
-| DHCP snooping | on access VLANs, trusting only uplink ports | validates DHCP messages from untrusted sources and filters invalid ones; every DHCP server must sit on a trusted interface | [7.6 DHCP Attacks and Snooping](NETWORK_PROTOCOLS_REFERENCE.md#_76-dhcp-attacks-and-snooping), with configuration and the "rogue DHCP server" framing | Cisco, FHS and SISF DHCP Snooping |
-| Dynamic ARP Inspection | on access VLANs, using the DHCP-snooping bindings | intercepts, logs, and discards ARP packets with invalid IP-to-MAC bindings | [7.5 ARP Spoofing and Dynamic ARP Inspection](NETWORK_PROTOCOLS_REFERENCE.md#_75-arp-spoofing-and-dynamic-arp-inspection), with configuration | Cisco, FHS and SISF Dynamic ARP Inspection |
-| BPDU guard | on PortFast access ports | a BPDU on a PortFast port signals an invalid configuration, such as an unauthorized device, and the port goes error-disabled | [7.3 Spanning Tree Security](NETWORK_PROTOCOLS_REFERENCE.md#_73-spanning-tree-security) | Cisco, Catalyst 9300 Optional Spanning-Tree Features |
-| Root guard | on the core pair's ports facing the access switches | places the interface in the root-inconsistent (blocked) state so a switch cannot become the STP root | [7.3 Spanning Tree Security](NETWORK_PROTOCOLS_REFERENCE.md#_73-spanning-tree-security) | Cisco, Catalyst 9300 Optional Spanning-Tree Features |
-| Storm control | on access ports | prevents a LAN from being disrupted by a broadcast, multicast, or unicast storm | commands only, in [VLAN Design for Enterprise](NETWORK_SECURITY_ARCHITECTURE.md#vlan-design-for-enterprise) | Cisco, Catalyst 9400 Port-Based Traffic Control |
+| 802.1X | on access ports whose endpoints can authenticate | limits use of a LAN port to authenticated and authorized devices communicating securely | [802.1X Implementation](NETWORK_SECURITY_ARCHITECTURE.md#_8021x-implementation), with configuration | IEEE, 802.1X-2020 |
+| Port security | on access ports that do not run 802.1X | a secure port does not forward frames whose source address is outside its defined set; the default is one address and a violation shuts the port down. Cisco recommends against enabling it on an 802.1X port, and says to allow two addresses where the port also has a voice VLAN | the MAC-flooding mitigation in [MAC Addresses](NETWORKING_FUNDAMENTALS.md#mac-addresses), not a standalone section | Cisco, Catalyst 9300 Port Security |
+| DHCP snooping | on the VLANs whose hosts use DHCP (Users, Printers, VoIP, Guest), trusting only the uplink ports, where the relayed replies arrive | validates DHCP messages from untrusted sources and filters invalid ones; DHCP servers must be reached through trusted interfaces | [7.6 DHCP Attacks and Snooping](NETWORK_PROTOCOLS_REFERENCE.md#_76-dhcp-attacks-and-snooping), with configuration and the "rogue DHCP server" framing | Cisco, FHS and SISF DHCP Snooping |
+| Dynamic ARP Inspection | on the same four VLANs, with the uplink ports trusted, using the DHCP-snooping bindings | checks ARP packets against known IP-to-MAC bindings, then drops and logs the ones that do not match; for hosts with static addresses it can check against ARP ACLs instead | [7.5 ARP Spoofing and Dynamic ARP Inspection](NETWORK_PROTOCOLS_REFERENCE.md#_75-arp-spoofing-and-dynamic-arp-inspection), with configuration | Cisco, FHS and SISF Dynamic ARP Inspection |
+| BPDU guard | on PortFast access ports | a BPDU on a PortFast port signals an invalid configuration, such as an unauthorized device, and the port goes error-disabled | [7.3 Spanning Tree Security](NETWORK_PROTOCOLS_REFERENCE.md#_73-spanning-tree-security), with configuration | Cisco, Catalyst 9300 Optional Spanning-Tree Features |
+| Root guard | on the core pair's ports facing the access switches | blocks the port (root-inconsistent state) when the switch behind it would otherwise become the root or sit on the path to it | [7.3 Spanning Tree Security](NETWORK_PROTOCOLS_REFERENCE.md#_73-spanning-tree-security), with configuration | Cisco, Catalyst 9300 Optional Spanning-Tree Features |
+| Storm control | on access ports | stops a storm of broadcast, multicast, or unicast frames on one port from disrupting the rest of the LAN | commands only, in [VLAN Design for Enterprise](NETWORK_SECURITY_ARCHITECTURE.md#vlan-design-for-enterprise) | Cisco, Catalyst 9300 Port-Based Traffic Control |
 | IPv6 RA guard | on access ports | an L2 device identifies invalid Router Advertisements and blocks them | [1.6 IPv6 Security](NETWORK_PROTOCOLS_REFERENCE.md#_16-ipv6-security), with configuration | IETF, RFC 6105 |
 
 ## Sources
 
-Each source was read today, 2026-12-26, by a plain request (direct fetch).
+Each source was read on 2026-12-26.
 
-- IANA/IETF, RFC 1918, Address Allocation for Private Internets, https://www.rfc-editor.org/rfc/rfc1918 (plain request).
-- IETF, RFC 2131, Dynamic Host Configuration Protocol, https://www.rfc-editor.org/rfc/rfc2131 (plain request).
-- IETF, RFC 6105, IPv6 Router Advertisement Guard, https://www.rfc-editor.org/rfc/rfc6105 (plain request).
-- IETF, RFC 7123, Security Implications of IPv6 on IPv4 Networks, https://www.rfc-editor.org/rfc/rfc7123 (plain request).
-- IEEE, 802.1X-2020, Port-Based Network Access Control, https://standards.ieee.org/ieee/802.1X/7345/ (plain request).
-- Cisco, Catalyst 9300 Security Configuration Guide, IOS XE 17.12.x, Port Security, https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg/port_security.html (plain request).
-- Cisco, FHS and SISF Configuration Guide, DHCP Snooping, https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/fhs-sisf/fhs-and-sisf-configuration-guide/dhcp-snooping.html (plain request).
-- Cisco, FHS and SISF Configuration Guide, Dynamic ARP Inspection, https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/fhs-sisf/fhs-and-sisf-configuration-guide/dynamic-arp-inspection.html (plain request).
-- Cisco, Catalyst 9300 Layer 2 Configuration Guide, IOS XE 17.12.x (July 28, 2023), Configuring Optional Spanning-Tree Features, https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/lyr2/b_1712_lyr2_9300_cg/configuring_optional_spanning_tree_features.html (plain request).
-- Cisco, Catalyst 9400 Security Configuration Guide, IOS XE 17.15.x, Port-Based Traffic Control, https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9400/software/release/17-15/configuration_guide/sec/b_1715_sec_9400_cg/configuring_port_based_traffic_control.html (plain request).
+- IETF, [RFC 1918, Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918), section 3.
+- IETF, [RFC 2131, Dynamic Host Configuration Protocol](https://www.rfc-editor.org/rfc/rfc2131), section 1.5.
+- IETF, [RFC 6105, IPv6 Router Advertisement Guard](https://www.rfc-editor.org/rfc/rfc6105), section 1.
+- IETF, [RFC 7123, Security Implications of IPv6 on IPv4 Networks](https://www.rfc-editor.org/rfc/rfc7123), section 2.
+- IEEE, [802.1X-2020, Port-Based Network Access Control](https://standards.ieee.org/ieee/802.1X/7345/): the standard's listing page; the full text was not read.
+- Cisco, [Port Security](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg/port_security.html), Security Configuration Guide, IOS XE 17.12.x, Catalyst 9300 (updated July 28, 2023).
+- Cisco, [DHCP Snooping](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/fhs-sisf/fhs-and-sisf-configuration-guide/dhcp-snooping.html), FHS and SISF Configuration Guide (updated September 28, 2026).
+- Cisco, [Dynamic ARP Inspection](https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/sec-crypto/fhs-sisf/fhs-and-sisf-configuration-guide/dynamic-arp-inspection.html), FHS and SISF Configuration Guide (updated September 28, 2026).
+- Cisco, [Configuring Optional Spanning-Tree Features](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/lyr2/b_1712_lyr2_9300_cg/configuring_optional_spanning_tree_features.html), Layer 2 Configuration Guide, IOS XE 17.12.x, Catalyst 9300 (updated July 28, 2023).
+- Cisco, [Port-Based Traffic Control](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg/configuring_port_based_traffic_control.html), Security Configuration Guide, IOS XE 17.12.x, Catalyst 9300 (updated July 28, 2023).
 
 The topology, the firewall pair, the collapsed core, the uplinks, and the
 gateways are sourced in section 2.6 and are not re-cited here.
 
-*This page is a worked example, not a real network: no real organisation,
-building, equipment, or address. Cisco, Catalyst, Aruba, and other names are
-the trademarks of their owners; naming a feature is not an endorsement.
-Verify any vendor behaviour against the vendor's current documentation before
-relying on it.*
+*This page is a worked example, not a real network: no real organization,
+building, or address. Check any vendor behavior against the vendor's current
+documentation before relying on it.*
 
 <!-- related:start (written by scripts/build_crosslinks.py; do not edit) -->
 
@@ -217,6 +251,7 @@ relying on it.*
 - Domain: [Network security](/hubs/network-security.md)
 - [Networking Architecture Reference](/NETWORKING_ARCHITECTURE_REFERENCE.md)
 - [Network Security Architecture](/NETWORK_SECURITY_ARCHITECTURE.md)
-- [Structured Cabling and Physical Layer Reference](/STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md)
+- [Networking Fundamentals](/NETWORKING_FUNDAMENTALS.md)
+- [Network Protocols Reference](/NETWORK_PROTOCOLS_REFERENCE.md)
 
 <!-- related:end -->

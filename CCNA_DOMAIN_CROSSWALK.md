@@ -21,7 +21,7 @@ Beginner to intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,314 words at 230 words a minute)
+About 10 min (2,364 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -69,10 +69,12 @@ Each domain below gets one of three depths, counted on the domain's numbered
 topics. **Deep**: every topic has a section listed under **In this library**
 and no gap is named. **Solid**: more than half of the topics have a listed
 section, and the main gaps are named. **Partial**: half or fewer have a
-listed section. No domain reaches Deep. A v1.1 topic that is also on the v2.0
-list counts the sections listed under v2.0. A listed section explains the
-topic or part of it; it may not show the Cisco configuration an exam item
-asks for.
+listed section. No domain reaches Deep.
+
+For a v1.1 topic that is also on the v2.0 list, the sections listed under
+v2.0 count. A listed section explains the topic or part of it; it may not
+show the Cisco configuration an exam item asks for. A link inside an
+**Honest gap** paragraph does not count as a listed section.
 
 Domain names and weights are Cisco's, read from the exam-topics pages on
 2026-12-26; the main gaps behind each grade are named under each domain
@@ -233,8 +235,9 @@ agentic AI in [AI / ML System Architecture: Agentic architecture & MCP](AI_ARCHI
 and prompt writing in [Prompt Engineering for Security Work](ai-tooling/PROMPT_ENGINEERING_FOR_SECURITY.md),
 neither with a network-operations example. Syslog appears across the library
 as a log source, but its facilities and severity levels are not explained.
-Ansible appears in hardening and patching sections, such as [Ansible Security Hardening](DEVSECOPS_REFERENCE.md#ansible-security-hardening),
-not as a tool for configuring network devices.
+Ansible is named as a network-automation tool in [Networking Architecture: Tools & further reading](NETWORKING_ARCHITECTURE_REFERENCE.md#_9-tools-amp-further-reading),
+and its playbooks appear for patching and hardening hosts, as in [Ansible Multi-OS Patching](VULNERABILITY_MANAGEMENT_REFERENCE.md#ansible-multi-os-patching);
+no page shows a playbook for a network device.
 
 ---
 
@@ -249,7 +252,9 @@ apply.
 What it tests. Components, topologies, cabling, TCP/IP, IPv4 and IPv6
 addressing, wireless principles, virtualization, and switching concepts.
 
-In this library. [Networking Fundamentals: TCP/IP Deep Dive](NETWORKING_FUNDAMENTALS.md#tcpip-deep-dive)
+In this library. The wireless, virtualization, and client-connectivity
+sections listed under v2.0 Domain 1, and these:
+[Networking Fundamentals: TCP/IP Deep Dive](NETWORKING_FUNDAMENTALS.md#tcpip-deep-dive)
 and [IPv4 Subnetting](NETWORKING_FUNDAMENTALS.md#ipv4-subnetting-complete-reference);
 topologies in [Networking Architecture: Reference architectures](NETWORKING_ARCHITECTURE_REFERENCE.md#_2-reference-architectures-amp-patterns);
 cabling types in [Structured Cabling and Physical Layer Reference](STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md#copper);
@@ -319,7 +324,7 @@ Domain 4, and these:
 | Physical access control | [Physical Security Reference: Physical Security Fundamentals](PHYSICAL_SECURITY_REFERENCE.md#_1-physical-security-fundamentals) |
 | Password policy and alternatives | [Password Security Reference: Enterprise Password Policies](PASSWORD_SECURITY_REFERENCE.md#enterprise-password-policies), [MFA as Password Supplement](PASSWORD_SECURITY_REFERENCE.md#mfa-as-password-supplement) |
 | AAA concepts | [Identity & Access Management (IAM) Reference: The Four Pillars (IAAA)](IDENTITY_ACCESS_MANAGEMENT_REFERENCE.md#the-four-pillars-iaaa) |
-| Network access control (NAC) | [Network Security Architecture](NETWORK_SECURITY_ARCHITECTURE.md) |
+| Network access control (NAC) | [Network Security Architecture: Network Access Control (NAC)](NETWORK_SECURITY_ARCHITECTURE.md#network-access-control-nac) |
 | Wireless security protocols | [Wireless Security Reference: Wi-Fi Security Protocols](WIRELESS_SECURITY_REFERENCE.md#_1-wi-fi-security-protocols) |
 
 Honest gap. Cisco IOS ACL configuration, as under v2.0 Domain 4; configuring
@@ -341,8 +346,8 @@ In this library.
 [JSON format page](formats/json.md).
 
 Honest gap. AI and machine learning in network operations are not covered.
-As under v2.0 Domain 5, Ansible appears in hardening and patching sections,
-not as a tool for configuring network devices.
+As under v2.0 Domain 5, Ansible is named as a network-automation tool, but
+no page shows a playbook for a network device.
 
 ---
 

@@ -17,7 +17,7 @@ Beginner to intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 41 min (9,493 words at 230 words a minute)
+About 42 min (9,772 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -32,7 +32,7 @@ You need to reason about which OSI layer an attack lives at and what control sto
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, added, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
@@ -40,9 +40,9 @@ You need to reason about which OSI layer an attack lives at and what control sto
 [Network Attacks Reference](NETWORK_ATTACKS_REFERENCE.md), [Network Defense Reference](NETWORK_DEFENSE_REFERENCE.md), [Network Protocols Reference](NETWORK_PROTOCOLS_REFERENCE.md), [Packet Analysis Reference](PACKET_ANALYSIS_REFERENCE.md)
 
 </td></tr>
-<tr><th scope="row" align="left" valign="top">Added</th><td>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-12-26, added Link Aggregation, Voice VLAN, Discovery Protocols, administrative distance and floating static routes, and First-Hop Redundancy subsections, each cited to its IEEE, RFC or Cisco source ([#580](https://github.com/TeamStarWolf/TeamStarWolf/pull/580))
+2026-10-12, revoked IDs re-keyed: T1465 to T1638, T1562.004 to T1686 ([#88](https://github.com/TeamStarWolf/TeamStarWolf/pull/88), ATT&CK v19.2)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
@@ -744,9 +744,9 @@ ATT&CK: T1565, Data Manipulation (STP manipulation enables traffic interception)
 
 Link aggregation bundles several parallel physical links into one logical link, so a MAC client treats the group as a single higher-bandwidth connection that survives the loss of a member. The IEEE standardizes it as IEEE 802.1AX (current edition IEEE 802.1AX-2020, "Link Aggregation"). Its negotiation protocol is LACP, which Cisco documents under IEEE 802.3ad and whose bundle Cisco calls an EtherChannel. A port in LACP active mode starts the negotiation and a port in passive mode only responds, so at least one end must be active. Cisco's proprietary PAgP is an alternative to LACP.
 
-Member ports must share compatible settings. Cisco groups them only when speed, duplex, native VLAN, allowed VLAN range, and trunk status and type all match, and it suspends a port that is not compatible. Traffic is spread over the members by a hash: a Layer 2 EtherChannel defaults to hashing source and destination MAC addresses, and a Layer 3 EtherChannel defaults to source and destination IP addresses. A Catalyst bundle carries up to eight active members, with up to eight more held in hot standby.
+Member ports must share compatible settings. Cisco groups them based on parameters such as speed, duplex mode, native VLAN, and trunking status and type, and suspends a port that is not compatible. Traffic is spread across the members by a load-balancing method: a Layer 2 EtherChannel defaults to source and destination MAC addresses, and a Layer 3 EtherChannel defaults to source and destination IP addresses. An EtherChannel can carry up to eight compatibly configured ports; with LACP, up to sixteen can be configured, eight active and eight held in hot standby.
 
-From an attacker's view, an aggregated link is still a single trust boundary. A member added through an unused, unsecured switch port joins the bundle and sees its traffic, so the controls that protect a single uplink (port security, 802.1X, shutting unused ports) apply to every member, and a bundle should never silently cross an untrusted path.
+From an attacker's view, an aggregated link is still a single trust boundary, but a port does not join a bundle on its own. It joins only when configured into the channel group, and with LACP or PAgP only after it negotiates with a compatible partner. Cisco notes that a port that is an active or not-yet-active EtherChannel member cannot be configured as an IEEE 802.1X port, so 802.1X does not protect the member links themselves. Keep members on physically controlled paths, shut unused switch ports, and prefer LACP over the static `on` mode, which brings a port up without negotiating.
 
 ---
 
@@ -754,15 +754,15 @@ From an attacker's view, an aggregated link is still a single trust boundary. A 
 
 A voice VLAN lets one access port serve an IP phone and the PC behind it on two separate VLANs: a data VLAN for the PC and a voice VLAN for the phone. Cisco supports the voice VLAN only on access ports, not trunk ports. The switch tells the phone which VLAN to use for voice: Cisco signals it with CDP, and the vendor-neutral path is LLDP-MED, whose network-policy information carries the voice VLAN id and priority. Voice and data then stay logically apart on the same cable.
 
-From a security view, that access port now carries two VLANs, which widens what a device on the port can reach if the phone or its link is untrusted. The switch also advertises the voice VLAN over CDP or LLDP-MED, so an attacker on the port learns a valid voice VLAN id to target, for example by tagging frames into it. Treat the phone and the PC port behind it as separate trust levels and advertise only what the phone needs.
+From a security view, that access port now carries two VLANs, which widens what a device on the port can reach if the phone or its link is untrusted. Because the switch advertises the voice VLAN over CDP or LLDP-MED, a device on the port can learn a valid voice VLAN id. Treat the phone and the PC port behind it as separate trust levels and advertise only what the phone needs.
 
 ---
 
 ### Discovery Protocols (CDP and LLDP)
 
-Link-layer discovery protocols let directly connected devices announce themselves. Cisco Discovery Protocol (CDP) is Cisco's Layer 2 protocol; its vendor-neutral counterpart is the Link Layer Discovery Protocol (LLDP), standardized as IEEE 802.1AB ("Station and Media Access Control Connectivity Discovery," current base edition IEEE 802.1AB-2016). LLDP-MED extends LLDP for endpoints such as IP phones, which is the path the voice VLAN uses above.
+Link-layer discovery protocols let directly connected devices announce themselves. Cisco Discovery Protocol (CDP) is Cisco's Layer 2 protocol; its vendor-neutral counterpart is the Link Layer Discovery Protocol (LLDP), standardized as IEEE 802.1AB ("Station and Media Access Control Connectivity Discovery," current edition IEEE 802.1AB-2026, which supersedes IEEE 802.1AB-2016). LLDP-MED extends LLDP for endpoints such as IP phones, which is the path the voice VLAN uses above.
 
-CDP advertises a device's identifier, the connected local interface, platform type, device capabilities (router, switch, or host), its software version, and its IP address, and CDPv2 adds VLAN details. That is useful inventory for an operator and equally useful reconnaissance for anyone on the segment, who can read make, model, software version, and management address straight off the wire. Disable discovery where it is not needed, especially on edge and untrusted ports: Cisco turns CDP off globally with `no cdp run` or per interface with `no cdp enable`, and turns LLDP off per interface with `no lldp transmit` and `no lldp receive`.
+CDP advertises a device's identifier, the connected local interface, platform type, device capabilities (router, switch, or host), its software version, and its IP address, and CDPv2 adds VLAN details. That is useful inventory for an operator and equally useful reconnaissance for anyone on the segment, who can read make, model, software version, and IP address straight off the wire. Disable discovery where it is not needed, especially on edge and untrusted ports. Cisco turns CDP off globally with `no cdp run` or per interface with `no cdp enable`, and turns LLDP off per interface with `no lldp transmit` and `no lldp receive`. One exception: Cisco's voice-VLAN guide says CDP must stay enabled on a port serving a Cisco IP phone, because the switch uses it to tell the phone its voice VLAN.
 
 ---
 
@@ -800,7 +800,7 @@ steals traffic for that /24 subnet.
 
 ### Administrative Distance and Floating Static Routes
 
-Longest prefix match, above, chooses between routes to different prefixes. When two different sources offer a route to the same prefix, the router first ranks the sources by a trust value Cisco calls administrative distance (AD): the lower the AD, the more trusted the source, and that source's route is installed. So if OSPF (110) and EIGRP (90) both learn the same prefix, the router keeps the EIGRP route. Cisco's default distances include:
+Longest prefix match, above, chooses between routes to different prefixes. When several sources advertise a route to the same network and prefix length, the router ranks the sources by a trust value Cisco calls administrative distance (AD). The lower the AD, the more trusted the source, and that source's route is installed. So if OSPF (110) and EIGRP (90) both learn the same prefix, the router keeps the EIGRP route. Cisco's default distances include:
 
 | Source | Cisco default AD |
 | --- | --- |
@@ -812,17 +812,21 @@ Longest prefix match, above, chooses between routes to different prefixes. When 
 | IS-IS | 115 |
 | RIP | 120 |
 | Internal BGP | 200 |
-| Unknown or not installed | 255 |
+| Unknown | 255 |
 
-A floating static route uses AD on purpose. Cisco defines it as a static route configured with an administrative distance higher than the primary route, so it stays out of the routing table until the primary route is withdrawn, then takes over as a backup path. From a security and reliability view, AD decides which source wins for a given prefix, so a more-trusted but attacker-influenced source, such as a spoofed dynamic adjacency or a static route injected at AD 1, can displace the legitimate route.
+A distance of 255 is a special case: Cisco does not consider a route at AD 255 reliable and does not install it in the routing table.
+
+A floating static route uses AD on purpose. Cisco defines it as a static route configured with an administrative distance higher than the primary route, so it stays out of the routing table until the primary route is withdrawn, then takes over as a backup path. From a security and reliability view, AD decides which source wins for a given prefix. A more-trusted but attacker-influenced source can displace the legitimate route: for example, a route learned over a forged routing adjacency in a lower-distance protocol, or a static route added by someone with configuration access.
 
 ---
 
 ### First-Hop Redundancy (FHRP)
 
-Hosts usually have a single default gateway, so if that router fails the segment loses its way off the subnet. First-hop redundancy protocols let several routers share one virtual IP and MAC as the gateway and elect an active forwarder that the standbys replace on failure. The open standard is the Virtual Router Redundancy Protocol (VRRP); its current specification, RFC 9568 (2024), defines VRRP version 3 for IPv4 and IPv6 and obsoletes RFC 5798. Cisco's equivalents are HSRP (published as the informational RFC 2281) and GLBP, which is Cisco-proprietary and also shares the forwarding load across the group instead of leaving the backups idle.
+Hosts usually have a single default gateway, so if that router fails the segment loses its way off the subnet. First-hop redundancy protocols let several routers back up one gateway address. With HSRP and VRRP, one active router answers for a virtual IP and MAC while the standbys wait to take over on failure. The open standard is the Virtual Router Redundancy Protocol (VRRP); its current specification, RFC 9568 (2024), defines VRRP version 3 for IPv4 and IPv6 and obsoletes RFC 5798. Cisco's HSRP is published as the informational RFC 2281. Cisco's GLBP instead shares the forwarding load: one active virtual gateway hands out up to four virtual MAC addresses, one per member, so several routers forward at once behind a single virtual IP.
 
-From a security view, whoever wins the election owns the gateway, so an attacker who can join it or send superior messages can become the forwarder and intercept the segment's off-link traffic. Authentication is the main defence and it differs by protocol: RFC 9568 states that "VRRP for IPvX does not currently include any type of authentication," while Cisco's HSRP and GLBP support an MD5 authentication key (HSRP also a plain-text one) that Cisco says protects against spoofed hello packets. Prefer an authenticated FHRP and restrict which ports may take part in the election.
+From a security view, whoever wins the election owns the gateway. Cisco's HSRP documentation frames the risk as denial of service: a host that sends spoofed HSRP hellos with a higher priority can push the real active router out. By the same reasoning, an attacker who becomes the active forwarder would then see the segment's off-link traffic.
+
+Authentication is the main defence, and the schemes differ by protocol. RFC 9568 states that "VRRP for IPvX does not currently include any type of authentication." Cisco's GLBP lists three schemes (none, plain text, and MD5), and HSRP lists plain text, the default type, and MD5. Cisco says MD5 gives greater security than plain text and protects against spoofing software. Prefer an authenticated FHRP, and RFC 9568 section 9 notes you can also filter VRRP messages on the switch ports that face end hosts.
 
 ---
 
@@ -1784,13 +1788,13 @@ Zero Trust overlay principle:
 
 ## Sources
 
-These sources were read for the subsections added in this update (Link Aggregation, Voice VLAN, Discovery Protocols, Administrative Distance and Floating Static Routes, and First-Hop Redundancy); they do not cover the rest of this page. All read 2026-12-26.
+These sources were read for the subsections added in this update (Link Aggregation, Voice VLAN, Discovery Protocols, Administrative Distance and Floating Static Routes, and First-Hop Redundancy); they do not cover the rest of this page. The IEEE standards listings and the Cisco configuration guides below were read in the browser pane, and the RFCs by direct request. All read 2026-12-26.
 
-- Link aggregation and LACP: IEEE 802.1AX-2020, "Link Aggregation," at the IEEE SA standards listing (searched at <https://standards.ieee.org/search/?q=802.1AX>); the EtherChannel name, LACP active and passive modes, the speed, duplex, and VLAN match, the source and destination MAC and IP load distribution, and the eight-member active limit from Cisco's EtherChannel configuration guide (<https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/etherchannel/etherchannel-configuration-guide/m_ethernetchannel.html>).
+- Link aggregation and LACP: IEEE 802.1AX-2020, "Link Aggregation," at the IEEE SA standards listing (<https://standards.ieee.org/ieee/802.1AX/6768/>); the EtherChannel name, LACP active and passive modes, the speed, duplex, native VLAN, and trunk match, the source and destination MAC and IP load distribution, the eight active and up-to-sixteen configured (LACP) member limits, and the rule that an active or not-yet-active EtherChannel member cannot be configured as an IEEE 802.1X port, from Cisco's EtherChannel configuration guide (<https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/etherchannel/etherchannel-configuration-guide/m_ethernetchannel.html>).
 - Voice VLAN: the data-plus-voice access port and the CDP signalling from Cisco's voice-VLAN configuration guide (<https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-9/configuration_guide/vlan/b_179_vlan_9300_cg/configuring_voice_vlans.html>); the LLDP-MED network-policy path from Cisco's LLDP guide (below).
-- Discovery protocols: LLDP as IEEE 802.1AB (base edition IEEE 802.1AB-2016), at the IEEE SA standards listing (searched at <https://standards.ieee.org/search/?q=802.1AB>); the CDP fields and the `no cdp run` and `no cdp enable` commands from Cisco's CDP configuration guide (<https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/cdp-lldp-mac-udld/cdp-lldp-mac-udld-configuration-guide/configure-cdp.html>); LLDP, LLDP-MED, and the `no lldp transmit` and `no lldp receive` commands from Cisco's LLDP configuration guide (<https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg/configuring_lldp__lldp_med__and_wired_location_service.html>).
+- Discovery protocols: LLDP as IEEE 802.1AB, current edition IEEE 802.1AB-2026 (superseding IEEE 802.1AB-2016), at the IEEE SA standards listing (<https://standards.ieee.org/ieee/802.1AB/11787/>); the CDP fields and the `no cdp run` and `no cdp enable` commands from Cisco's CDP configuration guide (<https://www.cisco.com/c/en/us/td/docs/switches/lan/c9000/lyr2-fwd/cdp-lldp-mac-udld/cdp-lldp-mac-udld-configuration-guide/configure-cdp.html>); LLDP, LLDP-MED, and the `no lldp transmit` and `no lldp receive` commands from Cisco's LLDP configuration guide (<https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-14/configuration_guide/int_hw/b_1714_int_and_hw_9300_cg/configuring_lldp__lldp_med__and_wired_location_service.html>).
 - Administrative distance and floating static routes: the default distances and the floating-static definition from Cisco's "Understand Administrative Distance" (<https://www.cisco.com/c/en/us/support/docs/ip/border-gateway-protocol-bgp/15986-admin-distance.html>).
-- First-hop redundancy: VRRP version 3 in RFC 9568 (<https://www.rfc-editor.org/rfc/rfc9568.html>), which obsoletes RFC 5798; HSRP in the informational RFC 2281 (<https://www.rfc-editor.org/rfc/rfc2281.html>); HSRP and GLBP authentication from Cisco's first-hop redundancy configuration guide (HSRP MD5 at <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-16/fhp-xe-16-book/fhp-hsrp-md5.html>, GLBP at <https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-16-6/fhp-xe-16-6-book/fhp-glbp.html>).
+- First-hop redundancy: VRRP version 3 in RFC 9568 (<https://www.rfc-editor.org/rfc/rfc9568.html>), which obsoletes RFC 5798, for the no-authentication statement and the section 9 note that L2 switches can filter VRRP messages on switch ports that face end hosts; HSRP in the informational RFC 2281 (<https://www.rfc-editor.org/rfc/rfc2281.html>); the HSRP text (default) and MD5 authentication types and the denial-of-service framing of spoofed hellos from Cisco's HSRP MD5 guide (<https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-16/fhp-xe-16-book/fhp-hsrp-md5.html>); GLBP's single virtual IP, its up to four virtual MAC addresses assigned by the active virtual gateway, and its three authentication schemes (none, plain text, and MD5) from Cisco's GLBP guide (<https://www.cisco.com/c/en/us/td/docs/ios-xml/ios/ipapp_fhrp/configuration/xe-16-6/fhp-xe-16-6-book/fhp-glbp.html>).
 
 <!-- related:start (written by scripts/build_crosslinks.py; do not edit) -->
 

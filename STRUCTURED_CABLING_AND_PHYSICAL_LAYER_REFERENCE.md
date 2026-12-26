@@ -21,7 +21,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,173 words at 230 words a minute)
+About 10 min (2,227 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -46,7 +46,7 @@ You are specifying or terminating copper and fiber in a data center or building,
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Added</th><td>
 
-2026-12-26, added a Power over Ethernet amendment table (802.3af/at/bt power at the PSE and PD and the pairs used), cited to the Ethernet Alliance overview and the IEEE listing ([#580](https://github.com/TeamStarWolf/TeamStarWolf/pull/580))
+2026-12-26, added a Power over Ethernet amendment table (802.3af/at/bt power at the PSE and PD and the pairs used), cited to the Ethernet Alliance overview and the IEEE listings ([#580](https://github.com/TeamStarWolf/TeamStarWolf/pull/580))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
@@ -86,8 +86,8 @@ The amendments and their power levels are below, stated at the standard class le
 | --- | --- | --- | --- | --- |
 | 802.3af (Type 1) | 2003 | 15.4 W | 13 W | 2 |
 | 802.3at (Type 2) | 2009 | 30 W | 25.5 W | 2 |
-| 802.3bt (Type 3) | 2018 | up to 60 W | up to 51 W | up to 4 |
-| 802.3bt (Type 4) | 2018 | up to 90 W | up to 71.3 W | 4 |
+| 802.3bt (Type 3) | 2018 | 60 W | 51 W | 2 or 4 |
+| 802.3bt (Type 4) | 2018 | 90 W | 71.3 W | 4 |
 
 ## Fiber
 
@@ -128,7 +128,7 @@ Standards and publisher pages, read 2026-11-30. The full texts of the TIA, ISO/I
 - Telecommunications Industry Association, ANSI/TIA-568 set (balanced twisted-pair, optical fiber, and coaxial cabling): <https://tiaonline.org/standard/tia-568/>; ANSI/TIA-568.2-E (balanced twisted-pair) announcement, dated 5 November 2024: <https://tiaonline.org/standardannouncement/tia-publishes-new-standards-ansi-tia-568-2-e-and-ansi-tia-568-5-1/>; ANSI/TIA-568.3-E (optical fiber cabling, 2022) announcement: <https://tiaonline.org/standardannouncement/tia-issues-updated-optical-fiber-cabling-component-standard-ansi-tia-568-3-e/>. The 568.0-E channel figure (90 m permanent link plus 10 m cordage) and 568.3-E fiber-class changes (OS1a added, OS1 grandfathered) are summarized by the TIA Fiber Optics Technology Consortium (ANSI/TIA-568.0-E: <https://www.tiafotc.org/tia-standards-update/tia-568-0-e/>; ANSI/TIA-568.3-E: <https://www.tiafotc.org/tia-standards-update/tia-568-3-e/>)
 - ANSI/TIA-569-E (telecommunications pathways and spaces): <https://tiaonline.org/standard/tia-569/>, with the remote-powering and separation considerations summarized by the FOTC: <https://www.tiafotc.org/tia-standards-update/tia-569-e/>; ANSI/TIA-606-D (administration of telecommunications infrastructure): <https://tiaonline.org/standard/tia-606/>; ANSI/TIA-5017 (cabling guidance for electronic safety and security systems such as access control and video surveillance): <https://tiaonline.org/standard/tia-5017/>
 - ISO/IEC 11801-1:2017 (with Corrigendum 1:2018 and Amendment 1:2025), Information technology - Generic cabling for customer premises - Part 1: General requirements: <https://www.iso.org/standard/66182.html>
-- IEEE 802.3, Ethernet, including Power over Ethernet (base standard IEEE Std 802.3-2022): <https://standards.ieee.org/ieee/802.3/10422/>; the PoE amendments IEEE 802.3af (<https://standards.ieee.org/ieee/802.3af/1090/>) and 802.3at (<https://standards.ieee.org/ieee/802.3at/4553/>), and 802.3bt-2018, "Power over Ethernet over 4 pairs" (<https://standards.ieee.org/ieee/802.3bt/6749/>), now superseded into the base standard. The 30 m reach cited for 25GBASE-T and 40GBASE-T is from IEEE 802.3bq (<https://standards.ieee.org/ieee/802.3bq/6227/>). The per-amendment power levels in the table above (the power sourced by the PSE, the lower figure guaranteed at the PD, and the pairs used) are the standard class levels as stated in the Ethernet Alliance overview "Overview of 802.3bt" (<https://ethernetalliance.org/wp-content/uploads/2018/04/WP_EA_Overview8023bt_FINAL.pdf>, read 2026-12-26); the 802.3af (2003) and 802.3at (2009) dates are from the same overview, and the 802.3bt-2018 edition was confirmed at the IEEE SA listing (read 2026-12-26)
+- IEEE 802.3, Ethernet, including Power over Ethernet (base standard IEEE Std 802.3-2022): <https://standards.ieee.org/ieee/802.3/10422/>; the PoE amendments IEEE 802.3af (<https://standards.ieee.org/ieee/802.3af/1090/>) and 802.3at (<https://standards.ieee.org/ieee/802.3at/4553/>), and 802.3bt-2018, "Power over Ethernet over 4 pairs" (<https://standards.ieee.org/ieee/802.3bt/6749/>), now superseded into the base standard. The 30 m reach cited for 25GBASE-T and 40GBASE-T is from IEEE 802.3bq (<https://standards.ieee.org/ieee/802.3bq/6227/>). The per-amendment power levels in the table above are the standard class levels (Class 3, 4, 6, and 8): the power the PSE sources, the lower figure guaranteed at the PD, and the pairs used. These class figures are from the Ethernet Alliance overview "Overview of 802.3bt" (<https://ethernetalliance.org/wp-content/uploads/2019/12/WP_EA_Overview8023bt_V2p1_FINAL.pdf>, read 2026-12-26); its V2p1 edition prints the same figures as the April 2018 pre-publication copy and still carries that copy's "expected in 2018" wording. The per-type PSE figures (15.4, 30, 60, and 90 W) are also printed, in an HTML page, by Phihong's PoE standards overview (<https://www.phihong.com/802-3af-at-and-bt-exploring-active-power-over-ethernet-ieee-standards/>, read 2026-12-26). The 2003, 2009, and 2018 dates are the edition years in the IEEE designations on the IEEE SA listings for IEEE 802.3af-2003, IEEE 802.3at-2009, and IEEE 802.3bt-2018 above, read in the browser pane 2026-12-26
 - Fiber connector interfaces are standardized in the IEC 61754 series, for example LC in IEC 61754-20 (<https://webstore.iec.ch/en/publication/5827>) and MPO in IEC 61754-7-1 (<https://webstore.iec.ch/en/publication/5847>). The SFP and QSFP transceiver form factors are defined by the SFF (Small Form Factor) multi-source specifications (<https://www.snia.org/technology-communities/sff/specifications>); QSFP-DD is specified by the QSFP-DD MSA (<http://www.qsfp-dd.com/>).
 - Optical-fiber tapping and its detection: Borzycki and Klinkowski, a review of optical-fiber tapping, Photonics, 2026, 13(10), 964; only the abstract was readable (the live site blocks automated access), via the Internet Archive copy read 2026-11-30: <https://web.archive.org/web/20261118100913/https://www.mdpi.com/2304-6732/13/10/964>
 

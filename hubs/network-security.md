@@ -10,7 +10,7 @@ Part of the [domain hubs](/hubs/README.md). 14 reference documents in this domai
 
 | Reference | What it covers | Reading time |
 |---|---|---|
-| [Networking Fundamentals](/NETWORKING_FUNDAMENTALS.md) | OSI model, TCP/IP deep dive, subnetting, ARP/VLANs/STP, routing protocols (OSPF/BGP), DNS, and essential troubleshooting commands for security practitioners | 41 min |
+| [Networking Fundamentals](/NETWORKING_FUNDAMENTALS.md) | OSI model, TCP/IP deep dive, subnetting, ARP/VLANs/STP, routing protocols (OSPF/BGP), DNS, and essential troubleshooting commands for security practitioners | 42 min |
 | [Network Protocols Reference](/NETWORK_PROTOCOLS_REFERENCE.md) | TCP/IP, DNS, TLS, HTTP, Kerberos/NTLM, BGP/OSPF, email security protocols, ICS/OT, Wireshark/Zeek analysis | 25 min |
 | [Network Protocols Security](/NETWORK_PROTOCOLS_SECURITY.md) | How attackers exploit the major network protocols: mechanics, TTPs, detection, and defenses, with ATT&CK technique IDs | 22 min |
 | [Network Security Architecture](/NETWORK_SECURITY_ARCHITECTURE.md) | DMZ design, VLAN segmentation, firewall policy, IDS/IPS placement, NAC/802.1X, DDoS protection, and network monitoring | 16 min |
@@ -28,7 +28,7 @@ Part of the [domain hubs](/hubs/README.md). 14 reference documents in this domai
 | Reference | What it covers | Reading time |
 |---|---|---|
 | [Data Center Infrastructure Reference](/DATA_CENTER_INFRASTRUCTURE_REFERENCE.md) | The physical layer under every server: the racks, power, cooling, and facility systems of an enterprise data center, and the security that layer needs | 12 min |
-| [Structured Cabling and Physical Layer Reference](/STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md) | OSI Layer 1 in the data center and the building: the copper and fiber that carry every link, the plant that organizes it, and the physical-layer attack surface it creates | 9 min |
+| [Structured Cabling and Physical Layer Reference](/STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md) | OSI Layer 1 in the data center and the building: the copper and fiber that carry every link, the plant that organizes it, and the physical-layer attack surface it creates | 10 min |
 
 ## Learning paths
 

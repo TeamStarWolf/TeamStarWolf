@@ -67,7 +67,7 @@ corrections:
     date: "2026-12-26"
     pr: 580
     label: "Added"
-    what: "added switching and routing reference subsections and a Power over Ethernet amendment table, each cited to its IEEE standard, RFC or Cisco documentation"
+    what: "added a Power over Ethernet amendment table covering the 802.3af, 802.3at, and 802.3bt power levels and the pairs used, cited to the Ethernet Alliance overview and the IEEE listings"
   pr579-sysdig-accuracy:
     date: "2026-12-26"
     pr: 579
@@ -1242,8 +1242,8 @@ pages:
     start_at: "[The OSI Model: Security Perspective](#the-osi-model-security-perspective), [TCP/IP Deep Dive](#tcpip-deep-dive), [ATT&CK Technique Quick Reference](#attampck-technique-quick-reference)"
     pairs_with: "[Network Attacks Reference](NETWORK_ATTACKS_REFERENCE.md), [Network Defense Reference](NETWORK_DEFENSE_REFERENCE.md), [Network Protocols Reference](NETWORK_PROTOCOLS_REFERENCE.md), [Packet Analysis Reference](PACKET_ANALYSIS_REFERENCE.md)"
     learning_path: []
-    corrected: "pr580-networking-gaps"
-    corrected_what: "added Link Aggregation, Voice VLAN, Discovery Protocols, administrative distance and floating static routes, and First-Hop Redundancy subsections, each cited to its IEEE, RFC or Cisco source"
+    corrected: "pr88-revoked-ids"
+    corrected_what: "revoked IDs re-keyed: T1465 to T1638, T1562.004 to T1686"
     reviewed: null
   NETWORK_ATTACKS_REFERENCE.md:
     audience: "Network security engineers, incident responders, and SOC analysts"
@@ -1666,7 +1666,7 @@ pages:
     pairs_with: "[Data Center Infrastructure Reference](DATA_CENTER_INFRASTRUCTURE_REFERENCE.md), [Networking Fundamentals](NETWORKING_FUNDAMENTALS.md), [Network Security Architecture](NETWORK_SECURITY_ARCHITECTURE.md), [Physical Security Reference](PHYSICAL_SECURITY_REFERENCE.md)"
     learning_path: []
     corrected: "pr580-networking-gaps"
-    corrected_what: "added a Power over Ethernet amendment table (802.3af/at/bt power at the PSE and PD and the pairs used), cited to the Ethernet Alliance overview and the IEEE listing"
+    corrected_what: "added a Power over Ethernet amendment table (802.3af/at/bt power at the PSE and PD and the pairs used), cited to the Ethernet Alliance overview and the IEEE listings"
     reviewed: null
   SUPPLY_CHAIN_SECURITY_REFERENCE.md:
     audience: "Application security, DevSecOps, and platform engineers who own build and release pipelines"

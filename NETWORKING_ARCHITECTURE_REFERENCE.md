@@ -27,7 +27,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 24 min (5,567 words at 230 words a minute)
+About 24 min (5,584 words at 230 words a minute)
 
 </td></tr>
 </table>
@@ -207,7 +207,7 @@ Routing between the VLANs happens in one place only: the collapsed core. Cisco's
 
 A multi-chassis LAG pair such as Aruba VSX is different. Because the VSX pair keeps each switch's control plane separate, bundling the uplinks does not by itself make the default gateway redundant, so the pair needs a first-hop gateway feature of its own. Aruba gives the VSX pair Active Gateway (its own first-hop redundancy feature), with VRRP as the alternative. VRRP is the open standard, while HSRP and GLBP are Cisco's own protocols. With either feature the VSX pair's access uplinks stay active: gateway redundancy is a separate choice from uplink redundancy.
 
-Meraki's guide describes a third case this design does not use: a distribution pair that is neither a stack nor a multi-chassis pair. For such a pair Meraki prefers routing at the access layer where possible, and otherwise VRRP or warm spare; it recommends switch stacking over warm spare for better redundancy, and the two are mutually exclusive (a warm-spare switch cannot be part of a stack). Because this pair forms a looped Layer 2 topology, Meraki notes spanning tree blocks some links, so not every access uplink forwards.
+A third kind of pair, neither stacked nor a multi-chassis pair, is outside this design; Meraki's guide covers it as a pair of MS switches. For such a pair Meraki prefers routing at the access layer where possible, and otherwise VRRP or warm spare. It recommends switch stacking over warm spare for better redundancy, and the two are mutually exclusive (a warm-spare switch cannot be part of a stack). Meraki's guide shows this gateway-protocol design both loop-free, with both access uplinks forwarding, and looped, where spanning tree blocks some links.
 
 **Wireless.** Access points attach to access-layer ports and draw power over Ethernet (see the cabling page's [PoE power table](STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md#copper)). A wireless controller, where one is used, attaches to the collapsed core with its ports spread across both switches, so one switch failing does not isolate it (Cisco).
 
@@ -220,7 +220,7 @@ Below that size the two-tier collapsed core is the recommended design: Meraki re
 Three rules this design keeps, each answering a fault these designs often show:
 
 1. Dual-home every access switch. A design that claims redundancy while an access switch has a single uplink is not redundant: give each access switch an uplink to each core, bundled as one channel (Cisco's design guide; Aruba's guide).
-2. Route between VLANs at one layer only. Keep inter-VLAN routing at the collapsed core as the single routing point. Aruba's guide performs all routing on the core to keep the design simple, and Cisco's design guide keeps one Layer 2 to Layer 3 boundary for the site.
+2. Route between VLANs at one layer only. Keep inter-VLAN routing at the collapsed core as the single routing point. Aruba's guide performs all routing on the core to keep the design simple; Cisco's guide makes the distribution layer the boundary between the access layer's Layer 2 domain and Layer 3, which here, with one distribution pair, is a single boundary for the site.
 3. Do not build three tiers at two-tier scale. A separate core is warranted by interconnect count and growth, not by default; a single office collapses the core into the distribution pair (Cisco's design guide; Cisco Meraki; Aruba's guide).
 
 Sources for this section only (the rest of the page is not sourced by this list): Cisco, [Campus LAN and Wireless LAN Solution Design Guide](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html) (updated May 4, 2020); Cisco, [Meraki Campus LAN planning, design and best practices](https://documentation.meraki.com/Switching/MS_-_Switches/Design_and_Configure/Architecture_and_Best_Practices/Meraki_Campus_LAN%3B_Planning%2C_Design_Guidelines_and_Best_Practices); HPE Aruba Networking, [Validated Solution Guide, Campus Design: LAN Topologies](https://arubanetworking.hpe.com/techdocs/VSG/docs/010-campus-design/esp-campus-design-041-lan-design-topologies/) and [Active gateway over VSX](https://arubanetworking.hpe.com/techdocs/AOS-CX/10.18.xxxx/HTML/VSX/preventing-traffic-loss/active-gateway-over-vsx.html); Palo Alto Networks, [High Availability](https://docs.paloaltonetworks.com/ngfw/administration/high-availability); and Palo Alto Networks, [firewall with a dual-ISP connection](https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA10g000000ClFiCAK). All read 2026-12-26. Protocol mechanics are cross-linked to this library's Networking Fundamentals and cabling pages rather than repeated here.

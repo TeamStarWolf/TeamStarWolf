@@ -215,10 +215,11 @@ Platform listing prices a 100-user Starter tier at $7,200 for twelve months and 
 & Privileged Access, AWS Marketplace). Each tier is also offered for twenty-four and
 thirty-six months, and the listing offers custom pricing by private offer. A separate
 listing is $72 per user per year with a 20-user minimum order, and its description
-sends Professional, Enterprise and volume pricing to a private offer (Okta Workforce
-- Starter, AWS Marketplace). Okta, Inc also lists the Auth0 Platform there at $40,250
-for twelve months for 10,000 monthly active users and 5 enterprise connections (Auth0
-Platform: Customer Identity & Authentication for Developers, AWS Marketplace). It also
+sends Professional, Enterprise and volume pricing to a private offer
+(Okta Workforce - Starter, AWS Marketplace). Okta, Inc also lists the Auth0 Platform
+there at $40,250 for twelve months for 10,000 monthly active users and 5 enterprise
+connections (Auth0 Platform: Customer Identity & Authentication for Developers, AWS
+Marketplace). It also
 sells a custom professional-services package (Okta Custom Professional Services
 Package 1, AWS Marketplace) and a Starter suite bundled with professional services
 (Okta Platform - Starter Workforce Suite + Professional Services, AWS Marketplace).

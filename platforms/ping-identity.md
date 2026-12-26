@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 10 min (2,260 words at 230 words a minute)
+About 10 min (2,292 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -191,7 +191,10 @@ docs.pingidentity.com).
 
 PingFederate's system requirements list Amazon Corretto, OpenJDK and Oracle
 JDK at versions 17, 21 and 25, with TLS 1.2 and 1.3 (System requirements,
-docs.pingidentity.com). PingAccess's installation requirements list the same
+docs.pingidentity.com). In HSM mode, PingFederate's release notes record that
+TLS 1.3 is not currently supported with Oracle JDK 17, and on AWS CloudHSM not
+with Oracle JDK 21 (PingFederate 13.2 release notes, docs.pingidentity.com).
+PingAccess's installation requirements list the same
 three JDKs at 17, 21 or 25, 64-bit (Installation requirements,
 docs.pingidentity.com).
 

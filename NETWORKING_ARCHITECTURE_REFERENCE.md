@@ -27,7 +27,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 25 min (5,739 words at 230 words a minute)
+About 25 min (5,763 words at 230 words a minute)
 
 </td></tr>
 </table>
@@ -49,13 +49,14 @@ No review recorded yet
 
 </details>
 
-<details class="tsw-meta-which"><summary>Which page should I read? This page is one of 3 on how networks work and how to design them.</summary>
+<details class="tsw-meta-which"><summary>Which page should I read? This page is one of 4 on how networks work and how to design them.</summary>
 
 | Page | Read it for |
 |---|---|
 | Networking Architecture Reference (this page) | Designing networks: topologies, overlays, segmentation, SD-WAN and SASE, and core services. |
 | [Networking Fundamentals](/NETWORKING_FUNDAMENTALS.md) | How networking works, from OSI layers to routing and DNS, explained for reasoning about attacks and detections. |
 | [Network Security Architecture](/NETWORK_SECURITY_ARCHITECTURE.md) | Building a segmented enterprise network: zones, firewall and IPS placement, 802.1X, and VPNs, with configuration examples. |
+| [Office Network Reference Design](/OFFICE_NETWORK_REFERENCE_DESIGN.md) | A worked single-office example: collapsed-core topology, a VLAN and addressing plan, and access-port protections, each linked to where the library explains it. |
 
 </details>
 
@@ -224,6 +225,8 @@ Three rules this design keeps:
 3. Do not build three tiers at two-tier scale. A separate core is warranted by interconnect count and growth, not by default; a single office collapses the core into the distribution pair (Cisco's design guide; Cisco Meraki; Aruba's guide).
 
 Sources for this section only (the rest of the page is not sourced by this list): Cisco, [Campus LAN and Wireless LAN Solution Design Guide](https://www.cisco.com/c/en/us/td/docs/solutions/CVD/Campus/cisco-campus-lan-wlan-design-guide.html) (updated May 4, 2020); Cisco, [Meraki Campus LAN planning, design and best practices](https://documentation.meraki.com/Switching/MS_-_Switches/Design_and_Configure/Architecture_and_Best_Practices/Meraki_Campus_LAN%3B_Planning%2C_Design_Guidelines_and_Best_Practices); HPE Aruba Networking, [Validated Solution Guide, Campus Design: LAN Topologies](https://arubanetworking.hpe.com/techdocs/VSG/docs/010-campus-design/esp-campus-design-041-lan-design-topologies/) and [Active gateway over VSX](https://arubanetworking.hpe.com/techdocs/AOS-CX/10.18.xxxx/HTML/VSX/preventing-traffic-loss/active-gateway-over-vsx.html); Palo Alto Networks, [High Availability](https://docs.paloaltonetworks.com/ngfw/administration/high-availability); and Palo Alto Networks, [firewall with a dual-ISP connection](https://knowledgebase.paloaltonetworks.com/KCSArticleDetail?id=kA10g000000ClFiCAK). All read 2026-12-26. Protocol mechanics are cross-linked to this library's Networking Fundamentals and cabling pages rather than repeated here.
+
+For a worked example that assembles this pattern for one office site, with a VLAN plan and access-port protections, see [Office Network Reference Design](OFFICE_NETWORK_REFERENCE_DESIGN.md).
 
 ---
 

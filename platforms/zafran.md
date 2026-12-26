@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 8 min (1,949 words at 230 words a minute)
+About 8 min (1,946 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -117,7 +117,7 @@ Zafran is a process-plane control: it changes which exposures the program works 
 - The Cortex XSOAR content pack and integration documentation for Zafran, which document the commands, the ZQL filter, and the mitigation fields.
 - The Cortex XSOAR content pack for Zafran, at commit 85c52fc (demisto/content, pack version 1.0.6, read 25 December 2026).
 - The Zafran Exposure Management, Zafran Discover and Zafran Autonomous Workflows listings on AWS Marketplace (read 25 December 2026).
-- The Zafran use-case pages at zafran.io cited here: Prioritize What's Exploitable, Mitigate Risk, Mobilize Remediation and Replace Your Scanner in 30 Days (read 25 December 2026).
+- The Zafran pages at zafran.io: Prioritize What's Exploitable, Mitigate Risk, Mobilize Remediation and Replace Your Scanner in 30 Days (read 25 December 2026).
 - Introducing the Zafran Detector, a company post dated 5 August 2025 (zafran.io).
 
 ## Related pages

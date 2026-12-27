@@ -21,17 +21,17 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 16 min (3,792 words at 230 words a minute)
+About 19 min (4,414 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
 
-You are designing or reviewing one office network end to end, you want a worked VLAN and addressing plan to adapt, or you need the access-layer protections for a site with the library section behind each
+You are designing or reviewing one office network end to end, you want a worked VLAN and addressing plan to adapt, or you need a site's access-layer protections, wireless and guest access, management plane, or internet edge, with the library section behind each
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Start at</th><td>
 
-[Scope and assumptions](#_1-scope-and-assumptions) for the site this models, [The design on one page](#_2-the-design-on-one-page) for the topology, [Access-layer protections](#_4-access-layer-protections) for the port controls
+[The design on one page](#_2-the-design-on-one-page) for the topology, [Access-layer protections](#_4-access-layer-protections) for the port controls, [Internet edge and remote access](#_7-internet-edge-and-remote-access) for the firewall policy
 
 </td></tr>
 </table>
@@ -57,7 +57,7 @@ No review recorded yet
 
 | Page | Read it for |
 |---|---|
-| Office Network Reference Design (this page) | A worked single-office example: collapsed-core topology, a VLAN and addressing plan, and access-layer protections, each linked to where the library explains it. |
+| Office Network Reference Design (this page) | A worked single-office example: collapsed-core topology, a VLAN and addressing plan, access-layer protections, wireless and guest access, the management plane, and the internet edge, each linked to where the library explains it. |
 | [Networking Fundamentals](/NETWORKING_FUNDAMENTALS.md) | How networking works, from OSI layers to routing and DNS, explained for reasoning about attacks and detections. |
 | [Networking Architecture Reference](/NETWORKING_ARCHITECTURE_REFERENCE.md) | Designing networks: topologies, overlays, segmentation, SD-WAN and SASE, and core services. |
 | [Network Security Architecture](/NETWORK_SECURITY_ARCHITECTURE.md) | Building a segmented enterprise network: zones, firewall and IPS placement, 802.1X, and VPNs, with configuration examples. |
@@ -143,12 +143,12 @@ Each row below is explained and sourced in section 2.6.
 
 Each role gets its own VLAN and subnet, routed and filtered at the collapsed
 core (section 2.6). The VLAN IDs follow this library's example scheme in
-[Network Security Architecture: VLAN Design for Enterprise](NETWORK_SECURITY_ARCHITECTURE.md#vlan-design-for-enterprise);
-the wireless-infrastructure and Wireless staff VLANs (55 and 35) use IDs that
-scheme leaves free; the Wireless staff VLAN is a role beyond the seven section
-2.6 lists, for the reason section 5 gives. All
-subnets are examples from one site block, 10.10.0.0/16, in the private
-address space RFC 1918 lists (10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16).
+[Network Security Architecture: VLAN Design for Enterprise](NETWORK_SECURITY_ARCHITECTURE.md#vlan-design-for-enterprise).
+The Wireless infrastructure and Wireless staff VLANs (55 and 35) use IDs that
+scheme leaves free. The Wireless staff VLAN is an eighth role, beyond the seven
+that section 2.6 lists; section 5 gives the reason. All subnets are examples
+from one site block, 10.10.0.0/16, in the private address space RFC 1918 lists
+(10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16).
 
 This design assumes two devices per staff member, a wired workstation on the
 Users VLAN and a wireless device on the Wireless staff VLAN: 200 addresses on
@@ -159,10 +159,11 @@ stay spare after the gateway's own address.
 Wireless devices reach their VLAN through the controller. Each access point
 sits on an access port in the Wireless infrastructure VLAN and tunnels client
 traffic to the controller, which places staff devices on the Wireless staff
-VLAN and visitors' devices on the Guest VLAN. The Guest and Wireless staff
-VLANs are wireless only: no access port is assigned to either.
+VLAN and guests' devices on the Guest VLAN. The Guest and Wireless staff VLANs
+are wireless only: no access port is assigned to either.
 [Wireless LAN Architecture](NETWORKING_FUNDAMENTALS.md#wireless-lan-architecture-controllers-capwap-and-ap-modes)
-describes the tunnel protocol Cisco uses, CAPWAP.
+describes CAPWAP, the tunnel protocol Cisco uses and this design adopts
+(section 5).
 
 Hosts on the Users, Wireless staff, Printers, VoIP, and Guest VLANs get
 addresses by DHCP.
@@ -176,32 +177,37 @@ passes DHCP messages between DHCP clients and DHCP servers."
 | Management | 10 | 10.10.10.0/24 (254 usable) | 10.10.10.1 | Static |
 | Servers | 20 | 10.10.20.0/24 (254 usable) | 10.10.20.1 | Static |
 | Users | 30 | 10.10.30.0/24 (254 usable) | 10.10.30.1 | DHCP |
-| Wireless staff | 35 | 10.10.31.0/24 (254 usable) | 10.10.31.1 | DHCP |
+| Wireless staff | 35 | 10.10.35.0/24 (254 usable) | 10.10.35.1 | DHCP |
 | Printers | 40 | 10.10.40.0/24 (254 usable) | 10.10.40.1 | DHCP reservations |
 | VoIP | 50 | 10.10.50.0/24 (254 usable) | 10.10.50.1 | DHCP |
 | Wireless infrastructure | 55 | 10.10.55.0/24 (254 usable) | 10.10.55.1 | Static |
 | Guest | 60 | 10.10.60.0/24 (254 usable) | 10.10.60.1 | DHCP |
 
 Every gateway is an address on the core pair. A transit subnet, 10.10.0.0/29,
-links the core pair to the firewall pair: the core pair's default route points
-at the firewall pair's address on it, and the firewall pair routes the
-10.10.0.0/16 site block back to the core pair. The /29 size is this example's
-choice. These subnets, the transit subnet, and the remote-access pool in
-section 7 do not overlap.
+links the core pair to the firewall pair; the /29 size is this example's
+choice. The core pair's default route points at the firewall pair's address on
+that subnet, and the firewall pair routes the eight VLAN subnets back to the
+core pair. It routes those subnets, not the whole site block, so a packet for
+an address that no subnet uses is not handed back and forth between the two
+pairs.
+
+The VLAN subnets, the transit subnet, and the remote-access pool in section 7
+do not overlap.
 
 The core pair filters between the VLANs, and the firewall pair controls what
 reaches the internet (section 2.6). The table below gives each role's main
 rule: the starting point for a rule set, not the whole of one. Section 7 says
 where each rule is enforced, and how far a filter that keeps no connection
-state can enforce a rule about who may start a conversation. Two exceptions
-apply to every row: a VLAN that uses DHCP also reaches the DHCP server on the
-Servers VLAN, and a VLAN whose hosts look up names reaches a DNS resolver
-(section 7 says which resolver each VLAN uses).
+state can enforce a rule about who may start a conversation.
+
+Two exceptions apply to every row. A VLAN that uses DHCP also reaches the DHCP
+server on the Servers VLAN, and a VLAN whose hosts look up names also reaches a
+DNS resolver (section 7 says which one).
 
 | Role | Main rule |
 |---|---|
-| Management | Reached only from administration hosts with fixed addresses. From their management addresses on this VLAN, the access switches, the wireless controller, and the firewall pair reach the authentication server on the Servers VLAN (for 802.1X, device logins, and remote-user checks), and every managed device reaches the time source and the log collector there. |
-| Servers | Offers named services to the staff VLANs (Users and Wireless staff) and does not start conversations with them. |
+| Management | Reached only from administration hosts with fixed addresses. From their management addresses on this VLAN, the managed devices (the access switches, the core pair, the wireless controller, and the firewall pair) reach three services on the Servers VLAN: the authentication server (for 802.1X on wired ports, wireless staff, device logins, and remote users), the time source, and the log collector. |
+| Servers | Offers named services to the staff VLANs (Users and Wireless staff) and to remote users (section 7), and does not start conversations with them. |
 | Users | Reaches the internet, named services on the Servers VLAN, and the Printers VLAN; does not reach the Wireless staff VLAN. |
 | Wireless staff | The same reach as the Users VLAN; the two VLANs do not reach each other. |
 | Printers | Reached from the staff VLANs and the Servers VLAN; starts no conversations of its own. |
@@ -218,13 +224,13 @@ vendors' names for the same mechanisms. The third column states only what
 the row's cited source states. "MAC flooding" and "rogue DHCP server" in the
 library column are this library's terms, not the cited sources'.
 
-These are controls on wired ports. A wireless client (every Guest and
-Wireless staff device) joins the network at the
-controller's ports on the core pair, so its traffic reaches an access switch
-only inside the access point's tunnel or through an uplink, and none
-of these checks apply to it. Protecting wireless clients, and protecting
-wired hosts from them, is the job of the controller and of the core ports
-that face it; section 5 covers that.
+These are controls on wired ports. A wireless client (every Guest and Wireless
+staff device) joins the network at the controller's ports on the core pair. Its
+traffic reaches an access switch only inside the access point's tunnel or
+through an uplink, so none of these checks apply to it. Protecting wired hosts
+from wireless clients is the job of the core pair's filter between the VLANs,
+and protecting wireless clients from each other is the controller's. Section 5
+says what this design does for each, and what it leaves without a control.
 
 The address plan here is IPv4 only, to keep the example short; the library's
 own position is that new builds plan IPv6 too
@@ -249,69 +255,90 @@ IPv4-only network's infrastructure is likely IPv6-enabled.
 Sections 2 to 4 place the wireless parts. Access points sit on access ports in
 the Wireless infrastructure VLAN and tunnel client traffic to a controller on
 the core pair. The controller puts staff devices on the Wireless staff VLAN and
-visitors on a wireless-only Guest VLAN. This section says how those clients
-authenticate, how guests are kept apart, which controls stand in for section
-4's wired checks, and how the access points and the controller find each other.
-It leaves out radio design, SSID and band planning, and wireless intrusion
-detection.
+guests' devices on a wireless-only Guest VLAN. Between the access points and
+the controller this design uses CAPWAP
+([RFC 5415](https://www.rfc-editor.org/rfc/rfc5415)), with its binding for
+802.11 ([RFC 5416](https://www.rfc-editor.org/rfc/rfc5416)): this design's
+choice.
 
-Wireless staff get their own VLAN, apart from the wired workstations on the
-Users VLAN. Section 4's checks sit on access-switch ports and never see a
-controller-tunnelled wireless client, so wireless staff stay out of the wired
-hosts' broadcast domain, and anything between the two crosses the core's filter.
-The split was chosen over one shared VLAN because sharing would lean on checks
-at the controller-facing core ports, which part 1 did not source and which
-differ by product. It is a second departure from the roles in section 2.6, as
-the out-of-band management note in section 2 is the first.
+This section says how staff devices authenticate, how guests are kept apart,
+which controls stand in for section 4's wired checks, and how an access point
+reaches the controller. It leaves out how a guest signs in to the guest
+wireless LAN (WLAN), how staff devices get their certificates, radio design,
+SSID and band planning, and wireless intrusion detection.
+
+Wireless staff devices get their own VLAN, apart from the wired workstations on
+the Users VLAN: this design's choice. Section 4's checks sit on access-switch
+ports and never see a wireless client, whose traffic crosses an access switch
+only inside the access point's tunnel. With its own VLAN, a wireless staff
+device is never in a wired host's broadcast domain, and anything between the
+two crosses the core pair's filter. One shared VLAN would instead depend on
+checks at the core ports that face the controller, which differ by product and
+which this page does not cover.
 
 Staff devices authenticate before they reach the network. The access point
-carries each device's 802.1X exchange to the controller:
-[RFC 5416](https://www.rfc-editor.org/rfc/rfc5416) (figures 1 and 4) places the
-IEEE 802.1X and EAP function on the controller in both of its CAPWAP modes. The
-controller passes the exchange to the authentication server on the Servers VLAN,
-which decides; the controller does not decide itself. The staff WLAN runs the
-enterprise mode that uses 802.1X with per-user credentials, which the library's
+carries each device's 802.1X exchange to the controller. RFC 5416 places the
+IEEE 802.1X and EAP (Extensible Authentication Protocol) function on the
+controller in both of the modes it defines, Split MAC and Local MAC (figures 1
+and 4). The controller passes the exchange to the authentication server on the
+Servers VLAN, and that server decides; the controller does not.
+
+The staff WLAN uses 802.1X with credentials for each user, the arrangement the
+library's
 [WPA2-Enterprise](NETWORKING_FUNDAMENTALS.md#wpa2-enterprise-8021x-radius)
 section and
 [802.1X Implementation](NETWORK_SECURITY_ARCHITECTURE.md#_8021x-implementation)
-describe. This design uses certificate-based mutual authentication, EAP-TLS
-([RFC 5216](https://www.rfc-editor.org/rfc/rfc5216), updated by
-[RFC 9190](https://www.rfc-editor.org/rfc/rfc9190)), so each side proves its
-identity with a certificate.
+describe. For the method, this design chooses EAP-TLS, which
+[RFC 5216](https://www.rfc-editor.org/rfc/rfc5216) defines with support for
+certificate-based mutual authentication
+([RFC 9190](https://www.rfc-editor.org/rfc/rfc9190) updates it for TLS 1.3).
+Here the device and the authentication server each prove their identity with a
+certificate.
 
-Guests are kept apart two ways. From the internal VLANs: the core's filter on
-the Guest gateway refuses the 10.10.0.0/16 site block, apart from section 3's
-exceptions, and passes the rest toward the firewall pair; that is a rule by
-destination address, which a filter without connection state enforces in full.
-From each other: the design drops traffic between guest devices on the guest
-WLAN. On a Cisco controller this is peer-to-peer blocking, set to drop; it is
-off by default, and it does not apply to multicast traffic.
+Guests are kept apart in two ways. From the rest of the site: the core pair's
+filter on the Guest gateway refuses traffic to the 10.10.0.0/16 site block,
+apart from DHCP to the server on the Servers VLAN, and passes the rest toward
+the firewall pair. That is a rule by destination address, which a filter
+without connection state enforces in full.
+
+From each other: the controller drops traffic between guest devices on the
+guest WLAN. On a Cisco Catalyst 9800 controller the feature is peer-to-peer
+blocking, with the drop action; Cisco's guide for IOS XE 17.12 says it is not
+enabled by default and does not apply to multicast traffic.
 
 For a wireless client, the controls that take the place of section 4's wired
-checks are the WLAN's own, not the access switch's. After the staff split,
-traffic from a wireless client to a wired host is the core's filter, not a
-wireless control, so the table below is about one wireless client reaching
-another and a client reaching the controller.
+checks belong to the WLAN, not to an access switch. Because guests' devices and
+wireless staff devices have their own VLANs, traffic from a wireless client to
+a wired host crosses the core pair's filter (section 3). The table below
+therefore covers only a client joining a WLAN and one wireless client reaching
+another.
 
 | Control | Where this design sets it | What its source says it does | Source |
 |---|---|---|---|
-| Staff authentication | the staff WLAN on the controller | the IEEE 802.1X and EAP function resides on the access controller | IETF, RFC 5416 |
+| Staff authentication | the staff WLAN on the controller | the IEEE 802.1X and EAP function resides on the access controller, the RFC's name for the controller | IETF, RFC 5416 |
 | Peer-to-peer blocking | the guest WLAN on the controller | traffic between clients can be dropped; it is off by default and does not apply to multicast | Cisco, Catalyst 9800 Peer-to-Peer Client Support |
 
-Of section 4's eight protections, only 802.1X has a wireless counterpart here;
-the other seven are wired controls for which this page gives no wireless
-equivalent.
+Of section 4's eight protections, only 802.1X has a wireless counterpart here.
+Peer-to-peer blocking is not a counterpart of any one wired check; it is an
+extra control on the guest WLAN. For the other seven protections this page
+gives no wireless equivalent: nothing here, for example, checks DHCP or ARP
+traffic between two wireless staff devices.
 
 The controller reaches the authentication server from its management address on
-the Management VLAN, as section 3's Management row records. The access points
-carry static addresses on the Wireless infrastructure VLAN, where the
-controller's interface to them also sits.
-[RFC 5415](https://www.rfc-editor.org/rfc/rfc5415) (section 3.3) says a wireless
-termination point need not run controller discovery when it is configured with
-its controller, and otherwise sends its request to a broadcast address, a CAPWAP
-multicast address, or the controller's address. Because the access points and
-that interface share one VLAN, neither route needs DNS, and none is added. How a
-new access point is first given its controller is left out.
+the Management VLAN, as section 3's Management row records.
+
+The access points carry static addresses on the Wireless infrastructure VLAN,
+where the controller's interface to them also sits. Each access point is
+configured with the controller's address: this design's choice. RFC 5415
+(section 3.3) says a wireless termination point, its term for an access point,
+does not need to complete controller discovery if it uses a pre-configured
+controller. The access points therefore need no DNS, and this design gives them
+no DNS flow. How that setting is loaded onto a new access point is left out.
+
+The access points are not among section 3's managed devices. They are managed
+through the controller: RFC 5415 (section 1) describes CAPWAP as a protocol
+that lets a controller manage a collection of access points. This design gives
+them no flows of their own to the Servers VLAN.
 
 ## 6. The management plane
 
@@ -321,115 +348,153 @@ addresses on the Management VLAN. An administrator works at one of those
 workstations and signs in to the jump host; the devices accept a management
 session only from the jump host. The library's
 [Out-of-Band Management Network](NETWORK_SECURITY_ARCHITECTURE.md#out-of-band-management-network)
-section describes a jump (bastion) host and a management ACL that admits only
-the management subnet. Requiring a second factor at the jump host is this
-design's choice.
+section describes a jump (bastion) host, and a management ACL that admits the
+whole management subnet; this design's rule is narrower. Requiring a second
+factor at the jump host is this design's choice.
 
-Nothing outside the Management VLAN starts a session into it, so section 3's
-Management row and Wireless infrastructure row hold as written, and
-remote-access users (section 7) do not reach it. Administering the site from
-outside, and how software images reach this VLAN, are left out.
+No rule lets a host outside the Management VLAN open a session into it. Between
+VLANs, the core pair's filter enforces that within the limit section 7
+describes: it has to admit the replies to what hosts on this VLAN send out, and
+it judges each packet on its own. Remote users (section 7) get no path to this
+VLAN from the firewall pair. Administering the site from outside, and how
+software images reach this VLAN, are left out.
 
-Section 4's DHCP snooping and Dynamic ARP Inspection do not run on the
-Management VLAN, so ARP there is not checked. What limits that is who can obtain
-a port in the VLAN: section 4's 802.1X authenticates a device on a port that
-can, and its port security binds a port that cannot to a set number of
-addresses.
+Section 4's DHCP snooping and Dynamic ARP Inspection run only on VLANs whose
+wired hosts use DHCP, so ARP on the Management VLAN is not checked, as on the
+other VLANs with static addresses. This design does not use the ARP ACLs that
+section 4's table mentions for such hosts. What limits the exposure is who can
+get a port in the Management VLAN: section 4 puts 802.1X on access ports whose
+endpoints can authenticate, and port security on the other access ports, apart
+from server ports.
 
 Administrators reach the devices by SSH and over HTTPS; Telnet and plain HTTP
 are turned off. The library's
 [SSH Security](NETWORK_PROTOCOLS_REFERENCE.md#_62-ssh-security) section covers
-SSH, and its [SNMP](NETWORK_PROTOCOLS_REFERENCE.md#_61-snmp) section covers the
-monitoring protocol, of which this design keeps only the authenticated version
-3.
+SSH. For monitoring, the devices answer only SNMP version 3 with authentication
+and encryption, the authPriv level that the library's
+[SNMP](NETWORK_PROTOCOLS_REFERENCE.md#_61-snmp) section asks for. A monitoring
+station with a static address on the Management VLAN polls them, and the
+devices answer SNMP from that station only: this design's choice.
 
-Device logins are authenticated centrally.
+Device logins are checked by the authentication server, over RADIUS.
 [RFC 2865](https://www.rfc-editor.org/rfc/rfc2865) defines RADIUS as a protocol
-that carries authentication and authorization between a network access server
-and an authentication server; the library's
+that carries authentication, authorization, and configuration information
+between a network access server and a shared authentication server; the
+library's
 [Network Access Control](NETWORK_SECURITY_ARCHITECTURE.md#network-access-control-nac)
-section uses the same kind of server. A local account stays as a fallback. The
-devices take their time over NTP, which
+section uses the same kind of server. One local account stays on each device,
+for use only when the authentication server cannot be reached.
+
+The devices take their time over NTP, which
 [RFC 5905](https://www.rfc-editor.org/rfc/rfc5905) describes as synchronizing
 computer clocks, and send their logs over syslog, which
 [RFC 5424](https://www.rfc-editor.org/rfc/rfc5424) describes as conveying
 event-notification messages. Where the time source and the log collector sit is
-this design's choice; both are services on the Servers VLAN.
+this design's choice: both are services on the Servers VLAN, and the time
+source follows time servers on the internet through the firewall pair (section
+7).
 
 | Function | This design uses | Turned off |
 |---|---|---|
 | Device command line | SSH | Telnet |
 | Device web access | HTTPS | plain HTTP |
-| Monitoring | SNMP version 3 | SNMP versions 1 and 2c |
-| Login | central RADIUS, with a local fallback | shared or unauthenticated local login |
+| Monitoring | SNMP version 3 with authentication and encryption | SNMP versions 1 and 2c |
+| Login | central RADIUS; one local account for when the server cannot be reached | login without authentication |
 
 This section leaves out configuration-as-code and change control.
 
 ## 7. Internet edge and remote access
 
 The firewall pair is the one policy and NAT boundary between the site and the
-internet (section 2.6). The table below is the part of the rule set the firewall
-pair enforces: what each VLAN may send to the internet and what may come in.
-Traffic between VLANs does not cross it; the core pair filters that, and section
-3's rule table governs it.
+internet (section 2.6). This section covers what it enforces: what each VLAN,
+and the remote-access pool, may send to the internet and what may come in. The
+table at the end of the section sums that up. Traffic between VLANs does not
+cross the firewall pair; the core pair filters that, by section 3's rule table.
 
-Routing and filtering between the VLANs stay on the core pair (sections 2 and
-3). Its filters are packet filters that keep no connection state: this design's
-choice. A packet filter can name which subnets and ports may exchange packets in
-each direction, but cannot tell which side opened a conversation, so the Servers
-and Printers rows' rule about not starting conversations holds only that far
-between VLANs. The firewall pair does track state:
-[NIST](https://csrc.nist.gov/glossary/term/stateful_inspection) defines stateful
-inspection as "packet filtering that also tracks the state of connections and
-blocks packets that deviate from the expected state" (NIST SP 800-41 Rev. 1). It
-enforces direction for what crosses it: the internet and the remote-access pool.
+Routing and filtering between the VLANs happen on the core pair. Its filters
+keep no connection state: this design's choice. The library's
+[Stateless Packet Filtering](NETWORKING_FUNDAMENTALS.md#stateless-packet-filtering)
+section describes such a filter as matching header fields only, with no
+connection state tracking. It judges each packet on its own, so it cannot tell
+a reply from a packet sent unasked unless the packet's own header shows the
+difference. Between VLANs, the rules about who may start a conversation (in the
+Management, Servers, Printers, and Wireless infrastructure rows) are therefore
+enforced only as far as a single packet's header allows.
 
-Each internal VLAN resolves names through an internal resolver on the Servers
-VLAN, which forwards queries upstream; this design places that resolver there. A
-port rule on the firewall lets only that resolver send DNS out, on port 53 and
-over DNS over TLS, which [RFC 7858](https://www.rfc-editor.org/rfc/rfc7858)
-(section 3.1) assigns to port 853. DNS over HTTPS
-([RFC 8484](https://www.rfc-editor.org/rfc/rfc8484)) travels inside HTTPS, so a
-port rule does not stop it; the library's
+The firewall pair does track state, also by this design's choice.
+[NIST](https://csrc.nist.gov/glossary/term/stateful_inspection) defines
+stateful inspection as "packet filtering that also tracks the state of
+connections and blocks packets that deviate from the expected state" (NIST SP
+800-41 Rev. 1). The firewall pair can therefore enforce who may start a
+conversation, for the traffic that crosses it: traffic to and from the internet
+and the remote-access pool.
+
+Hosts that look up names, on every VLAN except Guest, use an internal resolver
+on the Servers VLAN, which forwards queries upstream; placing it there is this
+design's choice. A port rule on the firewall pair keeps those hosts from
+sending DNS out themselves. It passes the resolver's queries on port 53 and on
+port 853, which DNS over TLS uses by default
+([RFC 7858](https://www.rfc-editor.org/rfc/rfc7858), section 3.1), and refuses
+those two ports from every other address on those VLANs.
+
+DNS over HTTPS ([RFC 8484](https://www.rfc-editor.org/rfc/rfc8484)) travels
+inside HTTPS, so a port rule does not stop it. The library's
 [ADR-6](NETWORKING_ARCHITECTURE_REFERENCE.md#adr-6-dns-resolution-centralized-protective-dns-vs-permissivesplit)
-treats blocking or redirecting it as a separate control. Guests do not use the
-internal resolver: a guest device uses a resolver outside the site, handed out
-by DHCP and reached through the firewall pair like other internet traffic.
+prefers controlled resolvers and blocking or redirecting unauthorized DNS over
+HTTPS; this design does not add that control.
+
+Guests are the exception. A guest device does not use the internal resolver:
+DHCP hands it a resolver outside the site, and its queries go out through the
+firewall pair with its other internet traffic.
 
 Remote users reach the site over a VPN that ends on the firewall pair. The
-tunnel uses IKEv2 ([RFC 7296](https://www.rfc-editor.org/rfc/rfc7296)); a second
-factor for the user is this design's choice. The example pool 10.10.90.0/24 is
-an address range for remote users; it lives on the firewall pair, and the core
-pair routes it back over the transit link. The firewall gives a remote user
-named services on the Servers VLAN and the internet, and not the Printers or
-Management VLANs. To check a remote user, the firewall pair reaches the
-authentication server, as section 3's Management row records. Whether the whole
-of a user's traffic or only the site block enters the tunnel is a design choice,
-which the library's
-[VPN Architecture](NETWORK_SECURITY_ARCHITECTURE.md#vpn-architecture) section and
+tunnel is IPsec; [RFC 7296](https://www.rfc-editor.org/rfc/rfc7296) describes
+IKEv2 as the part of IPsec that performs mutual authentication and sets up and
+maintains the security associations. Asking each user for a second factor is
+this design's choice. To check a user, the firewall pair reaches the
+authentication server, as section 3's Management row records.
+
+Remote users get addresses from an example pool, 10.10.90.0/24, which lives on
+the firewall pair and not on a core VLAN; the core pair's default route already
+sends traffic for it to the firewall pair. The firewall pair gives a remote
+user named services on the Servers VLAN, the internal resolver among them, and
+the internet, and nothing else on the site. In this design all of a remote
+user's traffic enters the tunnel, so that user's internet traffic passes the
+same firewall policy as the Users VLAN's.
+
+The library's
+[VPN Architecture](NETWORK_SECURITY_ARCHITECTURE.md#vpn-architecture) section
+compares that with sending only the site's traffic through the tunnel. The
+Networking Architecture page's
 [ADR-5](NETWORKING_ARCHITECTURE_REFERENCE.md#adr-5-remotebranch-access-vpn-vs-ztnasase)
-describe.
+prefers application-level access (ZTNA) to a VPN, and its
+[anti-patterns list](NETWORKING_ARCHITECTURE_REFERENCE.md#_7-anti-patterns-amp-pitfalls)
+names a VPN as the only remote access. This single-site example keeps the VPN
+and does not go that far.
 
 Inbound, the design publishes no service to the internet; the only sessions that
 start from outside are the remote-access tunnels, which end on the firewall pair
 itself. Published services and a demilitarized zone for them are left out.
 
-| VLAN | May send to the internet | May receive from the internet |
+| Source | May send to the internet | May receive from the internet |
 |---|---|---|
 | Management | nothing | nothing |
-| Servers | the internal resolver's upstream DNS, on port 53 and 853 | nothing |
-| Users | internet access the policy allows | nothing |
+| Servers | the internal resolver's upstream DNS, on ports 53 and 853, and the time source's upstream NTP | nothing |
+| Users | internet access the policy allows, except DNS on ports 53 and 853 | nothing |
 | Wireless staff | the same as the Users VLAN | nothing |
 | Printers | nothing | nothing |
 | VoIP | a hosted telephony service, if one is used | nothing |
 | Wireless infrastructure | nothing | nothing |
-| Guest | general internet traffic | nothing |
-| Remote-access pool | the internet, if the tunnel carries it | the inbound VPN tunnel, which ends on the firewall pair |
+| Guest | general internet traffic, including DNS to its outside resolver | nothing |
+| Remote-access pool | the same as the Users VLAN | nothing; the tunnels themselves end on the firewall pair |
 
-An implicit rule denies and logs everything not listed, as the library's
+A final rule denies and logs everything not listed, as the library's
 [Perimeter Firewall Rules](NETWORK_SECURITY_ARCHITECTURE.md#perimeter-firewall-rules-example-policy)
 example ends (see also
 [Firewall Architecture and Policy](NETWORK_SECURITY_ARCHITECTURE.md#firewall-architecture-and-policy)).
+This section also leaves out address translation detail, intrusion prevention,
+how servers and devices get software updates, and how an on-site call server
+reaches the telephone network.
 
 ## Sources
 
@@ -446,15 +511,15 @@ Each source was read on 2026-12-26.
 - Cisco, [Configuring Optional Spanning-Tree Features](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/lyr2/b_1712_lyr2_9300_cg/configuring_optional_spanning_tree_features.html), Layer 2 Configuration Guide, IOS XE 17.12.x, Catalyst 9300 (updated July 28, 2023).
 - Cisco, [Port-Based Traffic Control](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg/configuring_port_based_traffic_control.html), Security Configuration Guide, IOS XE 17.12.x, Catalyst 9300 (updated July 28, 2023).
 - Cisco, [Peer-to-Peer Client Support](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-12/config-guide/b_wl_17_12_cg/peer-to-peer-client-support.html), Catalyst 9800 Series Wireless Controller Software Configuration Guide, IOS XE Dublin 17.12.x (updated September 30, 2026).
-- IETF, [RFC 5415, CAPWAP Protocol Specification](https://www.rfc-editor.org/rfc/rfc5415), section 3.3.
-- IETF, [RFC 5416, CAPWAP Protocol Binding for IEEE 802.11](https://www.rfc-editor.org/rfc/rfc5416), figures 1 and 4.
-- IETF, [RFC 5216, The EAP-TLS Authentication Protocol](https://www.rfc-editor.org/rfc/rfc5216), updated by [RFC 9190, EAP-TLS 1.3](https://www.rfc-editor.org/rfc/rfc9190).
+- IETF, [RFC 5415, Control And Provisioning of Wireless Access Points (CAPWAP) Protocol Specification](https://www.rfc-editor.org/rfc/rfc5415), sections 1 and 3.3.
+- IETF, [RFC 5416, Control and Provisioning of Wireless Access Points (CAPWAP) Protocol Binding for IEEE 802.11](https://www.rfc-editor.org/rfc/rfc5416), figures 1 and 4.
+- IETF, [RFC 5216, The EAP-TLS Authentication Protocol](https://www.rfc-editor.org/rfc/rfc5216), abstract; [RFC 9190, EAP-TLS 1.3: Using the Extensible Authentication Protocol with TLS 1.3](https://www.rfc-editor.org/rfc/rfc9190) updates it (header).
 - IETF, [RFC 2865, Remote Authentication Dial In User Service (RADIUS)](https://www.rfc-editor.org/rfc/rfc2865), abstract.
-- IETF, [RFC 5905, Network Time Protocol Version 4](https://www.rfc-editor.org/rfc/rfc5905), abstract.
+- IETF, [RFC 5905, Network Time Protocol Version 4: Protocol and Algorithms Specification](https://www.rfc-editor.org/rfc/rfc5905), abstract.
 - IETF, [RFC 5424, The Syslog Protocol](https://www.rfc-editor.org/rfc/rfc5424), abstract.
 - IETF, [RFC 7858, Specification for DNS over Transport Layer Security (TLS)](https://www.rfc-editor.org/rfc/rfc7858), section 3.1.
 - IETF, [RFC 8484, DNS Queries over HTTPS (DoH)](https://www.rfc-editor.org/rfc/rfc8484), abstract.
-- IETF, [RFC 7296, Internet Key Exchange Protocol Version 2 (IKEv2)](https://www.rfc-editor.org/rfc/rfc7296), title.
+- IETF, [RFC 7296, Internet Key Exchange Protocol Version 2 (IKEv2)](https://www.rfc-editor.org/rfc/rfc7296), abstract.
 - NIST, [Stateful Inspection](https://csrc.nist.gov/glossary/term/stateful_inspection), Computer Security Resource Center glossary; the definition cites NIST SP 800-41 Rev. 1.
 
 The topology, the firewall pair, the collapsed core, the uplinks, and the

@@ -215,4 +215,9 @@ exclude = [
   '^https://www\.cisco\.com/c/en/us/support/docs/lan-switching/inter-vlan-routing/14976-50\.html/?$',
   '^https://www\.cisco\.com/c/en/us/products/collateral/wireless/unified-wireless-network-sg\.html/?$',
   '^https://www\.cisco\.com/c/en/us/solutions/software-defined-networking/overview\.html/?$',
+
+  # Added 2026-12-26 (PR 585, office network design part 2): the Catalyst 9800
+  # peer-to-peer client support configuration guide returns 403 Forbidden to lychee
+  # but loads in a browser; verified live in the browser pane on 2026-12-26.
+  '^https://www\.cisco\.com/c/en/us/td/docs/wireless/controller/9800/17-12/config-guide/b_wl_17_12_cg/peer-to-peer-client-support\.html/?$',
 ]

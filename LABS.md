@@ -17,7 +17,7 @@ Beginner
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Length</th><td>
 
-Lookup page: 1,499 words, 75% in tables; look entries up from Start at or the search (about 7 min end to end at 230 words a minute)
+Lookup page: 1,541 words, 76% in tables; look entries up from Start at or the search (about 7 min end to end at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -277,6 +277,7 @@ Use AWS Free Tier + CloudGoat + Prowler:
 | DVCA (Damn Vulnerable Cloud App) | Azure | Azure security misconfigs | Free | |
 | TerraGoat | AWS/Azure/GCP | Vulnerable Terraform configurations | Free (IaC security learning) | |
 | GCPGoat | GCP | GCP security misconfigurations | Free | |
+| Pwned Labs | AWS/Azure/GCP | Scenario-based attack labs in live cloud environments | Named labs free, most are paid | Free account required; free labs include [Intro to AWS IAM Enumeration](https://pwnedlabs.io/explore/intro-to-aws-iam-enumeration), [Azure Blob Container to Initial Access](https://pwnedlabs.io/explore/azure-blob-container-to-initial-access), and [Reveal Hidden Files in Google Storage](https://pwnedlabs.io/explore/reveal-hidden-files-in-google-storage) |
 
 ---
 

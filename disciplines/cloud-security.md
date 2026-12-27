@@ -80,6 +80,7 @@ Earn AWS Solutions Architect Associate (or its Azure/GCP equivalent) before focu
 - [Kubernetes Security Documentation](https://kubernetes.io/docs/concepts/security/): Official Kubernetes security docs covering RBAC, network policies, pod security, and secrets management
 - [Google Cloud Security Best Practices](https://cloud.google.com/security/best-practices): Free GCP security guidance covering IAM, VPC Service Controls, and Cloud Logging
 - [Stratus Red Team Documentation](https://stratus-red-team.cloud): Free cloud attack simulation tool documentation; teaches cloud attack techniques by explaining what each technique does and how to detect it
+- [Pwned Labs](https://pwnedlabs.io/explore): Attack labs in live AWS, Azure, and GCP environments; free with an account are [Intro to AWS IAM Enumeration](https://pwnedlabs.io/explore/intro-to-aws-iam-enumeration), [Azure Blob Container to Initial Access](https://pwnedlabs.io/explore/azure-blob-container-to-initial-access), and [Reveal Hidden Files in Google Storage](https://pwnedlabs.io/explore/reveal-hidden-files-in-google-storage); most other labs are paid
 
 ---
 
@@ -196,6 +197,7 @@ Cloud attack techniques are catalogued in the [MITRE ATT&CK Cloud Matrix](https:
 - CKS (Certified Kubernetes Security Specialist: CNCF). Advanced Kubernetes security certification covering cluster hardening, supply chain security, and runtime security; requires CKA as prerequisite; highly respected in cloud-native environments
 - KCSA (Kubernetes and Cloud Native Security Associate: CNCF). Entry-level cloud-native security certification covering Kubernetes security fundamentals and supply chain security
 - Google Professional Cloud Security Engineer: GCP security covering IAM, encryption, and compliance; valuable for Google Cloud-focused practitioners
+- [ACRTP](https://pwnedlabs.io/bootcamps/aws-red-team-certification-acrtp), [MCRTP](https://pwnedlabs.io/bootcamps/azure-red-team-certification-mcrtp), and [GCRTP](https://pwnedlabs.io/bootcamps/gcp-red-team-certification-gcrtp) (Amazon, Microsoft, and Google Cloud Red Team Professional: Pwned Labs): Offensive certifications for AWS, Azure with Microsoft 365, and Google Cloud; each is assessed by a 24-hour practical exam in a live cloud environment
 
 ---
 

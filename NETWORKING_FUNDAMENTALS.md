@@ -61,7 +61,7 @@ No review recorded yet
 | Networking Fundamentals (this page) | How networking works, from OSI layers to routing and DNS, explained for reasoning about attacks and detections. |
 | [Networking Architecture Reference](/NETWORKING_ARCHITECTURE_REFERENCE.md) | Designing networks: topologies, overlays, segmentation, SD-WAN and SASE, and core services. |
 | [Network Security Architecture](/NETWORK_SECURITY_ARCHITECTURE.md) | Building a segmented enterprise network: zones, firewall and IPS placement, 802.1X, and VPNs, with configuration examples. |
-| [Office Network Reference Design](/OFFICE_NETWORK_REFERENCE_DESIGN.md) | A worked single-office example: collapsed-core topology, a VLAN and addressing plan, and access-layer protections, each linked to where the library explains it. |
+| [Office Network Reference Design](/OFFICE_NETWORK_REFERENCE_DESIGN.md) | A worked single-office example: collapsed-core topology, a VLAN and addressing plan, access-layer protections, wireless and guest access, the management plane, and the internet edge, each linked to where the library explains it. |
 
 </details>
 

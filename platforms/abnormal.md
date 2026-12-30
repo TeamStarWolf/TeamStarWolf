@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,143 words at 230 words a minute)
+About 9 min (2,148 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -144,14 +144,14 @@ For incident response, its detections scope a compromise and show which mailboxe
 - Abnormal AI product documentation
 - Abnormal AI integration and API documentation
 - Abnormal AI deployment guide
-- Behavioral Security Platform overview (abnormal.ai, read 2026-12-30)
+- Behavioral Security Platform Overview (abnormal.ai, read 2026-12-30)
 - What We Protect (abnormal.ai, read 2026-12-30)
 - Inbound Email Security (abnormal.ai, read 2026-12-30)
 - Account Takeover Protection (abnormal.ai, read 2026-12-30)
 - Security Posture Management (abnormal.ai, read 2026-12-30)
 - AI Security Mailbox (abnormal.ai, read 2026-12-30)
 - Platform Integrations (abnormal.ai, read 2026-12-30)
-- Product Lifecycle (abnormal.ai, read 2026-12-30)
+- Product Lifecycle: Design Partners to Global GA (abnormal.ai, read 2026-12-30)
 - What's New (abnormal.ai, read 2026-12-30)
 - Service Privacy Notice (abnormal.ai, read 2026-12-30)
 

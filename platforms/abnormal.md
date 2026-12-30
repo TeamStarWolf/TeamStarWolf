@@ -34,12 +34,17 @@ You are evaluating or running Abnormal AI for email protection, you are hardenin
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Mimecast](/platforms/mimecast.md), [Proofpoint](/platforms/proofpoint.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-30, the residual-risk and hardening citation corrected from CWE-862 to CWE-250 for an over-broad grant and CWE-269 for a stolen token, and the April 16 2025 rebrand to Abnormal AI and Abnormal AI, Inc. legal name, the no-MX and optional transport-rule deployment, Microsoft 365 and Google Workspace coverage, the Account Takeover Protection, Attack Remediation, AI Security Mailbox and Security Posture Management product detail, Detection 360, the integration groups and pure-API data flow, and custom role-based access detail added ([#590](https://github.com/TeamStarWolf/TeamStarWolf/pull/590))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

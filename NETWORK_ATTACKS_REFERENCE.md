@@ -332,7 +332,7 @@ interface range GigabitEthernet0/1-24
 
 # Root Guard, on a port that faces a downstream switch: keeps that switch
 # from becoming the root bridge
-interface GigabitEthernet0/25
+interface GigabitEthernet0/26   # trunk to a downstream switch
  spanning-tree guard root
 
 # Global BPDU Guard

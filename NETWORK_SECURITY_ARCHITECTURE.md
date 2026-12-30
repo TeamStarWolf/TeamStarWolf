@@ -165,7 +165,7 @@ Key differences from classic DMZ:
 | User / Workstation | Employee endpoints | 3 | Management from Mgmt zone | Internal resources |
 | Server | Application servers | 4 | From User zone (apps), DMZ (reverse proxy) | Database tier, Mgmt |
 | Database | Data tier | 5 | From Server zone only | Replication peers only |
-| Management | Out-of-band network | 6 | Privileged users only | All zones (management) |
+| Management | Device administration | 6 | Privileged users only | All zones (management) |
 | OT / IoT | Industrial / IoT devices | 3 | Specific control protocols only | Very restricted |
 | Security | SIEM, security tools | 5 | Log/event collection from all zones | Threat intel, updates |
 

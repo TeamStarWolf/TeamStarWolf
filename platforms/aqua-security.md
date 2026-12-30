@@ -34,12 +34,17 @@ You are evaluating or running Aqua Security for cloud and workload security, you
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, last corrected, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Container Security Reference](/CONTAINER_SECURITY_REFERENCE.md), [Cloud Security Reference](/CLOUD_SECURITY_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Sysdig](/platforms/sysdig.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Last corrected</th><td>
+
+2026-12-30, corrected the admission-timing wording from at scheduling time to at admission time against the Kubernetes admission and scheduler docs; added the SaaS and self-hosted editions and the Console, Gateway and Database server components, the Aqua Enforcer, KubeEnforcer, VM Enforcer and MicroEnforcer types, the KubeEnforcer mutating and validating webhooks and the Open Policy Agent basis of Kubernetes Assurance Policies, that image scanning also flags malware and sensitive data and rescans only changed layers, that assurance policies act as CI/CD gates and admission control, the Aqua Enforcer DaemonSet, kernel-layer and local-decision runtime facts, the CSPM and KSPM split and four supported clouds, the named Slack, ServiceNow, Jira, Splunk, IBM QRadar, Sumo Logic, ArcSight and Datadog integrations, the trivy-plugin-aqua connection, the kube-enforcer default failurePolicy Ignore fail-open behavior and the enforcer chart privileged, hostPID and capability defaults, the Terraform role, permission set, application scope and API key resources, the CVE-2026-33634 KEV entry with Aqua's not-affected statement and the TeamPCP case-study link, Aqua's self-described CNAPP, and the Palo Alto Networks Cortex Cloud successor to Prisma Cloud; and marked the licence-tier-to-module, promoted-through-environments and posture read-access claims unverified ([#592](https://github.com/TeamStarWolf/TeamStarWolf/pull/592))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

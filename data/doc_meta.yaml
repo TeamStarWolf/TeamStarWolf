@@ -78,7 +78,7 @@ corrections:
   pr594-trivy-action-pin:
     date: "2026-12-30"
     pr: 594
-    what: "the seven aquasecurity/trivy-action workflow examples across four pages pinned to the v0.36.0 release commit ed142fd0673e97e23eac54620cfb913e5ce36c25, each with a comment line above the uses: line naming the version the SHA is; a branch or tag reference can be moved, so the examples pin a full commit SHA"
+    what: "the seven aquasecurity/trivy-action workflow examples across four pages pinned to the v0.36.0 release commit ed142fd0673e97e23eac54620cfb913e5ce36c25, the version named in a comment on the same line; six used the master branch and one the v0.36.0 tag"
   pr590-abnormal-accuracy:
     date: "2026-12-30"
     pr: 590
@@ -693,7 +693,7 @@ pages:
     learning_path:
       - "disciplines/container-kubernetes-security.md"
     corrected: "pr594-trivy-action-pin"
-    corrected_what: "the two aquasecurity/trivy-action workflow examples pinned from a branch reference to the v0.36.0 release commit, a comment line added above each"
+    corrected_what: "the two aquasecurity/trivy-action workflow examples pinned from a branch reference to the v0.36.0 release commit, the version named in a comment on the same line"
     reviewed: null
   CONTROLS_MAPPING.md:
     audience: "Security architects, GRC analysts, and engineers building control-coverage maps"
@@ -792,7 +792,7 @@ pages:
     pairs_with: "[CWE Reference](CWE_REFERENCE.md), [CTEM Reference](CTEM_REFERENCE.md), [Fuzzing & Vulnerability Research](FUZZING_VULNERABILITY_RESEARCH.md), [Exploit Development Reference](EXPLOIT_DEVELOPMENT_REFERENCE.md)"
     learning_path: []
     corrected: "pr594-trivy-action-pin"
-    corrected_what: "the aquasecurity/trivy-action workflow example pinned from a branch reference to the v0.36.0 release commit, a comment line added above it"
+    corrected_what: "the aquasecurity/trivy-action workflow example pinned from a branch reference to the v0.36.0 release commit, the version named in a comment on the same line"
     reviewed: null
   CWE_REFERENCE.md:
     audience: "Application security engineers, secure-coding trainers, and vulnerability analysts"
@@ -889,7 +889,7 @@ pages:
     learning_path:
       - "disciplines/devsecops.md"
     corrected: "pr594-trivy-action-pin"
-    corrected_what: "the aquasecurity/trivy-action workflow example pinned from a branch reference to the v0.36.0 release commit, a comment line added above it"
+    corrected_what: "the aquasecurity/trivy-action workflow example pinned from a branch reference to the v0.36.0 release commit, the version named in a comment on the same line"
     reviewed: null
   DIGITAL_FORENSICS_REFERENCE.md:
     audience: "Digital forensic examiners, incident responders, and SOC analysts"
@@ -1842,7 +1842,7 @@ pages:
     learning_path:
       - "disciplines/vulnerability-management.md"
     corrected: "pr594-trivy-action-pin"
-    corrected_what: "the three aquasecurity/trivy-action workflow examples pinned to the v0.36.0 release commit, a comment line added above each; one of the three already named the release by tag, the other two used a branch reference"
+    corrected_what: "the three aquasecurity/trivy-action workflow examples pinned to the v0.36.0 release commit, the version named in a comment on the same line; one of the three already named the release by tag, the other two used a branch reference"
     reviewed: null
   VULNERABILITY_PRIORITIZATION_REFERENCE.md:
     audience: "Vulnerability management leads and security leaders who set remediation policy"

@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 16 min (3,629 words at 230 words a minute)
+About 16 min (3,653 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -150,7 +150,7 @@ Key differences from classic DMZ:
 - DDoS scrubbing upstream of perimeter firewall (on-prem or cloud-based)
 - HA firewall cluster: no single point of failure at perimeter
 - Layer 3 core switching: routing between VLANs enforced with ACLs at the distribution layer
-- Management VLAN: completely separate path for device administration (out-of-band)
+- Management VLAN: device administration on its own VLAN, apart from user and server traffic. That is not out-of-band, since the core switching carries it; [Out-of-Band Management Network](#out-of-band-management-network) describes the separate network
 - East-west firewall: micro-segmentation between server workloads, not just north-south
 
 ---
@@ -378,7 +378,7 @@ Recommended VLAN numbering scheme for a medium-to-large enterprise:
 | VLAN | Name | Subnet | Purpose |
 |---|---|---|---|
 | 1 | Native | N/A | Never use: change native VLAN to 999 |
-| 10 | Management | 10.10.10.0/24 | Network device management (OOB) |
+| 10 | Management | 10.10.10.0/24 | Network device management |
 | 20 | Servers | 10.20.0.0/22 | Server farm (1,022 hosts) |
 | 30 | Users | 10.30.0.0/21 | Workstations (2,046 hosts) |
 | 40 | Printers | 10.40.0.0/24 | Print devices (isolated) |
@@ -445,7 +445,7 @@ Layer 2 attack mitigations built into this config:
 - VLAN hopping prevention: `switchport nonegotiate` disables DTP; native VLAN changed from 1
 - Rogue DHCP server prevention: DHCP snooping (only trust uplink ports)
 - ARP spoofing prevention: Dynamic ARP Inspection (DAI) validates ARP against DHCP bindings
-- STP manipulation prevention: PortFast + BPDUGuard on access ports; Root Guard on the distribution switch's ports that face access switches, not on this uplink
+- STP manipulation prevention: PortFast + BPDUGuard on access ports. Root Guard is not in this config: it goes on the distribution switch's ports that face access switches
 - MAC flooding prevention: port security or 802.1X (see NAC section)
 
 Source for the root guard placement: [Configuring Optional Spanning-Tree Features](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/lyr2/b_1712_lyr2_9300_cg/configuring_optional_spanning_tree_features.html) (Cisco, Layer 2 Configuration Guide, IOS XE 17.12.x, Catalyst 9300; updated July 28, 2023; read 2026-12-29). It says an interface with root guard that spanning tree would select as the root port is put in the root-inconsistent (blocked) state.

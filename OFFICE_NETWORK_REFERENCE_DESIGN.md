@@ -21,7 +21,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 33 min (7,671 words at 230 words a minute)
+About 33 min (7,667 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -361,8 +361,8 @@ and one jump host, all with static addresses on the Management VLAN. An
 administrator works at one of those workstations and signs in to the jump host;
 the devices accept a management session only from the jump host. The library's
 [Out-of-Band Management Network](NETWORK_SECURITY_ARCHITECTURE.md#out-of-band-management-network)
-section describes a jump (bastion) host, and a management access control list
-(ACL) that admits the whole management subnet; this design's rule is narrower.
+section describes a jump (bastion) host, and a management ACL that admits the
+whole management subnet; this design's rule is narrower.
 Like that section, this design requires a second factor at the jump host.
 
 No rule lets a host outside the Management VLAN start a conversation with a
@@ -423,8 +423,8 @@ This section leaves out configuration-as-code and change control.
 
 ## 7. Internet edge and remote access
 
-The firewall pair is the one policy and network address translation (NAT)
-boundary between the site and the internet (section 2.6). This section covers
+The firewall pair is the one policy and NAT boundary between the site and the
+internet (section 2.6). This section covers
 what it enforces: what each VLAN, and the remote-access pool, may send to the
 internet and what may come in. The table near the end of the section sums that
 up. Traffic between VLANs does not cross the firewall pair; the core pair
@@ -575,7 +575,7 @@ row says so rather than guess.
 |---|---|---|---|
 | One provider circuit | internet access over the other circuit, once the firewall pair is configured for it; traffic inside the site | nothing inside the site. This page does not say what happens to internet sessions and remote-access tunnels already on the lost circuit; section 7 leaves out address translation detail | section 2: surviving the loss of one "is configured on the firewall" |
 | One firewall of the pair | the standby takes over, active / passive | this page does not say whether established sessions carry over to the standby; section 2.6 cites a vendor's description of a stateful pair | section 2 |
-| One core switch | the surviving switch keeps the gateways, by the gateway redundancy section 2 lists, and one uplink of every access switch's channel; the controller stays attached by its ports on that switch | the failed switch's own links. This page does not say how each firewall attaches to the two core switches, so it does not say whether the path to the internet also needs a firewall failover. Nor does it say where the firewall pair's management port (section 3) attaches | sections 2 and 3 |
+| One core switch | the surviving switch keeps the gateways, by the gateway redundancy section 2 lists, and one uplink of every access switch's channel; the controller stays attached by its ports on that switch | the failed switch's own links. This page does not say how each firewall attaches to the two core switches, so it does not say whether the path to the internet also needs a firewall failover. Nor does it say which switch the firewall pair's management port (section 3) attaches to | sections 2 and 3 |
 | One access uplink | the channel, over its other uplink | nothing; the redundancy is lost until the uplink is restored, which section 8's first row shows | section 2 |
 | One access switch, or one member of an access stack | the rest of the site. Whether a stack carries on over its other members turns on which members hold its two uplinks, which this page does not set; section 2.6 cites one vendor's practice of taking them from different members | the endpoints and access points on that switch or on that member's ports; where those ports are the servers', in the equipment room, the services on those servers stop too. No endpoint is attached to a second access switch | section 2; a limit this example accepts |
 | The wireless controller | every wired VLAN | all wireless: the access points cannot tunnel to it and the 802.1X function it holds is gone; there is one controller | sections 2, 3, and 5 |

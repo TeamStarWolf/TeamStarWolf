@@ -21,7 +21,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 32 min (7,426 words at 230 words a minute)
+About 33 min (7,667 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -137,7 +137,7 @@ Each row below is explained and sourced in section 2.6.
 | Component | Role | What makes it redundant | In the library |
 |---|---|---|---|
 | Two provider circuits | the site's two internet links | two circuits from two providers; surviving the loss of one is configured on the firewall | [2.6, Internet edge](NETWORKING_ARCHITECTURE_REFERENCE.md#_26-small-and-medium-office-design) |
-| Firewall pair | the single policy and NAT boundary to the internet | run as one high-availability group, active / passive | [2.6, Internet edge](NETWORKING_ARCHITECTURE_REFERENCE.md#_26-small-and-medium-office-design) |
+| Firewall pair | the single policy and network address translation (NAT) boundary to the internet | run as one high-availability group, active / passive | [2.6, Internet edge](NETWORKING_ARCHITECTURE_REFERENCE.md#_26-small-and-medium-office-design) |
 | Collapsed-core pair | the Layer 3 aggregation point and the one routing point | two switches paired so that the access switches see one switch | [2.6, Collapsed core](NETWORKING_ARCHITECTURE_REFERENCE.md#_26-small-and-medium-office-design) |
 | Access switches | where endpoints, phones, printers, and access points attach | each switch's two uplinks, one to each core switch, bundled as one channel | [2.6, Access and uplinks](NETWORKING_ARCHITECTURE_REFERENCE.md#_26-small-and-medium-office-design) |
 | Default gateways | the first hop for every VLAN | the pair itself when it is a stack; a first-hop gateway feature when it is a multi-chassis LAG pair | [2.6, First-hop redundancy](NETWORKING_ARCHITECTURE_REFERENCE.md#_26-small-and-medium-office-design) |
@@ -256,7 +256,7 @@ IPv4-only network's infrastructure is likely IPv6-enabled.
 | 802.1X | on access ports whose endpoints can authenticate | limits use of a LAN port to authenticated and authorized devices communicating securely | [802.1X Implementation](NETWORK_SECURITY_ARCHITECTURE.md#_8021x-implementation), with configuration | IEEE, 802.1X-2020 |
 | Port security | on access ports that do not run 802.1X, other than the server ports | a secure port does not forward frames whose source address is outside its defined set; the default is one address and a violation shuts the port down. Cisco recommends against enabling it on an 802.1X port, and says to allow two addresses where the port also has a voice VLAN | the MAC-flooding mitigation in [MAC Addresses](NETWORKING_FUNDAMENTALS.md#mac-addresses), not a standalone section | Cisco, Catalyst 9300 Port Security |
 | DHCP snooping | on the VLANs with wired hosts that use DHCP (Users, Printers, VoIP), trusting only the uplink ports, where the relayed replies arrive | validates DHCP messages from untrusted sources and filters invalid ones; DHCP servers must be reached through trusted interfaces | [7.6 DHCP Attacks and Snooping](NETWORK_PROTOCOLS_REFERENCE.md#_76-dhcp-attacks-and-snooping), with configuration and the "rogue DHCP server" framing | Cisco, FHS and SISF DHCP Snooping |
-| Dynamic ARP Inspection | on the same three VLANs, with the uplink ports trusted, using the DHCP-snooping bindings | checks ARP packets against known IP-to-MAC bindings, then drops and logs the ones that do not match; for hosts with static addresses it can check against ARP ACLs instead | [7.5 ARP Spoofing and Dynamic ARP Inspection](NETWORK_PROTOCOLS_REFERENCE.md#_75-arp-spoofing-and-dynamic-arp-inspection), with configuration | Cisco, FHS and SISF Dynamic ARP Inspection |
+| Dynamic ARP Inspection | on the same three VLANs, with the uplink ports trusted, using the DHCP-snooping bindings | checks ARP packets against known IP-to-MAC bindings, then drops and logs the ones that do not match; for hosts with static addresses it can check against ARP access control lists (ACLs) instead | [7.5 ARP Spoofing and Dynamic ARP Inspection](NETWORK_PROTOCOLS_REFERENCE.md#_75-arp-spoofing-and-dynamic-arp-inspection), with configuration | Cisco, FHS and SISF Dynamic ARP Inspection |
 | BPDU guard | on PortFast access ports | a BPDU on a PortFast port signals an invalid configuration, such as an unauthorized device, and the port goes error-disabled | [7.3 Spanning Tree Security](NETWORK_PROTOCOLS_REFERENCE.md#_73-spanning-tree-security), with configuration | Cisco, Catalyst 9300 Optional Spanning-Tree Features |
 | Root guard | on the core pair's ports facing the access switches; the core pair is configured as the spanning-tree root | blocks the port (root-inconsistent state) when the switch behind it would otherwise become the root or sit on the path to it | [7.3 Spanning Tree Security](NETWORK_PROTOCOLS_REFERENCE.md#_73-spanning-tree-security), with configuration | Cisco, Catalyst 9300 Optional Spanning-Tree Features |
 | Storm control | on access ports | stops a storm of broadcast, multicast, or unicast frames on one port from disrupting the rest of the LAN | commands only, in [VLAN Design for Enterprise](NETWORK_SECURITY_ARCHITECTURE.md#vlan-design-for-enterprise) | Cisco, Catalyst 9300 Port-Based Traffic Control |
@@ -361,8 +361,8 @@ and one jump host, all with static addresses on the Management VLAN. An
 administrator works at one of those workstations and signs in to the jump host;
 the devices accept a management session only from the jump host. The library's
 [Out-of-Band Management Network](NETWORK_SECURITY_ARCHITECTURE.md#out-of-band-management-network)
-section describes a jump (bastion) host, and a management access control list
-(ACL) that admits the whole management subnet; this design's rule is narrower.
+section describes a jump (bastion) host, and a management ACL that admits the
+whole management subnet; this design's rule is narrower.
 Like that section, this design requires a second factor at the jump host.
 
 No rule lets a host outside the Management VLAN start a conversation with a
@@ -423,8 +423,8 @@ This section leaves out configuration-as-code and change control.
 
 ## 7. Internet edge and remote access
 
-The firewall pair is the one policy and network address translation (NAT)
-boundary between the site and the internet (section 2.6). This section covers
+The firewall pair is the one policy and NAT boundary between the site and the
+internet (section 2.6). This section covers
 what it enforces: what each VLAN, and the remote-access pool, may send to the
 internet and what may come in. The table near the end of the section sums that
 up. Traffic between VLANs does not cross the firewall pair; the core pair
@@ -555,10 +555,11 @@ default for that.
 What this design does not collect: it captures no packets and exports no flow
 records. The library's
 [Network Monitoring and Visibility](NETWORK_SECURITY_ARCHITECTURE.md#network-monitoring-and-visibility)
-section and the [Packet Analysis Reference](PACKET_ANALYSIS_REFERENCE.md)
-describe both; this example adds neither. Sections 5 to 7 name what they leave
-out in the same way. Section 6's limit holds here too: syslog crosses the site
-with no encrypted transport, so its contents are not protected on the path
+section describes both, and the
+[Packet Analysis Reference](PACKET_ANALYSIS_REFERENCE.md) covers reading
+captured packets; this example adds neither. Sections 5 to 7 name what they
+leave out in the same way. Section 6's limit holds here too: syslog crosses the
+site with no encrypted transport, so its contents are not protected on the path
 between the Management and Servers VLANs.
 
 ## 9. A failure walk
@@ -574,7 +575,7 @@ row says so rather than guess.
 |---|---|---|---|
 | One provider circuit | internet access over the other circuit, once the firewall pair is configured for it; traffic inside the site | nothing inside the site. This page does not say what happens to internet sessions and remote-access tunnels already on the lost circuit; section 7 leaves out address translation detail | section 2: surviving the loss of one "is configured on the firewall" |
 | One firewall of the pair | the standby takes over, active / passive | this page does not say whether established sessions carry over to the standby; section 2.6 cites a vendor's description of a stateful pair | section 2 |
-| One core switch | the surviving switch keeps the gateways, by the gateway redundancy section 2 lists, and one uplink of every access switch's channel; the controller stays attached by its ports on that switch | the failed switch's own links. This page does not say how each firewall attaches to the two core switches, so it does not say whether the path to the internet also needs a firewall failover | section 2 |
+| One core switch | the surviving switch keeps the gateways, by the gateway redundancy section 2 lists, and one uplink of every access switch's channel; the controller stays attached by its ports on that switch | the failed switch's own links. This page does not say how each firewall attaches to the two core switches, so it does not say whether the path to the internet also needs a firewall failover. Nor does it say which switch the firewall pair's management port (section 3) attaches to | sections 2 and 3 |
 | One access uplink | the channel, over its other uplink | nothing; the redundancy is lost until the uplink is restored, which section 8's first row shows | section 2 |
 | One access switch, or one member of an access stack | the rest of the site. Whether a stack carries on over its other members turns on which members hold its two uplinks, which this page does not set; section 2.6 cites one vendor's practice of taking them from different members | the endpoints and access points on that switch or on that member's ports; where those ports are the servers', in the equipment room, the services on those servers stop too. No endpoint is attached to a second access switch | section 2; a limit this example accepts |
 | The wireless controller | every wired VLAN | all wireless: the access points cannot tunnel to it and the 802.1X function it holds is gone; there is one controller | sections 2, 3, and 5 |
@@ -603,6 +604,10 @@ sections do not, what happens to DHCP option 82, which step 7 explains, and
 where the DHCP snooping bindings are kept. The defaults and rules the steps take
 from Cisco's chapters, which sections 4 and 5 cite, are Cisco's; another
 vendor's may differ.
+
+Each managed device gets its management address on the Management VLAN
+(section 3) as it comes up. For the firewall pair that means connecting its
+management port to the Management VLAN, which steps 5 and 13 rely on.
 
 **Build order.**
 
@@ -704,10 +709,12 @@ column names it.
 Each source below was read on 2026-12-26, except RFC 3046, which was first read
 on 2026-12-29. Seven of the others were read again on 2026-12-29: RFC 2131,
 RFC 5415, RFC 5424, and the Port Security, DHCP Snooping, Dynamic ARP
-Inspection, and Configuring Optional Spanning-Tree Features chapters.
+Inspection, and Configuring Optional Spanning-Tree Features chapters. The notes
+on which RFCs update an entry come from the RFC Editor's page for that entry,
+read on 2026-12-29.
 
-- IETF, [RFC 1918, Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918), section 3.
-- IETF, [RFC 2131, Dynamic Host Configuration Protocol](https://www.rfc-editor.org/rfc/rfc2131), sections 1.5, 2, and 4.4.5.
+- IETF, [RFC 1918, Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918), section 3. The RFC Editor's page for it lists RFC 6761 as updating it; RFC 6761 was not read.
+- IETF, [RFC 2131, Dynamic Host Configuration Protocol](https://www.rfc-editor.org/rfc/rfc2131), sections 1.5, 2, and 4.4.5. The RFC Editor's page for it lists RFCs 3396, 4361, 5494, and 6842 as updating it; they were not read.
 - IETF, [RFC 3046, DHCP Relay Agent Information Option](https://www.rfc-editor.org/rfc/rfc3046), sections 2.0 and 2.1. The RFC Editor's page for it lists [RFC 6607](https://www.rfc-editor.org/rfc/rfc6607) as updating it; RFC 6607 was not read.
 - IETF, [RFC 6105, IPv6 Router Advertisement Guard](https://www.rfc-editor.org/rfc/rfc6105), section 1. [RFC 7113](https://www.rfc-editor.org/rfc/rfc7113) updates it; its abstract, the only part read, says some RA-Guard implementations can be evaded with IPv6 extension headers.
 - IETF, [RFC 7123, Security Implications of IPv6 on IPv4 Networks](https://www.rfc-editor.org/rfc/rfc7123), section 2.
@@ -718,15 +725,15 @@ Inspection, and Configuring Optional Spanning-Tree Features chapters.
 - Cisco, [Configuring Optional Spanning-Tree Features](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/lyr2/b_1712_lyr2_9300_cg/configuring_optional_spanning_tree_features.html), Layer 2 Configuration Guide, IOS XE 17.12.x, Catalyst 9300 (updated July 28, 2023).
 - Cisco, [Port-Based Traffic Control](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/sec/b_1712_sec_9300_cg/configuring_port_based_traffic_control.html), Security Configuration Guide, IOS XE 17.12.x, Catalyst 9300 (updated July 28, 2023).
 - Cisco, [Peer-to-Peer Client Support](https://www.cisco.com/c/en/us/td/docs/wireless/controller/9800/17-12/config-guide/b_wl_17_12_cg/peer-to-peer-client-support.html), Catalyst 9800 Series Wireless Controller Software Configuration Guide, IOS XE Dublin 17.12.x (updated September 30, 2026).
-- IETF, [RFC 5415, Control And Provisioning of Wireless Access Points (CAPWAP) Protocol Specification](https://www.rfc-editor.org/rfc/rfc5415), sections 1 and 3.3.
+- IETF, [RFC 5415, Control And Provisioning of Wireless Access Points (CAPWAP) Protocol Specification](https://www.rfc-editor.org/rfc/rfc5415), sections 1 and 3.3. The RFC Editor's page for it lists RFCs 8553 and 8996 as updating it; they were not read.
 - IETF, [RFC 5416, Control and Provisioning of Wireless Access Points (CAPWAP) Protocol Binding for IEEE 802.11](https://www.rfc-editor.org/rfc/rfc5416), figures 1 and 4.
-- IETF, [RFC 5216, The EAP-TLS Authentication Protocol](https://www.rfc-editor.org/rfc/rfc5216), abstract; [RFC 9190, EAP-TLS 1.3: Using the Extensible Authentication Protocol with TLS 1.3](https://www.rfc-editor.org/rfc/rfc9190) updates it (header).
-- IETF, [RFC 2865, Remote Authentication Dial In User Service (RADIUS)](https://www.rfc-editor.org/rfc/rfc2865), abstract.
-- IETF, [RFC 5905, Network Time Protocol Version 4: Protocol and Algorithms Specification](https://www.rfc-editor.org/rfc/rfc5905), abstract.
+- IETF, [RFC 5216, The EAP-TLS Authentication Protocol](https://www.rfc-editor.org/rfc/rfc5216), abstract; [RFC 9190, EAP-TLS 1.3: Using the Extensible Authentication Protocol with TLS 1.3](https://www.rfc-editor.org/rfc/rfc9190) updates it (header). The RFC Editor's pages also list RFCs 8996 and 9965 as updating RFC 5216, and RFC 9965 as updating RFC 9190; they were not read.
+- IETF, [RFC 2865, Remote Authentication Dial In User Service (RADIUS)](https://www.rfc-editor.org/rfc/rfc2865), abstract. The RFC Editor's page for it lists RFCs 2868, 3575, 5080, 6929, 8044, and 9765 as updating it; they were not read.
+- IETF, [RFC 5905, Network Time Protocol Version 4: Protocol and Algorithms Specification](https://www.rfc-editor.org/rfc/rfc5905), abstract. The RFC Editor's page for it lists RFCs 7822, 8573, 9109, 9748, and 9769 as updating it; they were not read.
 - IETF, [RFC 5424, The Syslog Protocol](https://www.rfc-editor.org/rfc/rfc5424), abstract and sections 6.2.3 and 7.1.
-- IETF, [RFC 7858, Specification for DNS over Transport Layer Security (TLS)](https://www.rfc-editor.org/rfc/rfc7858), section 3.1.
+- IETF, [RFC 7858, Specification for DNS over Transport Layer Security (TLS)](https://www.rfc-editor.org/rfc/rfc7858), section 3.1. The RFC Editor's page for it lists RFC 8310 as updating it; RFC 8310 was not read.
 - IETF, [RFC 8484, DNS Queries over HTTPS (DoH)](https://www.rfc-editor.org/rfc/rfc8484), abstract.
-- IETF, [RFC 7296, Internet Key Exchange Protocol Version 2 (IKEv2)](https://www.rfc-editor.org/rfc/rfc7296), abstract.
+- IETF, [RFC 7296, Internet Key Exchange Protocol Version 2 (IKEv2)](https://www.rfc-editor.org/rfc/rfc7296), abstract. The RFC Editor's page for it lists RFCs 7427, 7670, 8247, 8983, 9370, and 9827 as updating it; they were not read.
 - NIST, [Stateful Inspection](https://csrc.nist.gov/glossary/term/stateful_inspection), Computer Security Resource Center glossary; the definition cites NIST SP 800-41 Rev. 1.
 
 The topology, the firewall pair, the collapsed core, the uplinks, and the

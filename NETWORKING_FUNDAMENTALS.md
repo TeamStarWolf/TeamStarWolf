@@ -17,7 +17,7 @@ Beginner to intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 44 min (10,115 words at 230 words a minute)
+About 44 min (10,139 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -731,12 +731,14 @@ Mitigation:
 spanning-tree portfast bpduguard default    ! Globally
 spanning-tree bpduguard enable              ! Per-port
 
-! Root Guard: ignore superior BPDUs (for distribution uplinks)
+! Root Guard: block a port that spanning tree would select as the root port
 spanning-tree guard root                    ! On ports where root should NOT be
 
 ! PortFast: skip Listening/Learning for access ports (instant forwarding for PCs)
 spanning-tree portfast                      ! Per-port on access ports only
 ```
+
+Source for the Root Guard line: [Configuring Optional Spanning-Tree Features](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/lyr2/b_1712_lyr2_9300_cg/configuring_optional_spanning_tree_features.html) (Cisco, Layer 2 Configuration Guide, IOS XE 17.12.x, Catalyst 9300, updated 2023-07-28), read 2026-12-29.
 
 ATT&CK: T1565, Data Manipulation (STP manipulation enables traffic interception); Network DoS (BPDU flood).
 

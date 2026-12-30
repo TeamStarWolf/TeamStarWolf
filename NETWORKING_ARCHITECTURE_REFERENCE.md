@@ -27,7 +27,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 25 min (5,775 words at 230 words a minute)
+About 25 min (5,799 words at 230 words a minute)
 
 </td></tr>
 </table>
@@ -212,7 +212,7 @@ A third kind of pair, neither stacked nor a multi-chassis pair, is outside this 
 
 **Wireless.** Access points attach to access-layer ports and draw power over Ethernet (see the cabling page's [PoE power table](STRUCTURED_CABLING_AND_PHYSICAL_LAYER_REFERENCE.md#copper)). A wireless controller, where one is used, attaches to the collapsed core with its ports spread across both switches, so one switch failing does not isolate it (Cisco).
 
-**Management.** Keep device management on its own VLAN and subnet, apart from user traffic, and filter what may reach it. As one example, Cisco's guide puts a WLAN controller's management interface on a separate VLAN and limits it with an ACL. Management is one of the per-role VLANs above and never shares the user VLAN.
+**Management.** Keep device management on its own VLAN and subnet, apart from user traffic, and filter what may reach it. As one example, Cisco's guide puts a WLAN controller's management interface on a separate VLAN and limits it with an ACL. Management is one of the per-role VLANs above and never shares the user VLAN. Section 7 says management should always be out-of-band; a management VLAN does not go that far, and [Out-of-Band Management Network](NETWORK_SECURITY_ARCHITECTURE.md#out-of-band-management-network) describes the separate network.
 
 **When a third tier is warranted.** Add a dedicated Layer 3 core, making the design three tiers, only when the sources' own criteria are met. Cisco's design guide says to consider a core layer when at least three distribution blocks must interconnect. Cisco Meraki's rule of thumb is a dedicated core once the distribution layer is more than one stack. Aruba moves to three tiers when growth passes what a single collapsed core can carry.
 

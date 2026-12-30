@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 22 min (5,097 words at 230 words a minute)
+About 22 min (5,123 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -330,13 +330,16 @@ interface range GigabitEthernet0/1-24
  spanning-tree bpduguard enable
  spanning-tree portfast
 
-# Root Guard: prevents port from becoming root bridge
-interface GigabitEthernet0/25
+# Root Guard, on a port that faces a downstream switch: keeps that switch
+# from becoming the root bridge
+interface GigabitEthernet0/26   # trunk to a downstream switch
  spanning-tree guard root
 
 # Global BPDU Guard
 spanning-tree portfast bpduguard default
 ```
+
+Source for the Root Guard comment: [Configuring Optional Spanning-Tree Features](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/lyr2/b_1712_lyr2_9300_cg/configuring_optional_spanning_tree_features.html) (Cisco, Layer 2 Configuration Guide, IOS XE 17.12.x, Catalyst 9300; updated July 28, 2023; read 2026-12-29).
 
 ### MAC Address Spoofing Detection
 

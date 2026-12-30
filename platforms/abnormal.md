@@ -1,6 +1,6 @@
 # Abnormal AI
 
-Abnormal AI is a behavioral-artificial-intelligence email security service. It models normal communication for an organization, then flags messages that deviate from that baseline. The vendor rebranded from Abnormal Security to Abnormal AI on April 16, 2025, returning to its original name (Abnormal Security Rebrands to Abnormal AI, abnormal.ai, read 2026-12-30); its legal name is Abnormal AI, Inc. (Service Privacy Notice, abnormal.ai, read 2026-12-30).
+Abnormal AI is a behavioral-artificial-intelligence email security service. It models normal communication for an organization, then flags messages that deviate from that baseline. The vendor rebranded from Abnormal Security to Abnormal AI on April 16, 2025, returning to its original name, and its legal name changed from Abnormal Security Corporation to Abnormal AI, Inc. (Abnormal Security Rebrands to Abnormal AI; Returns to Original Name as It Continues to Protect Humans From Cybercrime with AI, abnormal.ai, read 2026-12-30).
 
 This page describes the generally available product in 2026. Licence tier decides which capabilities are in force. The vendor's platform index presents Inbound Email Security as the prerequisite for the other Email Security products, with AI Security Mailbox and Email Productivity as add-ons to it (llms.txt, abnormal.ai, read 2026-12-30). That licence tier decides which capabilities are in force is unverified as of 30 December 2026: the platform index describes products and add-ons, and the vendor's support portal requires a sign-in.
 
@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 9 min (2,124 words at 230 words a minute)
+About 9 min (2,143 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -44,7 +44,7 @@ You are evaluating or running Abnormal AI for email protection, you are hardenin
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-12-30, the residual-risk and hardening citation corrected from CWE-862 to CWE-250 for an over-broad grant and CWE-522 for a stolen token, and rebrand, deployment, platform coverage, product, integration, data-collection, custom-role and single sign-on detail added ([#590](https://github.com/TeamStarWolf/TeamStarWolf/pull/590))
+2026-12-30, the residual-risk and hardening citation corrected from CWE-862 to CWE-250 for an over-broad grant and CWE-522 for a stolen token, and rebrand, the vendor's gateway-replacement position, deployment, platform coverage, product, integration, data-collection, custom-role and single sign-on detail added ([#590](https://github.com/TeamStarWolf/TeamStarWolf/pull/590))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
@@ -72,11 +72,11 @@ The vendor presents this differently. Its Email Security FAQ says Abnormal can r
 
 Abnormal AI integrates through the mail platform `API` rather than sitting inline in the `SMTP` path. It reads mail, identity, and sign-in signals through a scoped grant to the mail tenant. No `MX` change is required.
 
-The vendor states that the standard deployment makes no MX record change and no mail-flow changes (llms.txt, abnormal.ai, read 2026-12-30). Optional pre-delivery modules add an Exchange Online transport rule while still making no MX change (llms.txt, abnormal.ai, read 2026-12-30); the Email Security FAQ describes deployment through the `API` as making no transport-rule changes (Email Security FAQ, abnormal.ai, read 2026-12-30). The vendor's platform index names Microsoft 365 and Google Workspace as the email environments and Microsoft Entra ID and Okta as the identity environments, and states that several capabilities are Microsoft 365 only (llms.txt, abnormal.ai, read 2026-12-30). Its What We Protect page lists Google Workspace and Microsoft 365 under Supported Platforms and fourteen more under Chat & Third-Party Apps (What We Protect, abnormal.ai, read 2026-12-30).
+The vendor states that the standard deployment makes no `MX` record change and no mail-flow changes (llms.txt, abnormal.ai, read 2026-12-30). Optional pre-delivery modules add an Exchange Online transport rule while still making no `MX` change (llms.txt, abnormal.ai, read 2026-12-30); the Email Security FAQ describes deployment through the `API` as making no transport-rule changes (Email Security FAQ, abnormal.ai, read 2026-12-30). The vendor's platform index names Microsoft 365 and Google Workspace as the email environments and Microsoft Entra ID and Okta as the identity environments, and states that several capabilities are Microsoft 365 only (llms.txt, abnormal.ai, read 2026-12-30). The vendor's What We Protect page lists Google Workspace and Microsoft 365 under Supported Platforms and fourteen more under Chat & Third-Party Apps (What We Protect, abnormal.ai, read 2026-12-30).
 
 The service builds behavioral baselines per user and per organization. Models cover communication patterns, sending infrastructure, and normal content. Incoming mail is scored against those baselines in near real time.
 
-Because integration is `API`-based, Abnormal AI can read signals beyond the single message, such as mailbox rules and recent sign-in activity. This supports account-takeover detection, where a legitimate account begins acting out of pattern. The Account Takeover Protection page lists the signals correlated: sign-ins, device changes, multi-factor authentication events and mail-rule changes, for Microsoft 365 and Google Workspace accounts (Account Takeover Protection, abnormal.ai, read 2026-12-30). A December 10, 2026 release note says the service ingests Microsoft 365 sign-in and audit log events through Microsoft's Management Activity API (What's New, abnormal.ai, read 2026-12-30).
+Because integration is `API`-based, Abnormal AI can read signals beyond the single message, such as mailbox rules and recent sign-in activity. This supports account-takeover detection, where a legitimate account begins acting out of pattern. The Account Takeover Protection page lists the signals correlated: sign-ins, device changes, multi-factor authentication events, mail-rule changes and suspicious email behavior, for Microsoft 365 and Google Workspace accounts (Account Takeover Protection, abnormal.ai, read 2026-12-30). A December 10, 2026 release note says the service ingests Microsoft 365 sign-in and audit log events through Microsoft's Management Activity API (What's New, abnormal.ai, read 2026-12-30).
 
 Detected threats can be auto-remediated out of the mailbox. The service also surfaces detections and context in its own console for analyst review.
 
@@ -100,11 +100,11 @@ Monitor the connected grant for scope changes and for any revocation. If the gra
 
 ## Integrations and data flow
 
-Abnormal AI connects to the mail platform through an `API` grant and reads mail and identity signals from it. Detections and events can forward to a `SIEM` such as Splunk for correlation with endpoint and network data. The vendor's Technology Integrations page lists fourteen integrations in seven groups; Splunk Enterprise Security is in the `SIEM` group, and Splunk SOAR is in the security orchestration, automation and response (SOAR) group (Technology Integrations, abnormal.ai, read 2026-12-30). A February 7, 2023 vendor blog announced four of them, Splunk SOAR, Rapid7 InsightConnect, Revelstoke and Hunters, and describes the Splunk integration as pulling data from Abnormal through an `API` into Splunk SOAR (Enrich Security Operations Workflows with New Abnormal API Integrations, abnormal.ai, read 2026-12-30).
+Abnormal AI connects to the mail platform through an `API` grant and reads mail and identity signals from it. Detections and events can forward to a `SIEM` such as Splunk for correlation with endpoint and network data. The vendor's Platform Integrations page lists fourteen integrations in seven groups; Splunk Enterprise Security is in the `SIEM` group, and Splunk SOAR is in the security orchestration, automation and response (SOAR) group (Platform Integrations, abnormal.ai, read 2026-12-30). A February 7, 2023 vendor blog announced four of them, Splunk SOAR, Rapid7 InsightConnect, Revelstoke and Hunters, and describes the Splunk integration as pulling data from Abnormal through an `API` into Splunk SOAR (Enrich Security Operations Workflows with New Abnormal API Integrations, abnormal.ai, read 2026-12-30).
 
 Account-takeover signals can drive identity response, such as session revocation in the identity provider. Case data can feed a security orchestration tool for notification and ticketing.
 
-Data flows inward from the mail tenant as the signals the models need. A June 15, 2023 vendor blog describes the pure-API deployment as scanning all mail through the `API` with no rerouting and storing only malicious emails for analysts (Modernizing Your Email Security Architecture: Pure API vs Transport Rules, abnormal.ai, read 2026-12-30). The vendor's service privacy notice, last updated March 2026, says the service collects personal information in message content and file attachments, user information such as names, roles and group assignments, and personal data in activity and audit logs (Service Privacy Notice, abnormal.ai, read 2026-12-30). Data flows outward as detections and events. Keep the grant limited to the scopes the service actually uses.
+Data flows inward from the mail tenant as the signals the models need. A June 15, 2023 vendor blog describes the pure-API deployment as scanning all mail through the `API` with no rerouting and storing only malicious emails for analysts (Modernizing Your Email Security Architecture: Pure API vs Transport Rules, abnormal.ai, read 2026-12-30). The vendor's service privacy notice, last updated March 2026, says the service collects personal information in message content and file attachments, user information such as user names, roles and group assignments, and personal data in activity and audit logs (Service Privacy Notice, abnormal.ai, read 2026-12-30). Data flows outward as detections and events. Keep the grant limited to the scopes the service actually uses.
 
 ## Adversary perspective
 
@@ -127,7 +127,7 @@ Pair the control with identity response and user reporting, and treat sudden pay
 ## Hardening and secure use
 
 - Grant the service only the `API` or `OAuth` scopes it needs on the mail tenant. An over-broad grant runs the integration with more privilege than it needs ([CWE-250](https://cwe.mitre.org/data/definitions/250.html)), which widens the blast radius if the integration is abused.
-- Enforce role-based access to the Abnormal AI console, and separate analysts who review from administrators who change policy. An April 17, 2024 vendor blog describes custom roles with per-tenant scoping, read and write control, and control over email content visibility (Enhancing Security with Custom Role-Based Access Control, abnormal.ai, read 2026-12-30). A December 2, 2026 release note adds copying an existing custom role to start a new one (What's New, abnormal.ai, read 2026-12-30).
+- Enforce role-based access to the Abnormal AI console, and separate analysts who review from administrators who change policy. An April 17, 2024 vendor blog describes custom roles with per-tenant scoping, read and write control, and control over email content visibility (Enhancing Security with Custom Role-Based Access Control, abnormal.ai, read 2026-12-30). A December 2, 2026 release note announces copying an existing custom role to start a new one (What's New, abnormal.ai, read 2026-12-30).
 - Protect integration credentials and tokens. Do not store them in scripts or shared files, which is a hardcoded-credential weakness (CWE-798). Keep them in a secret manager and rotate them.
 - Require single sign-on and multi-factor authentication for console access. The vendor's service privacy notice says a user typically signs in to the service through the customer's single sign-on provider (Service Privacy Notice, abnormal.ai, read 2026-12-30).
 - Monitor the health and scope of the mail-tenant grant, and alert on unexpected scope expansion or revocation.
@@ -150,7 +150,7 @@ For incident response, its detections scope a compromise and show which mailboxe
 - Account Takeover Protection (abnormal.ai, read 2026-12-30)
 - Security Posture Management (abnormal.ai, read 2026-12-30)
 - AI Security Mailbox (abnormal.ai, read 2026-12-30)
-- Technology Integrations (abnormal.ai, read 2026-12-30)
+- Platform Integrations (abnormal.ai, read 2026-12-30)
 - Product Lifecycle (abnormal.ai, read 2026-12-30)
 - What's New (abnormal.ai, read 2026-12-30)
 - Service Privacy Notice (abnormal.ai, read 2026-12-30)

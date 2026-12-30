@@ -19,7 +19,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 14 min (3,275 words at 230 words a minute)
+About 14 min (3,293 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -146,6 +146,10 @@ Alongside a broad CNAPP such as Wiz, Prisma Cloud, or Orca Security, Aqua often 
 
 ## Resources
 
+- Aqua Security platform documentation
+- Trivy scanner documentation
+- Aqua Enforcer and admission controller deployment guides
+- Aqua Security API reference
 - Container Security, Runtime Security, Posture Management, Vulnerability Management, Code Security, Aqua Trivy, Secure AI, Integrations, Open source security tools driving cloud native innovation, and Update: Ongoing Investigation and Continued Remediation (aquasec.com, read 2026-12-30).
 - README.md and LICENSE (aquasecurity/trivy at commit acbef9ad, github.com, read 2026-12-30).
 - README.md, enforcers/README.md, enforcers/kube_enforcer/README.md, enforcers/aqua_enforcer/README.md, and cloud_connector/README.md (aquasecurity/deployments at commit 47c90c4d, github.com, read 2026-12-30).

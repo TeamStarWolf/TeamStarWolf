@@ -75,6 +75,10 @@ corrections:
     date: "2026-12-30"
     pr: 593
     what: "sourcing and currency pass against fifteen Azure Backup pages on Microsoft Learn (the service overview, the security and cyber recovery overview, the Recovery Services vaults and Backup vaults overviews, the support matrix, the secure-by-default soft delete page, the immutable vault and multiuser authorization pages whose per-vault-type tables were confirmed in the browser, the RBAC roles page, the monitoring and reporting page, the Configure Azure Backup reports page, the Azure Policy built-in definitions page, the threat detection page, the disk backup overview, and the ransomware FAQ) plus Microsoft Defender for Cloud's alert reference pages, the CWE catalog, and the CISA Known Exploited Vulnerabilities catalog; corrected the hardening CWE mapping so missing authorization maps to CWE-862 Missing Authorization and excessive authorization to CWE-269 Improper Privilege Management against the CWE catalog; added that the protected-workload list is longer (naming SAP ASE databases, Azure Data Lake Storage, Azure Kubernetes Service, and on-premises files and folders), the Recovery Services vault and Backup vault workload names, the immutable vault's restricted operations as an example of a vault-type difference, vault data isolation in a Microsoft-managed subscription and tenant reached by management operations, encryption at rest with Microsoft-managed keys and a customer-managed-key option for Recovery Services vault workloads and for a Backup vault with a TLS 1.2 transport floor, that a backup policy defines schedule, frequency, and retention, the three built-in roles for backup management operations and each limit, that soft delete is on by default for both vault types in Azure public regions with a 14-day default retention extendable to 180 and cannot be disabled through any client, the limits of soft delete, cross-region restore described for Azure VMs and listed by backup management type, geo-redundant storage as the default replication option, the immutable vault's three states and the write-once storage still being introduced and the policy-based and fixed-duration enablement options and that operational backups are outside immutability, what the security overview says locking does, the Resource Guard mechanism and its permission check for multiuser authorization with the conditions and scope Microsoft gives for it, that disabling immutability is a critical operation a Resource Guard can protect, and the per-vault-type differences of the critical-operations tables, the logically air-gapped vault's four layers, that the vault is created to suit the datasource type, the security overview's four-level rating and its top level's requirements, the built-in Azure Monitor alert scenarios and alerts on Activity Logs, that Backup Reports cover policy adherence and Azure Policy has built-in definitions for Azure Backup, threat detection in preview using Defender for Servers alerts that does not scan stored recovery points, the ransomware FAQ's isolated-restore steps, that Azure Advisor recommends backup for unprotected virtual machines, and the two Backup vault managed-identity kinds; marked the Microsoft Defender for Cloud alert claim unverified; and added the fifteen cited Microsoft Learn pages to Resources"
+  pr594-trivy-action-pin:
+    date: "2026-12-30"
+    pr: 594
+    what: "the seven aquasecurity/trivy-action workflow examples across four pages pinned to the v0.36.0 release commit ed142fd0673e97e23eac54620cfb913e5ce36c25, each with a comment line above the uses: line naming the version the SHA is; a branch or tag reference can be moved, so the examples pin a full commit SHA"
   pr590-abnormal-accuracy:
     date: "2026-12-30"
     pr: 590
@@ -688,8 +692,8 @@ pages:
     pairs_with: "[Kubernetes Security Reference](KUBERNETES_SECURITY_REFERENCE.md), [DevSecOps Reference](DEVSECOPS_REFERENCE.md), [Secrets Management Reference](SECRETS_MANAGEMENT_REFERENCE.md), [Supply Chain Security Reference](SUPPLY_CHAIN_SECURITY_REFERENCE.md)"
     learning_path:
       - "disciplines/container-kubernetes-security.md"
-    corrected: "pr62-names-and-versions"
-    corrected_what: "notes added on the Docker Content Trust retirement and CIS Docker Benchmark v1.8.0"
+    corrected: "pr594-trivy-action-pin"
+    corrected_what: "the two aquasecurity/trivy-action workflow examples pinned from a branch reference to the v0.36.0 release commit, a comment line added above each"
     reviewed: null
   CONTROLS_MAPPING.md:
     audience: "Security architects, GRC analysts, and engineers building control-coverage maps"
@@ -787,8 +791,8 @@ pages:
     start_at: "[CVSS v3.1 Deep Dive](#_2-cvss-v31-deep-dive), [EPSS: Exploit Prediction Scoring System](#_4-epss-exploit-prediction-scoring-system), [CISA KEV Catalog](#_5-cisa-kev-catalog)"
     pairs_with: "[CWE Reference](CWE_REFERENCE.md), [CTEM Reference](CTEM_REFERENCE.md), [Fuzzing & Vulnerability Research](FUZZING_VULNERABILITY_RESEARCH.md), [Exploit Development Reference](EXPLOIT_DEVELOPMENT_REFERENCE.md)"
     learning_path: []
-    corrected: "pr63-regulatory-updates"
-    corrected_what: "BOD 22-01 paragraph rewritten for BOD 26-04"
+    corrected: "pr594-trivy-action-pin"
+    corrected_what: "the aquasecurity/trivy-action workflow example pinned from a branch reference to the v0.36.0 release commit, a comment line added above it"
     reviewed: null
   CWE_REFERENCE.md:
     audience: "Application security engineers, secure-coding trainers, and vulnerability analysts"
@@ -884,8 +888,8 @@ pages:
     pairs_with: "[Secure Coding](SECURE_CODING_REFERENCE.md), [Supply Chain Security](SUPPLY_CHAIN_SECURITY_REFERENCE.md), [Secrets Management](SECRETS_MANAGEMENT_REFERENCE.md), [Container Security](CONTAINER_SECURITY_REFERENCE.md)"
     learning_path:
       - "disciplines/devsecops.md"
-    corrected: "pr62-names-and-versions"
-    corrected_what: "one CVSS heading now names v3.1 and v4.0"
+    corrected: "pr594-trivy-action-pin"
+    corrected_what: "the aquasecurity/trivy-action workflow example pinned from a branch reference to the v0.36.0 release commit, a comment line added above it"
     reviewed: null
   DIGITAL_FORENSICS_REFERENCE.md:
     audience: "Digital forensic examiners, incident responders, and SOC analysts"
@@ -1837,8 +1841,8 @@ pages:
     pairs_with: "[Vulnerability Prioritization Reference](VULNERABILITY_PRIORITIZATION_REFERENCE.md), [CVE Reference](CVE_REFERENCE.md), [DevSecOps Reference](DEVSECOPS_REFERENCE.md), [Security Metrics Reference](SECURITY_METRICS_REFERENCE.md)"
     learning_path:
       - "disciplines/vulnerability-management.md"
-    corrected: "pr175-currency-claims"
-    corrected_what: "PCI DSS heading updated to v4.0.1"
+    corrected: "pr594-trivy-action-pin"
+    corrected_what: "the three aquasecurity/trivy-action workflow examples pinned to the v0.36.0 release commit, a comment line added above each; one of the three already named the release by tag, the other two used a branch reference"
     reviewed: null
   VULNERABILITY_PRIORITIZATION_REFERENCE.md:
     audience: "Vulnerability management leads and security leaders who set remediation policy"

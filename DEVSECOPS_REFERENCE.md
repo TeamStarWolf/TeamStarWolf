@@ -47,7 +47,7 @@ You are adding security scanning (SAST, SCA, secrets, container, IaC, DAST) to a
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-09-29, one CVSS heading now names v3.1 and v4.0 ([#62](https://github.com/TeamStarWolf/TeamStarWolf/pull/62))
+2026-12-30, the aquasecurity/trivy-action workflow example pinned from a branch reference to the v0.36.0 release commit, a comment line added above it ([#594](https://github.com/TeamStarWolf/TeamStarWolf/pull/594))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
@@ -1341,7 +1341,8 @@ ENTRYPOINT ["python", "app.py"]
 
 ```yaml
 - name: Run Trivy vulnerability scanner
-  uses: aquasecurity/trivy-action@master
+  # v0.36.0 by commit SHA: a branch or tag reference can be moved.
+  uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25
   with:
     image-ref: 'myimage:${{ github.sha }}'
     format: 'sarif'

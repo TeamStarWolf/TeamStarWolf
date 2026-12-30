@@ -63,6 +63,10 @@
 # by the page titles.
 
 corrections:
+  pr591-akamai-currency:
+    date: "2026-12-30"
+    pr: 591
+    what: "sourcing and currency pass against Akamai TechDocs and the Prolexic and Akamai Guardicore Segmentation product pages; corrected the product name to App & API Protector, and added the Advanced Security Management and Advanced Security Module tier naming, that Prolexic routes traffic to its scrubbing service and Guardicore enforces microsegmentation across a hybrid-cloud workload estate rather than on edge servers, the bot protections included with App & API Protector versus Bot Manager Premier behavioral detection, Account Protector's included Bot Manager Premier and user risk score, the security configuration and match-target building blocks and that a policy evaluates only in-scope requests, the Adaptive Security Engine attack-group and web application firewall rule terms, the rapid rules definition and default action, the Alert-on setup default and evaluation mode, the SIEM Security Events Collector and connector mechanics with 12-hour retention, the 8, 16, or 32 kilobyte request body inspection limit, Site Shield and Origin IP Access Control List origin allowlisting and EdgeGrid API-client credentials, and marked the within-minutes activation timing unverified"
   pr590-abnormal-accuracy:
     date: "2026-12-30"
     pr: 590
@@ -5853,6 +5857,8 @@ pages:
     read_when: "You are evaluating or running Akamai for web application and API delivery and protection, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Web Application Security Reference](/WEB_APPLICATION_SECURITY_REFERENCE.md), [API Security Reference](/API_SECURITY_REFERENCE.md), [Internet-Facing Services and External Exposure](/INTERNET_FACING_SERVICES_REFERENCE.md), [Check Point](/platforms/check-point.md)"
+    corrected: "pr591-akamai-currency"
+    corrected_what: "corrected the product name to App & API Protector, and added the Advanced Security Management and Advanced Security Module tiers, Prolexic scrubbing-service routing and Guardicore host-based workload enforcement, the Bot Manager Premier split, the security-configuration and match-target model, the Adaptive Security Engine rule terms, the rapid rules default action, the Alert-on setup default, the SIEM Security Events Collector mechanics, the 8, 16, or 32 kilobyte request body inspection limit, Site Shield and Origin IP Access Control List origin allowlisting, and marked the within-minutes activation timing unverified"
     reviewed: null
   platforms/aqua-security.md:
     audience: "Cloud security and platform engineers who run, tune or assess Aqua Security"

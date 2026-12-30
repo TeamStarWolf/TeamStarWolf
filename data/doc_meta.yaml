@@ -63,6 +63,10 @@
 # by the page titles.
 
 corrections:
+  pr591-akamai-currency:
+    date: "2026-12-30"
+    pr: 591
+    what: "sourcing and currency pass against Akamai TechDocs, three akamai.com product pages (the products page among them), and an Akamai blog post; corrected the product name to App & API Protector; added that the overview describes two products, a base product and App & API Protector with Advanced Security Management (which the pages also call Advanced Security Module), with match targets and client reputation in the latter only, that Prolexic runs in cloud, on-premises, or hybrid forms and offers always-on and on-demand options, that Guardicore offers agent-based and agentless options, the bot protections included with App & API Protector versus Bot Manager Premier behavioral detection, Account Protector's included Bot Manager Premier and user risk score, the security-configuration and match-target model and that a policy evaluates only in-scope requests, the Adaptive Security Engine and the web application firewall attack-groups operation, the rapid rules definition and the default-action setting with its allowed values, that setup starts with every protection on and set to Alert, and evaluation mode, the SIEM Security Events Collector and connector mechanics with 12-hour retention, the 8, 16, or 32 kilobyte request body inspection limit, the CNAME cutover, the property-activation times, the five-to-seven-minute security-configuration activation time, Akamai's three-hour release target for a rapid rule, and Site Shield and Origin IP Access Control List origin allowlisting with EdgeGrid hash-based message authentication credentials and client types; and marked the Rapid Rules within-minutes timing unverified"
   pr590-abnormal-accuracy:
     date: "2026-12-30"
     pr: 590
@@ -5853,6 +5857,8 @@ pages:
     read_when: "You are evaluating or running Akamai for web application and API delivery and protection, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Web Application Security Reference](/WEB_APPLICATION_SECURITY_REFERENCE.md), [API Security Reference](/API_SECURITY_REFERENCE.md), [Internet-Facing Services and External Exposure](/INTERNET_FACING_SERVICES_REFERENCE.md), [Check Point](/platforms/check-point.md)"
+    corrected: "pr591-akamai-currency"
+    corrected_what: "corrected the product name to App & API Protector; added the two App & API Protector products and the Advanced Security Management and Advanced Security Module naming, Prolexic's cloud, on-premises, and hybrid forms with always-on and on-demand options, Guardicore's agent-based and agentless options, the Bot Manager Premier split, the security-configuration and match-target model, the Adaptive Security Engine and web application firewall attack-groups operation, the rapid rules definition and default-action setting, that setup starts with every protection on and set to Alert, and evaluation mode, the SIEM Security Events Collector mechanics, the 8, 16, or 32 kilobyte request body inspection limit, the CNAME cutover, the property-activation times, the five-to-seven-minute security-configuration activation time, Akamai's three-hour release target for a rapid rule, and Site Shield, Origin IP Access Control List, and EdgeGrid hardening detail; and marked the Rapid Rules within-minutes timing unverified"
     reviewed: null
   platforms/aqua-security.md:
     audience: "Cloud security and platform engineers who run, tune or assess Aqua Security"

@@ -160,7 +160,7 @@
 
 | Resource | Description |
 |---|---|
-| [Office Network Reference Design](OFFICE_NETWORK_REFERENCE_DESIGN.md) | A worked single-office design: collapsed-core topology, a VLAN and addressing plan, access-layer protections, wireless and guest access, the management plane, and the internet edge, each linked to where the library explains it |
+| [Office Network Reference Design](OFFICE_NETWORK_REFERENCE_DESIGN.md) | A worked single-office design: collapsed-core topology, a VLAN and addressing plan, access-layer protections, wireless and guest access, the management plane, and the internet edge, each linked to where the library explains it; then monitoring points, a failure walk, and a build and review checklist |
 | [Open Source Toolkit](OPEN_SOURCE_TOOLKIT.md) | Open source security tools and bookmarks, organized by category and discipline |
 | [Operating Systems](operating-systems/README.md) | One page per Linux distribution: versions and support dates, where its advisories are published, how it patches, and the commands that identify it |
 | [OSINT Reference](OSINT_REFERENCE.md) | Passive recon, OSINT frameworks, Maltego, Shodan/Censys/FOFA, social media OSINT, domain/IP investigation |

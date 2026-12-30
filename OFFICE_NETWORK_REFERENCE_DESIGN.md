@@ -21,7 +21,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 32 min (7,410 words at 230 words a minute)
+About 32 min (7,426 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -310,9 +310,9 @@ server each prove their identity with a certificate.
 
 Guests are kept apart in two ways. From the rest of the site: the core pair's
 filter on the Guest gateway refuses traffic to the 10.10.0.0/16 site block,
-apart from DHCP to the server on the Servers VLAN, and passes the rest toward
-the firewall pair. That is a rule by destination address, which a filter
-without connection state enforces in full.
+apart from DHCP to the server on the Servers VLAN. It passes the rest toward
+the firewall pair. The refusal is a rule by destination address, which a
+filter without connection state enforces in full.
 
 From each other: the controller drops traffic between guest devices on the
 guest WLAN. On a Cisco Catalyst 9800 controller the feature is peer-to-peer
@@ -541,12 +541,12 @@ and adds no new collection point.
 |---|---|---|---|
 | Link state on the access uplinks, the link between the two core switches, and the firewall pair's links | the monitoring station, by SNMP version 3 | whether each access switch's channel still has both uplinks, and whether the core pair's link and the firewall pair's links are up; a lost uplink is lost redundancy that no user-facing symptom shows (section 9) | [6.1 SNMP](NETWORK_PROTOCOLS_REFERENCE.md#_61-snmp) |
 | Firewall failover state and the state of each provider circuit | the monitoring station, by SNMP version 3 | which firewall is active, and whether both circuits are up | [6.1 SNMP](NETWORK_PROTOCOLS_REFERENCE.md#_61-snmp) |
-| Four of section 4's protections taking effect | the log collector, by syslog; port state at the monitoring station; DHCP snooping's counters on the switch itself, read in a management session (section 6) | Dynamic ARP Inspection logs the ARP it drops; a port-security or BPDU-guard violation error-disables the port; DHCP snooping keeps statistics that show the packets it dropped on untrusted ports | [7.5 ARP Spoofing and Dynamic ARP Inspection](NETWORK_PROTOCOLS_REFERENCE.md#_75-arp-spoofing-and-dynamic-arp-inspection) |
+| Four of section 4's protections taking effect | the log collector, by syslog; port state at the monitoring station; DHCP snooping's counters on the switch itself, read in a management session (section 6) | by Cisco's chapters (section 4's sources): Dynamic ARP Inspection logs the ARP it drops; a port-security or BPDU-guard violation error-disables the port; DHCP snooping keeps statistics that show the packets it dropped on untrusted ports | [7.5 ARP Spoofing and Dynamic ARP Inspection](NETWORK_PROTOCOLS_REFERENCE.md#_75-arp-spoofing-and-dynamic-arp-inspection) |
 | Authentication outcomes: wired 802.1X, wireless staff, device logins, remote users | the authentication server | which attempts pass and which fail | [Network Access Control](NETWORK_SECURITY_ARCHITECTURE.md#network-access-control-nac) |
 | Traffic denied at the internet edge | the firewall pair's final deny-and-log rule; the log collector | what that rule refused, outbound or inbound; section 7 does not say whether the DNS port rule logs what it refuses | [Perimeter Firewall Rules](NETWORK_SECURITY_ARCHITECTURE.md#perimeter-firewall-rules-example-policy) |
 | Name lookups at the internal resolver | the internal resolver | the names hosts look up, except lookups that do not pass through it: a guest's, to its outside resolver, and any made over DNS over HTTPS (section 7) | [DNS over HTTPS (DoH) and DNS over TLS (DoT)](NETWORKING_FUNDAMENTALS.md#dns-over-https-doh-and-dns-over-tls-dot) |
 | Address use on the DHCP VLANs | the DHCP server | how much of each /24 is in use; the plan leaves about 50 spare on the Users, Wireless staff, and VoIP VLANs and gives no count for Printers or Guest (section 3) | [7.6 DHCP Attacks and Snooping](NETWORK_PROTOCOLS_REFERENCE.md#_76-dhcp-attacks-and-snooping) |
-| Clock state on the devices | each device, read in a management session (section 6); the monitoring station where a device reports its clock state over SNMP version 3 | whether each clock is synchronized to the time source (section 6): a log line's timestamp comes from the sending device's own clock (RFC 5424, section 6.2.3), and the DHCP snooping binding file depends on that clock too (section 10) | [6.1 SNMP](NETWORK_PROTOCOLS_REFERENCE.md#_61-snmp) |
+| Clock state on the devices | each device, read in a management session (section 6); the monitoring station where a device reports its clock state over SNMP version 3 | whether each clock is synchronized to the time source (section 6). A log line's timestamp comes from the sending device's own clock (RFC 5424, sections 6.2.3 and 7.1), and the DHCP snooping binding file depends on that clock too (section 10) | [6.1 SNMP](NETWORK_PROTOCOLS_REFERENCE.md#_61-snmp) |
 
 The authentication server, the internal resolver, and the DHCP server each have
 to be set to keep the records these rows read; this page sources no product's
@@ -606,22 +606,24 @@ vendor's may differ.
 
 **Build order.**
 
-1. Set the core pair as the spanning-tree root (section 4) before the access
-   switches are connected, so the root is fixed first. The core pair's
-   access-facing ports run root guard, which blocks a port when the switch
-   behind it would otherwise become the root.
+1. Pair the two core switches (section 2) and set the pair as the
+   spanning-tree root (section 4) before the access switches are connected, so
+   the root is fixed first. Enable root guard on the pair's access-facing
+   ports: it blocks a port when the switch behind it would otherwise become
+   the root.
 2. Bring up the VLANs, the gateways, and their relay agents on the core pair,
    with the filters between the VLANs: section 3's rule table and the Guest
    gateway's rule in section 5. Then connect each access switch to the core pair
    by its two uplinks, one to each core switch, bundled as one channel (section
    2).
 3. Pair the two firewalls, active / passive, and set the pair to carry on over
-   the second circuit when one is lost (section 2). Add the transit link to the
-   core pair, and route the eight VLAN subnets back to it, not the whole site
-   block (section 3). Put the pair's policy in place, with a rule for each
-   source in section 7's table, ending with the rule that denies and logs
-   everything not listed. The policy comes this early because the time source
-   and the internal resolver reach the internet through it (sections 6 and 7).
+   the second circuit when one is lost (section 2). Add the transit link, the
+   core pair's default route over it, and the firewall pair's routes back for
+   the eight VLAN subnets only (section 3). Put the pair's policy in place,
+   with a rule for each source in section 7's table, ending with the rule that
+   denies and logs everything not listed. The policy comes this early because
+   the time source and the internal resolver reach the internet through it
+   (sections 6 and 7).
 4. Bring up the services on the Servers VLAN: the DHCP server, the
    authentication server, the time source, the log collector, and the internal
    resolver (sections 3, 6, and 7). Cisco's DHCP Snooping chapter (section 4's
@@ -691,7 +693,7 @@ column names it.
 | The same lookup over DNS over HTTPS | not stopped; the stated limit | 7 |
 | Telnet from the jump host to a managed device | refused; Telnet is turned off | 6 |
 | SSH to a managed device from an administration workstation, not through the jump host | refused; the devices accept a management session only from the jump host | 6 |
-| A second MAC address appears on a port-security port left at the default of one address | the port shuts down, error-disabled, and stays down until it is brought back into service; where the port also has a voice VLAN, section 4's source says to allow two | 4 |
+| A second MAC address appears on a port-security port left at the default of one address | the port shuts down (section 4) and is error-disabled (section 8); where the port also has a voice VLAN, section 4's source says to allow two | 4, 8 |
 | A wired Users host asks for an address once steps 6 to 9 are done | it gets a lease, relayed by its gateway to the DHCP server | 3 |
 | One access uplink is pulled | the channel carries on over its other uplink, and monitoring shows the lost uplink where the switch reports link state to the poll | 2, 8, 9 |
 | A wireless staff device tries to reach a wired Users host | refused by the core pair's filter: the two VLANs do not reach each other | 3, 5 |
@@ -721,7 +723,7 @@ Inspection, and Configuring Optional Spanning-Tree Features chapters.
 - IETF, [RFC 5216, The EAP-TLS Authentication Protocol](https://www.rfc-editor.org/rfc/rfc5216), abstract; [RFC 9190, EAP-TLS 1.3: Using the Extensible Authentication Protocol with TLS 1.3](https://www.rfc-editor.org/rfc/rfc9190) updates it (header).
 - IETF, [RFC 2865, Remote Authentication Dial In User Service (RADIUS)](https://www.rfc-editor.org/rfc/rfc2865), abstract.
 - IETF, [RFC 5905, Network Time Protocol Version 4: Protocol and Algorithms Specification](https://www.rfc-editor.org/rfc/rfc5905), abstract.
-- IETF, [RFC 5424, The Syslog Protocol](https://www.rfc-editor.org/rfc/rfc5424), abstract and section 6.2.3.
+- IETF, [RFC 5424, The Syslog Protocol](https://www.rfc-editor.org/rfc/rfc5424), abstract and sections 6.2.3 and 7.1.
 - IETF, [RFC 7858, Specification for DNS over Transport Layer Security (TLS)](https://www.rfc-editor.org/rfc/rfc7858), section 3.1.
 - IETF, [RFC 8484, DNS Queries over HTTPS (DoH)](https://www.rfc-editor.org/rfc/rfc8484), abstract.
 - IETF, [RFC 7296, Internet Key Exchange Protocol Version 2 (IKEv2)](https://www.rfc-editor.org/rfc/rfc7296), abstract.

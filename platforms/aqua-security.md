@@ -4,7 +4,7 @@ Aqua Security is a cloud-native security platform centered on containers and Kub
 
 The project also maintains the open-source Trivy scanner. Trivy scans container images, filesystems, remote Git repositories, virtual-machine images, and Kubernetes (README.md, aquasecurity/trivy at commit acbef9ad, read 2026-12-30). Its scanners look for operating-system packages and software dependencies in use (a software bill of materials), known vulnerabilities, infrastructure-as-code issues and misconfigurations, sensitive information and secrets, and software licenses (README.md, aquasecurity/trivy at commit acbef9ad, read 2026-12-30). It is licensed under Apache-2.0 (LICENSE, aquasecurity/trivy at commit acbef9ad, read 2026-12-30). Aqua also maintains other open-source projects, among them Tracee, a runtime security and forensics tool, and kube-bench, a CIS Kubernetes Benchmark checker (Open source security tools driving cloud native innovation, aquasec.com, read 2026-12-30). Aqua says Trivy is the default scanner for GitLab's Container Scanning, Artifact Hub, and Harbor (Aqua Trivy: Vulnerability and Misconfiguration Scanning, aquasec.com, read 2026-12-30).
 
-The sections below describe the generally available product in 2026. The licence tier a team holds decides which modules are in force. Aqua's pricing page groups the platform's capabilities under two offerings, Dev Security and Cloud Security, and lists a further set as available across the platform (Aqua Platform Pricing, aquasec.com, read 2026-12-30). Aqua's own listing on AWS Marketplace has three plans: a Standard plan named Aqua Platform Shift Left, an Advanced plan named Aqua Platform Protect, and an Ultimate plan named Aqua Platform Ultimate (Aqua Cloud Native Application Protection Platform, aws.amazon.com, read 2026-12-30). That a team's licence tier decides which modules are in force is unverified as of 30 December 2026: the pricing page lists capabilities by offering, but Aqua's own text on neither page says which modules each plan includes.
+The sections below describe the generally available product in 2026. The licence tier a team holds decides which modules are in force. Aqua's pricing page groups the platform's capabilities under two offerings, Dev Security and Cloud Security, and lists a further set as available across the platform (Aqua Platform Pricing, aquasec.com, read 2026-12-30). Aqua's own listing on AWS Marketplace has three plans: a Standard plan named Aqua Platform Shift Left, an Advanced plan named Aqua Platform Protect, and an Ultimate plan named Aqua Platform Ultimate (Aqua Cloud Native Application Protection Platform, aws.amazon.com, read 2026-12-30). That a team's licence tier decides which modules are in force is unverified as of 30 December 2026: the pricing page lists capabilities by offering, but Aqua's own text on neither page says which modules each Marketplace plan includes.
 
 <!-- meta:start (written by scripts/build_doc_meta.py from data/doc_meta.yaml; do not edit) -->
 
@@ -21,7 +21,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 15 min (3,387 words at 230 words a minute)
+About 15 min (3,388 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -112,7 +112,7 @@ Because Trivy is open source, its output also flows through standalone and third
 
 ## Adversary perspective
 
-Because Aqua gates what runs and watches containers at runtime, adversaries work to slip past its admission policy or blind its enforcer, and the enforcer and cloud connector are themselves an attack surface. Aqua also has a component it names Cloud Connector. Used with the SaaS edition, it gives the platform remote access to resources on clusters where the platform is not deployed (cloud_connector/README.md, aquasecurity/deployments at commit 47c90c4d, read 2026-12-30). The deployments README says private image registry integrations no longer need that component, though other integrations, on-premises ServiceNow and Splunk among them, may (README.md, aquasecurity/deployments at commit 47c90c4d, read 2026-12-30). That component is not the posture connection to cloud accounts, which is what the lower-case "cloud connector" means on this page. The steps to lock the platform down are in the "Hardening and secure use" section that follows.
+Because Aqua gates what runs and watches containers at runtime, adversaries work to slip past its admission policy or blind its enforcer, and the enforcer and cloud connector are themselves an attack surface. Aqua also has a component it names Cloud Connector, which, used with the SaaS edition, gives the platform remote access to resources on clusters where the platform is not deployed (cloud_connector/README.md, aquasecurity/deployments at commit 47c90c4d, read 2026-12-30). The deployments README says private image registry integrations no longer need that component, though other integrations, on-premises ServiceNow and Splunk among them, may (README.md, aquasecurity/deployments at commit 47c90c4d, read 2026-12-30). That component is not the posture connection to cloud accounts, which is what the lower-case "cloud connector" means on this page. The steps to lock the platform down are in the "Hardening and secure use" section that follows.
 
 ### Evasion and tampering
 

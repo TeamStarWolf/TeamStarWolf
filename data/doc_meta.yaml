@@ -63,6 +63,10 @@
 # by the page titles.
 
 corrections:
+  pr590-abnormal-accuracy:
+    date: "2026-12-30"
+    pr: 590
+    what: "sourcing and currency pass against Abnormal AI product pages, FAQs, blogs and CWE; corrected the residual-risk and hardening citation from CWE-862 to CWE-250 for an over-broad grant and CWE-522 for a stolen token, and added the April 16 2025 rebrand to Abnormal AI and the Abnormal AI, Inc. legal name, the vendor's position that the product can replace a secure email gateway, the no-MX and optional transport-rule deployment, Microsoft 365 and Google Workspace coverage, Account Takeover Protection, Attack Remediation, AI Security Mailbox and Security Posture Management product detail, Detection 360, the integration groups and pure-API data flow, custom role-based access, data-collection and single sign-on detail, and marked licence tier and the observe-first default unverified"
   pr580-networking-gaps:
     date: "2026-12-26"
     pr: 580
@@ -5840,6 +5844,8 @@ pages:
     read_when: "You are evaluating or running Abnormal AI for email protection, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Mimecast](/platforms/mimecast.md), [Proofpoint](/platforms/proofpoint.md)"
+    corrected: "pr590-abnormal-accuracy"
+    corrected_what: "the residual-risk and hardening citation corrected from CWE-862 to CWE-250 for an over-broad grant and CWE-522 for a stolen token, and rebrand, the vendor's gateway-replacement position, deployment, platform coverage, product, integration, data-collection, custom-role and single sign-on detail added"
     reviewed: null
   platforms/akamai.md:
     audience: "Network, application delivery and web security engineers who run, tune or assess Akamai"

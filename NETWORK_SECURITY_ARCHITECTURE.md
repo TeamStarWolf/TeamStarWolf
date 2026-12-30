@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 16 min (3,567 words at 230 words a minute)
+About 16 min (3,629 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -435,15 +435,20 @@ interface GigabitEthernet1/0/49
  switchport nonegotiate
  switchport trunk native vlan 999  ! Non-routable native VLAN
  switchport trunk allowed vlan 10,20,30,40,50,60,88
- spanning-tree guard root           ! Protect root bridge position
+ ! No root guard on this uplink: the root bridge is upstream, so this is the
+ ! switch's root port, and root guard would block it. Root guard
+ ! (spanning-tree guard root) goes on the distribution switch's ports that
+ ! face access switches.
 ```
 
 Layer 2 attack mitigations built into this config:
 - VLAN hopping prevention: `switchport nonegotiate` disables DTP; native VLAN changed from 1
 - Rogue DHCP server prevention: DHCP snooping (only trust uplink ports)
 - ARP spoofing prevention: Dynamic ARP Inspection (DAI) validates ARP against DHCP bindings
-- STP manipulation prevention: PortFast + BPDUGuard; Root Guard on trunk ports
+- STP manipulation prevention: PortFast + BPDUGuard on access ports; Root Guard on the distribution switch's ports that face access switches, not on this uplink
 - MAC flooding prevention: port security or 802.1X (see NAC section)
+
+Source for the root guard placement: [Configuring Optional Spanning-Tree Features](https://www.cisco.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/lyr2/b_1712_lyr2_9300_cg/configuring_optional_spanning_tree_features.html) (Cisco, Layer 2 Configuration Guide, IOS XE 17.12.x, Catalyst 9300; updated July 28, 2023; read 2026-12-29). It says an interface with root guard that spanning tree would select as the root port is put in the root-inconsistent (blocked) state.
 
 ---
 
@@ -558,13 +563,13 @@ dot1x system-auth-control
 ! RADIUS server (Cisco ISE)
 radius server ISE_PRIMARY
  address ipv4 10.10.10.100 auth-port 1812 acct-port 1813
- key 0 RadiusSharedSecret123!
+ key 0 <shared-secret>
  timeout 5
  retransmit 3
 
 radius server ISE_SECONDARY
  address ipv4 10.10.10.101 auth-port 1812 acct-port 1813
- key 0 RadiusSharedSecret123!
+ key 0 <shared-secret>
 
 aaa group server radius ISE_GROUP
  server name ISE_PRIMARY

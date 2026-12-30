@@ -1245,8 +1245,8 @@ pages:
   OFFICE_NETWORK_REFERENCE_DESIGN.md:
     audience: "Network and security engineers designing or reviewing a single office site"
     level: "Intermediate"
-    read_when: "You are designing or reviewing one office network end to end, you want a worked VLAN and addressing plan to adapt, or you need a site's access-layer protections, wireless and guest access, management plane, or internet edge, with the library section behind each"
-    start_at: "[The design on one page](#_2-the-design-on-one-page) for the topology, [Access-layer protections](#_4-access-layer-protections) for the port controls, [Internet edge and remote access](#_7-internet-edge-and-remote-access) for the firewall policy"
+    read_when: "You are designing or reviewing one office network end to end, you want a worked VLAN and addressing plan to adapt, you need a site's access-layer protections, wireless and guest access, management plane, or internet edge, with the library section behind each, or you want its monitoring points, a failure walk, and a build and review checklist"
+    start_at: "[The design on one page](#_2-the-design-on-one-page) for the topology, [Access-layer protections](#_4-access-layer-protections) for the port controls, [Build and review checklist](#_10-build-and-review-checklist) for the build order and the checks"
     pairs_with: "[Networking Architecture Reference](NETWORKING_ARCHITECTURE_REFERENCE.md), [Network Security Architecture](NETWORK_SECURITY_ARCHITECTURE.md)"
     learning_path: []
     reviewed: null
@@ -6629,7 +6629,7 @@ clusters:
       NETWORKING_FUNDAMENTALS.md: "how networking works, from OSI layers to routing and DNS, explained for reasoning about attacks and detections."
       NETWORKING_ARCHITECTURE_REFERENCE.md: "designing networks: topologies, overlays, segmentation, SD-WAN and SASE, and core services."
       NETWORK_SECURITY_ARCHITECTURE.md: "building a segmented enterprise network: zones, firewall and IPS placement, 802.1X, and VPNs, with configuration examples."
-      OFFICE_NETWORK_REFERENCE_DESIGN.md: "a worked single-office example: collapsed-core topology, a VLAN and addressing plan, access-layer protections, wireless and guest access, the management plane, and the internet edge, each linked to where the library explains it."
+      OFFICE_NETWORK_REFERENCE_DESIGN.md: "a worked single-office example: collapsed-core topology, a VLAN and addressing plan, access-layer protections, wireless and guest access, the management plane, and the internet edge, each linked to where the library explains it; then monitoring points, a failure walk, and a build and review checklist."
   network-operations:
     topic: "network attack, defense, and monitoring"
     pages:

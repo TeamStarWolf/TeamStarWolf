@@ -1245,7 +1245,7 @@ pages:
   OFFICE_NETWORK_REFERENCE_DESIGN.md:
     audience: "Network and security engineers designing or reviewing a single office site"
     level: "Intermediate"
-    read_when: "You are designing or reviewing one office network end to end, you want a worked VLAN and addressing plan to adapt, or you need a site's access-layer protections, wireless and guest access, management plane, or internet edge, with the library section behind each, or you want its monitoring points, a failure walk, and a build and review checklist"
+    read_when: "You are designing or reviewing one office network end to end, you want a worked VLAN and addressing plan to adapt, you need a site's access-layer protections, wireless and guest access, management plane, or internet edge, with the library section behind each, or you want its monitoring points, a failure walk, and a build and review checklist"
     start_at: "[The design on one page](#_2-the-design-on-one-page) for the topology, [Access-layer protections](#_4-access-layer-protections) for the port controls, [Build and review checklist](#_10-build-and-review-checklist) for the build order and the checks"
     pairs_with: "[Networking Architecture Reference](NETWORKING_ARCHITECTURE_REFERENCE.md), [Network Security Architecture](NETWORK_SECURITY_ARCHITECTURE.md)"
     learning_path: []

@@ -21,12 +21,12 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 31 min (7,089 words at 230 words a minute)
+About 32 min (7,410 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
 
-You are designing or reviewing one office network end to end, you want a worked VLAN and addressing plan to adapt, or you need a site's access-layer protections, wireless and guest access, management plane, or internet edge, with the library section behind each, or you want its monitoring points, a failure walk, and a build and review checklist
+You are designing or reviewing one office network end to end, you want a worked VLAN and addressing plan to adapt, you need a site's access-layer protections, wireless and guest access, management plane, or internet edge, with the library section behind each, or you want its monitoring points, a failure walk, and a build and review checklist
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Start at</th><td>
@@ -121,6 +121,9 @@ This design uses a wireless controller, attached to the core pair with its
 ports spread across both switches, so one switch failing does not isolate it
 (section 2.6, Wireless).
 
+The core pair, the firewall pair, and the controller sit in the main equipment
+room: this design's choice.
+
 Device management sits on its own filtered VLAN, as in section 2.6. The
 Networking Architecture page's anti-patterns list says management should
 always be out-of-band
@@ -194,10 +197,10 @@ an address that no subnet uses is not handed back and forth between the two
 pairs.
 
 The firewall pair's own management address, on the Management VLAN, belongs to a
-management port that carries only the firewall pair's own management traffic
-and forwards nothing between networks: this design's choice. Its forwarding
-interfaces reach the Management subnet through the core pair, like the other
-seven.
+management port that carries only traffic the firewall pair itself sends and
+receives, and forwards nothing between networks: this design's choice. Its
+forwarding interfaces reach the Management subnet through the core pair, like
+the other seven.
 
 The VLAN subnets, the transit subnet, and the remote-access pool in section 7
 do not overlap.
@@ -530,39 +533,42 @@ Every signal below is collected at a place the earlier sections already set up
 version 3, the log collector receiving syslog, the authentication server, the
 internal resolver, the DHCP server, and the firewall pair's final deny-and-log
 rule. A few signals are read on the device itself, in a management session
-(section 6). This page does not check which of these states each device offers
-to an SNMP poll. This section says what each signal shows in this design and
-adds no new collection point.
+(section 6). This page does not check which of the table's states each device
+offers to an SNMP poll. This section says what each signal shows in this design
+and adds no new collection point.
 
 | Signal | Where it is collected | What it shows in this design | In the library |
 |---|---|---|---|
-| Link state on the access uplinks, the links between the two core switches, and the firewall pair's links | the monitoring station, by SNMP version 3 | whether each access switch's channel still has both uplinks; a lost uplink is lost redundancy that no user-facing symptom shows (section 9) | [6.1 SNMP](NETWORK_PROTOCOLS_REFERENCE.md#_61-snmp) |
+| Link state on the access uplinks, the link between the two core switches, and the firewall pair's links | the monitoring station, by SNMP version 3 | whether each access switch's channel still has both uplinks, and whether the core pair's link and the firewall pair's links are up; a lost uplink is lost redundancy that no user-facing symptom shows (section 9) | [6.1 SNMP](NETWORK_PROTOCOLS_REFERENCE.md#_61-snmp) |
 | Firewall failover state and the state of each provider circuit | the monitoring station, by SNMP version 3 | which firewall is active, and whether both circuits are up | [6.1 SNMP](NETWORK_PROTOCOLS_REFERENCE.md#_61-snmp) |
-| Section 4's protections taking effect | the log collector, by syslog; port state at the monitoring station; DHCP snooping's counters on the switch itself, read in a management session (section 6) | Dynamic ARP Inspection logs the ARP it drops; a port-security or BPDU-guard violation error-disables the port; DHCP snooping keeps statistics that show the packets it dropped on untrusted ports | [7.5 ARP Spoofing and Dynamic ARP Inspection](NETWORK_PROTOCOLS_REFERENCE.md#_75-arp-spoofing-and-dynamic-arp-inspection) |
+| Four of section 4's protections taking effect | the log collector, by syslog; port state at the monitoring station; DHCP snooping's counters on the switch itself, read in a management session (section 6) | Dynamic ARP Inspection logs the ARP it drops; a port-security or BPDU-guard violation error-disables the port; DHCP snooping keeps statistics that show the packets it dropped on untrusted ports | [7.5 ARP Spoofing and Dynamic ARP Inspection](NETWORK_PROTOCOLS_REFERENCE.md#_75-arp-spoofing-and-dynamic-arp-inspection) |
 | Authentication outcomes: wired 802.1X, wireless staff, device logins, remote users | the authentication server | which attempts pass and which fail | [Network Access Control](NETWORK_SECURITY_ARCHITECTURE.md#network-access-control-nac) |
-| Traffic denied at the internet edge | the firewall pair's final deny-and-log rule; the log collector | what the policy did not allow, outbound or inbound | [Perimeter Firewall Rules](NETWORK_SECURITY_ARCHITECTURE.md#perimeter-firewall-rules-example-policy) |
-| Name lookups at the internal resolver | the internal resolver | the names hosts look up, except lookups that go round it: a guest's, to its outside resolver, and any made over DNS over HTTPS (section 7) | [DNS over HTTPS (DoH) and DNS over TLS (DoT)](NETWORKING_FUNDAMENTALS.md#dns-over-https-doh-and-dns-over-tls-dot) |
+| Traffic denied at the internet edge | the firewall pair's final deny-and-log rule; the log collector | what that rule refused, outbound or inbound; section 7 does not say whether the DNS port rule logs what it refuses | [Perimeter Firewall Rules](NETWORK_SECURITY_ARCHITECTURE.md#perimeter-firewall-rules-example-policy) |
+| Name lookups at the internal resolver | the internal resolver | the names hosts look up, except lookups that do not pass through it: a guest's, to its outside resolver, and any made over DNS over HTTPS (section 7) | [DNS over HTTPS (DoH) and DNS over TLS (DoT)](NETWORKING_FUNDAMENTALS.md#dns-over-https-doh-and-dns-over-tls-dot) |
 | Address use on the DHCP VLANs | the DHCP server | how much of each /24 is in use; the plan leaves about 50 spare on the Users, Wireless staff, and VoIP VLANs and gives no count for Printers or Guest (section 3) | [7.6 DHCP Attacks and Snooping](NETWORK_PROTOCOLS_REFERENCE.md#_76-dhcp-attacks-and-snooping) |
-| Clock state on the devices | each device, read in a management session (section 6); the monitoring station where a device reports its clock state over SNMP version 3 | whether each clock is synchronized to the time source: every log line's timestamp depends on it (section 6), and so does the DHCP snooping binding file (section 10) | [6.1 SNMP](NETWORK_PROTOCOLS_REFERENCE.md#_61-snmp) |
+| Clock state on the devices | each device, read in a management session (section 6); the monitoring station where a device reports its clock state over SNMP version 3 | whether each clock is synchronized to the time source (section 6): a log line's timestamp comes from the sending device's own clock (RFC 5424, section 6.2.3), and the DHCP snooping binding file depends on that clock too (section 10) | [6.1 SNMP](NETWORK_PROTOCOLS_REFERENCE.md#_61-snmp) |
+
+The authentication server, the internal resolver, and the DHCP server each have
+to be set to keep the records these rows read; this page sources no product's
+default for that.
 
 What this design does not collect: it captures no packets and exports no flow
 records. The library's
 [Network Monitoring and Visibility](NETWORK_SECURITY_ARCHITECTURE.md#network-monitoring-and-visibility)
-section and the
-[Packet Analysis Reference](PACKET_ANALYSIS_REFERENCE.md) describe both; this
-example adds neither, as sections 5 to 7 each name what they leave out.
-Section 6's limit holds here too: syslog crosses the site with no encrypted
-transport, so its contents are not protected on the path between the Management
-and Servers VLANs.
+section and the [Packet Analysis Reference](PACKET_ANALYSIS_REFERENCE.md)
+describe both; this example adds neither. Sections 5 to 7 name what they leave
+out in the same way. Section 6's limit holds here too: syslog crosses the site
+with no encrypted transport, so its contents are not protected on the path
+between the Management and Servers VLANs.
 
 ## 9. A failure walk
 
 This walk takes one failure at a time and says what carries on, what stops, and
-where the page already says so. The redundant parts are the two provider
-circuits, the firewall pair, the core pair, and each access switch's channel of
-two uplinks (section 2). Behind them are single units this example accepts,
-named at the end. Where an outcome turns on something this page has not set or
-sourced, the row says so rather than guess.
+where the page says so. The redundant parts are the two provider circuits, the
+firewall pair, the core pair, and each access switch's channel of two uplinks
+(section 2). Behind them are single units this example accepts, named at the
+end. Where an outcome turns on something this page has not set or sourced, the
+row says so rather than guess.
 
 | What fails | What carries on | What stops | Where the page says so |
 |---|---|---|---|
@@ -570,16 +576,16 @@ sourced, the row says so rather than guess.
 | One firewall of the pair | the standby takes over, active / passive | this page does not say whether established sessions carry over to the standby; section 2.6 cites a vendor's description of a stateful pair | section 2 |
 | One core switch | the surviving switch keeps the gateways, by the gateway redundancy section 2 lists, and one uplink of every access switch's channel; the controller stays attached by its ports on that switch | the failed switch's own links. This page does not say how each firewall attaches to the two core switches, so it does not say whether the path to the internet also needs a firewall failover | section 2 |
 | One access uplink | the channel, over its other uplink | nothing; the redundancy is lost until the uplink is restored, which section 8's first row shows | section 2 |
-| One access switch, or one member of an access stack | the rest of the site; a stack over its other members | the endpoints on that switch or on that member's ports; where those are the servers' ports in the equipment room, the services on those servers stop too. No endpoint is attached to a second access switch | section 2; a limit this example accepts |
+| One access switch, or one member of an access stack | the rest of the site. Whether a stack carries on over its other members turns on which members hold its two uplinks, which this page does not set; section 2.6 cites one vendor's practice of taking them from different members | the endpoints and access points on that switch or on that member's ports; where those ports are the servers', in the equipment room, the services on those servers stop too. No endpoint is attached to a second access switch | section 2; a limit this example accepts |
 | The wireless controller | every wired VLAN | all wireless: the access points cannot tunnel to it and the 802.1X function it holds is gone; there is one controller | sections 2, 3, and 5 |
 | The authentication server | device logins over the one local account | new wired 802.1X, wireless-staff, and remote-user authentications. Whether sessions already authenticated carry on, and for how long, is not set or sourced on this page | sections 3 to 7 |
 | The DHCP server | a host keeps its address until the lease expires, then must stop using it (RFC 2131, section 4.4.5) | a host with no current lease gets none; how long hosts that hold a lease keep working depends on the lease length, which this page does not set | section 3; RFC 2131, section 4.4.5 |
 | The internal resolver | guest name lookups, through the outside resolver | name lookups by every host that uses it: hosts on the other VLANs that look up names, and remote users; there is one resolver | section 7 |
-| The time source | all forwarding and user traffic | clock synchronization; once a switch's clock is no longer synchronized, the DHCP Snooping chapter has it stop writing changes to its binding file (section 10) | sections 6 and 10 |
+| The time source | all forwarding and user traffic | clock synchronization; once a switch's clock is no longer synchronized, Cisco's DHCP Snooping chapter (section 4's source) says the switch stops writing changes to its binding file (section 10) | sections 6 and 10 |
 | The log collector or the monitoring station | all forwarding and user traffic | that one function alone: log collection or SNMP polling; each is a single unit | sections 6 and 8 |
 | The jump host | all forwarding and user traffic; SNMP polling and logging | every management session to the devices, which accept one only from the jump host; there is one jump host | section 6 |
-| Power to one wiring closet | the rest of the site, including the servers in the equipment room | the access switch in that closet, its endpoints, and the access points it powers | sections 1 and 2; no second power feed is stated |
-| Power to the main equipment room | the wiring-closet access blocks stay powered. This page does not say where the core pair, the firewall pair, and the controller sit; if they are in that room, the closets lose their gateways, all wireless, and the path to the internet | the equipment-room access block, the servers, and every service on the Servers VLAN | sections 1 and 2; no second power feed is stated |
+| Power to one wiring closet | the rest of the site, including the servers in the equipment room | the access block in that closet, its endpoints, and the access points it powers | sections 1 and 2; no second power feed is stated |
+| Power to the main equipment room | the wiring-closet access blocks stay powered, but they lose their gateways, all wireless, and the path to the internet | the core pair, the firewall pair, and the controller, which section 2 puts in that room; the equipment-room access block, the servers, and every service on the Servers VLAN | sections 1 and 2; no second power feed is stated |
 
 The single points of failure this example accepts are eight single units: the
 wireless controller, the authentication server, the DHCP server, the internal
@@ -590,11 +596,13 @@ feed. Each is this design's choice; making any of them redundant is left out.
 
 ## 10. Build and review checklist
 
-This section gives an order to build the design in and the checks to confirm
-it. Each step names the section it implements and gives the reason where the
-order matters. Steps 7 and 8 are the exception: they make two settings the
-earlier sections do not, what happens to option 82 and where the DHCP snooping
-bindings are kept.
+This section gives an order to build the design in and the checks to confirm it.
+Each step names the section it implements and gives the reason where the order
+matters. Steps 7 and 8 are the exception: they make two settings the earlier
+sections do not, what happens to DHCP option 82, which step 7 explains, and
+where the DHCP snooping bindings are kept. The defaults and rules the steps take
+from Cisco's chapters, which sections 4 and 5 cite, are Cisco's; another
+vendor's may differ.
 
 **Build order.**
 
@@ -604,62 +612,70 @@ bindings are kept.
    behind it would otherwise become the root.
 2. Bring up the VLANs, the gateways, and their relay agents on the core pair,
    with the filters between the VLANs: section 3's rule table and the Guest
-   gateway's rule in section 5. Add the transit link to the firewall pair,
-   which routes the eight VLAN subnets back to the core pair, not the whole
-   site block (section 3).
-3. Put the firewall pair's policy in place, with a rule for each source in
-   section 7's table, ending with the rule that denies and logs everything not
-   listed. It comes this early because the time source and the internal
-   resolver reach the internet through it (sections 6 and 7).
+   gateway's rule in section 5. Then connect each access switch to the core pair
+   by its two uplinks, one to each core switch, bundled as one channel (section
+   2).
+3. Pair the two firewalls, active / passive, and set the pair to carry on over
+   the second circuit when one is lost (section 2). Add the transit link to the
+   core pair, and route the eight VLAN subnets back to it, not the whole site
+   block (section 3). Put the pair's policy in place, with a rule for each
+   source in section 7's table, ending with the rule that denies and logs
+   everything not listed. The policy comes this early because the time source
+   and the internal resolver reach the internet through it (sections 6 and 7).
 4. Bring up the services on the Servers VLAN: the DHCP server, the
    authentication server, the time source, the log collector, and the internal
-   resolver (sections 3, 6, and 7). The DHCP Snooping chapter says to have the
-   DHCP server and the relay agent working before snooping is enabled, and
-   step 10's 802.1X needs the authentication server.
-5. On every managed device, set the time source, the log collector, and logins
-   through the authentication server, with the one local account. Accept
-   management sessions only from the jump host, and turn off Telnet, plain
-   HTTP, and SNMP versions 1 and 2c (section 6). The clocks have to be
-   synchronized before step 8.
+   resolver (sections 3, 6, and 7). Cisco's DHCP Snooping chapter (section 4's
+   source) says to have the DHCP server and the relay agent working before
+   snooping is enabled, and step 10's 802.1X needs the authentication server.
+5. Bring up the Management VLAN's hosts: the administration workstations, the
+   jump host with its second factor, and the monitoring station. On every
+   managed device that is up by now (the access switches, the core pair, and the
+   firewall pair), set the time source, the log collector, and logins through
+   the authentication server, with the one local account. Accept management
+   sessions only from the jump host and SNMP version 3 polls only from the
+   monitoring station, and turn off Telnet, plain HTTP, and SNMP versions 1 and
+   2c (section 6). The clocks have to be synchronized before step 8.
 6. Enable DHCP snooping on the Users, Printers, and VoIP VLANs (section 4),
    trusting only the uplink ports, where the relayed replies arrive. The DHCP
    server's own port needs no snooping setting: it is in the Servers VLAN
    (section 3), which is not a snooping VLAN (section 4). The DHCP Snooping
-   chapter's rule that DHCP servers be reached through trusted interfaces is
-   met at those uplinks.
-7. Turn off option 82 insertion on the access switches: this design's choice,
-   as nothing here uses the option. The DHCP Snooping chapter lists its
-   information option, which inserts option 82 (the relay agent information
-   option), as enabled by default.
-   [RFC 3046](https://www.rfc-editor.org/rfc/rfc3046) (section 2.1) has a
-   relay agent discard a request that arrives from an untrusted circuit
+   chapter's rule that DHCP servers be reached through trusted interfaces is met
+   at those uplinks. Make step 7's setting in the same change as this one; that
+   step gives the reason.
+7. Turn off insertion of option 82, the relay agent information option, on the
+   access switches: this design's choice, as nothing here uses it. The DHCP
+   Snooping chapter lists that insertion as on by default.
+   [RFC 3046](https://www.rfc-editor.org/rfc/rfc3046) (section 2.1) tells a
+   relay agent to discard a request that arrives from an untrusted circuit
    already carrying that option, with its relay agent address field (giaddr)
-   still zero. Requests from a snooping access switch reach the gateway's
-   relay agent (section 3) in that state. The alternative is a relay agent
-   set to trust the access switches' side.
+   still zero. With insertion left on, a snooping access switch's requests would
+   reach the gateway's relay agent (section 3) in that state. The alternative is
+   a relay agent set to trust the access switches' side.
 8. Give each access switch's DHCP snooping binding database agent a place to
    keep its binding file. The DHCP Snooping chapter says the agent works only
    once a destination is configured, and that a reloading switch rebuilds its
-   bindings from the file. With NTP configured, as it is here, the chapter has
-   binding changes reach the file only while the switch's clock is
-   synchronized. This design keeps the file on the switch's own storage: its
-   choice. The chapter recommends a TFTP server because that storage is
-   limited; a TFTP server would add a flow section 3 does not have.
+   bindings from the file. With NTP configured, as here, the chapter says
+   binding changes reach the file only while the switch's clock is synchronized.
+   This design keeps the file on the switch's own storage: its choice. The
+   chapter recommends a Trivial File Transfer Protocol (TFTP) server because
+   that storage is limited; one would add a flow section 3 does not have.
 9. Turn on Dynamic ARP Inspection on the same three VLANs once the bindings
    exist (section 4), trusting the uplink ports, because it checks ARP against
    those bindings. The Dynamic ARP Inspection chapter's default limit on an
    untrusted port is 15 ARP packets a second; above that the port goes
-   error-disabled. The DHCP Snooping chapter adds that with inspection on and
-   the agent off, a switch holding dynamic bindings loses its connectivity.
+   error-disabled. Where it covers a reload, the DHCP Snooping chapter adds that
+   with inspection on and the agent off, a switch holding dynamic bindings loses
+   its connectivity.
 10. Set 802.1X on the access ports whose endpoints can authenticate, and port
     security on the access ports that do not run 802.1X, apart from the server
     ports (section 4).
 11. Enable BPDU guard on the PortFast access ports, where a BPDU error-disables
     the port, and storm control and IPv6 RA guard on the access ports (section
     4).
-12. Bring up the controller, the access points, and the two WLANs (section 5):
-    the staff WLAN with 802.1X, and the guest WLAN with peer-to-peer blocking
-    turned on, which its source says is off by default.
+12. Bring up the controller and make step 5's settings on it. Then bring up the
+    access points and the two WLANs (section 5): the staff WLAN with 802.1X, and
+    the guest WLAN with peer-to-peer blocking turned on, which its source says
+    is off by default.
 13. Bring up remote access on the firewall pair (section 7), which checks each
     user with the authentication server from step 4.
 
@@ -676,19 +692,20 @@ column names it.
 | Telnet from the jump host to a managed device | refused; Telnet is turned off | 6 |
 | SSH to a managed device from an administration workstation, not through the jump host | refused; the devices accept a management session only from the jump host | 6 |
 | A second MAC address appears on a port-security port left at the default of one address | the port shuts down, error-disabled, and stays down until it is brought back into service; where the port also has a voice VLAN, section 4's source says to allow two | 4 |
-| One access uplink is pulled | the channel carries on over its other uplink, and monitoring shows the lost uplink | 2, 8, 9 |
+| A wired Users host asks for an address once steps 6 to 9 are done | it gets a lease, relayed by its gateway to the DHCP server | 3 |
+| One access uplink is pulled | the channel carries on over its other uplink, and monitoring shows the lost uplink where the switch reports link state to the poll | 2, 8, 9 |
 | A wireless staff device tries to reach a wired Users host | refused by the core pair's filter: the two VLANs do not reach each other | 3, 5 |
 | A test log line is sent and the device clocks are read | the line reaches the log collector, and the clocks agree, so timestamps line up | 6, 8 |
 
 ## Sources
 
-Each source below was read on 2026-12-26. Six were read again on 2026-12-29:
-RFC 2131, RFC 5415, and the Port Security, DHCP Snooping, Dynamic ARP
-Inspection, and Configuring Optional Spanning-Tree Features chapters. RFC 3046
-was first read on 2026-12-29.
+Each source below was read on 2026-12-26, except RFC 3046, which was first read
+on 2026-12-29. Seven of the others were read again on 2026-12-29: RFC 2131,
+RFC 5415, RFC 5424, and the Port Security, DHCP Snooping, Dynamic ARP
+Inspection, and Configuring Optional Spanning-Tree Features chapters.
 
 - IETF, [RFC 1918, Address Allocation for Private Internets](https://www.rfc-editor.org/rfc/rfc1918), section 3.
-- IETF, [RFC 2131, Dynamic Host Configuration Protocol](https://www.rfc-editor.org/rfc/rfc2131), sections 1.5 and 4.4.5.
+- IETF, [RFC 2131, Dynamic Host Configuration Protocol](https://www.rfc-editor.org/rfc/rfc2131), sections 1.5, 2, and 4.4.5.
 - IETF, [RFC 3046, DHCP Relay Agent Information Option](https://www.rfc-editor.org/rfc/rfc3046), sections 2.0 and 2.1. The RFC Editor's page for it lists [RFC 6607](https://www.rfc-editor.org/rfc/rfc6607) as updating it; RFC 6607 was not read.
 - IETF, [RFC 6105, IPv6 Router Advertisement Guard](https://www.rfc-editor.org/rfc/rfc6105), section 1. [RFC 7113](https://www.rfc-editor.org/rfc/rfc7113) updates it; its abstract, the only part read, says some RA-Guard implementations can be evaded with IPv6 extension headers.
 - IETF, [RFC 7123, Security Implications of IPv6 on IPv4 Networks](https://www.rfc-editor.org/rfc/rfc7123), section 2.
@@ -704,7 +721,7 @@ was first read on 2026-12-29.
 - IETF, [RFC 5216, The EAP-TLS Authentication Protocol](https://www.rfc-editor.org/rfc/rfc5216), abstract; [RFC 9190, EAP-TLS 1.3: Using the Extensible Authentication Protocol with TLS 1.3](https://www.rfc-editor.org/rfc/rfc9190) updates it (header).
 - IETF, [RFC 2865, Remote Authentication Dial In User Service (RADIUS)](https://www.rfc-editor.org/rfc/rfc2865), abstract.
 - IETF, [RFC 5905, Network Time Protocol Version 4: Protocol and Algorithms Specification](https://www.rfc-editor.org/rfc/rfc5905), abstract.
-- IETF, [RFC 5424, The Syslog Protocol](https://www.rfc-editor.org/rfc/rfc5424), abstract.
+- IETF, [RFC 5424, The Syslog Protocol](https://www.rfc-editor.org/rfc/rfc5424), abstract and section 6.2.3.
 - IETF, [RFC 7858, Specification for DNS over Transport Layer Security (TLS)](https://www.rfc-editor.org/rfc/rfc7858), section 3.1.
 - IETF, [RFC 8484, DNS Queries over HTTPS (DoH)](https://www.rfc-editor.org/rfc/rfc8484), abstract.
 - IETF, [RFC 7296, Internet Key Exchange Protocol Version 2 (IKEv2)](https://www.rfc-editor.org/rfc/rfc7296), abstract.

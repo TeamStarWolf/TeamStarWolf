@@ -220,4 +220,9 @@ exclude = [
   # peer-to-peer client support configuration guide returns 403 Forbidden to lychee
   # but loads in a browser; verified live in the browser pane on 2026-12-26.
   '^https://www\.cisco\.com/c/en/us/td/docs/wireless/controller/9800/17-12/config-guide/b_wl_17_12_cg/peer-to-peer-client-support\.html/?$',
+
+  # Added 2026-12-29 (PR 589, networking follow-up): the Catalyst 9300 optional
+  # spanning-tree features configuration guide returns 403 Forbidden to lychee
+  # but loads in a browser; verified live in the browser pane on 2026-12-29.
+  '^https://www\.cisco\.com/c/en/us/td/docs/switches/lan/catalyst9300/software/release/17-12/configuration_guide/lyr2/b_1712_lyr2_9300_cg/configuring_optional_spanning_tree_features\.html/?$',
 ]

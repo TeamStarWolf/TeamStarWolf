@@ -17,7 +17,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 13 min (2,891 words at 230 words a minute)
+About 13 min (2,898 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -138,7 +138,7 @@ Give backups their own identity boundary. Separate the principals that run and m
 
 Apply least privilege through Azure RBAC. Grant only the backup and restore permissions required, and limit who can change or delete vaults.
 
-Require multi-user authorization against a rogue administrator. MUA means a single compromised admin account cannot disable soft delete or destroy retained data without a second approval. For MUA to work as intended, Microsoft says the vault admin must hold none of the Contributor, Backup MUA Admin, and Backup MUA Operator roles on the Resource Guard (Multiuser authorization using Resource Guard, learn.microsoft.com, read 2026-12-30). MUA protects only operations on vaulted backups; anything done directly to the protected resource or workload is outside a Resource Guard's scope (Multiuser authorization using Resource Guard, learn.microsoft.com, read 2026-12-30).
+Require multi-user authorization against a rogue administrator. MUA means a single compromised admin account cannot disable soft delete or destroy retained data without a second approval. Microsoft says the backup admin must start with no permissions on the Resource Guard; in the typical flow its owner revokes a temporary grant once the authorized actions are done or a set time has passed (Multiuser authorization using Resource Guard, learn.microsoft.com, read 2026-12-30). MUA protects only operations on vaulted backups; anything done directly to the protected resource or workload is outside a Resource Guard's scope (Multiuser authorization using Resource Guard, learn.microsoft.com, read 2026-12-30).
 
 Treat the backup control plane as a top target. Missing authorization maps to CWE-862 Missing Authorization, excessive authorization maps to CWE-269 Improper Privilege Management, and embedded credentials map to CWE-798 Use of Hard-coded Credentials. Prefer managed identities over stored secrets. A Backup vault supports system-assigned and user-assigned managed identities for the access it needs (Backup vaults overview, learn.microsoft.com, read 2026-12-30).
 

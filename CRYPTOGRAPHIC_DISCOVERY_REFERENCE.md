@@ -36,12 +36,17 @@ You are running a cryptographic discovery or inventory, you need to know what cr
 </td></tr>
 </table>
 
-<details class="tsw-meta-more"><summary>More about this page (pairs with, last reviewed)</summary>
+<details class="tsw-meta-more"><summary>More about this page (pairs with, added, last reviewed)</summary>
 
 <table class="tsw-meta-card">
 <tr><th scope="row" align="left" valign="top">Pairs with</th><td>
 
 [Post-Quantum Migration Reference](POST_QUANTUM_MIGRATION_REFERENCE.md), [Cryptography Reference](CRYPTOGRAPHY_REFERENCE.md), [Certificate Trust Incident Response Reference](CERTIFICATE_TRUST_INCIDENT_RESPONSE_REFERENCE.md), [Hardware Security Reference](HARDWARE_SECURITY_REFERENCE.md)
+
+</td></tr>
+<tr><th scope="row" align="left" valign="top">Added</th><td>
+
+2026-12-31 ([#597](https://github.com/TeamStarWolf/TeamStarWolf/pull/597))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>

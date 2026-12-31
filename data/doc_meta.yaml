@@ -302,6 +302,11 @@ corrections:
     pr: 68
     label: "Added"
     what: "page created in this pull request"
+  pr597-page-added:
+    date: "2026-12-31"
+    pr: 597
+    label: "Added"
+    what: "page created in this pull request"
   pr83-revoked-ids:
     date: "2026-10-12"
     pr: 83
@@ -739,6 +744,7 @@ pages:
     start_at: "[How to read a cryptographic finding](#how-to-read-a-cryptographic-finding), [TLS and SSL](#tls-and-ssl), [Code, dependencies, and the CBOM](#code-dependencies-and-the-cbom)"
     pairs_with: "[Post-Quantum Migration Reference](POST_QUANTUM_MIGRATION_REFERENCE.md), [Cryptography Reference](CRYPTOGRAPHY_REFERENCE.md), [Certificate Trust Incident Response Reference](CERTIFICATE_TRUST_INCIDENT_RESPONSE_REFERENCE.md), [Hardware Security Reference](HARDWARE_SECURITY_REFERENCE.md)"
     learning_path: []
+    corrected: "pr597-page-added"
     reviewed: null
   CRYPTOGRAPHY_REFERENCE.md:
     audience: "Security engineers, developers, and penetration testers who choose or review cryptography"

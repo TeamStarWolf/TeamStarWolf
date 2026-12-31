@@ -4,7 +4,7 @@
 
 > Identity and access, Active Directory, passwords, zero trust, cryptography, and protecting and governing data.
 
-Part of the [domain hubs](/hubs/README.md). 11 reference documents in this domain; reading time is the page's words at 230 words a minute.
+Part of the [domain hubs](/hubs/README.md). 12 reference documents in this domain; reading time is the page's words at 230 words a minute.
 
 ## Identity and access
 
@@ -23,6 +23,7 @@ Part of the [domain hubs](/hubs/README.md). 11 reference documents in this domai
 | [Cryptography Reference](/CRYPTOGRAPHY_REFERENCE.md) | Cryptographic concepts, algorithms, attacks, and best practices | 38 min |
 | [Certificate Trust Incident Response](/CERTIFICATE_TRUST_INCIDENT_RESPONSE_REFERENCE.md) | Responding to a compromised, distrusted, or removed certificate authority: trust chains, the four trust controls, per-platform and per-runtime trust stores, the assessment decision model, and the eMudhra/emSign case | 6 min |
 | [Post-Quantum Migration Reference](/POST_QUANTUM_MIGRATION_REFERENCE.md) | Harvest-now-decrypt-later risk, FIPS 203/204/205, NIST IR 8547 timelines, CNSA 2.0, CBOM discovery, crypto-agility, hybrid TLS/SSH deployment, PKI impact, program governance | 26 min |
+| [Cryptographic Discovery and PQC Readiness Assessment](/CRYPTOGRAPHIC_DISCOVERY_REFERENCE.md) | A hands-on toolkit for finding what cryptography a system uses and judging its post-quantum readiness: runnable openssl/nmap/sslscan/testssl.sh/ssh-audit/certutil/CBOMkit commands by layer (TLS, SSH, IPsec, PKI, code, binaries, keys/HSMs, data at rest), each tied to the FIPS 203/204/205 and CNSA 2.0 deadlines | 11 min |
 | [Data Security Reference](/DATA_SECURITY_REFERENCE.md) | CSF 2.0 PR.DS, classification tiers and Purview sensitivity labels, DSPM discovery, DLP channels and false-positive economics, encryption at rest/in transit/in use, egress controls, SP 800-171r3/CMMC drivers, program metrics | 24 min |
 | [Database Security](/DATABASE_SECURITY_REFERENCE.md) | DBMS hardening (SQL Server/PostgreSQL/MySQL/Oracle/MongoDB/Redis/Elasticsearch), Database Activity Monitoring, privileged DB access, encryption, audit | 13 min |
 | [Privacy Engineering Reference](/PRIVACY_ENGINEERING_REFERENCE.md) | GDPR/CCPA/HIPAA, Privacy by Design, anonymization/pseudonymization, consent management, DPIA, field-level encryption | 19 min |

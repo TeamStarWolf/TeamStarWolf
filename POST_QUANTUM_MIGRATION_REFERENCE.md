@@ -53,6 +53,15 @@ No review recorded yet
 
 </details>
 
+<details class="tsw-meta-which"><summary>Which page should I read? This page is one of 2 on post-quantum cryptography readiness.</summary>
+
+| Page | Read it for |
+|---|---|
+| Post-Quantum Migration Reference (this page) | The migration program: harvest-now-decrypt-later risk, the standards status board, the government timelines, crypto-agility, PKI impact, and program governance. |
+| [Cryptographic Discovery and PQC Readiness Assessment](/CRYPTOGRAPHIC_DISCOVERY_REFERENCE.md) | The hands-on assessment: runnable commands to discover what cryptography is in use at each layer and judge how far each system is from post-quantum readiness. |
+
+</details>
+
 <!-- meta:end -->
 
 ---
@@ -526,6 +535,7 @@ A starting cadence for an enterprise program, in the spirit of the [CTEM 90-day 
 
 - Domain: [Identity and data protection](/hubs/identity-and-data-protection.md)
 - [Cryptography Reference](/CRYPTOGRAPHY_REFERENCE.md)
+- [Cryptographic Discovery and PQC Readiness Assessment](/CRYPTOGRAPHIC_DISCOVERY_REFERENCE.md)
 - [Data Security Reference](/DATA_SECURITY_REFERENCE.md)
 
 <!-- related:end -->

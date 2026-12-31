@@ -163,5 +163,6 @@ In October 2026 eight eMudhra (emSign) intermediate CA keys were found to be wea
 - [Cryptography Reference](/CRYPTOGRAPHY_REFERENCE.md)
 - [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md)
 - [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md)
+- [Cryptographic Discovery and PQC Readiness Assessment](/CRYPTOGRAPHIC_DISCOVERY_REFERENCE.md)
 
 <!-- related:end -->

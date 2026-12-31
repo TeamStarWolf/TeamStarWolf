@@ -47,7 +47,7 @@ You are hardening a Dockerfile or image before it ships to production, you are i
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-09-29, notes added on the Docker Content Trust retirement and CIS Docker Benchmark v1.8.0 ([#62](https://github.com/TeamStarWolf/TeamStarWolf/pull/62))
+2026-12-31, the two aquasecurity/trivy-action workflow examples pinned from a branch reference to the v0.36.0 release commit, the version named in a comment on the same line, and set to install Trivy v0.77.0 through the action's version input ([#594](https://github.com/TeamStarWolf/TeamStarWolf/pull/594))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
@@ -693,8 +693,9 @@ Trivy in CI (GitHub Actions):
 
 ```yaml
 - name: Run Trivy vulnerability scanner
-  uses: aquasecurity/trivy-action@master
+  uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
   with:
+    version: v0.77.0  # Trivy release to install
     image-ref: 'myapp:${{ github.sha }}'
     format: 'sarif'
     output: 'trivy-results.sarif'
@@ -2032,8 +2033,9 @@ jobs:
 
     # 3. Scan for vulnerabilities
     - name: Vulnerability scan
-      uses: aquasecurity/trivy-action@master
+      uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
       with:
+        version: v0.77.0  # Trivy release to install
         image-ref: myapp:${{ github.sha }}
         severity: CRITICAL,HIGH
         exit-code: 1

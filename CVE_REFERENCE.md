@@ -18,7 +18,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 20 min (4,696 words at 230 words a minute)
+About 20 min (4,703 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -43,7 +43,7 @@ You are deciding which vulnerabilities to patch first, you are scoring a new CVE
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-10-01, BOD 22-01 paragraph rewritten for BOD 26-04 ([#63](https://github.com/TeamStarWolf/TeamStarWolf/pull/63))
+2026-12-31, the aquasecurity/trivy-action workflow example pinned from a branch reference to the v0.36.0 release commit, the version named in a comment on the same line, and set to install Trivy v0.77.0 through the action's version input ([#594](https://github.com/TeamStarWolf/TeamStarWolf/pull/594))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
@@ -1861,8 +1861,9 @@ Dependency-Track (github.com/DependencyTrack/dependency-track):
 
     # GitHub Actions -- vulnerability gate
     - name: Trivy scan
-      uses: aquasecurity/trivy-action@master
+      uses: aquasecurity/trivy-action@ed142fd0673e97e23eac54620cfb913e5ce36c25  # v0.36.0
       with:
+        version: v0.77.0  # Trivy release to install
         image-ref: myapp:${{ github.sha }}
         format: sarif
         output: trivy-results.sarif

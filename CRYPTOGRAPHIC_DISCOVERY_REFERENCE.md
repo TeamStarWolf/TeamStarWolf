@@ -21,7 +21,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 11 min (2,474 words at 230 words a minute)
+About 11 min (2,483 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -77,7 +77,7 @@ Every command on this page returns an algorithm, a key type, a protocol group, o
 
 | Finding | PQC verdict | Deadline that applies |
 |---|---|---|
-| RSA, DH, ECDH key establishment | Quantum-vulnerable, and breakable retroactively against recorded traffic (harvest now, decrypt later) | Migrate key establishment first. IR 8547 (draft) deprecates after 2030, disallows after 2035; CNSA 2.0 moves National Security Systems earlier |
+| RSA, DH, ECDH key establishment | Quantum-vulnerable, and breakable retroactively against recorded traffic (harvest now, decrypt later) | Migrate key establishment first. IR 8547 (final, Oct 2026) deprecates after 2030, disallows after 2035; CNSA 2.0 moves National Security Systems earlier |
 | ECDSA, EdDSA, RSA signatures | Quantum-vulnerable, but only forgeable once a quantum computer exists, so not breakable retroactively | Ride the ecosystem to the same 2030/2035 horizon, except long-lived signing keys (below) |
 | Firmware, software, or root-CA signing keys with a decade-scale life | Quantum-vulnerable, and the key must still be trusted when a quantum computer exists | Jumps the queue: migrate early, alongside key establishment |
 | AES-128 | Acceptable; Grover halves the effective strength, so prefer AES-256 for long-lived data | CNSA 2.0 requires AES-256 for National Security Systems |
@@ -364,7 +364,7 @@ Record for every asset the algorithm, the parameter set, the protocol context, t
 
 - NIST Post-Quantum Cryptography project: <https://csrc.nist.gov/projects/post-quantum-cryptography>; standardization status (FIPS 203/204/205 final, FIPS 206 in development): <https://csrc.nist.gov/Projects/post-quantum-cryptography/post-quantum-cryptography-standardization>
 - FIPS 203 (ML-KEM): <https://csrc.nist.gov/pubs/fips/203/final>; FIPS 204 (ML-DSA): <https://csrc.nist.gov/pubs/fips/204/final>; FIPS 205 (SLH-DSA): <https://csrc.nist.gov/pubs/fips/205/final>
-- NIST IR 8547, *Transition to Post-Quantum Cryptography Standards* (initial public draft): <https://csrc.nist.gov/pubs/ir/8547/ipd>
+- NIST IR 8547, *Transition to Post-Quantum Cryptography Standards* (final, 27 October 2026): <https://csrc.nist.gov/pubs/ir/8547/final>
 - NSA CNSA 2.0 FAQ: <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF>
 - CISA, *Strategy for Migrating to Automated PQC Discovery and Inventory Tools*: <https://www.cisa.gov/sites/default/files/2024-09/Strategy-for-Migrating-to-Automated-PQC-Discovery-and-Inventory-Tools.pdf>
 - NCCoE Migration to PQC (SP 1800-38): <https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc>
@@ -389,4 +389,4 @@ Record for every asset the algorithm, the parameter set, the protocol context, t
 
 ---
 
-*This is an independent practitioner summary. The FIPS, NIST IR/SP, CNSA, CISA, IETF, and tool documentation cited above are the authoritative sources; NIST IR 8547 remains a draft and its dates are proposals. Verify command syntax against each tool's own `--help` and the deadlines against the primary documents before relying on them for compliance decisions. Not affiliated with or endorsed by NIST, NSA, CISA, or any vendor or project named.*
+*This is an independent practitioner summary. The FIPS, NIST IR/SP, CNSA, CISA, IETF, and tool documentation cited above are the authoritative sources; NIST IR 8547 is final (October 2026), and its deprecation timeline is NIST's transition schedule, not law. Verify command syntax against each tool's own `--help` and the deadlines against the primary documents before relying on them for compliance decisions. Not affiliated with or endorsed by NIST, NSA, CISA, or any vendor or project named.*

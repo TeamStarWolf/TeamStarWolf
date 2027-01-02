@@ -21,7 +21,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 12 min (2,698 words at 230 words a minute)
+About 12 min (2,806 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -87,7 +87,7 @@ Every command on this page returns an algorithm, a key type, a protocol group, o
 
 Two habits keep an assessment honest. Record the *negotiated* algorithm, not just the supported one: a server that offers a hybrid group still runs classical key exchange with every client that does not ask for it, and only telemetry shows which actually ran. And separate the payload cipher from the key establishment: a database encrypted with AES-256 whose key was distributed over an RSA-wrapped channel is a key-establishment exposure, not a payload one.
 
-The fuller timeline, the parameter-set choices (ML-KEM-768 versus ML-KEM-1024, ML-DSA-65 versus ML-DSA-87), and the dated sources are in the [Post-Quantum Migration Reference](/POST_QUANTUM_MIGRATION_REFERENCE.md); this page points at them rather than repeating them.
+The parameter-set choices (ML-KEM-768 versus ML-KEM-1024, ML-DSA-65 versus ML-DSA-87) and the wider program timeline are in the [Post-Quantum Migration Reference](/POST_QUANTUM_MIGRATION_REFERENCE.md); the sources for the dates in the table above are listed under Sources below.
 
 ---
 
@@ -108,10 +108,10 @@ git clone --depth 1 --branch v3.2.5 \
 openssl version
 ```
 
-On macOS, `brew install openssl@3 nmap sslscan ssh-audit testssl jq`
-covers the same set. The CBOM tooling is installed in its own section below.
+On macOS, `brew install openssl@4 nmap sslscan ssh-audit testssl jq`
+covers the same set and puts `testssl.sh` on the PATH. The CBOM tooling is installed in its own section below.
 
-Check tool versions before trusting a negative result. `sslscan` added post-quantum groups in 2.2.0 and hybrid key-exchange groups in 2.2.1, and the Debian 13 package is 2.1.5; `ssh-audit` recognizes `mlkem768x25519-sha256` from 3.3.0, and the Ubuntu 24.04 package is 3.1.0; the `-groups X25519MLKEM768` probe needs OpenSSL 3.5. An older tool can make a server that offers a hybrid group look classical, so where the packaged version is older, install a current release from the project.
+Check tool versions before trusting a negative result. `sslscan` added post-quantum groups in 2.2.0 and hybrid key-exchange groups in 2.2.1, and the Debian 13 package is 2.1.5; `ssh-audit` recognizes `mlkem768x25519-sha256` from 3.3.0, and the Ubuntu 24.04 package is 3.1.0; the `-groups X25519MLKEM768` probe needs OpenSSL 3.5, and the Ubuntu 24.04 package is 3.0.13. An older tool can make a server that offers a hybrid group look classical, so where the packaged version is older, install a current release from the project.
 
 ---
 
@@ -123,7 +123,9 @@ Confirm whether a server negotiates a hybrid group, and read the certificate it 
 
 ```bash
 # Does the server negotiate a post-quantum hybrid group?
-# OpenSSL 3.5+ prints "Negotiated TLS1.3 group: X25519MLKEM768"
+# OpenSSL 3.5+ prints "Negotiated TLS1.3 group: X25519MLKEM768";
+# no output means the handshake failed: the server lacks the group,
+# or this OpenSSL is older than 3.5
 openssl s_client -connect example.com:443 \
   -groups X25519MLKEM768 </dev/null 2>/dev/null \
   | grep -i "group:"
@@ -145,7 +147,7 @@ sslscan --show-certificate example.com:443
 
 # Server defaults and certificate details (-S), plus the curves,
 # DH groups, and KEMs the server offers (-f)
-testssl.sh --server-defaults --fs example.com
+./testssl.sh/testssl.sh --server-defaults --fs example.com
 ```
 
 Reading the result: a leaf or chain certificate whose signature algorithm is `sha256WithRSAEncryption` or `ecdsa-with-SHA256`, or whose public key is RSA or an elliptic curve, is quantum-vulnerable and counts under the signature line of the rubric. A key-exchange group of `x25519`, `secp256r1`, or `secp384r1` alone is classical key establishment, which is the harvest-now-decrypt-later exposure; `X25519MLKEM768` or another ML-KEM hybrid group is ready. A `Not After` date past 2030 or 2035 on a still-classical certificate is a migration event already on the calendar.
@@ -154,15 +156,15 @@ At scale, static scanning tells you what a server *supports*; only edge telemetr
 
 | Telemetry source | What it gives you |
 |---|---|
-| `nginx` access log with `$ssl_curve` | The negotiated group at your own edge, per client population |
-| Zeek `ssl.log` | Per-connection TLS version, cipher suite, and negotiated group across east-west and egress traffic |
+| `nginx` access log with `$ssl_curve` | The negotiated group at your own edge, per client population; a group nginx does not know by name is logged in hexadecimal |
+| Zeek `ssl.log` | Per-connection TLS version, cipher suite, and negotiated group (the `curve` field) across east-west and egress traffic |
 | Windows Schannel event 36880 | The negotiated cipher suite per handshake on Windows TLS stacks, with Schannel logging enabled |
 
 ---
 
 ## SSH
 
-OpenSSH moved its default key exchange to a post-quantum hybrid before most of the ecosystem, so an SSH assessment is mostly a version-and-config check plus a look at what key exchange actually negotiates. Host and user *key* signatures remain classical for now, which is expected rather than a finding to chase.
+OpenSSH moved its default key exchange to a post-quantum hybrid before most of the ecosystem, so an SSH assessment is mostly a version-and-config check plus a look at what key exchange actually negotiates. Host and user *key* signatures are a separate question from key exchange: OpenSSH 10.6 enabled a hybrid post-quantum signature algorithm, `ssh-mldsa44-ed25519`, and 10.7 added `ssh-mldsa87-p384` and prefers both by default, so a classical host or user key counts under the signature line of the rubric, not the key-establishment line.
 
 ```bash
 # Local client version (a post-quantum hybrid kex is the default from
@@ -182,7 +184,7 @@ ssh-audit example.com
 sudo sshd -T 2>/dev/null | grep -i "^kexalgorithms"
 ```
 
-Reading the result: a negotiated kex of `mlkem768x25519-sha256` (or the older `sntrup761x25519-sha512`) is a post-quantum hybrid and ready; a bare `curve25519-sha256` or an `ecdh-*` or `diffie-hellman-*` method is classical key establishment and carries the harvest-now-decrypt-later exposure. From OpenSSH 10.1 the `ssh` client prints a warning when a connection negotiates a key exchange that is not post-quantum, unless `WarnWeakCrypto` in `ssh_config` turns it off. The warning goes to the client's own output, not to the server's authentication log, and its text says the server may need to be upgraded, so treat each server that triggers it as an item on the work queue.
+Reading the result: a negotiated kex of `mlkem768x25519-sha256` (or the older `sntrup761x25519-sha512`) is a post-quantum hybrid and ready; a bare `curve25519-sha256` or an `ecdh-*` or `diffie-hellman-*` method is classical key establishment and carries the harvest-now-decrypt-later exposure. From OpenSSH 10.1 the `ssh` client prints a warning when a connection negotiates a key exchange that is not post-quantum, unless `WarnWeakCrypto` in `ssh_config` turns it off; its text says the server may need to be upgraded, so treat each server that triggers it as an item on the work queue. From 10.6 `sshd` has the same option in `sshd_config`, on by default, and logs when a client uses a key agreement that is not post-quantum, so the log of a 10.6 or newer server records those connections; before 10.6 the warning exists only on the client side.
 
 ---
 
@@ -217,7 +219,7 @@ Certificates are where the migration's byte-size cost lands and where the longes
 openssl x509 -in server.crt -noout -text \
   | grep -iE "subject:|signature alg|public key alg|not after"
 
-# Windows: enumerate a certificate store, then read one certificate
+# Windows (cmd or PowerShell): list a certificate store, then read one
 certutil -store -user My
 certutil -dump server.cer | findstr /i "Algorithm NotAfter"
 ```
@@ -236,7 +238,7 @@ while read -r host; do
 done < hosts.txt
 ```
 
-For the public estate, Certificate Transparency logs list every publicly trusted certificate for a domain without touching the servers: query `crt.sh` by domain and read each entry's signature algorithm. Reading the result follows the signature line of the rubric, with one addition: a long-lived root or intermediate, or a certificate whose `Not After` is past 2030 or 2035, is a planned migration event, and the dual-chain transition (classical and ML-DSA chains in parallel) that it implies is covered in the migration reference. Distrust and trust-store response, a related assessment, is the subject of the [Certificate Trust Incident Response Reference](/CERTIFICATE_TRUST_INCIDENT_RESPONSE_REFERENCE.md).
+For the public estate, Certificate Transparency logs list the publicly trusted certificates logged for a domain without touching the servers: query `crt.sh` by domain and read each entry's signature algorithm. Reading the result follows the signature line of the rubric, with one addition: a long-lived root or intermediate, or a certificate whose `Not After` is past 2030 or 2035, is a planned migration event, and the dual-chain transition (classical and ML-DSA chains in parallel) that it implies is covered in the migration reference. Distrust and trust-store response, a related assessment, is the subject of the [Certificate Trust Incident Response Reference](/CERTIFICATE_TRUST_INCIDENT_RESPONSE_REFERENCE.md).
 
 ---
 
@@ -309,7 +311,7 @@ CBOMkit reads CMS and PKCS#7 signatures, Windows PE Authenticode signatures, and
 Key material is the ground truth of an assessment: a library that supports ML-KEM proves nothing until a key of that type is actually in use. Inventory the key stores, and record the algorithm and parameter set of each key alongside the lifetime of the data it protects.
 
 ```bash
-# SSH keys on a host: type and bit length (ssh-ed25519, ecdsa, rsa)
+# SSH keys on a host: bit length and type, such as (ED25519) or (RSA)
 for k in /etc/ssh/ssh_host_*_key.pub ~/.ssh/*.pub; do
   [ -f "$k" ] && ssh-keygen -l -f "$k"
 done
@@ -357,16 +359,16 @@ Record for every asset the algorithm, the parameter set, the protocol context, t
 
 | Layer | Command to run | What the finding means |
 |---|---|---|
-| TLS group | `openssl s_client -connect host:443 -groups X25519MLKEM768` | Hybrid negotiated = ready; classical group = HNDL exposure |
+| TLS group | `openssl s_client -connect host:443 -groups X25519MLKEM768` | Hybrid group printed = ready; no output = no hybrid negotiated (or an OpenSSL older than 3.5) |
 | TLS estate | `sslscan --show-certificate host:443`, `testssl.sh --server-defaults --fs host`, `nmap --script ssl-enum-ciphers -p 443 host` | RSA/ECDSA certificate or classical group = vulnerable |
 | TLS at scale | Zeek `ssl.log`, `$ssl_curve` | Measure the negotiated group, not just the supported one |
 | SSH | `ssh-audit host`, `ssh -Q kex`, `sshd -T \| grep kex` | `mlkem768x25519-sha256` = ready; `ecdh`/`dh` = exposure |
-| IPsec | `swanctl --list-sas`, `ip xfrm state` | (EC)DH-only proposal = exposure; RFC 9370 + ML-KEM = ready |
+| IPsec | `swanctl --list-sas`, `ipsec status` | (EC)DH-only proposal = exposure; RFC 9370 + ML-KEM = ready |
 | Certificates | `openssl x509 -noout -text`, `certutil -dump`, `crt.sh` | RSA/ECDSA signature or expiry past 2030/2035 = migrate |
 | Code | `cbomkit scan code . -o code.cbom.json` | Hardcoded classical algorithm = vulnerable and an agility gap |
 | Images, firmware | `cbomkit scan image ...`, `cbomkit scan dir ...` | RSA/ECDSA signing in a long-lived artifact = migrate early |
 | Keys, HSMs | `ssh-keygen -l -f key.pub`, KMS describe, NIST CMVP | Classical key in use; validation lags algorithm support |
-| Data at rest | TDE catalog view, `openssl x509` for S/MIME | AES-256 payload is fine; classical key wrapping is the finding |
+| Data at rest | `sys.dm_database_encryption_keys`, `openssl x509` for S/MIME | AES-256 payload is fine; classical key wrapping is the finding |
 
 ---
 
@@ -382,11 +384,11 @@ Record for every asset the algorithm, the parameter set, the protocol context, t
 - CycloneDX CBOM (ECMA-424): <https://cyclonedx.org/capabilities/cbom/>; CBOMkit: <https://github.com/cbomkit/cbomkit>
 - Hybrid TLS 1.3 key agreement (RFC 10024): <https://datatracker.ietf.org/doc/rfc10024/>; multiple key exchanges in IKEv2 (RFC 9370): <https://datatracker.ietf.org/doc/rfc9370/>
 - OpenSSH post-quantum cryptography: <https://www.openssh.org/pq.html>
-- testssl.sh: <https://testssl.sh/>; sslscan: <https://github.com/rbsec/sslscan>, changelog: <https://github.com/rbsec/sslscan/blob/master/Changelog>; ssh-audit: <https://github.com/jtesta/ssh-audit>; nmap `ssl-enum-ciphers`: <https://nmap.org/nsedoc/scripts/ssl-enum-ciphers.html>; Debian package versions: <https://sources.debian.org/src/sslscan/>; Ubuntu `ssh-audit` package: <https://packages.ubuntu.com/noble/ssh-audit>
+- testssl.sh: <https://testssl.sh/>; sslscan: <https://github.com/rbsec/sslscan>, changelog: <https://github.com/rbsec/sslscan/blob/master/Changelog>; ssh-audit: <https://github.com/jtesta/ssh-audit>; nmap `ssl-enum-ciphers`: <https://nmap.org/nsedoc/scripts/ssl-enum-ciphers.html>; Debian package versions: <https://sources.debian.org/src/sslscan/>; Ubuntu packages: <https://packages.ubuntu.com/noble/ssh-audit>, <https://packages.ubuntu.com/noble/openssl>; Homebrew `openssl@4`: <https://formulae.brew.sh/formula/openssl@4>
 - OpenSSL 3.5 release notes: <https://github.com/openssl/openssl/blob/openssl-3.5.0/NEWS.md>; `openssl s_client`: <https://docs.openssl.org/3.5/man1/openssl-s_client/>; `openssl pkcs7`: <https://docs.openssl.org/3.5/man1/openssl-pkcs7/>
-- OpenSSH release notes: 10.0 <https://www.openssh.org/txt/release-10.0>, 10.1 <https://www.openssh.org/txt/release-10.1>
+- OpenSSH release notes: 10.0 <https://www.openssh.org/txt/release-10.0>, 10.1 <https://www.openssh.org/txt/release-10.1>, 10.6 <https://www.openssh.org/txt/release-10.6>, 10.7 <https://www.openssh.org/txt/release-10.7>; `sshd_config(5)`: <https://man.openbsd.org/sshd_config.5>
 - nginx `$ssl_curve`: <https://nginx.org/en/docs/http/ngx_http_ssl_module.html>; Zeek `ssl.log` fields: <https://docs.zeek.org/en/current/scripts/base/protocols/ssl/main.zeek.html>; Schannel events: <https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn786445(v=ws.11)>; Schannel event logging levels: <https://learn.microsoft.com/en-us/windows-server/security/tls/tls-registry-settings>
-- strongSwan `swanctl`: <https://docs.strongswan.org/docs/latest/swanctl/swanctl.html>; Libreswan `ipsec status`: <https://libreswan.org/man/ipsec-status.8.html>; ML-KEM in IKEv2 (Internet-Draft): <https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem/>
+- strongSwan `swanctl`: <https://docs.strongswan.org/docs/latest/swanctl/swanctl.html>; Libreswan `ipsec status`: <https://libreswan.org/man/ipsec-status.8.html>; ML-KEM in IKEv2 (Internet-Draft): <https://datatracker.ietf.org/doc/draft-ietf-ipsecme-ikev2-mlkem/>; `ip xfrm`: <https://man7.org/linux/man-pages/man8/ip-xfrm.8.html>
 - Microsoft `certutil`: <https://learn.microsoft.com/en-us/windows-server/administration/windows-commands/certutil>; AWS CLI `kms describe-key`: <https://docs.aws.amazon.com/cli/latest/reference/kms/describe-key.html>; SQL Server `sys.dm_database_encryption_keys`: <https://learn.microsoft.com/en-us/sql/relational-databases/system-dynamic-management-views/sys-dm-database-encryption-keys-transact-sql>; crt.sh: <https://crt.sh/>
 - CBOMkit 3.0.0 detection reference: <https://github.com/cbomkit/cbomkit/blob/3.0.0/docs/reference/detection.md>; policies: <https://github.com/cbomkit/cbomkit/blob/3.0.0/docs/evaluation.md>; Sonar Cryptography: <https://github.com/cbomkit/sonar-cryptography>; cbomkit-theia: <https://github.com/cbomkit/cbomkit-theia>
 

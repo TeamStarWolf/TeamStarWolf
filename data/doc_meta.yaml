@@ -79,6 +79,10 @@ corrections:
     date: "2026-12-31"
     pr: 594
     what: "the seven aquasecurity/trivy-action workflow examples across four pages pinned to the v0.36.0 release commit ed142fd0673e97e23eac54620cfb913e5ce36c25, the version named in a comment on the same line, and set to install Trivy v0.77.0 through the action's version input; six used the master branch and one the v0.36.0 tag"
+  pr600-trivy-sarif-severity:
+    date: "2027-01-02"
+    pr: 600
+    what: "added limit-severities-for-sarif: true under the severity line in the six aquasecurity/trivy-action image-scan examples across four pages that output SARIF format with a CRITICAL,HIGH severity filter and exit-code 1; at the pinned v0.36.0 release commit ed142fd0673e97e23eac54620cfb913e5ce36c25 the action's entrypoint.sh unsets the severity list for a SARIF run unless this input is exactly true (README inputs table, default false; action.yaml declares the input and passes it to the script), so without the line the SARIF file held findings of every severity and the step's exit code fired on a finding of any severity rather than only CRITICAL and HIGH; no other line, example, or prose changed"
   pr599-cisco-secure-access-currency:
     date: "2026-12-31"
     pr: 599
@@ -705,8 +709,8 @@ pages:
     pairs_with: "[Kubernetes Security Reference](KUBERNETES_SECURITY_REFERENCE.md), [DevSecOps Reference](DEVSECOPS_REFERENCE.md), [Secrets Management Reference](SECRETS_MANAGEMENT_REFERENCE.md), [Supply Chain Security Reference](SUPPLY_CHAIN_SECURITY_REFERENCE.md)"
     learning_path:
       - "disciplines/container-kubernetes-security.md"
-    corrected: "pr594-trivy-action-pin"
-    corrected_what: "the two aquasecurity/trivy-action workflow examples pinned from a branch reference to the v0.36.0 release commit, the version named in a comment on the same line, and set to install Trivy v0.77.0 through the action's version input"
+    corrected: "pr600-trivy-sarif-severity"
+    corrected_what: "the two aquasecurity/trivy-action SARIF image-scan examples set to limit the SARIF output to the configured severities with limit-severities-for-sarif: true, so the SARIF file and the step's exit code follow the CRITICAL,HIGH filter instead of every severity"
     reviewed: null
   CONTROLS_MAPPING.md:
     audience: "Security architects, GRC analysts, and engineers building control-coverage maps"
@@ -804,8 +808,8 @@ pages:
     start_at: "[CVSS v3.1 Deep Dive](#_2-cvss-v31-deep-dive), [EPSS: Exploit Prediction Scoring System](#_4-epss-exploit-prediction-scoring-system), [CISA KEV Catalog](#_5-cisa-kev-catalog)"
     pairs_with: "[CWE Reference](CWE_REFERENCE.md), [CTEM Reference](CTEM_REFERENCE.md), [Fuzzing & Vulnerability Research](FUZZING_VULNERABILITY_RESEARCH.md), [Exploit Development Reference](EXPLOIT_DEVELOPMENT_REFERENCE.md)"
     learning_path: []
-    corrected: "pr594-trivy-action-pin"
-    corrected_what: "the aquasecurity/trivy-action workflow example pinned from a branch reference to the v0.36.0 release commit, the version named in a comment on the same line, and set to install Trivy v0.77.0 through the action's version input"
+    corrected: "pr600-trivy-sarif-severity"
+    corrected_what: "the aquasecurity/trivy-action SARIF image-scan example set to limit the SARIF output to the configured severities with limit-severities-for-sarif: true, so the SARIF file and the step's exit code follow the CRITICAL,HIGH filter instead of every severity"
     reviewed: null
   CWE_REFERENCE.md:
     audience: "Application security engineers, secure-coding trainers, and vulnerability analysts"
@@ -901,8 +905,8 @@ pages:
     pairs_with: "[Secure Coding](SECURE_CODING_REFERENCE.md), [Supply Chain Security](SUPPLY_CHAIN_SECURITY_REFERENCE.md), [Secrets Management](SECRETS_MANAGEMENT_REFERENCE.md), [Container Security](CONTAINER_SECURITY_REFERENCE.md)"
     learning_path:
       - "disciplines/devsecops.md"
-    corrected: "pr594-trivy-action-pin"
-    corrected_what: "the aquasecurity/trivy-action workflow example pinned from a branch reference to the v0.36.0 release commit, the version named in a comment on the same line, and set to install Trivy v0.77.0 through the action's version input"
+    corrected: "pr600-trivy-sarif-severity"
+    corrected_what: "the aquasecurity/trivy-action SARIF image-scan example set to limit the SARIF output to the configured severities with limit-severities-for-sarif: true, so the SARIF file and the step's exit code follow the CRITICAL,HIGH filter instead of every severity"
     reviewed: null
   DIGITAL_FORENSICS_REFERENCE.md:
     audience: "Digital forensic examiners, incident responders, and SOC analysts"
@@ -1854,8 +1858,8 @@ pages:
     pairs_with: "[Vulnerability Prioritization Reference](VULNERABILITY_PRIORITIZATION_REFERENCE.md), [CVE Reference](CVE_REFERENCE.md), [DevSecOps Reference](DEVSECOPS_REFERENCE.md), [Security Metrics Reference](SECURITY_METRICS_REFERENCE.md)"
     learning_path:
       - "disciplines/vulnerability-management.md"
-    corrected: "pr594-trivy-action-pin"
-    corrected_what: "the three aquasecurity/trivy-action workflow examples pinned to the v0.36.0 release commit, the version named in a comment on the same line, and set to install Trivy v0.77.0 through the action's version input; one of the three already named the release by tag, the other two used a branch reference"
+    corrected: "pr600-trivy-sarif-severity"
+    corrected_what: "the two aquasecurity/trivy-action SARIF image-scan examples set to limit the SARIF output to the configured severities with limit-severities-for-sarif: true, so the SARIF file and the step's exit code follow the CRITICAL,HIGH filter instead of every severity; the page's configuration-scan example has no severity line and did not change"
     reviewed: null
   VULNERABILITY_PRIORITIZATION_REFERENCE.md:
     audience: "Vulnerability management leads and security leaders who set remediation policy"

@@ -47,7 +47,7 @@ You are adding security scanning (SAST, SCA, secrets, container, IaC, DAST) to a
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last corrected</th><td>
 
-2026-12-31, the aquasecurity/trivy-action workflow example pinned from a branch reference to the v0.36.0 release commit, the version named in a comment on the same line, and set to install Trivy v0.77.0 through the action's version input ([#594](https://github.com/TeamStarWolf/TeamStarWolf/pull/594))
+2027-01-02, the aquasecurity/trivy-action SARIF image-scan example set to limit the SARIF output to the configured severities with limit-severities-for-sarif: true, so the SARIF file and the step's exit code follow the CRITICAL,HIGH filter instead of every severity ([#600](https://github.com/TeamStarWolf/TeamStarWolf/pull/600))
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Last reviewed</th><td>
@@ -1348,6 +1348,7 @@ ENTRYPOINT ["python", "app.py"]
     format: 'sarif'
     output: 'trivy-results.sarif'
     severity: 'CRITICAL,HIGH'
+    limit-severities-for-sarif: true  # else SARIF runs ignore severity
     exit-code: '1'
     ignore-unfixed: true
 

@@ -1348,6 +1348,7 @@ ENTRYPOINT ["python", "app.py"]
     format: 'sarif'
     output: 'trivy-results.sarif'
     severity: 'CRITICAL,HIGH'
+    limit-severities-for-sarif: true  # else SARIF runs ignore severity
     exit-code: '1'
     ignore-unfixed: true
 

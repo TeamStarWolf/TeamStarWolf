@@ -700,6 +700,7 @@ Trivy in CI (GitHub Actions):
     format: 'sarif'
     output: 'trivy-results.sarif'
     severity: 'CRITICAL,HIGH'
+    limit-severities-for-sarif: true  # else SARIF runs ignore severity
     ignore-unfixed: true
     exit-code: '1'
 
@@ -2038,6 +2039,7 @@ jobs:
         version: v0.77.0  # Trivy release to install
         image-ref: myapp:${{ github.sha }}
         severity: CRITICAL,HIGH
+        limit-severities-for-sarif: true  # else SARIF runs ignore severity
         exit-code: 1
         ignore-unfixed: true
         format: sarif

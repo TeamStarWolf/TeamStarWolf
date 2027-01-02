@@ -311,6 +311,11 @@ corrections:
     pr: 68
     label: "Added"
     what: "page created in this pull request"
+  pr597-page-added:
+    date: "2026-12-31"
+    pr: 597
+    label: "Added"
+    what: "page created in this pull request"
   pr83-revoked-ids:
     date: "2026-10-12"
     pr: 83
@@ -740,6 +745,15 @@ pages:
     start_at: "[The response method](#the-response-method), [Trust in runtimes and languages](#trust-in-runtimes-and-languages), [The assessment decision model](#the-assessment-decision-model)"
     pairs_with: "[Cryptography Reference](CRYPTOGRAPHY_REFERENCE.md), [Incident Response Reference](INCIDENT_RESPONSE_REFERENCE.md), [Scanner Platforms and Findings Catalog](SCANNER_PLATFORMS_REFERENCE.md)"
     learning_path: []
+    reviewed: null
+  CRYPTOGRAPHIC_DISCOVERY_REFERENCE.md:
+    audience: "Security engineers, PKI and platform owners, and assessors running a cryptographic inventory"
+    level: "Intermediate"
+    read_when: "You are running a cryptographic discovery or inventory, you need to know what cryptography a system actually uses and how exposed it is to a quantum computer, or you are turning a post-quantum migration charter into a measured command-line inventory"
+    start_at: "[How to read a cryptographic finding](#how-to-read-a-cryptographic-finding), [TLS and SSL](#tls-and-ssl), [Code, dependencies, and the CBOM](#code-dependencies-and-the-cbom)"
+    pairs_with: "[Post-Quantum Migration Reference](POST_QUANTUM_MIGRATION_REFERENCE.md), [Cryptography Reference](CRYPTOGRAPHY_REFERENCE.md), [Certificate Trust Incident Response Reference](CERTIFICATE_TRUST_INCIDENT_RESPONSE_REFERENCE.md), [Hardware Security Reference](HARDWARE_SECURITY_REFERENCE.md)"
+    learning_path: []
+    corrected: "pr597-page-added"
     reviewed: null
   CRYPTOGRAPHY_REFERENCE.md:
     audience: "Security engineers, developers, and penetration testers who choose or review cryptography"
@@ -6584,6 +6598,11 @@ pages:
     corrected: "pr544-zscaler-tools-accuracy"
     reviewed: null
 clusters:
+  post-quantum-readiness:
+    topic: "post-quantum cryptography readiness"
+    pages:
+      POST_QUANTUM_MIGRATION_REFERENCE.md: "the migration program: harvest-now-decrypt-later risk, the standards status board, the government timelines, crypto-agility, PKI impact, and program governance."
+      CRYPTOGRAPHIC_DISCOVERY_REFERENCE.md: "the hands-on assessment: runnable commands to discover what cryptography is in use at each layer and judge how far each system is from post-quantum readiness."
   active-directory:
     topic: "Active Directory attack and defense"
     pages:

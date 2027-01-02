@@ -4344,6 +4344,13 @@ pages:
     start_at: "[Executive assessment](#executive-assessment), [4. The 2018 browser announcements used measured adoption](#_4-the-2018-browser-announcements-used-measured-adoption), [8. What the 2021 standard required](#_8-what-the-2021-standard-required)"
     pairs_with: "[Network Protocols Security](/NETWORK_PROTOCOLS_SECURITY.md), [Cryptography Reference](/CRYPTOGRAPHY_REFERENCE.md), [TLS 1.3 in 2018: A Security Standard Meets Real Deployment](/case-studies/TLS_1_3_2018.md), [Network Protocols Reference](/NETWORK_PROTOCOLS_REFERENCE.md)"
     reviewed: null
+  case-studies/POST_QUANTUM_MIGRATION_IN_PRACTICE_2026.md:
+    audience: "Security architects, platform and PKI engineers, and risk and compliance owners planning a cryptographic migration"
+    level: "Intermediate"
+    read_when: "You want an evidence-bounded account of what discovering deprecated cryptography and migrating to post-quantum actually takes, you need to separate key agreement from signatures, or you are scoping a cryptographic inventory and a migration plan"
+    start_at: "[Executive assessment](#executive-assessment), [3. Discovery is the gating problem, and harder than it sounds](#_3-discovery-is-the-gating-problem-and-harder-than-it-sounds), [7. What already works in the field: hybrid key agreement](#_7-what-already-works-in-the-field-hybrid-key-agreement)"
+    pairs_with: "[Post-Quantum Migration Reference](/POST_QUANTUM_MIGRATION_REFERENCE.md), [Cryptography Reference](/CRYPTOGRAPHY_REFERENCE.md), [Network Protocols Reference](/NETWORK_PROTOCOLS_REFERENCE.md), [Certificate Trust Incident Response Reference](/CERTIFICATE_TRUST_INCIDENT_RESPONSE_REFERENCE.md), [Cryptographic Discovery and PQC Readiness Assessment](/CRYPTOGRAPHIC_DISCOVERY_REFERENCE.md)"
+    reviewed: null
   case-studies/STRUTS_CVE_2017_5638.md:
     audience: "Application-security and web teams, vulnerability-management leads and incident responders"
     level: "Intermediate"

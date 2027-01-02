@@ -178,6 +178,7 @@ ALLOW = (
     re.compile(r"Revolutionary Guard"),        # Islamic Revolutionary Guard Corps
     re.compile(r"Unbreakable Enterprise Kernel"),  # Oracle Linux's UEK kernel line
     re.compile(r"Cryptography: State-of-the-Art"),  # a 34C3 talk title (research/CONFERENCE_TALKS.md)
+    re.compile(r"new state of the art in quantum-secure messaging"),  # Apple PQ3 post title (case-studies/POST_QUANTUM_MIGRATION_IN_PRACTICE_2026.md source [9])
 )
 
 # Escapes keep this file free of the characters it looks for.

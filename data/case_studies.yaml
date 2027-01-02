@@ -6474,6 +6474,30 @@ studies:
       - {"date": "2018-10", "label": "Major browser vendors announce coordinated plans to retire TLS 1.0 and 1.1"}
       - {"date": "2020", "label": "Vendors disable TLS 1.0 and 1.1 by default, with some schedule revisions"}
       - {"date": "2021-03", "label": "RFC 8996 formally deprecates TLS 1.0, TLS 1.1 and DTLS 1.0"}
+  case-studies/POST_QUANTUM_MIGRATION_IN_PRACTICE_2026.md:
+    kind: "reference"
+    title: "The Post-Quantum Migration in Practice: Finding Deprecated Cryptography and Deploying What Replaces It, 2023 to 2026"
+    start: "2023-08"
+    end: "2026-12"
+    core_start: "2024"
+    core_end: "2026"
+    sectors: ["technology"]
+    cves: []
+    actors: []
+    tags: ["post-quantum cryptography", "ML-KEM", "cryptographic discovery", "FIPS 203", "crypto-agility"]
+    events:
+      - {"date": "2023-08-21", "label": "CISA, NSA and NIST publish the Quantum-Readiness fact sheet urging a cryptographic inventory"}
+      - {"date": "2023-09-19", "label": "Signal ships PQXDH, hybrid post-quantum key agreement in a messenger"}
+      - {"date": "2023-12-19", "label": "NIST NCCoE releases preliminary drafts on cryptographic discovery and interoperability (SP 1800-38)"}
+      - {"date": "2024-02-21", "label": "Apple announces PQ3 for iMessage, hybrid post-quantum key establishment"}
+      - {"date": "2024-08-13", "label": "NIST publishes FIPS 203, 204 and 205, the first post-quantum standards"}
+      - {"date": "2025-10-02", "label": "Signal announces SPQR, post-quantum protection for its message ratchet"}
+      - {"date": "2025-10-28", "label": "Cloudflare reports post-quantum key agreement protecting over half of its human-initiated traffic"}
+      - {"date": "2025-12-19", "label": "NIST publishes CSWP 39 on achieving crypto agility (updated 2026-06-29)"}
+      - {"date": "2026-06-22", "label": "An Executive Order directs an accelerated federal post-quantum migration"}
+      - {"date": "2026-06-24", "label": "OMB M-26-15 sets a five-phase federal migration timeline"}
+      - {"date": "2026-10-27", "label": "NIST finalizes IR 8547: deprecate after 2030, disallow after 2035"}
+      - {"date": "2026-12-30", "label": "NIST replaces its transition dates (Cryptographic Algorithm Transitions), superseding IR 8547's 2030/2035 schedule"}
   case-studies/STRUTS_CVE_2017_5638.md:
     kind: "vulnerability"
     title: "Struts CVE-2017-5638: The Error Path That Turned Request Data Into Execution"

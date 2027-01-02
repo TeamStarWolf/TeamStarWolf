@@ -699,7 +699,7 @@ On GitHub, or without JavaScript, the timeline does not load; this list holds th
   - 21 February 2024: Apple announces PQ3 for iMessage, hybrid post-quantum key establishment
   - 13 August 2024: NIST publishes FIPS 203, 204 and 205, the first post-quantum standards
   - 2 October 2025: Signal announces SPQR, post-quantum protection for its message ratchet
-  - 28 October 2025: Cloudflare reports post-quantum key agreement over half of its human-initiated traffic
+  - 28 October 2025: Cloudflare reports post-quantum key agreement protecting over half of its human-initiated traffic
   - 19 December 2025: NIST publishes CSWP 39 on achieving crypto agility (updated 2026-06-29)
   - 22 June 2026: An Executive Order directs an accelerated federal post-quantum migration
   - 24 June 2026: OMB M-26-15 sets a five-phase federal migration timeline

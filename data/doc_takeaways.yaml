@@ -1415,9 +1415,9 @@ pages:
       - {"text": "Several vendors announced coordinated retirement in 2018, then revised schedules or split disablement from removal.", "from": "#executive-assessment", "quote": "several vendors announced coordinated retirement plans in 2018, then revised schedules or distinguished disablement from removal"}
       - {"text": "Compressing it all into a single end-date claim misstates both the technology and the operational history.", "from": "#executive-assessment", "quote": "misstates both the technology and the operational history"}
   case-studies/POST_QUANTUM_MIGRATION_IN_PRACTICE_2026.md:
-    reviewed: "2026-12-31"
+    reviewed: "2027-01-02"
     items:
-      - {"text": "Discovery, not algorithm choice, is the gating problem: the agencies say organizations cannot see all the cryptography they use.", "from": "#executive-assessment", "quote": "Discovery, not algorithm choice, is the gate every published plan puts first"}
+      - {"text": "Discovery, not algorithm choice, is the gating problem: the agencies say organizations are often unaware of how much cryptography they use.", "from": "#executive-assessment", "quote": "the first step in both United States planning documents read here"}
       - {"text": "Automated discovery tools cannot find embedded cryptography inside products, so a complete inventory needs vendor answers too.", "from": "#_3-discovery-is-the-gating-problem-and-harder-than-it-sounds", "quote": "may not be able to identify embedded cryptography used internally within products"}
-      - {"text": "Hybrid key agreement with ML-KEM is already deployed at scale; one network reported it over half of its human-initiated traffic by late 2025.", "from": "#_7-what-already-works-in-the-field-hybrid-key-agreement", "quote": "the new security baseline for the Internet"}
+      - {"text": "Hybrid key agreement with ML-KEM is already deployed at scale; one network reported it protecting over half of its human-initiated traffic by late 2025.", "from": "#_7-what-already-works-in-the-field-hybrid-key-agreement", "quote": "the new security baseline for the Internet"}
       - {"text": "Signatures and certificates are the slower, costlier half; the federal plan schedules them a year after key establishment.", "from": "#_8-what-does-not-work-yet-signatures-certificates-and-long-lived-data", "quote": "migration to post-quantum signatures is much more difficult, and will require more time"}

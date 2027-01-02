@@ -6492,7 +6492,7 @@ studies:
       - {"date": "2024-02-21", "label": "Apple announces PQ3 for iMessage, hybrid post-quantum key establishment"}
       - {"date": "2024-08-13", "label": "NIST publishes FIPS 203, 204 and 205, the first post-quantum standards"}
       - {"date": "2025-10-02", "label": "Signal announces SPQR, post-quantum protection for its message ratchet"}
-      - {"date": "2025-10-28", "label": "Cloudflare reports post-quantum key agreement over half of its human-initiated traffic"}
+      - {"date": "2025-10-28", "label": "Cloudflare reports post-quantum key agreement protecting over half of its human-initiated traffic"}
       - {"date": "2025-12-19", "label": "NIST publishes CSWP 39 on achieving crypto agility (updated 2026-06-29)"}
       - {"date": "2026-06-22", "label": "An Executive Order directs an accelerated federal post-quantum migration"}
       - {"date": "2026-06-24", "label": "OMB M-26-15 sets a five-phase federal migration timeline"}

@@ -696,14 +696,15 @@ On GitHub, or without JavaScript, the timeline does not load; this list holds th
   - 21 August 2023: CISA, NSA and NIST publish the Quantum-Readiness fact sheet urging a cryptographic inventory
   - 19 September 2023: Signal ships PQXDH, hybrid post-quantum key agreement in a messenger
   - 19 December 2023: NIST NCCoE releases preliminary drafts on cryptographic discovery and interoperability (SP 1800-38)
-  - 21 February 2024: Apple ships PQ3 for iMessage, hybrid post-quantum key establishment
+  - 21 February 2024: Apple announces PQ3 for iMessage, hybrid post-quantum key establishment
   - 13 August 2024: NIST publishes FIPS 203, 204 and 205, the first post-quantum standards
-  - 2 October 2025: Signal extends post-quantum protection into its message ratchet (SPQR)
-  - 28 October 2025: Cloudflare reports post-quantum key agreement at roughly half of its connections
+  - 2 October 2025: Signal announces SPQR, post-quantum protection for its message ratchet
+  - 28 October 2025: Cloudflare reports post-quantum key agreement over half of its human-initiated traffic
+  - 19 December 2025: NIST publishes CSWP 39 on achieving crypto agility (updated 2026-06-29)
   - 22 June 2026: An Executive Order directs an accelerated federal post-quantum migration
   - 24 June 2026: OMB M-26-15 sets a five-phase federal migration timeline
-  - 29 June 2026: NIST publishes CSWP 39 on cryptographic agility
   - 27 October 2026: NIST finalizes IR 8547: deprecate after 2030, disallow after 2035
+  - 30 December 2026: NIST replaces its transition dates (Cryptographic Algorithm Transitions), superseding IR 8547's 2030/2035 schedule
 - [Industrial Control System Attacks and Advisories, 2024 to 2026: Incidents, CVEs and Attribution](/case-studies/ICS_ATTACKS_AND_ADVISORIES_2024_2026.md). Period record, January 2024 to November 2026. Sectors: energy, manufacturing. CVEs: CVE-2017-7921, CVE-2018-0171, CVE-2018-4063, CVE-2018-7522, CVE-2018-8872, CVE-2019-7256 and 20 more. ATT&CK groups: G0034 Sandworm Team, G0035 Dragonfly, G0088 TEMP.Veles, G1017 Volt Typhoon. Download: [PDF](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/pdf/ICS_Attacks_and_Advisories_2024_2026_Case_Study.pdf), [Slides (PowerPoint)](https://github.com/TeamStarWolf/TeamStarWolf/raw/main/case-studies/slides/ICS_Attacks_and_Advisories_2024_2026_Case_Study.pptx).
   - 22 November 2023: Unitronics PLC defacements begin: at least 75 US devices, at least 34 in water and wastewater
   - 22 January 2024: FrostyGoop in Lviv: heating outage for over 600 apartment buildings

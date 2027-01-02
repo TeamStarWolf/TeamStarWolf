@@ -1,6 +1,6 @@
 # Cryptographic Discovery and PQC Readiness Assessment
 
-> A hands-on toolkit for finding what cryptography a system actually uses and judging how far it is from post-quantum readiness, with runnable commands for the main places cryptography hides and a rule for reading each result against the FIPS and CNSA 2.0 deadlines.
+> A hands-on toolkit for finding what cryptography a system actually uses and judging how far it is from post-quantum readiness, with runnable commands for the main places cryptography hides and a rule for reading each result against the NIST, federal, and CNSA 2.0 transition dates.
 
 The post-quantum program begins with a question this page answers at the command line: what cryptography is running here, and how exposed is it? The [Post-Quantum Migration Reference](/POST_QUANTUM_MIGRATION_REFERENCE.md) covers the program itself (risk framing, the standards status board, government timelines, crypto-agility, PKI impact, and governance), and the [Cryptography Reference](/CRYPTOGRAPHY_REFERENCE.md) covers the algorithm internals and the OpenSSL key-management cookbook. This page is the assessment layer between them: the commands that turn "we should migrate" into a measured inventory, and the rule for reading each result. It does not restate the standards; it ties every finding to them.
 
@@ -21,7 +21,7 @@ Intermediate
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Reading time</th><td>
 
-About 12 min (2,806 words at 230 words a minute)
+About 14 min (3,166 words at 230 words a minute)
 
 </td></tr>
 <tr><th scope="row" align="left" valign="top">Read this when</th><td>
@@ -77,8 +77,8 @@ Every command on this page returns an algorithm, a key type, a protocol group, o
 
 | Finding | PQC verdict | Deadline that applies |
 |---|---|---|
-| RSA, DH, ECDH key establishment | Quantum-vulnerable, and breakable retroactively against recorded traffic (harvest now, decrypt later) | Migrate key establishment first. IR 8547 (final, Oct 2026) deprecates after 2030, disallows after 2035; Executive Order 14412 sets 2030 for key establishment on federal high-value assets and high-impact systems; CNSA 2.0 moves National Security Systems earlier |
-| ECDSA, EdDSA, RSA signatures | Quantum-vulnerable, but only forgeable once a quantum computer exists, so not breakable retroactively | Ride the ecosystem to the same 2030/2035 horizon (2031 on federal high-value assets and high-impact systems, per Executive Order 14412), except long-lived signing keys (below) |
+| RSA, DH, ECDH key establishment | Quantum-vulnerable, and breakable retroactively against recorded traffic (harvest now, decrypt later) | Migrate key establishment first. NIST's transition schedule (revised 30 December 2026; it supersedes the dates in IR 8547): elliptic curves under 384 bits, P-256 among them, are deprecated now and disallowed for new key establishment after 2027; RSA of 2048 bits or more, safe-prime finite-field DH, P-384, and P-521 are deprecated after 2028; quantum-vulnerable public-key algorithms are planned to be disallowed after 2032. A disallowed classical scheme may still be one input to an approved hybrid whose other input is an approved scheme such as ML-KEM. Executive Order 14412 sets 2030 for key establishment on federal high-value assets and high-impact systems; CNSA 2.0 sets its own dates for National Security Systems |
+| ECDSA, EdDSA, RSA signatures | Quantum-vulnerable. A signature cannot be forged retroactively, so recorded traffic is not exposed, but the US government's joint statement of 30 December 2026 puts P-256 and Ed25519 on an accelerated timeline, citing recent mathematical findings that put some traditional public-key cryptography at risk | NIST's revised schedule: ECDSA on P-256 and Ed25519 are deprecated now and disallowed for signing after 2027 (verifying existing signatures stays allowed as legacy use); RSA of 2048 bits or more and ECDSA on P-384 and P-521 are deprecated after 2028 and planned to be disallowed after 2032. Executive Order 14412 sets 2031 for signatures on federal high-value assets and high-impact systems. Long-lived signing keys go earlier (below) |
 | Firmware, software, or root-CA signing keys with a decade-scale life | Quantum-vulnerable, and the key must still be trusted when a quantum computer exists | Jumps the queue: migrate early, alongside key establishment |
 | AES-128 | Acceptable; Grover halves the effective strength, so prefer AES-256 for long-lived data | CNSA 2.0 requires AES-256 for National Security Systems |
 | AES-256, SHA-384, SHA-512 | Post-quantum-appropriate; symmetric and hash primitives keep their margin | No migration needed on cryptographic grounds |
@@ -111,7 +111,7 @@ openssl version
 On macOS, `brew install openssl@4 nmap sslscan ssh-audit testssl jq`
 covers the same set and puts `testssl.sh` on the PATH. The CBOM tooling is installed in its own section below.
 
-Check tool versions before trusting a negative result. `sslscan` added post-quantum groups in 2.2.0 and hybrid key-exchange groups in 2.2.1, and the Debian 13 package is 2.1.5; `ssh-audit` recognizes `mlkem768x25519-sha256` from 3.3.0, and the Ubuntu 24.04 package is 3.1.0; the `-groups X25519MLKEM768` probe needs OpenSSL 3.5, and the Ubuntu 24.04 package is 3.0.13. An older tool can make a server that offers a hybrid group look classical, so where the packaged version is older, install a current release from the project.
+Check tool versions before trusting a negative result. `sslscan` added post-quantum groups in 2.2.0 and hybrid key-exchange groups in 2.2.1, fixed a broken TLS 1.3 ClientHello in 2.2.4, and from 2.2.5 detects servers that offer only pure ML-KEM or SecP-curve ML-KEM groups; the Debian 13 package is 2.1.5. `ssh-audit` recognizes `mlkem768x25519-sha256` from 3.3.0, warns on every key exchange that is not post-quantum from 3.9.0, and warns on host keys that are not post-quantum from 4.0.0; the Ubuntu 24.04 package is 3.1.0. `nmap` updated its TLS library for newer TLS 1.3 cipher suites, post-quantum ones included, in 7.98. The `-groups X25519MLKEM768` probe needs OpenSSL 3.5, and the Ubuntu 24.04 package is 3.0.13. An older tool can make a server that offers a hybrid group look classical, so where the packaged version is older, install a current release from the project.
 
 ---
 
@@ -123,12 +123,13 @@ Confirm whether a server negotiates a hybrid group, and read the certificate it 
 
 ```bash
 # Does the server negotiate a post-quantum hybrid group?
-# OpenSSL 3.5+ prints "Negotiated TLS1.3 group: X25519MLKEM768";
-# no output means the handshake failed: the server lacks the group,
-# or this OpenSSL is older than 3.5
+# OpenSSL 3.5+ prints "Negotiated TLS1.3 group: X25519MLKEM768" when it
+# does. A failed handshake prints "group: <NULL>" on 3.5 and 3.6 and
+# "group NID: 0" on 4.x, so match the group name: no output means the
+# group was not negotiated, or this OpenSSL is older than 3.5
 openssl s_client -connect example.com:443 \
   -groups X25519MLKEM768 </dev/null 2>/dev/null \
-  | grep -i "group:"
+  | grep "group: X25519MLKEM768"
 
 # Read the leaf certificate's signature and public-key algorithms
 echo | openssl s_client -connect example.com:443 2>/dev/null \
@@ -150,7 +151,7 @@ sslscan --show-certificate example.com:443
 ./testssl.sh/testssl.sh --server-defaults --fs example.com
 ```
 
-Reading the result: a leaf or chain certificate whose signature algorithm is `sha256WithRSAEncryption` or `ecdsa-with-SHA256`, or whose public key is RSA or an elliptic curve, is quantum-vulnerable and counts under the signature line of the rubric. A key-exchange group of `x25519`, `secp256r1`, or `secp384r1` alone is classical key establishment, which is the harvest-now-decrypt-later exposure; `X25519MLKEM768` or another ML-KEM hybrid group is ready. A `Not After` date past 2030 or 2035 on a still-classical certificate is a migration event already on the calendar.
+Reading the result: a leaf or chain certificate whose signature algorithm is `sha256WithRSAEncryption` or `ecdsa-with-SHA256`, or whose public key is RSA or an elliptic curve, is quantum-vulnerable and counts under the signature line of the rubric. A key-exchange group of `x25519`, `secp256r1`, or `secp384r1` alone is classical key establishment, which is the harvest-now-decrypt-later exposure; `X25519MLKEM768` or another ML-KEM hybrid group is ready. A `Not After` date on a still-classical certificate that runs past the date NIST's schedule sets for its algorithm (the end of 2027 for signing with P-256 or Ed25519 keys, the end of 2032 for RSA, P-384, and P-521) is a migration event already on the calendar.
 
 At scale, static scanning tells you what a server *supports*; only edge telemetry tells you what clients and servers actually negotiated:
 
@@ -174,8 +175,10 @@ ssh -V
 # Which key-exchange methods does the client support?
 ssh -Q kex | grep -iE "mlkem|sntrup|curve25519"
 
-# What was actually negotiated on a connection?
-ssh -vv user@example.com 2>&1 | grep -i "kex: algorithm"
+# What was actually negotiated on a connection? BatchMode stops ssh
+# from prompting, and the remote exit ends the session
+ssh -vv -o BatchMode=yes user@example.com exit 2>&1 \
+  | grep -i "kex: algorithm"
 
 # Audit a server and flag weak kex, host-key, cipher, and MAC algorithms
 ssh-audit example.com
@@ -199,8 +202,9 @@ sudo swanctl --list-sas
 # Libreswan: tunnel status including the negotiated proposal
 sudo ipsec status
 
-# The kernel's view of the ESP/AH algorithms in use
-sudo ip xfrm state
+# The kernel's view of the ESP/AH algorithms in use; nokeys leaves
+# the SA key material out of the output
+sudo ip xfrm state list nokeys
 
 # Cisco IOS/IOS-XE IKEv2 (from the device CLI)
 show crypto ikev2 sa detail
@@ -238,7 +242,7 @@ while read -r host; do
 done < hosts.txt
 ```
 
-For the public estate, Certificate Transparency logs list the publicly trusted certificates logged for a domain without touching the servers: query `crt.sh` by domain and read each entry's signature algorithm. Reading the result follows the signature line of the rubric, with one addition: a long-lived root or intermediate, or a certificate whose `Not After` is past 2030 or 2035, is a planned migration event, and the dual-chain transition (classical and ML-DSA chains in parallel) that it implies is covered in the migration reference. Distrust and trust-store response, a related assessment, is the subject of the [Certificate Trust Incident Response Reference](/CERTIFICATE_TRUST_INCIDENT_RESPONSE_REFERENCE.md).
+For the public estate, Certificate Transparency logs list the publicly trusted certificates logged for a domain without touching the servers: query `crt.sh` by domain and read each entry's signature algorithm. Reading the result follows the signature line of the rubric, with one addition: a long-lived root or intermediate, or a certificate whose `Not After` runs past the date NIST's schedule sets for its algorithm (the end of 2027 for P-256 and Ed25519, the end of 2032 for RSA, P-384, and P-521), is a planned migration event, and the dual-chain transition (classical and ML-DSA chains in parallel) that it implies is covered in the migration reference. Distrust and trust-store response, a related assessment, is the subject of the [Certificate Trust Incident Response Reference](/CERTIFICATE_TRUST_INCIDENT_RESPONSE_REFERENCE.md).
 
 ---
 
@@ -255,8 +259,9 @@ curl -fsSL \
   https://raw.githubusercontent.com/cbomkit/cbomkit/main/install.sh \
   | bash
 
-# Find cryptography used by application code (Java, Python, C#)
-cbomkit scan code . -o code.cbom.json
+# Find cryptography used by application code (Java, Python, C#);
+# the report is written outside the scanned checkout
+cbomkit scan code ./checkout -o code.cbom.json
 
 # Find certificates, keys, and OpenSSL settings stored in files
 cbomkit scan dir ./rootfs -o directory.cbom.json
@@ -348,7 +353,7 @@ Discovery output with no prioritization step is the classic exposure-management 
 1. Key establishment on links carrying long-lived secrets (VPNs, replication, backup transport) migrates first, because it is breakable retroactively.
 2. Data-at-rest key hierarchies whose data outlives the horizon re-wrap next, for the same reason.
 3. Firmware, software, and long-lived PKI signing keys migrate early despite being signatures, because they must still be trusted when a quantum computer exists.
-4. Session authentication (TLS server certificates, SSH host keys, tokens) rides the ecosystem to the 2030/2035 horizon.
+4. Session authentication (TLS server certificates, SSH host keys, tokens) is not exposed retroactively, so it follows the ecosystem, but on NIST's revised dates: P-256 and Ed25519 keys are disallowed for signing after 2027, which moves them ahead of RSA, P-384, and P-521 keys (deprecated after 2028, planned to be disallowed after 2032).
 5. Systems that cannot change get isolation and a registered, expiring exception.
 
 Record for every asset the algorithm, the parameter set, the protocol context, the owner, and the lifetime of the data it protects; the last two fields drive the sequencing. Feed the CBOM into the existing exposure workflow in the [CTEM Reference](/CTEM_REFERENCE.md), and take the sequenced waves, the crypto-agility architecture, the hybrid-deployment status, and the program governance from the [Post-Quantum Migration Reference](/POST_QUANTUM_MIGRATION_REFERENCE.md).
@@ -359,13 +364,13 @@ Record for every asset the algorithm, the parameter set, the protocol context, t
 
 | Layer | Command to run | What the finding means |
 |---|---|---|
-| TLS group | `openssl s_client -connect host:443 -groups X25519MLKEM768` | Hybrid group printed = ready; no output = no hybrid negotiated (or an OpenSSL older than 3.5) |
+| TLS group | `openssl s_client -connect host:443 -groups X25519MLKEM768 </dev/null 2>/dev/null \| grep "group: X25519MLKEM768"` | Line printed = ready; no output = no hybrid negotiated (or an OpenSSL older than 3.5) |
 | TLS estate | `sslscan --show-certificate host:443`, `testssl.sh --server-defaults --fs host`, `nmap --script ssl-enum-ciphers -p 443 host` | RSA/ECDSA certificate or classical group = vulnerable |
 | TLS at scale | Zeek `ssl.log`, `$ssl_curve` | Measure the negotiated group, not just the supported one |
 | SSH | `ssh-audit host`, `ssh -Q kex`, `sshd -T \| grep kex` | `mlkem768x25519-sha256` = ready; `ecdh`/`dh` = exposure |
 | IPsec | `swanctl --list-sas`, `ipsec status` | (EC)DH-only proposal = exposure; RFC 9370 + ML-KEM = ready |
-| Certificates | `openssl x509 -noout -text`, `certutil -dump`, `crt.sh` | RSA/ECDSA signature or expiry past 2030/2035 = migrate |
-| Code | `cbomkit scan code . -o code.cbom.json` | Hardcoded classical algorithm = vulnerable and an agility gap |
+| Certificates | `openssl x509 -noout -text`, `certutil -dump`, `crt.sh` | RSA, ECDSA, or Ed25519 signature = migrate; validity past 2027 (P-256, Ed25519) or 2032 (RSA, P-384, P-521) = a dated migration event |
+| Code | `cbomkit scan code ./checkout -o code.cbom.json` | Hardcoded classical algorithm = vulnerable and an agility gap |
 | Images, firmware | `cbomkit scan image ...`, `cbomkit scan dir ...` | RSA/ECDSA signing in a long-lived artifact = migrate early |
 | Keys, HSMs | `ssh-keygen -l -f key.pub`, KMS describe, NIST CMVP | Classical key in use; validation lags algorithm support |
 | Data at rest | `sys.dm_database_encryption_keys`, `openssl x509` for S/MIME | AES-256 payload is fine; classical key wrapping is the finding |
@@ -377,6 +382,7 @@ Record for every asset the algorithm, the parameter set, the protocol context, t
 - NIST Post-Quantum Cryptography project: <https://csrc.nist.gov/projects/post-quantum-cryptography>; standardization status (FIPS 203/204/205 final, FIPS 206 in development): <https://csrc.nist.gov/Projects/post-quantum-cryptography/post-quantum-cryptography-standardization>
 - FIPS 203 (ML-KEM): <https://csrc.nist.gov/pubs/fips/203/final>; FIPS 204 (ML-DSA): <https://csrc.nist.gov/pubs/fips/204/final>; FIPS 205 (SLH-DSA): <https://csrc.nist.gov/pubs/fips/205/final>
 - NIST IR 8547, *Transition to Post-Quantum Cryptography Standards* (final, 27 October 2026): <https://csrc.nist.gov/pubs/ir/8547/final>; NIST's announcement, with the Executive Order 14412 dates: <https://www.nist.gov/news-events/news/2026/10/nist-report-provides-guidelines-transition-post-quantum-cryptography>
+- NIST Cryptographic Algorithm Transitions (schedule revised 30 December 2026; supersedes the transition dates in SP 800-131A and IR 8547): <https://csrc.nist.gov/projects/crypto-transitions>; per-algorithm timelines: <https://csrc.nist.gov/projects/crypto-transitions/timelines>; US government follow-up joint statement on post-quantum cryptography (30 December 2026): <https://www.nist.gov/news-events/news/2026/12/usg-follow-joint-statement-post-quantum-cryptography>
 - NSA CNSA 2.0 FAQ: <https://media.defense.gov/2022/Sep/07/2003071836/-1/-1/0/CSI_CNSA_2.0_FAQ_.PDF>
 - CISA, *Strategy for Migrating to Automated PQC Discovery and Inventory Tools*: <https://www.cisa.gov/sites/default/files/2024-09/Strategy-for-Migrating-to-Automated-PQC-Discovery-and-Inventory-Tools.pdf>
 - NCCoE Migration to PQC (SP 1800-38): <https://www.nccoe.nist.gov/applied-cryptography/migration-to-pqc>
@@ -384,7 +390,7 @@ Record for every asset the algorithm, the parameter set, the protocol context, t
 - CycloneDX CBOM (ECMA-424): <https://cyclonedx.org/capabilities/cbom/>; CBOMkit: <https://github.com/cbomkit/cbomkit>
 - Hybrid TLS 1.3 key agreement (RFC 10024): <https://datatracker.ietf.org/doc/rfc10024/>; multiple key exchanges in IKEv2 (RFC 9370): <https://datatracker.ietf.org/doc/rfc9370/>
 - OpenSSH post-quantum cryptography: <https://www.openssh.org/pq.html>
-- testssl.sh: <https://testssl.sh/>; sslscan: <https://github.com/rbsec/sslscan>, changelog: <https://github.com/rbsec/sslscan/blob/master/Changelog>; ssh-audit: <https://github.com/jtesta/ssh-audit>; nmap `ssl-enum-ciphers`: <https://nmap.org/nsedoc/scripts/ssl-enum-ciphers.html>; Debian package versions: <https://sources.debian.org/src/sslscan/>; Ubuntu packages: <https://packages.ubuntu.com/noble/ssh-audit>, <https://packages.ubuntu.com/noble/openssl>; Homebrew `openssl@4`: <https://formulae.brew.sh/formula/openssl@4>
+- testssl.sh: <https://testssl.sh/>; sslscan: <https://github.com/rbsec/sslscan>, changelog: <https://github.com/rbsec/sslscan/blob/master/Changelog>; ssh-audit: <https://github.com/jtesta/ssh-audit>; nmap `ssl-enum-ciphers`: <https://nmap.org/nsedoc/scripts/ssl-enum-ciphers.html>, changelog: <https://nmap.org/changelog.html>; Debian package versions: <https://tracker.debian.org/pkg/sslscan>; Ubuntu packages: <https://packages.ubuntu.com/noble/ssh-audit>, <https://packages.ubuntu.com/noble/openssl>; Homebrew `openssl@4`: <https://formulae.brew.sh/formula/openssl@4>
 - OpenSSL 3.5 release notes: <https://github.com/openssl/openssl/blob/openssl-3.5.0/NEWS.md>; `openssl s_client`: <https://docs.openssl.org/3.5/man1/openssl-s_client/>; `openssl pkcs7`: <https://docs.openssl.org/3.5/man1/openssl-pkcs7/>
 - OpenSSH release notes: 10.0 <https://www.openssh.org/txt/release-10.0>, 10.1 <https://www.openssh.org/txt/release-10.1>, 10.6 <https://www.openssh.org/txt/release-10.6>, 10.7 <https://www.openssh.org/txt/release-10.7>; `sshd_config(5)`: <https://man.openbsd.org/sshd_config.5>
 - nginx `$ssl_curve`: <https://nginx.org/en/docs/http/ngx_http_ssl_module.html>; Zeek `ssl.log` fields: <https://docs.zeek.org/en/current/scripts/base/protocols/ssl/main.zeek.html>; Schannel events: <https://learn.microsoft.com/en-us/previous-versions/windows/it-pro/windows-server-2012-r2-and-2012/dn786445(v=ws.11)>; Schannel event logging levels: <https://learn.microsoft.com/en-us/windows-server/security/tls/tls-registry-settings>
@@ -407,4 +413,4 @@ Record for every asset the algorithm, the parameter set, the protocol context, t
 
 ---
 
-*This is an independent practitioner summary. The FIPS, NIST IR/SP, CNSA, CISA, IETF, and tool documentation cited above are the authoritative sources; NIST IR 8547 is final (October 2026), and its deprecation timeline is NIST's transition schedule, not law. Verify command syntax against each tool's own `--help` and the deadlines against the primary documents before relying on them for compliance decisions. Not affiliated with or endorsed by NIST, NSA, CISA, or any vendor or project named.*
+*This is an independent practitioner summary. The FIPS, NIST IR/SP, CNSA, CISA, IETF, and tool documentation cited above are the authoritative sources; NIST IR 8547 is final (October 2026), but NIST's Cryptographic Algorithm Transitions pages, revised on 30 December 2026, supersede its transition dates; that schedule is NIST's, not law, and NIST says it will update it as research develops. Verify command syntax against each tool's own `--help` and the deadlines against the primary documents before relying on them for compliance decisions. Not affiliated with or endorsed by NIST, NSA, CISA, or any vendor or project named.*

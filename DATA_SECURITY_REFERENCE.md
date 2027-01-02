@@ -481,7 +481,7 @@ For an organization starting from "we have an AV, a firewall, and a vague sense 
 - [Privacy Engineering Reference](/PRIVACY_ENGINEERING_REFERENCE.md)
 - [Cryptography Reference](/CRYPTOGRAPHY_REFERENCE.md)
 - [Post-Quantum Migration Reference](/POST_QUANTUM_MIGRATION_REFERENCE.md)
-- [Database Security](/DATABASE_SECURITY_REFERENCE.md)
+- [Cryptographic Discovery and PQC Readiness Assessment](/CRYPTOGRAPHIC_DISCOVERY_REFERENCE.md)
 
 <!-- related:end -->
 

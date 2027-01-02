@@ -79,6 +79,15 @@ corrections:
     date: "2026-12-31"
     pr: 594
     what: "the seven aquasecurity/trivy-action workflow examples across four pages pinned to the v0.36.0 release commit ed142fd0673e97e23eac54620cfb913e5ce36c25, the version named in a comment on the same line, and set to install Trivy v0.77.0 through the action's version input; six used the master branch and one the v0.36.0 tag"
+  pr599-cisco-secure-access-currency:
+    date: "2026-12-31"
+    pr: 599
+    what: "sourcing and currency pass against the Cisco Secure Access Help and the Cisco Umbrella SIG Upgrade Guide to Cisco Secure Access on securitydocs.cisco.com, MITRE ATT&CK, and the CWE catalog; corrected the over-broad-rule citation from CWE-862 Missing Authorization to CWE-732 Incorrect Permission Assignment for Critical Resource, keeping the bullet's wording; added Cisco's own description of the service, the upgrade guide for Umbrella SIG customers, and the network-based and geolocation rule sources; named Cisco Secure Client and its Umbrella Roaming Security, Zero Trust Access, and VPN modules, the IPsec IKEv2 network tunnels, the PAC-file and browser-based client-less paths, resource connectors as virtual machine instances on four platforms and the second network-tunnel method with its exposure contrast and failover, the DNS settings that point a network at Secure Access and the registered network resource, posture handling by connection type with the five- and fifteen-minute intervals, data center selection for roaming web protection, the client-based and browser-based forms of Zero Trust Access and the per-resource choice of Zero Trust Access, VPN, or both, the contents of a security profile for internet access, the App Discovery conditions and three of the tenant-control platforms, signature-based IPS enabled across the environment, the Roaming Client end-of-support migration and the mobile platform-native app, the getting-started workflow, connector deployment, sizing, over-the-air software updates, status labels and the ten-minute alert delay, the two certificate-trust methods and the one allowed for notifications, the Do Not Decrypt list and Cisco's list of traffic that should not be decrypted, private resources, the internet-access-rule destination components, the Web Reputation category of app risk profiles, the Umbrella DNS policy mapping to internet access rules and how threat categories reach a rule, the access policy structure and first-matching-rule order, the Subscription page and the Secure Access Essentials and Advantage packages, six SAML 2.0 identity providers, the four provisioning routes, and the SCIM token and group limit for Microsoft Entra ID, the posture attributes and the Microsoft Intune and Jamf device managers, compressed CSV logs saved to the data warehouse and optionally to S3 with SIEM ingestion, and the Splunk app integration for a self-managed bucket, API keys exchanged for short-lived tokens, the Windows lockdown property and the administrator DNS and web backoff settings, the Newly Seen Domains definition, what undecrypted traffic loses and what still applies, the user authentication interval and the automatic reconnection of timed-out client sessions, who upgrades the operating system of VM-based and container-based connectors and the console vulnerability flag, the alert-rule monitors, the three account roles, API-key creation and the Cisco-managed S3 key rotation rule, the default access rules and the hit-count view, decryption logging, Security Cloud Sign On with two-factor status, and the admin audit log and access-rule change alerts; marked as unverified that DNS-layer policy is often the first control enabled; and added the pages read to Resources"
+  pr596-cisco-ise-currency:
+    date: "2026-12-31"
+    pr: 596
+    attack: "v20.2"
+    what: "sourcing and currency pass against the Cisco Identity Services Engine Administrator Guide and Installation Guide for Release 3.5 on cisco.com (the Overview, Licensing, Deployment, Basic Setup, Maintain and Monitor, Asset Visibility, Secure Access, Segmentation, Compliance, Cisco pxGrid, and Integration chapters and the hardware and virtual appliance requirements topic), the product support page and the Secure Network Server 3715, 3755, and 3795 end-of-life notice, the Cisco Catalyst 9600 Series 802.1X port-based authentication configuration guide, two Cisco Security Advisories, MITRE ATT&CK, the CWE catalog, and the CISA Known Exploited Vulnerabilities catalog; corrected the MAC Authentication Bypass spoofing technique from ATT&CK T1556 Modify Authentication Process to T1200 Hardware Additions, keeping the bullet's wording; named Release 3.5 as the newest release on Cisco's support page and the Essentials, Advantage, and Premier licence tiers; named the Administration, Policy Service, Monitoring, and pxGrid node personas; added the internal and external identity sources, that a network device is an authentication, authorization, and accounting client with third-party support through network device profiles, that an authorization profile's common tasks include a downloadable access control list, a VLAN, and a security group tag, the profiling Change of Authorization settings and the wireless Packet-of-Disconnect, the 802.1X Extensible Authentication Protocol methods and the Call-Check and host-lookup handling of MAC Authentication Bypass, the posture types, the profiling network probes, that TrustSec classifies and tags packets at the network edge, that a downloadable access control list is applied by a policy enforcement point such as a switch, that Adaptive Network Control runs on the Administration node across wired and wireless with a port-bounce action, pxGrid 2.0 over REST and WebSockets with integrations built on the XMPP-based pxGrid 1.0 no longer working and the client registration-and-approval requirement, the licence tier that enables seven of the nine capabilities, the Cisco Secure Network Server appliances, the end-of-sale and last-support dates of the SNS 3715, 3755, and 3795, the five virtual platforms Cisco documents requirements for, node failover for the Administration, Policy Service, and Monitoring personas, certificate self-signing or external signing with expiration alarms 90, 60, and 30 days before expiry, the internal certificate authority, the RADIUS live logs and remote syslog export, the audit reports, role-based admin access with its menu and data levels, administrator groups, and IP access restrictions, the separate-certificate rule for the pxGrid server and its clients, and anomalous behavior detection, which Cisco names as helping to mitigate MAC address spoofing; attributed the multiple-hosts host mode and the inaccessible authentication bypass fail-open behavior to the switch, citing the Catalyst 9600 configuration guide; added the Multi-Auth host mode and the wired-only switch-port shutdown from the Cisco ISE guide; added a 2025 Cisco advisory on three unauthenticated remote code execution vulnerabilities, with attempted exploitation of two, a 2026 Cisco advisory on an authentication bypass vulnerability under active exploitation, and the three Cisco ISE entries in the CISA Known Exploited Vulnerabilities catalog; and added the pages read to Resources"
   pr595-bitdefender-currency:
     date: "2026-12-31"
     pr: 595
@@ -300,6 +309,11 @@ corrections:
   pr68-page-added:
     date: "2026-09-29"
     pr: 68
+    label: "Added"
+    what: "page created in this pull request"
+  pr597-page-added:
+    date: "2026-12-31"
+    pr: 597
     label: "Added"
     what: "page created in this pull request"
   pr83-revoked-ids:
@@ -731,6 +745,15 @@ pages:
     start_at: "[The response method](#the-response-method), [Trust in runtimes and languages](#trust-in-runtimes-and-languages), [The assessment decision model](#the-assessment-decision-model)"
     pairs_with: "[Cryptography Reference](CRYPTOGRAPHY_REFERENCE.md), [Incident Response Reference](INCIDENT_RESPONSE_REFERENCE.md), [Scanner Platforms and Findings Catalog](SCANNER_PLATFORMS_REFERENCE.md)"
     learning_path: []
+    reviewed: null
+  CRYPTOGRAPHIC_DISCOVERY_REFERENCE.md:
+    audience: "Security engineers, PKI and platform owners, and assessors running a cryptographic inventory"
+    level: "Intermediate"
+    read_when: "You are running a cryptographic discovery or inventory, you need to know what cryptography a system actually uses and how exposed it is to a quantum computer, or you are turning a post-quantum migration charter into a measured command-line inventory"
+    start_at: "[How to read a cryptographic finding](#how-to-read-a-cryptographic-finding), [TLS and SSL](#tls-and-ssl), [Code, dependencies, and the CBOM](#code-dependencies-and-the-cbom)"
+    pairs_with: "[Post-Quantum Migration Reference](POST_QUANTUM_MIGRATION_REFERENCE.md), [Cryptography Reference](CRYPTOGRAPHY_REFERENCE.md), [Certificate Trust Incident Response Reference](CERTIFICATE_TRUST_INCIDENT_RESPONSE_REFERENCE.md), [Hardware Security Reference](HARDWARE_SECURITY_REFERENCE.md)"
+    learning_path: []
+    corrected: "pr597-page-added"
     reviewed: null
   CRYPTOGRAPHY_REFERENCE.md:
     audience: "Security engineers, developers, and penetration testers who choose or review cryptography"
@@ -5955,6 +5978,8 @@ pages:
     read_when: "You are evaluating or running Cisco ISE for network access control, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Vulnerability Management](/VULNERABILITY_MANAGEMENT_REFERENCE.md), [Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Cisco Duo](/platforms/cisco-duo.md), [Cisco Secure Access](/platforms/cisco-secure-access.md)"
+    corrected: "pr596-cisco-ise-currency"
+    corrected_what: "ATT&CK T1556 corrected to T1200 (Hardware Additions) for MAC Authentication Bypass spoofing; and Release 3.5, the Essentials, Advantage, and Premier licence tiers, the node personas, identity sources and authentication protocols, the profiling probes, the posture types, the Change of Authorization settings, Adaptive Network Control and pxGrid 2.0 detail, the appliances and virtual platforms, node failover, the internal certificate authority, certificate-expiry alarms, live logs, audit reports, role-based admin access, the pxGrid separate-certificate rule, Cisco's own advisories and the Known Exploited Vulnerabilities catalog entries, and the switch-side host-mode and inaccessible authentication bypass behaviors added"
     reviewed: null
   platforms/cisco-secure-access.md:
     audience: "Network and cloud security engineers who run, tune or assess Cisco Secure Access"
@@ -5962,6 +5987,8 @@ pages:
     read_when: "You are evaluating or running Cisco Secure Access for security service edge, you are hardening its deployment, or you need to see where it fits in the program and what it shares data with"
     start_at: "[Architecture and how it works](#architecture-and-how-it-works), [Hardening and secure use](#hardening-and-secure-use), [Where it fits in the program](#where-it-fits-in-the-program)"
     pairs_with: "[Incident Response Reference](/INCIDENT_RESPONSE_REFERENCE.md), [Scanner Platforms and Findings Catalog](/SCANNER_PLATFORMS_REFERENCE.md), [Zscaler](/platforms/zscaler.md), [Cisco ISE](/platforms/cisco-ise.md)"
+    corrected: "pr599-cisco-secure-access-currency"
+    corrected_what: "CWE-862 corrected to CWE-732 (Incorrect Permission Assignment for Critical Resource) for an over-broad allow rule; and Cisco Secure Client and its modules, the network tunnels and client-less paths, resource connectors and the second connection method, the network DNS route, posture by connection type, and the capability detail for Zero Trust Access, the secure web gateway, cloud access security broker, and intrusion prevention, the deployment, connector-operations, and decryption detail, the access policy structure, the Web Reputation category of app risk profiles, and packages, the SAML providers, SCIM provisioning, posture signals, logging, and API keys, the evasion, session, and connector-vulnerability detail, and the hardening detail for roles, API keys, default rules, decryption logging, sign-on, and audit logging added; DNS-first rollout marked unverified"
     reviewed: null
   platforms/citrix-netscaler.md:
     audience: "Network, application delivery and web security engineers who run, tune or assess Citrix NetScaler"
@@ -6578,6 +6605,11 @@ pages:
     corrected: "pr544-zscaler-tools-accuracy"
     reviewed: null
 clusters:
+  post-quantum-readiness:
+    topic: "post-quantum cryptography readiness"
+    pages:
+      POST_QUANTUM_MIGRATION_REFERENCE.md: "the migration program: harvest-now-decrypt-later risk, the standards status board, the government timelines, crypto-agility, PKI impact, and program governance."
+      CRYPTOGRAPHIC_DISCOVERY_REFERENCE.md: "the hands-on assessment: runnable commands to discover what cryptography is in use at each layer and judge how far each system is from post-quantum readiness."
   active-directory:
     topic: "Active Directory attack and defense"
     pages:

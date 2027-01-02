@@ -315,6 +315,7 @@ Threat context: Redis scripting RCE (RediShell, CVE-2025-49844). In October 2025
 ## Related pages
 
 - Domain: [Identity and data protection](/hubs/identity-and-data-protection.md)
+- [Cryptographic Discovery and PQC Readiness Assessment](/CRYPTOGRAPHIC_DISCOVERY_REFERENCE.md)
 
 <!-- related:end -->
 

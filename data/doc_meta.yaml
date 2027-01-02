@@ -82,7 +82,11 @@ corrections:
   pr600-trivy-sarif-severity:
     date: "2027-01-02"
     pr: 600
-    what: "added limit-severities-for-sarif: true under the severity line in the six aquasecurity/trivy-action image-scan examples across four pages that output SARIF format with a CRITICAL,HIGH severity filter and exit-code 1; at the pinned v0.36.0 release commit ed142fd0673e97e23eac54620cfb913e5ce36c25 the action's entrypoint.sh unsets the severity list for a SARIF run unless this input is exactly true (README inputs table, default false; action.yaml declares the input and passes it to the script), so without the line the SARIF file held findings of every severity and the step's exit code fired on a finding of any severity rather than only CRITICAL and HIGH; no other line, example, or prose changed"
+    what: "added limit-severities-for-sarif: true under the severity line in the six aquasecurity/trivy-action image-scan examples across four pages that output SARIF format with a CRITICAL,HIGH severity filter and exit-code 1; at the pinned v0.36.0 release commit ed142fd0673e97e23eac54620cfb913e5ce36c25 the action's entrypoint.sh unsets the severity list for a SARIF run unless this input is exactly true (README inputs table, default false; action.yaml declares the input and passes it to the script), so without the line the SARIF file held findings of every severity and the step's exit code fired on a finding of any severity rather than only CRITICAL and HIGH; no other line of the examples, no other example, and no prose changed"
+  pr601-pq-migration-currency:
+    date: "2027-01-02"
+    pr: 601
+    what: "currency pass of the post-quantum migration timelines and status against NIST, White House, IETF, OpenSSH, CycloneDX, Apple, and Cloudflare pages read on 2 January 2027 (the NIST IR 8547, Cryptographic Algorithm Transitions, and OMB M-26-15 facts drawn from the coordinating session's extracts of three government PDFs, which were not opened here); restated NIST IR 8547 as final on 27 October 2026 and described NIST's 30 December 2026 Cryptographic Algorithm Transitions schedule and the five-agency joint statement, with the deprecated-now, disallowed-after-2027, deprecated-after-2028, and disallowed-after-2032 steps and the deprecated and disallowed definitions; added Executive Order 14412 and OMB M-26-15 to the federal-mandates table with their key-establishment, signature, and acquisition deadlines; corrected the CycloneDX baseline so the CBOM arrived in 1.6 and the current version is 1.7, published as ECMA-424 whose 2nd edition is dated December 2025; corrected the SSH rows to the OpenSSH 10.6 and 10.7 hybrid signature algorithms; corrected the composite-signature status to RFC 10073; corrected the iMessage key pair to ML-KEM-1024 and P-256; redirected the TLS, X.509, and draft links to the RFC pages; rebuilt the key-dates table; marked the FIPS 206 approval presentation and the iMessage March 2024 date unverified; and added the pages read to Sources"
   pr599-cisco-secure-access-currency:
     date: "2026-12-31"
     pr: 599
@@ -1466,11 +1470,11 @@ pages:
   POST_QUANTUM_MIGRATION_REFERENCE.md:
     audience: "Security architects, PKI owners, and program leaders planning the post-quantum migration"
     level: "Intermediate"
-    read_when: "You are scoping or chartering a PQC migration program, you are prioritizing which systems and data stores move to post-quantum crypto first, you are answering an auditor or executive about the 2030/2035 deadlines, or you are writing PQC questions into a vendor questionnaire"
+    read_when: "You are scoping or chartering a PQC migration program, you are prioritizing which systems and data stores move to post-quantum crypto first, you are answering an auditor or executive about the NIST and federal migration deadlines, or you are writing PQC questions into a vendor questionnaire"
     start_at: "[Why this matters now: harvest now, decrypt later](#why-this-matters-now-harvest-now-decrypt-later), [Step 1: Cryptographic discovery and the CBOM](#step-1-cryptographic-discovery-and-the-cbom), [Key dates quick reference](#key-dates-quick-reference)"
     learning_path: []
-    corrected: "pr62-names-and-versions"
-    corrected_what: "CycloneDX version updated from 1.6 to 1.7 in three places"
+    corrected: "pr601-pq-migration-currency"
+    corrected_what: "Updated the government timelines, standards board, and deployment status to NIST IR 8547 final, NIST's December 2026 transition schedule, Executive Order 14412, OMB M-26-15, and the current RFC, OpenSSH, and CycloneDX releases"
     reviewed: null
   PRIVACY_ENGINEERING_REFERENCE.md:
     audience: "Privacy engineers, developers, and privacy and GRC teams"
